@@ -1,0 +1,1 @@
+0.8676 BinomTestResult(k=34704, n=40000, alternative='two-sided', statistic=0.8676, pvalue=0.40667935823001955) [np.float64(0.8666), np.float64(0.8662), np.float64(0.8664), np.float64(0.8688), np.float64(0.8668), np.float64(0.8648), np.float64(0.8736), np.float64(0.8676)]

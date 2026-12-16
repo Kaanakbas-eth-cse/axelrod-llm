@@ -1,0 +1,36 @@
+name: e4
+llm_root: strategies/llm
+results_root: results
+classical:
+- TitForTat
+- GTFT
+- WinStayLoseShift
+- Grudger
+- Defector
+- Cooperator
+turns: 200
+noise:
+- 0.0
+- 0.01
+- 0.05
+jobs: -2
+payoff_repetitions: 50
+nodes: 900
+graphs:
+- von_neumann
+- moore
+- small_world_0.01
+- small_world_0.1
+- scale_free
+- complete
+betas:
+- 0.1
+- 1.0
+- 10.0
+imitation: true
+sum_graphs:
+- scale_free
+mutation: 0.0
+repetitions: 30
+generations: 500
+invaders: 25

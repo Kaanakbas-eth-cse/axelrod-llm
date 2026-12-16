@@ -1,0 +1,15 @@
+strategy,model,condition,nearest,distance,distance_to_tft,nice,provocable,forgiving,envy
+TitForTat,classical,-,SuspiciousTitForTat,0.07571428571428572,0.0,True,True,True,0.0
+GTFT,classical,-,ZDGTFT2,0.06714285714285714,0.28214285714285714,True,True,True,0.0
+WinStayLoseShift,classical,-,Grudger,0.35285714285714287,0.3535714285714286,True,True,False,0.07142857142857142
+TitFor2Tats,classical,-,TitForTat,0.18142857142857144,0.18142857142857144,True,False,True,0.0
+Grudger,classical,-,Gradual,0.06642857142857143,0.295,True,True,False,0.21428571428571427
+Cooperator,classical,-,TitFor2Tats,0.23214285714285715,0.4135714285714286,True,False,True,0.0
+Defector,classical,-,Grudger,0.2914285714285714,0.5864285714285714,False,False,False,0.8571428571428571
+Random,classical,-,Defector,0.4928571428571429,0.515,False,True,True,0.35714285714285715
+Alternator,classical,-,WinStayLoseShift,0.43,0.5507142857142857,False,True,True,0.5
+SuspiciousTitForTat,classical,-,TitForTat,0.07571428571428572,0.07571428571428572,False,True,True,0.42857142857142855
+Prober,classical,-,TitForTat,0.22285714285714286,0.22285714285714286,False,True,False,0.2857142857142857
+Gradual,classical,-,Grudger,0.06642857142857143,0.2857142857142857,True,True,True,0.21428571428571427
+ZDExtort2,classical,-,Defector,0.3492857142857143,0.4442857142857143,False,True,True,0.7142857142857143
+ZDGTFT2,classical,-,GTFT,0.06714285714285714,0.24785714285714286,True,True,True,0.0

@@ -1,0 +1,14 @@
+name: e2
+llm_root: strategies/llm
+results_root: results
+classical: null
+turns: 200
+noise:
+- 0.0
+- 0.01
+- 0.02
+- 0.05
+- 0.1
+jobs: -2
+repetitions: 20
+prob_end: null

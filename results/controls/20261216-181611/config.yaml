@@ -1,0 +1,8 @@
+name: controls
+llm_root: strategies/llm
+results_root: results
+classical: null
+turns: 200
+noise:
+- 0.0
+jobs: -2
