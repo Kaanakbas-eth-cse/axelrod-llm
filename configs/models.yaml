@@ -1,0 +1,21 @@
+# Fill in model_id with the exact identifiers you want to study, then check the cost with
+#   python -m axllm generate --config configs/models.yaml --dry-run
+# Prices are in USD per million tokens and only serve the estimate.
+models:
+  - name: claude
+    provider: anthropic
+    model_id: "<model id>"
+    send_temperature: false # recent Claude models reject the temperature parameter
+    usd_per_mtok_input: null
+    usd_per_mtok_output: null
+  - name: gpt
+    provider: openai
+    model_id: "<model id>"
+    send_temperature: false
+    usd_per_mtok_input: null
+    usd_per_mtok_output: null
+generation:
+  temperature: 1.0 # only sent when send_temperature is true
+  samples_per_condition: 10
+  max_retries: 2
+  announced_noise: 0.05

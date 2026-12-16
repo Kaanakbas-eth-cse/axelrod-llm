@@ -1,0 +1,10 @@
+# Hand-written answers for checking the pipeline. Outputs are ignored by git.
+models:
+  - name: mock
+    provider: mock
+    model_id: mock
+generation:
+  samples_per_condition: 6
+  max_retries: 0
+  conditions: [P0, P4]
+output_root: strategies/mock
