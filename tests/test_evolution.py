@@ -7,7 +7,14 @@ import pytest
 from axllm.analysis import bootstrap_ci, cliffs_delta, compare_groups, holm
 from axllm.controls import defector_into_cooperator, neutral_fixation, nowak_may
 from axllm.moran import exact_fixation
-from axllm.network import build_graph, evolve, graph_moran, invader_nodes, largest_cluster
+from axllm.network import (
+    build_graph,
+    evolve,
+    exact_graph_fixation,
+    graph_moran,
+    invader_nodes,
+    largest_cluster,
+)
 from axllm.payoff_matrix import compute_payoffs
 from axllm.registry import classical_specs
 
@@ -111,3 +118,16 @@ def test_statistics():
     table = pd.DataFrame({"g": list("aaaabbbb"), "v": [1, 2, 3, 4, 11, 12, 13, 14]})
     overall, pairs = compare_groups(table, "g", "v")
     assert overall < 0.05 and pairs["cliffs_delta"].iloc[0] == -1
+
+
+def test_exact_graph_fixation_matches_the_formula_and_the_simulation():
+    matrix = np.array([[3.0, 1.0], [1.5, 1.0]])
+    complete = build_graph("complete", 8, 0)
+    by_state = exact_graph_fixation(complete.indptr, complete.indices, matrix)
+    assert by_state[1] == pytest.approx(exact_fixation(matrix, 0, 1, 8), abs=1e-7)
+
+    uneven = build_graph("scale_free", 10, 3)
+    start = (np.arange(10) >= 3).astype(np.int64)
+    exact = exact_graph_fixation(uneven.indptr, uneven.indices, matrix)[0b111]
+    wins = graph_moran(uneven.indptr, uneven.indices, start, matrix, 50_000, 1)
+    assert wins / 50_000 == pytest.approx(exact, abs=0.009)  # four standard errors

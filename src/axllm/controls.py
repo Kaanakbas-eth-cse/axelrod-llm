@@ -10,7 +10,7 @@ from scipy.stats import binomtest
 
 from axllm.engine import GAME
 from axllm.moran import _simulate, exact_fixation, simulate_fixation
-from axllm.network import build_graph, evolve, graph_moran
+from axllm.network import build_graph, evolve, exact_graph_fixation, graph_moran
 from axllm.payoff_matrix import compute_payoffs
 from axllm.registry import classical_specs
 
@@ -81,7 +81,7 @@ def _axelrod_run(edges: list[tuple[int, int]], start: list[int], seed: int) -> b
 
 
 def cross_validate(graph_name: str, invaders: int, runs: int = 5000, n: int = 20, jobs: int = -2):
-    """Tit for Tat against Defector on a small graph: axelrod's process against ours."""
+    """Tit for Tat against Defector on a small graph: exact value, ours and axelrod's."""
     if graph_name == "cycle":
         u = np.arange(n)
         import networkx as nx
@@ -94,7 +94,8 @@ def cross_validate(graph_name: str, invaders: int, runs: int = 5000, n: int = 20
     start = (np.arange(n) >= invaders).astype(np.int64)
     matrix = compute_payoffs(classical_specs(["TitForTat", "Defector"]), 0.0, jobs=1).mean
     many = 200_000
-    ours = graph_moran(graph.indptr, graph.indices, start, matrix, many, 1) / many
+    ours = int(graph_moran(graph.indptr, graph.indices, start, matrix, many, 1))
+    exact = float(exact_graph_fixation(graph.indptr, graph.indices, matrix)[(1 << invaders) - 1])
     edges = [
         (int(u), int(v))
         for u in range(n)
@@ -104,15 +105,15 @@ def cross_validate(graph_name: str, invaders: int, runs: int = 5000, n: int = 20
     wins = Parallel(n_jobs=jobs)(
         delayed(_axelrod_run)(edges, start.tolist(), seed) for seed in range(runs)
     )
-    # Our estimate has 40 times more runs, so treat it as the expected probability.
-    test = binomtest(int(sum(wins)), runs, ours)
     return {
         "graph": graph_name,
         "start": invaders,
-        "ours": ours,
+        "exact": exact,
+        "ours": ours / many,
+        "p_ours": float(binomtest(ours, many, exact).pvalue),
         "axelrod": sum(wins) / runs,
         "axelrod_runs": runs,
-        "p_value": float(test.pvalue),
+        "p_axelrod": float(binomtest(int(sum(wins)), runs, exact).pvalue),
     }
 
 

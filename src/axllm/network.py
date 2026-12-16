@@ -12,7 +12,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
-from numba import njit
+from numba import njit, prange
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 
@@ -247,6 +247,41 @@ def graph_moran(indptr, indices, start, matrix, repetitions, seed):
                 _move(indptr, indices, counts, types, child, types[parent])
         wins += zeros == n
     return wins
+
+
+@njit(parallel=True, cache=True)
+def exact_graph_fixation(indptr, indices, matrix, tolerance=1e-9):
+    """Probability that type 0 takes over, for every starting state of a small graph.
+
+    Bit u of a state is set when node u has type 0. Solves the linear system of the process
+    simulated by ``graph_moran`` by iteration, so it is only practical up to about 20 nodes.
+    """
+    n = indptr.size - 1
+    size = 1 << n
+    current = np.zeros(size)
+    current[size - 1] = 1.0
+    change = np.ones(size)
+    while change.max() > tolerance:
+        following = current.copy()
+        change[:] = 0.0
+        for state in prange(1, size - 1):
+            total = value = 0.0
+            for u in range(n):
+                begin, end = indptr[u], indptr[u + 1]
+                kind = 1 - ((state >> u) & 1)
+                fitness = 0.0
+                for e in range(begin, end):
+                    fitness += matrix[kind, 1 - ((state >> indices[e]) & 1)]
+                weight = fitness / (end - begin + 1)  # one more choice: the parent itself
+                for e in range(begin, end):
+                    v = indices[e]
+                    if 1 - ((state >> v) & 1) != kind:
+                        total += weight
+                        value += weight * current[state ^ (1 << v)]
+            following[state] = value / total
+            change[state] = abs(following[state] - current[state])
+        current = following
+    return current
 
 
 def largest_cluster(graph: Graph, types: np.ndarray, kind: int) -> float:
