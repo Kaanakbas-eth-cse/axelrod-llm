@@ -1,0 +1,6 @@
+# E1: round robin without noise, plus a variant where each turn may be the last one.
+name: e1
+turns: 200
+repetitions: 20
+noise: [0.0]
+prob_end: 0.005

@@ -1,0 +1,160 @@
+"""Command line. ``python -m axllm --help`` lists everything."""
+
+import json
+from pathlib import Path
+from typing import Annotated
+
+import pandas as pd
+import typer
+from dotenv import load_dotenv
+
+from axllm.config import ModelsFile, MoranConfig, NetworkConfig, TournamentConfig, load
+
+app = typer.Typer(add_completion=False, no_args_is_help=True)
+ConfigOption = Annotated[Path, typer.Option("--config", help="YAML configuration file")]
+EXPERIMENTS = {
+    "controls": "controls.yaml",
+    "e1": "e1_tournament.yaml",
+    "e2": "e2_noise.yaml",
+    "e3": "e3_moran.yaml",
+    "e4": "e4_networks.yaml",
+}
+
+
+@app.command()
+def generate(
+    config: ConfigOption = Path("configs/models.yaml"),
+    dry_run: Annotated[bool, typer.Option(help="Show calls and cost, then stop")] = False,
+    yes: Annotated[bool, typer.Option(help="Skip the confirmation question")] = False,
+) -> None:
+    """Ask the models for strategies that are not in the cache yet."""
+    from axllm.generate import estimate, generate_all
+
+    load_dotenv()
+    models = load(config, ModelsFile)
+    table = pd.DataFrame(estimate(models))
+    typer.echo(table.to_string(index=False))
+    if table["usd"].isna().any() and any(m.provider != "mock" for m in models.models):
+        typer.echo("Cost unknown for some models: fill in their prices.")
+    if dry_run:
+        return
+    paid = any(m.provider != "mock" for m in models.models)
+    if paid and not yes:
+        typer.confirm("These calls may be billed. Continue?", abort=True)
+    metas = generate_all(models)
+    valid = sum(m["status"] == "valid" for m in metas)
+    typer.echo(f"{len(metas)} generated, {valid} valid")
+
+
+@app.command()
+def validate(root: Annotated[Path, typer.Option()] = Path("strategies/llm")) -> None:
+    """Check the cached strategies again."""
+    from axllm.generate import revalidate
+
+    for meta in revalidate(root):
+        name = f"{meta['model']}/{meta['condition']}/{meta['sample_id']}"
+        typer.echo(f"{name}: {meta['status']} {meta['reason']}")
+
+
+def _run_tournament(path: Path) -> Path:
+    from axllm import tournament
+    from axllm.classify import classify
+    from axllm.registry import classical_specs, llm_specs
+    from axllm.runinfo import finish, new_run
+
+    config = load(path, TournamentConfig)
+    folder = new_run(config)
+    matches = tournament.play_tournament(config)
+    matches.to_parquet(folder / "matches.parquet", index=False)
+    long = tournament.long_format(matches)
+    tournament.per_repetition(long).to_csv(folder / "repetitions.csv", index=False)
+    tournament.ranking(long).to_csv(folder / "ranking.csv", index=False)
+    if len(config.noise) > 1:
+        tournament.noise_slopes(long).to_csv(folder / "slopes.csv", index=False)
+    else:
+        specs = classical_specs(config.classical) + llm_specs(config.llm_root)
+        classify(specs, config.jobs).to_csv(folder / "behaviour.csv", index=False)
+    return finish(folder)
+
+
+def _run_moran(path: Path) -> Path:
+    from axllm.moran import run_moran
+    from axllm.runinfo import finish, new_run
+
+    config = load(path, MoranConfig)
+    folder = new_run(config)
+    run_moran(config).to_csv(folder / "fixation.csv", index=False)
+    return finish(folder)
+
+
+def _run_networks(path: Path) -> Path:
+    from axllm.network import run_networks, summarise_invasions, summarise_mixes
+    from axllm.runinfo import finish, new_run
+
+    config = load(path, NetworkConfig)
+    folder = new_run(config)
+    runs, series = run_networks(config)
+    runs.to_parquet(folder / "runs.parquet", index=False)
+    series.to_parquet(folder / "trajectories.parquet", index=False)
+    summarise_invasions(runs).to_csv(folder / "invasions.csv", index=False)
+    summarise_mixes(runs).to_csv(folder / "mixes.csv", index=False)
+    return finish(folder)
+
+
+def _run_controls(path: Path) -> Path:
+    from axllm.config import Experiment
+    from axllm.controls import run_controls
+    from axllm.runinfo import finish, new_run
+
+    config = load(path, Experiment)
+    folder = new_run(config)
+    text = json.dumps(run_controls(config.jobs), indent=2)
+    (folder / "controls.json").write_text(text + "\n", encoding="utf-8")
+    return finish(folder)
+
+
+RUNNERS = {
+    "controls": _run_controls,
+    "e1": _run_tournament,
+    "e2": _run_tournament,
+    "e3": _run_moran,
+    "e4": _run_networks,
+}
+
+
+@app.command()
+def run(
+    experiment: Annotated[str, typer.Argument(help=" | ".join(EXPERIMENTS))],
+    config: Annotated[Path | None, typer.Option("--config")] = None,
+) -> None:
+    """Run one experiment and store it in results/<name>/<timestamp>/."""
+    if experiment not in RUNNERS:
+        raise typer.BadParameter(f"choose one of {', '.join(RUNNERS)}")
+    path = config or Path("configs/experiments") / EXPERIMENTS[experiment]
+    typer.echo(f"{experiment}: {RUNNERS[experiment](path)}")
+
+
+@app.command()
+def figures(
+    results: Annotated[Path, typer.Option()] = Path("results"),
+    output: Annotated[Path, typer.Option()] = Path("figures"),
+) -> None:
+    """Draw every figure and write SUMMARY.md from the latest runs."""
+    from axllm.plots import draw_all
+    from axllm.summary import write_summary
+
+    for path in draw_all(results, output):
+        typer.echo(path)
+    typer.echo(write_summary(results))
+
+
+@app.command(name="all")
+def run_all(
+    config: Annotated[Path, typer.Option("--config", help="Folder of experiment files")] = Path(
+        "configs/experiments"
+    ),
+) -> None:
+    """Run every experiment from the cached strategies, then draw the figures."""
+    for name, file in EXPERIMENTS.items():
+        run(name, config / file)
+    figures()

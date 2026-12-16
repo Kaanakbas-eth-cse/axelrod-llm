@@ -17,3 +17,6 @@ markers = ["slow: statistical checks that take more than a few seconds"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

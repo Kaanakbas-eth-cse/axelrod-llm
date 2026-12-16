@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import axelrod as axl
@@ -65,7 +65,7 @@ def build_class(source: str, condition: str, name: str) -> tuple[type[axl.Player
     return cls, rng
 
 
-@lru_cache(maxsize=None)
+@cache
 def _load(spec: Spec) -> tuple[type[axl.Player], SeededRandom | None]:
     if spec.path is None:
         return CLASSICAL[spec.id], None

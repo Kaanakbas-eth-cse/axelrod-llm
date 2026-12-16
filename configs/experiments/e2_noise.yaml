@@ -1,0 +1,5 @@
+# E2: same tournament, each action flipped with probability epsilon.
+name: e2
+turns: 200
+repetitions: 20
+noise: [0.0, 0.01, 0.02, 0.05, 0.10]
