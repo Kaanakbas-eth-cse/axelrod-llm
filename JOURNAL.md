@@ -1,118 +1,120 @@
-# Journal des étapes
+# Work log
 
-Ce document retrace le travail dans l'ordre où il a été fait, erreurs comprises. Le code a
-été écrit par Claude (Anthropic) à partir du cahier des charges de l'auteur.
+This document follows the work in the order it was done, mistakes included. The code was
+written by Claude (Anthropic) from the author's specification.
 
-## 16 décembre 2026
+## 16 December 2026
 
-### 1. Lecture et vérification des sources
+### 1. Reading and checking the sources
 
-Les articles cités par le cahier des charges ont été relus à la source (arXiv). Trois
-corrections au positionnement de départ :
+The papers cited in the specification were read at the source (arXiv). Three corrections to
+the initial positioning:
 
-- Willis et al. (2501.16173) testent déjà le bruit, mais à un seul niveau (10 %), dans des
-  populations de 12 agents. L'apport possible est donc la *grille* de niveaux, pas le bruit.
-- Le jeu à code ouvert (Q4) a été étudié par Sistla et Kleiman-Weiner (2512.00371). Il ne
-  peut plus être présenté comme une nouveauté.
-- Han et al. (2411.10294) placent des LLM sur des réseaux, mais ils jouent coup par coup.
-  Aucun travail trouvé ne combine stratégies écrites sous forme de code et réseaux. La
-  recherche a été rapide et ne vaut pas une revue systématique.
+- Willis et al. (2501.16173) already test noise, but at a single level (10%), in populations
+  of 12 agents. The possible contribution is the *grid* of levels, not noise itself.
+- The open-source game (Q4) was studied by Sistla and Kleiman-Weiner (2512.00371). It can no
+  longer be presented as new.
+- Han et al. (2411.10294) place LLMs on networks, but they play move by move. No work found
+  combines strategies written as code with networks. The search was quick and is no substitute
+  for a systematic review.
 
-### 2. J0 : squelette
+### 2. J0: skeleton
 
-Python 3.11.9, axelrod 4.14.0, versions épinglées. Deux comportements de la bibliothèque ont
-orienté la conception :
+Python 3.11.9, axelrod 4.14.0, pinned versions. Two behaviours of the library shaped the
+design:
 
-- son cache de matchs compare les joueurs par nom et attributs : deux stratégies générées
-  portant le même nom de classe pourraient partager leurs résultats. Chaque stratégie reçoit
-  un nom unique et le cache partagé n'est pas utilisé ;
-- elle communique aux joueurs la durée du match et le niveau de bruit. Le prompt dit que la
-  durée est inconnue, donc ces deux valeurs sont masquées.
+- its match cache compares players by name and attributes, so two generated strategies with the
+  same class name could share results. Each strategy gets a unique name and the shared cache is
+  not used;
+- it tells players the length of the match and the noise level. The prompt says the length is
+  unknown, so both values are hidden.
 
-### 3. J1 et J2 : génération, filtrage, validation
+### 3. J1 and J2: generation, filtering, validation
 
-Pipeline complet avec six réponses écrites à la main, dont deux défectueuses, toutes deux
-rejetées pour le bon motif.
+Full pipeline with six hand-written answers, two of them defective, both rejected for the
+right reason.
 
-Problème rencontré : l'import d'axelrod prend une trentaine de secondes, car la bibliothèque
-analyse le source de ses 240 stratégies. La première version lançait un processus par
-candidat et comptait ce temps dans le délai de 60 s, d'où un faux « timeout » dans les
-tests (1 échec sur 65, suite en 11 minutes). Un processus persistant règle les deux points :
-le chronomètre part quand il est prêt. Suite de tests : 66 réussites en 75 s.
+Problem met: importing axelrod takes about thirty seconds, because the library analyses the
+source of its 240 strategies. The first version started one process per candidate and counted
+this time in the 60 s limit, hence a false "timeout" in the tests (1 failure out of 65, suite in
+11 minutes). A persistent process solves both points: the clock starts when it is ready. Test
+suite: 66 passed in 75 s.
 
-### 4. J3 : tournois avec et sans bruit
+### 4. J3: tournaments with and without noise
 
-Sans bruit, Gradual est premier et TFT troisième. Avec du bruit, le critère prévu (GTFT et
-WSLS devant TFT) n'est rempli qu'en partie : GTFT repasse derrière TFT à 10 %, WSLS ne passe
-jamais devant.
+Without noise, Gradual is first and TFT third. With noise, the planned criterion (GTFT and WSLS
+ahead of TFT) is only partly met: GTFT falls behind TFT again at 10%, and WSLS never moves
+ahead.
 
-Avant de conclure, trois vérifications : le gain de chaque stratégie contre sa propre copie,
-20 000 pondérations aléatoires des adversaires, et les duels évolutifs. Les trois montrent
-que le classement dépend de la composition du tournoi, alors que l'avantage de GTFT sur TFT
-est net quand la population évolue. Aucun paramètre n'a été modifié pour retrouver l'ordre
-attendu. Ce désaccord est devenu le résultat principal de l'article.
+Three checks before concluding: the payoff of each strategy against its own copy, 20,000 random
+weightings of the opponents, and evolutionary duels. All three show that the ranking depends on
+the composition of the tournament, while the advantage of GTFT over TFT is clear when the
+population evolves. No parameter was changed to recover the expected order. This disagreement
+became the main result of the article.
 
-### 5. J4 : processus de Moran
+### 5. J4: Moran process
 
-910 combinaisons de mutant, de résident et de bruit, 1 000 répétitions chacune. Deux
-contrôles : un mutant neutre se fixe dans 5,1 % des cas (5 % attendus, p = 0,58), et les
-simulations s'écartent en moyenne de 0,006 de la formule exacte.
+910 combinations of mutant, resident and noise, 1,000 repetitions each. Two controls: a neutral
+mutant reaches fixation in 5.1% of cases (5% expected, p = 0.58), and simulations differ on
+average by 0.006 from the exact formula.
 
-### 6. J5 : réseaux
+### 6. J5: networks
 
-Contrôle sur le jeu spatial de Nowak et May : 0,315 de coopérateurs pour b = 1,85, contre
-0,318 en théorie.
+Control on the spatial game of Nowak and May: 0.315 cooperators for b = 1.85, against 0.318 in
+theory.
 
-Comparaison avec le processus de Moran d'axelrod. Une simulation de la bibliothèque prenait
-de 60 à 130 s ; avec des scores de matchs fournis d'avance, elle en prend 0,12. Sur 1 000
-simulations, le graphe petit monde donnait 0,890 pour la bibliothèque contre 0,866 pour
-notre code (p = 0,023). Refait sur 5 000 nouvelles graines : 0,871, p = 0,25. J'en ai conclu
-trop vite au hasard ; la suite est en section 9.
+Comparison with axelrod's Moran process. One library run took 60 to 130 s; with match scores
+supplied in advance, it takes 0.12. Over 1,000 runs, the small-world graph gave 0.890 for the
+library against 0.866 for our code (p = 0.023). Repeated with 5,000 new seeds: 0.871, p = 0.25.
+I concluded too quickly that it was chance; the rest is in section 9.
 
-Le comportement de WSLS paraissait suspect, car Defector l'envahit souvent. Le calcul à la
-main l'explique : Defector gagne (5 + 1) / 2 = 3 par tour contre WSLS, autant que deux WSLS
-entre eux.
+The behaviour of WSLS looked suspicious, because Defector often invades it. A hand calculation
+explains it: Defector earns (5 + 1) / 2 = 3 per round against WSLS, as much as two WSLS
+together.
 
-### 7. J7 et J8 : analyse, figures, jeu à code ouvert
+### 7. J7 and J8: analysis, figures, open-source game
 
-Le test de bout en bout, avec des stratégies simulées, a révélé une erreur : la figure des
-grilles supposait que les six stratégies de base étaient toujours présentes. Corrigé. Les
-tests du moteur à code ouvert ont d'abord échoué deux fois, à cause du programme de test
-lui-même.
+The end-to-end test, with simulated strategies, revealed an error: the figure of the grids
+assumed that the six basic strategies were always present. Fixed. The tests of the open-source
+engine first failed twice, because of the test program itself.
 
-Trois étapes ont semblé bloquées pendant de longues minutes. Le journal de Windows montre
-que l'ordinateur était en veille ; le code n'était pas en cause.
+Three steps seemed stuck for many minutes. The Windows event log shows that the computer was
+asleep; the code was not at fault.
 
-### 8. Exécution complète depuis un commit propre
+### 8. Full run from a clean commit
 
-Tout a été relancé depuis le commit `89d096d`. Les fichiers des expériences E1 à E4 sont
-identiques à ceux de la première exécution, ligne à ligne.
+Everything was run again from commit `89d096d`. The files of experiments E1 to E4 are identical
+to those of the first run, line by line.
 
-La rédaction de l'article a obligé à relire chaque affirmation face aux tableaux. Plusieurs
-phrases étaient trop générales, par exemple « WSLS n'envahit jamais Defector avec la règle de
-Fermi », alors qu'un cas atteint 38 %. Elles ont été corrigées.
+Writing the article meant checking each claim against the tables. Several sentences were too
+general, for example "WSLS never invades Defector under the Fermi rule", when one case reaches
+38%. They were corrected.
 
-### 9. Retour sur la comparaison avec axelrod
+### 9. Back to the comparison with axelrod
 
-Le contrôle porté à 5 000 simulations a donné 0,876, encore écarté (p = 0,024). L'explication
-par le hasard ne suffisait plus. Deux pistes ont été suivies :
+The control extended to 5,000 runs gave 0.876, still off (p = 0.024). Chance was no longer a
+sufficient explanation. Two leads were followed:
 
-1. Une différence de règle. La bibliothèque autorise un individu à se remplacer lui-même, ce
-   qui compte quand les degrés varient. Notre code le fait déjà : piste écartée.
-2. Le calcul exact. Avec 20 nœuds, la chaîne a 2^20 états et le système se résout. Résultat :
-   0,8662. Notre simulateur donne 0,8655 ± 0,0008, il est donc correct.
+1. A difference in the rules. The library lets an individual replace itself, which matters when
+   degrees vary. Our code already does this: lead discarded.
+2. The exact calculation. With 20 nodes, the chain has 2^20 states and the system can be solved.
+   Result: 0.8662. Our simulator gives 0.8655 ± 0.0008, so it is correct.
 
-Restait à savoir si la bibliothèque s'écartait de cette valeur. Test fixé d'avance : 40 000
-graines jamais utilisées. Résultat : 0,8676, p = 0,41. Les deux codes sont d'accord. Les
-graines 0 à 999 donnent une valeur haute, et le contrôle à 5 000 les contenait : ce n'était
-pas une répétition indépendante. Le calcul exact fait maintenant partie des contrôles ; le
-script et sa sortie sont dans `scripts/` et `results/checks/`.
+It remained to see whether the library deviated from this value. Test fixed in advance: 40,000
+seeds never used before. Result: 0.8676, p = 0.41. The two codes agree. Seeds 0 to 999 give a
+high value, and the 5,000-run control contained them: it was not an independent repetition. The
+exact calculation is now part of the controls; the script and its output are in `scripts/` and
+`results/checks/`.
 
-### 10. État final de cette étape
+### 10. State after the baseline
 
-94 tests réussis. Les contrôles ont été relancés avec le calcul exact ; les chiffres de E1 à
-E4 n'ont pas changé. L'article, les tableaux et les figures sont produits à partir des
-fichiers de résultats.
+94 tests passed. The controls were run again with the exact calculation; the numbers of E1 to E4
+did not change. The article, tables and figures are produced from the result files.
 
-Reste J6, la génération des stratégies par de vrais modèles. Elle attend le choix des
-modèles et l'accord de l'auteur sur le coût.
+### 11. Everything in English, and no paid model
+
+At the author's request, the article, log, notes, figures, tables and prompts are now in
+English. The prompts were originally in French, as in the specification; no strategy had been
+generated, so no result is affected. Only text changed, not the experiments.
+
+The author also ruled out paid APIs. Strategies will come from open models running locally.

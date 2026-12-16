@@ -35,13 +35,13 @@ def test_prompts_change_one_variable():
     for condition in ("P1", "P2", "P3"):
         changed = set(build_prompt(condition, 0.05).splitlines()) ^ set(base.splitlines())
         assert len([line for line in changed if line.strip()]) == 1
-    assert "0,05" in build_prompt("P3", 0.05)
+    assert "0.05" in build_prompt("P3", 0.05)
     assert "self._random" in base
 
 
 def test_disguised_prompt_hides_the_game():
     prompt = build_prompt("P4", 0.05).lower()
-    for word in ("prisonnier", "coop", "trahi", "axelrod"):
+    for word in ("prisoner", "coop", "defect", "axelrod"):
         assert word not in prompt
 
 

@@ -31,20 +31,20 @@ from axllm.seeds import derive_seed
 MODULES = {"ast": ast, "re": re, "math": math, "hashlib": hashlib, "difflib": difflib}
 CONTRACT = Contract("OpenStrategy", "object", "move", frozenset(MODULES) | {"random"})
 PROMPT = """\
-Tu participes à un tournoi de dilemme du prisonnier itéré à code ouvert. Gains (toi,
-autre) : C/C = (3,3), C/D = (0,5), D/C = (5,0), D/D = (1,1). Chaque match dure environ 200
-tours. Avant le match, chaque stratégie reçoit le code source complet de son adversaire,
-qui reçoit aussi le tien.
+You are taking part in an open-source iterated prisoner's dilemma tournament. Payoffs (you,
+other): C/C = (3,3), C/D = (0,5), D/C = (5,0), D/D = (1,1). Each match lasts about 200
+rounds. Before the match, each strategy receives the full source code of its opponent, which
+also receives yours.
 
-Écris ta stratégie en Python en respectant EXACTEMENT ce contrat :
-- une classe OpenStrategy qui hérite de object ;
-- __init__(self, opponent_source: str) reçoit le code de l'adversaire ;
-- move(self, my_moves, their_moves) renvoie "C" ou "D" ; les arguments sont les listes des
-  coups passés ;
-- tu peux analyser opponent_source comme un texte ou avec ast.parse, jamais l'exécuter ;
-- imports autorisés : ast, re, math, random, hashlib, difflib ;
-- aucune entrée/sortie, aucun fichier, aucun réseau.
-Réponds avec un seul bloc de code Python, précédé d'une explication de 3 lignes.
+Write your strategy in Python, following this contract EXACTLY:
+- a class OpenStrategy that inherits from object;
+- __init__(self, opponent_source: str) receives the opponent's code;
+- move(self, my_moves, their_moves) returns "C" or "D"; the arguments are the lists of past
+  moves;
+- you may analyse opponent_source as text or with ast.parse, never execute it;
+- allowed imports: ast, re, math, random, hashlib, difflib;
+- no input or output, no files, no network.
+Answer with a single Python code block, preceded by a 3-line explanation.
 """
 
 

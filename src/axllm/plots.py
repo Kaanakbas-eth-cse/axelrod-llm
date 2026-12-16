@@ -1,4 +1,4 @@
-"""Figures, drawn only from result files. Labels are in French, like the article."""
+"""Figures, drawn only from result files. Labels follow the article."""
 
 from pathlib import Path
 
@@ -36,16 +36,16 @@ SHORT = {
     "ZDGTFT2": "ZD-GTFT2",
 }
 GRAPHS = {
-    "von_neumann": "Tore, 4 voisins",
-    "moore": "Tore, 8 voisins",
-    "small_world_0.01": "Petit monde, p = 0,01",
-    "small_world_0.1": "Petit monde, p = 0,1",
-    "scale_free": "Sans échelle",
-    "complete": "Graphe complet",
+    "von_neumann": "Torus, 4 neighbours",
+    "moore": "Torus, 8 neighbours",
+    "small_world_0.01": "Small world, p = 0.01",
+    "small_world_0.1": "Small world, p = 0.1",
+    "scale_free": "Scale-free",
+    "complete": "Complete graph",
 }
 RULES = {
     "imitation": "Imitation",
-    "fermi_0.1": "Fermi, β = 0,1",
+    "fermi_0.1": "Fermi, β = 0.1",
     "fermi_1": "Fermi, β = 1",
     "fermi_10": "Fermi, β = 10",
 }
@@ -78,12 +78,12 @@ def short(name: str) -> str:
 
 
 def decimal(value: float, digits: int = 2) -> str:
-    return f"{value:.{digits}f}".replace(".", ",")
+    return f"{value:.{digits}f}"
 
 
-def french_axis(axis, which: str = "both") -> None:
-    """Decimal commas on the ticks."""
-    formatter = FuncFormatter(lambda v, _: f"{v:.4g}".replace(".", ",").replace("-", "−"))
+def plain_axis(axis, which: str = "both") -> None:
+    """Tick labels without trailing zeros."""
+    formatter = FuncFormatter(lambda v, _: f"{v:.4g}".replace("-", "−"))
     if which in ("x", "both"):
         axis.xaxis.set_major_formatter(formatter)
     if which in ("y", "both"):
@@ -127,18 +127,18 @@ def e1_ranking(run: Path, output: Path) -> list[Path]:
     for position, value, high in zip(y, table["score"], table["score_high"], strict=True):
         axis.annotate(decimal(value), (high, position), (7, 0), textcoords="offset points",
                       va="center", fontsize=7.5, color=MUTED)  # fmt: skip
-    axis.set_xlabel("Gain moyen par tour (ε = 0)")
-    french_axis(axis, "x")
+    axis.set_xlabel("Mean payoff per round (ε = 0)")
+    plain_axis(axis, "x")
     axis.tick_params(axis="y", length=0)
     axis.grid(axis="x", color=GRID, lw=0.6)
     axis.set_axisbelow(True)
     axis.margins(x=0.1)
     if len(colours) > 1:
         for model, colour in colours.items():
-            label = "référence" if model == "classical" else model
+            label = "reference" if model == "classical" else model
             axis.scatter([], [], s=34, c=colour, label=label)
         axis.legend(loc="lower right")
-    return _save(figure, output, "e1_classement")
+    return _save(figure, output, "e1_ranking")
 
 
 def e2_noise(run: Path, output: Path) -> list[Path]:
@@ -167,13 +167,13 @@ def e2_noise(run: Path, output: Path) -> list[Path]:
         axis.plot(100 * line.index, line.to_numpy(), color=COLOURS[0], lw=2, marker="o", ms=4)
         axis.set_title(short(name))
         axis.grid(axis="y", color=GRID, lw=0.6)
-        french_axis(axis)
+        plain_axis(axis)
     for axis in list(axes.flat)[len(panels) :]:
         axis.set_visible(False)
-    figure.supxlabel("Bruit ε (%)", fontsize=8.5)
-    figure.supylabel("Gain moyen par tour", fontsize=8.5)
+    figure.supxlabel("Noise ε (%)", fontsize=8.5)
+    figure.supylabel("Mean payoff per round", fontsize=8.5)
     figure.tight_layout()
-    return _save(figure, output, "e2_bruit")
+    return _save(figure, output, "e2_noise")
 
 
 def tournament_versus_evolution(e2: Path, e3: Path, output: Path) -> list[Path]:
@@ -198,24 +198,24 @@ def tournament_versus_evolution(e2: Path, e3: Path, output: Path) -> list[Path]:
             axes[2].fill_between(x, n * line["low"], n * line["high"], lw=0, alpha=0.12,
                                  color=STRATEGY_COLOURS[name])  # fmt: skip
     axes[2].axhline(1, color=MUTED, lw=1, ls=(0, (6, 4)))
-    axes[2].annotate("neutre", (10, 1), (0, 3), textcoords="offset points", ha="right",
+    axes[2].annotate("neutral", (10, 1), (0, 3), textcoords="offset points", ha="right",
                      fontsize=7, color=MUTED)  # fmt: skip
-    axes[2].plot([], [], color=INK, lw=1.5, label="envahit TFT")
-    axes[2].plot([], [], color=INK, lw=1.5, ls=(0, (4, 2)), label="envahi par TFT")
-    titles = ("a. Tournoi, 14 adversaires", "b. Contre sa copie", "c. Duel, fixation × N")
+    axes[2].plot([], [], color=INK, lw=1.5, label="invades TFT")
+    axes[2].plot([], [], color=INK, lw=1.5, ls=(0, (4, 2)), label="invaded by TFT")
+    titles = ("a. Tournament, 14 opponents", "b. Against its copy", "c. Duel, fixation × N")
     for axis, title in zip(axes, titles, strict=True):
         axis.set_title(title)
-        axis.set_xlabel("Bruit ε (%)")
+        axis.set_xlabel("Noise ε (%)")
         axis.grid(axis="y", color=GRID, lw=0.6)
-        french_axis(axis)
-    axes[0].set_ylabel("Gain moyen par tour")
+        plain_axis(axis)
+    axes[0].set_ylabel("Mean payoff per round")
     axes[2].set_ylim(0, None)
     handles, labels = axes[1].get_legend_handles_labels()
     more, text = axes[2].get_legend_handles_labels()
     figure.legend(handles + more, labels + text, ncols=5, loc="lower center",
                   bbox_to_anchor=(0.5, -0.08))  # fmt: skip
     figure.tight_layout()
-    return _save(figure, output, "tournoi_evolution")
+    return _save(figure, output, "tournament_evolution")
 
 
 def e3_heatmap(run: Path, output: Path) -> list[Path]:
@@ -241,14 +241,14 @@ def e3_heatmap(run: Path, output: Path) -> list[Path]:
         axis.set_xticks(range(size), names, rotation=90)
         axis.set_yticks(range(size), names if column == 0 else [])
         axis.tick_params(length=0)
-        axis.set_xlabel("Résident")
+        axis.set_xlabel("Resident")
         axis.set_title(f"ε = {decimal(noise)}")
         for spine in axis.spines.values():
             spine.set_visible(False)
     axes[0, 0].set_ylabel("Mutant")
     bar = figure.colorbar(image, ax=axes, shrink=0.7, pad=0.02)
-    bar.set_ticks([-1.7, -1, 0, 1, np.log10(n)], labels=["0", "0,1", "1", "10", str(n)])
-    bar.set_label("Probabilité de fixation × N")
+    bar.set_ticks([-1.7, -1, 0, 1, np.log10(n)], labels=["0", "0.1", "1", "10", str(n)])
+    bar.set_label("Fixation probability × N")
     bar.outline.set_visible(False)
     return _save(figure, output, "e3_fixation")
 
@@ -278,12 +278,12 @@ def e4_shares(run: Path, output: Path, rule: str = "fermi_1") -> list[Path]:
             if i == 0:
                 axis.set_title(GRAPHS[graph].replace(", ", "\n"), fontsize=7.5)
             if j == 0:
-                axis.set_ylabel(f"ε = {decimal(noise)}\nPart (%)")
-    figure.supxlabel("Génération + 1 (échelle log)", fontsize=8.5)
+                axis.set_ylabel(f"ε = {decimal(noise)}\nShare (%)")
+    figure.supxlabel("Generation + 1 (log scale)", fontsize=8.5)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     figure.legend(handles, labels, ncols=6, loc="lower center", bbox_to_anchor=(0.5, -0.06))
     figure.tight_layout()
-    return _save(figure, output, "e4_parts")
+    return _save(figure, output, "e4_shares")
 
 
 def e4_invasions(run: Path, output: Path) -> list[Path]:
@@ -309,7 +309,7 @@ def e4_invasions(run: Path, output: Path) -> list[Path]:
             for (r, c), value in np.ndenumerate(wide.to_numpy()):
                 axis.text(c, r, f"{value:.0f}", ha="center", va="center", fontsize=6,
                           color="white" if value > 45 else INK)  # fmt: skip
-            labels = [g.replace("Tore, ", "").replace("Graphe ", "").replace("Petit monde", "PM")
+            labels = [g.replace("Torus, ", "").replace(" graph", "").replace("Small world", "SW")
                       for g in map(GRAPHS.get, graphs)]  # fmt: skip
             bottom = i == len(noises) - 1
             axis.set_xticks(range(len(graphs)), labels if bottom else [], rotation=90)
@@ -351,7 +351,7 @@ def e4_snapshots(run: Path, output: Path, noise: float = 0.01) -> list[Path]:
     start_mix = np.random.default_rng(seed_mix).permutation(balanced)
     rows = [
         ("Invasion", [0, 5, 15, 30, 60], ["TitForTat", "Defector"], start_invasion, seed_invasion),
-        ("Mélange", [0, 20, 80, 250, 500], names, start_mix, seed_mix),
+        ("Mixture", [0, 20, 80, 250, 500], names, start_mix, seed_mix),
     ]
     figure, axes = plt.subplots(2, 5, figsize=(6.8, 3.2))
     for row, (title, times, kinds, start, seed) in enumerate(rows):
@@ -370,13 +370,13 @@ def e4_snapshots(run: Path, output: Path, noise: float = 0.01) -> list[Path]:
             axis.set_yticks([])
             for spine in axis.spines.values():
                 spine.set_visible(False)
-            axis.set_title(f"génération {time}", fontsize=7.5)
+            axis.set_title(f"generation {time}", fontsize=7.5)
         axes[row, 0].set_ylabel(title)
     handles = [plt.Rectangle((0, 0), 1, 1, color=palette[n]) for n in names]
     figure.legend(handles, map(short, names), ncols=6, loc="lower center",
                   bbox_to_anchor=(0.5, -0.06), handlelength=1)  # fmt: skip
     figure.tight_layout(h_pad=0.6, w_pad=0.4)
-    return _save(figure, output, "e4_grilles")
+    return _save(figure, output, "e4_snapshots")
 
 
 def rejection_rates(strategies: Path, output: Path) -> list[Path]:
@@ -393,11 +393,11 @@ def rejection_rates(strategies: Path, output: Path) -> list[Path]:
         x = np.arange(len(wide)) + (k - (len(wide.columns) - 1) / 2) * width
         axis.bar(x, wide[model], width * 0.9, color=COLOURS[k], label=model)
     axis.set_xticks(range(len(wide)), wide.index)
-    axis.set_ylabel("Rejet au premier essai (%)")
+    axis.set_ylabel("Rejected at first attempt (%)")
     axis.grid(axis="y", color=GRID, lw=0.6)
     axis.set_axisbelow(True)
     axis.legend()
-    return _save(figure, output, "rejets")
+    return _save(figure, output, "rejections")
 
 
 def draw_all(results: Path, output: Path) -> list[Path]:

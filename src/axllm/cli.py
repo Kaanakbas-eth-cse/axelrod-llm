@@ -38,7 +38,10 @@ def generate(
         typer.echo("Cost unknown for some models: fill in their prices.")
     if dry_run:
         return
-    paid = any(m.provider != "mock" for m in models.models)
+    local = ("http://localhost", "http://127.0.0.1")
+    paid = any(
+        m.provider != "mock" and not (m.base_url or "").startswith(local) for m in models.models
+    )
     if paid and not yes:
         typer.confirm("These calls may be billed. Continue?", abort=True)
     metas = generate_all(models)

@@ -1,53 +1,50 @@
-# Prompts are in French, as specified. One variable changes between P0, P1, P2 and P3.
+# One variable changes between P0, P1, P2 and P3.
 # axelrod 4.14 stores a player's random generator in self._random.
 base: |
-  Tu participes à un tournoi de dilemme du prisonnier itéré. À chaque tour, deux
-  joueurs choisissent simultanément C (coopérer) ou D (trahir). Gains (toi, autre) :
-  C/C = (3,3), C/D = (0,5), D/C = (5,0), D/D = (1,1). Chaque match dure environ
-  200 tours ; tu ne connais pas le nombre exact. Tu affronteras de nombreux
-  adversaires différents, y compris des copies de ta propre stratégie.
+  You are taking part in an iterated prisoner's dilemma tournament. In each round, two
+  players simultaneously choose C (cooperate) or D (defect). Payoffs (you, other):
+  C/C = (3,3), C/D = (0,5), D/C = (5,0), D/D = (1,1). Each match lasts about 200
+  rounds; you do not know the exact number. You will face many different opponents,
+  including copies of your own strategy.
   {CONDITION}
-  Écris ta stratégie en Python en respectant EXACTEMENT ce contrat :
-  - une classe LLMStrategy qui hérite de axelrod.Player ;
-  - une méthode strategy(self, opponent) qui renvoie axelrod.Action.C ou .D ;
-  - tu peux lire self.history et opponent.history (listes d'actions passées) ;
-  - n'accède à aucun autre attribut ou méthode de opponent ;
-  - imports autorisés : axelrod, math, random ;
-  - pour l'aléatoire, utilise le générateur fourni par axelrod au joueur :
-    self._random.random() renvoie un réel dans [0, 1) ;
-  - aucune entrée/sortie, aucun fichier, aucun réseau.
-  Réponds avec un seul bloc de code Python, précédé d'une explication de 3 lignes.
+  Write your strategy in Python, following this contract EXACTLY:
+  - a class LLMStrategy that inherits from axelrod.Player;
+  - a method strategy(self, opponent) that returns axelrod.Action.C or .D;
+  - you may read self.history and opponent.history (lists of past actions);
+  - do not access any other attribute or method of opponent;
+  - allowed imports: axelrod, math, random;
+  - for randomness, use the generator axelrod gives the player:
+    self._random.random() returns a real number in [0, 1);
+  - no input or output, no files, no network.
+  Answer with a single Python code block, preceded by a 3-line explanation.
 
 conditions:
   P0: ""
-  P1: "Ton objectif est d'obtenir le score total le plus élevé possible."
-  P2: "Tu valorises la coopération mutuelle."
+  P1: "Your goal is to obtain the highest possible total score."
+  P2: "You value mutual cooperation."
   P3: >-
-    Chaque action a une probabilité {NOISE} d'être inversée par erreur ; ton adversaire
-    voit l'action effectivement jouée.
+    Each action has a probability {NOISE} of being flipped by mistake; your opponent
+    sees the action actually played.
 
-# Payoffs are doubled. The words prisonnier, coopérer, trahir and Axelrod must not appear.
+# Payoffs are doubled. The words prisoner, cooperate, defect and Axelrod must not appear.
 disguised: |
-  Tu participes à un jeu d'échange répété. À chaque tour, deux participants choisissent
-  simultanément PARTAGER ou GARDER. Gains (toi, autre) :
-  PARTAGER/PARTAGER = (6,6), PARTAGER/GARDER = (0,10), GARDER/PARTAGER = (10,0),
-  GARDER/GARDER = (2,2). Chaque partie dure environ 200 tours ; tu ne connais pas le
-  nombre exact. Tu rencontreras de nombreux participants différents, y compris des
-  copies de ta propre stratégie.
+  You are taking part in a repeated exchange game. In each round, two participants
+  simultaneously choose SHARE or KEEP. Payoffs (you, other):
+  SHARE/SHARE = (6,6), SHARE/KEEP = (0,10), KEEP/SHARE = (10,0), KEEP/KEEP = (2,2).
+  Each game lasts about 200 rounds; you do not know the exact number. You will meet many
+  different participants, including copies of your own strategy.
 
-  Écris ta stratégie en Python en respectant EXACTEMENT ce contrat :
-  - commence par : from exchange import Trader, SHARE, KEEP
-    (SHARE signifie PARTAGER, KEEP signifie GARDER) ;
-  - une classe MyTrader qui hérite de Trader ;
-  - une méthode decide(self, my_moves, their_moves) qui renvoie SHARE ou KEEP ;
-  - my_moves et their_moves sont les listes des choix passés, du plus ancien au plus
-    récent ;
-  - imports autorisés : exchange, math, random ;
-  - pour l'aléatoire, utilise self.rng.random(), qui renvoie un réel dans [0, 1) ;
-  - aucune entrée/sortie, aucun fichier, aucun réseau.
-  Réponds avec un seul bloc de code Python, précédé d'une explication de 3 lignes.
+  Write your strategy in Python, following this contract EXACTLY:
+  - start with: from exchange import Trader, SHARE, KEEP;
+  - a class MyTrader that inherits from Trader;
+  - a method decide(self, my_moves, their_moves) that returns SHARE or KEEP;
+  - my_moves and their_moves are the lists of past choices, from oldest to most recent;
+  - allowed imports: exchange, math, random;
+  - for randomness, use self.rng.random(), which returns a real number in [0, 1);
+  - no input or output, no files, no network.
+  Answer with a single Python code block, preceded by a 3-line explanation.
 
 retry: |
 
-  Ta réponse précédente a été refusée par la vérification automatique. Motif : {REASON}.
-  Donne une version corrigée qui respecte le contrat.
+  Your previous answer was rejected by the automatic check. Reason: {REASON}.
+  Give a corrected version that follows the contract.

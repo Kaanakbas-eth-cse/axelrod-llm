@@ -63,8 +63,8 @@ def test_everything_with_the_mock_provider(tmp_path, monkeypatch):
     info = json.loads((run / "run.json").read_text(encoding="utf-8"))
     assert not any(":\\" in p or "file:" in p for p in info["packages"])
     assert {p.stem for p in figures.glob("*.png")} >= {
-        "e1_classement", "e2_bruit", "e3_fixation", "e4_parts", "e4_invasions", "e4_grilles",
-        "rejets",
+        "e1_ranking", "e2_noise", "e3_fixation", "e4_shares", "e4_invasions", "e4_snapshots",
+        "rejections",
     }  # fmt: skip
     summary = (results / "SUMMARY.md").read_text(encoding="utf-8")
     assert "opponent_attribute" in summary and "Kruskal-Wallis" in summary

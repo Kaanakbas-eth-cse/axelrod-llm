@@ -1,26 +1,31 @@
 // Compile from the repository root:  python article/build.py
 // Every result quoted in the text is read from numbers.json.
 #let n = json("numbers.json")
-#let fr(x, d: 2) = {
-  let s = str(calc.round(float(x), digits: d))
-  let parts = s.split(".")
+#let num(x, d: 2) = {
+  let parts = str(calc.round(float(x), digits: d)).split(".")
   let dec = if parts.len() > 1 { parts.at(1) } else { "" }
   while dec.len() < d { dec += "0" }
-  if d == 0 { parts.at(0) } else { parts.at(0) + "," + dec }
+  if d == 0 { parts.at(0) } else { parts.at(0) + "." + dec }
 }
-#let pct(x) = [#fr(100 * x, d: 0) %]
-#let e2(table, eps, name, d: 2) = fr(n.e2.at(table).at(eps).at(name), d: d)
-#let rang(eps, name) = fr(n.e2.rank.at(eps).at(name), d: 0)
-#let fix(m, r, eps) = fr(n.e3.fixation.at(m + ">" + r + "/" + eps), d: 3)
+#let pct(x) = [#num(100 * x, d: 0)%]
+#let nth(x) = {
+  let i = int(x)
+  let last = calc.rem(i, 10)
+  let teen = calc.rem(calc.quo(i, 10), 10) == 1
+  str(i) + if teen { "th" } else if last == 1 { "st" } else if last == 2 { "nd" } else if last == 3 { "rd" } else { "th" }
+}
+#let e2(table, eps, name, d: 2) = num(n.e2.at(table).at(eps).at(name), d: d)
+#let rank(eps, name) = nth(n.e2.rank.at(eps).at(name))
+#let fix(m, r, eps) = num(n.e3.fixation.at(m + ">" + r + "/" + eps), d: 3)
 #let inv(key) = pct(n.e4.invasion.at(key).share)
-#let coop(key) = fr(n.e4.mix.at(key).cooperation)
+#let coop(key) = num(n.e4.mix.at(key).cooperation)
 #let peak(name) = n.e4.peak.at("0.01/moore/fermi_1/" + name)
 
-#set document(title: "Rang en tournoi et robustesse évolutive dans un dilemme du prisonnier bruité")
+#set document(title: "Tournament rank and evolutionary robustness in a noisy prisoner's dilemma")
 #set page(paper: "a4", margin: (x: 2.4cm, y: 2.4cm), numbering: "1")
-#set text(lang: "fr", font: "New Computer Modern", size: 10.5pt)
+#set text(lang: "en", region: "gb", font: "New Computer Modern", size: 10.5pt)
 #set par(justify: true, leading: 0.62em, first-line-indent: 1.2em)
-#set heading(numbering: "1.1", supplement: [section])
+#set heading(numbering: "1.1")
 #show heading: set block(above: 1.3em, below: 0.7em)
 #show heading.where(level: 1): set text(size: 12.5pt)
 #show heading.where(level: 2): set text(size: 11pt)
@@ -28,161 +33,158 @@
 #show figure.caption: set par(first-line-indent: 0pt)
 #show figure.where(kind: table): set figure.caption(position: top)
 #set figure(placement: auto)
-#show math.equation: it => { show ",": math.class("normal", ","); it }
 #set table(stroke: none, inset: (x: 6pt, y: 3.5pt))
 
 #align(center)[
-  #text(size: 16pt, weight: "bold")[Rang en tournoi et robustesse évolutive \ dans un dilemme du prisonnier bruité]
+  #text(size: 16pt, weight: "bold")[Tournament rank and evolutionary robustness \ in a noisy prisoner's dilemma]
   #v(0.2em)
-  #text(size: 11.5pt)[Protocole et résultats de référence pour l'étude \ de stratégies écrites par des modèles de langage]
+  #text(size: 11.5pt)[Protocol and baseline results for the study \ of strategies written by language models]
   #v(0.5em)
   kakbas \
-  #text(size: 9.5pt)[16 décembre 2026 · document de travail]
+  #text(size: 9.5pt)[16 December 2026 · working paper]
 ]
 
 #v(0.6em)
 #block(inset: (x: 1.2cm))[
   #set text(size: 9.5pt)
   #set par(first-line-indent: 0pt)
-  *Résumé.* Nous mettons en place un protocole pour évaluer des stratégies du dilemme du prisonnier itéré écrites sous forme de code par des modèles de langage, face au bruit et sur des réseaux. Avant de l'appliquer à ces modèles, nous le validons sur quatorze stratégies classiques. Un point ressort. Sous bruit, le classement en tournoi et la robustesse évolutive se séparent : avec 10 % d'erreurs, Tit for Tat est #rang("0.1", "TitForTat")#super[e] du tournoi et sa variante généreuse #rang("0.1", "GTFT")#super[e], alors que Tit for Tat ne gagne plus que #e2("self_score", "0.1", "TitForTat") par tour contre ses propres copies (3 sans bruit) et que la sélection le défavorise dans une population généreuse. L'ordre des deux dépend du choix des adversaires. Sur réseaux, un petit groupe de Tit for Tat envahit une population de défecteurs dans presque tous les cas où la sélection est assez forte, mais la structure ne garantit pas la coopération quand six stratégies se mélangent. Aucune stratégie issue d'un modèle de langage n'est encore évaluée ici ; nous fixons les hypothèses et les analyses avant de les recueillir.
-  #v(0.4em)
-  #text(lang: "en")[*Abstract.* We set up a protocol to evaluate iterated prisoner's dilemma strategies written as code by language models, under noise and on networks, and validate it on fourteen classical strategies. Under noise, tournament rank and evolutionary robustness come apart: with 10% errors Tit for Tat ranks #n.e2.rank.at("0.1").TitForTat;nd in the tournament and its generous variant #n.e2.rank.at("0.1").GTFT;th, although Tit for Tat earns only #calc.round(n.e2.self_score.at("0.1").TitForTat, digits: 2) per round against its own copies (3 without noise) and is selected against in a generous population. Their order depends on which opponents are chosen. No strategy written by a language model is evaluated yet; hypotheses and analyses are fixed before collecting them.]
+  *Abstract.* We set up a protocol to evaluate iterated prisoner's dilemma strategies that language models write as code, under noise and on networks. Before applying it to these models, we validate it on fourteen classical strategies. One point stands out. Under noise, tournament rank and evolutionary robustness come apart: with 10% errors, Tit for Tat ranks #rank("0.1", "TitForTat") in the tournament and its generous variant #rank("0.1", "GTFT"), yet Tit for Tat earns only #e2("self_score", "0.1", "TitForTat") per round against its own copies (3 without noise) and is selected against in a generous population. The order of the two depends on which opponents are chosen. On networks, a small group of Tit for Tat invades a population of defectors in almost every case where selection is strong enough, but structure does not guarantee cooperation when six strategies are mixed. No strategy written by a language model is evaluated here yet; we fix the hypotheses and the analyses before collecting any.
 ]
 
 = Introduction
 
-Dans les tournois d'Axelrod @axelrod1980, des programmes s'affrontaient deux à deux au dilemme du prisonnier itéré, et Tit for Tat l'emportait. Des modèles de langage savent aujourd'hui écrire de tels programmes. Willis et al. @willis2025 leur demandent des stratégies complètes, agressives, coopératives ou neutres, et les font évoluer dans des populations de douze agents. Zúñiga Bolívar @bolivar2026 étend ce protocole à quatre modèles plus récents et retrouve un biais coopératif, sans conclure sur la sensibilité au bruit. Payne et Alloui-Cros @payne2025 font jouer les modèles coup par coup, et Pal et al. @pal2026 infèrent leurs stratégies à partir de décisions isolées.
+In Axelrod's tournaments @axelrod1980, programs met in pairs to play the iterated prisoner's dilemma, and Tit for Tat won. Language models can now write such programs. Willis et al. @willis2025 ask them for complete strategies, aggressive, cooperative or neutral, and let these evolve in populations of twelve agents. Zúñiga Bolívar @bolivar2026 extends this protocol to four more recent models and again finds a cooperative bias, without reaching a conclusion on sensitivity to noise. Payne and Alloui-Cros @payne2025 have models play move by move, and Pal et al. @pal2026 infer their strategies from isolated decisions.
 
-Deux questions restent peu explorées. La première est l'effet du bruit. Willis et al. le testent à un seul niveau, 10 %. Or une stratégie peut bien supporter 1 % d'erreurs et s'effondrer à 5 %. La seconde est la structure des interactions. Depuis Nowak et May @nowak1992spatial, on sait que la coopération peut survivre en grappes sur une grille. Han et al. @han2024 ont placé des modèles de langage sur des réseaux, mais ils y jouent coup par coup. Nous n'avons pas trouvé d'étude qui combine stratégies écrites sous forme de code et réseaux, au terme d'une recherche qui n'était pas systématique.
+Two questions remain little explored. The first is the effect of noise. Willis et al. test a single level, 10%. Yet a strategy may cope well with 1% errors and collapse at 5%. The second is the structure of interactions. Since Nowak and May @nowak1992spatial, it has been known that cooperation can survive in clusters on a grid. Han et al. @han2024 placed language models on networks, but there they play move by move. We found no study that combines strategies written as code with networks, though our search was not systematic.
 
-Ce document décrit le protocole et le valide sur des stratégies connues. Cette étape n'est pas une formalité : elle fixe les valeurs auxquelles les stratégies des modèles seront comparées, et elle montre qu'un choix courant, juger une stratégie à son rang dans un tournoi, donne sous bruit une réponse trompeuse.
+This paper describes the protocol and validates it on known strategies. This step is more than a formality. It sets the values against which the models' strategies will be compared, and it shows that a common choice, judging a strategy by its rank in a tournament, gives a misleading answer under noise.
 
-= Méthode
+= Methods
 
-== Jeu et stratégies
+== Game and strategies
 
-Les gains sont $R = 3$, $S = 0$, $T = 5$ et $P = 1$. Un match dure 200 tours. Le bruit inverse chaque action avec une probabilité $epsilon in {0; 0,01; 0,02; 0,05; 0,10}$ ; les deux joueurs voient l'action effectivement jouée. Les matchs sont joués par la bibliothèque Axelrod-Python, version 4.14 @knight2016. Elle communique normalement aux joueurs la durée du match et le niveau de bruit ; nous masquons ces deux informations.
+The payoffs are $R = 3$, $S = 0$, $T = 5$ and $P = 1$. A match lasts 200 rounds. Noise flips each action with probability $epsilon in {0, 0.01, 0.02, 0.05, 0.10}$, and both players see the action actually played. Matches are played by the Axelrod-Python library, version 4.14 @knight2016. It normally tells players the length of the match and the noise level; we hide both.
 
-L'ensemble de référence compte quatorze stratégies : Tit for Tat (TFT), sa version généreuse GTFT, qui pardonne ici une défection sur trois, Win-Stay-Lose-Shift (WSLS), Tit for Two Tats (TF2T), Grudger, Cooperator, Defector, Random, Alternator, Suspicious Tit for Tat (STFT), Prober, Gradual, et deux stratégies à déterminant nul @press2012 @stewart2013, l'une extorsionnaire (ZD-Extort2), l'autre généreuse (ZD-GTFT2).
+The reference set has fourteen strategies: Tit for Tat (TFT); its generous version GTFT, which here forgives one defection in three; Win-Stay-Lose-Shift (WSLS); Tit for Two Tats (TF2T); Grudger; Cooperator; Defector; Random; Alternator; Suspicious Tit for Tat (STFT); Prober; Gradual; and two zero-determinant strategies @press2012 @stewart2013, one extortionate (ZD-Extort2), the other generous (ZD-GTFT2).
 
-== Stratégies écrites par des modèles de langage <protocole>
+== Strategies written by language models <protocol>
 
-Chaque modèle reçoit la description du jeu et un contrat de programmation. Cinq conditions ne diffèrent que par une phrase ou par l'habillage du jeu : neutre (P0), maximiser son score (P1), valoriser la coopération (P2), bruit annoncé à 5 % (P3), et jeu déguisé (P4), où les actions s'appellent partager et garder, où les gains sont doublés et où rien ne nomme le dilemme. P4 aide à distinguer raisonnement et récitation.
+Each model receives a description of the game and a programming contract, in English. Five conditions differ only by one sentence or by how the game is presented: neutral (P0), maximise the score (P1), value cooperation (P2), noise announced at 5% (P3), and a disguised game (P4), where the actions are called share and keep, the payoffs are doubled and nothing names the dilemma. P4 helps to separate reasoning from recitation.
 
-Le code reçu est traité comme non fiable. Une analyse statique rejette les imports hors liste, les accès à l'adversaire autres que son historique et les constructions dynamiques. Un processus séparé vérifie ensuite que la stratégie renvoie des actions valides, reste sous 5 ms par coup, se réinitialise correctement et ne partage pas d'état entre instances. Les rejets et leurs motifs font partie des résultats.
+The code received is treated as untrusted. A static analysis rejects imports outside a short list, any access to the opponent other than its history, and dynamic constructs. A separate process then checks that the strategy returns valid actions, stays under 5 ms per move, resets correctly and shares no state between instances. Rejections and their reasons are part of the results.
 
-== Expériences
+== Experiments
 
-/ Tournois: chaque paire de stratégies, copies comprises, joue vingt matchs par niveau de bruit. Le score est le gain moyen par tour, moyenné sur les adversaires. Pour mesurer ce que le classement doit au choix des adversaires, nous tirons 20 000 pondérations des adversaires selon une loi de Dirichlet uniforme et notons à quelle fréquence une stratégie en dépasse une autre.
-/ Processus de Moran: un mutant apparaît parmi #(n.e3.population - 1) résidents identiques @nowak2004. Les #n.e3.pairs combinaisons de mutant, de résident et de bruit sont simulées 1 000 fois. La probabilité de fixation est comparée à la valeur neutre $1 slash N = 0,05$ par un test binomial, avec correction de Holm sur l'ensemble.
-/ Réseaux: 900 nœuds, sur un tore à 4 ou 8 voisins, un petit monde ($k = 4$, $p = 0,01$ ou $0,1$), un réseau sans échelle ($m = 2$) ou le graphe complet, qui sert de témoin. Le gain d'un nœud est la moyenne de ses gains contre ses voisins. Les nœuds imitent leur meilleur voisin de façon synchrone @nowak1992spatial, ou comparent leur gain à celui d'un voisin tiré au hasard, selon la règle de Fermi @szabo1998 d'intensité $beta in {0,1; 1; 10}$. Chaque condition compte 30 répétitions de 500 générations.
+/ Tournaments: each pair of strategies, copies included, plays twenty matches per noise level. The score is the mean payoff per round, averaged over opponents. To measure how much the ranking owes to the choice of opponents, we draw 20,000 weightings of the opponents from a uniform Dirichlet distribution and record how often one strategy beats another.
+/ Moran process: one mutant appears among #(n.e3.population - 1) identical residents @nowak2004. The #n.e3.pairs combinations of mutant, resident and noise level are each simulated 1,000 times. The fixation probability is compared with the neutral value $1 slash N = 0.05$ by a binomial test, with a Holm correction over the whole set.
+/ Networks: 900 nodes, on a torus with 4 or 8 neighbours, a small world ($k = 4$, $p = 0.01$ or $0.1$), a scale-free network ($m = 2$) or the complete graph, which serves as a control. The payoff of a node is the mean of its payoffs against its neighbours. Nodes either imitate their best neighbour synchronously @nowak1992spatial, or compare their payoff with that of a randomly drawn neighbour under the Fermi rule @szabo1998 with intensity $beta in {0.1, 1, 10}$. Each condition has 30 repetitions of 500 generations.
 
-Sur réseau, les gains proviennent d'une matrice calculée une fois par paire de types et par niveau de bruit (50 matchs). Les envahisseurs partent de 25 nœuds groupés, ou des 25 nœuds les plus connectés du réseau sans échelle.
+On networks, payoffs come from a matrix computed once per pair of types and noise level (50 matches). Invaders start from 25 clustered nodes, or from the 25 best-connected nodes of the scale-free network.
 
-Les intervalles sont des intervalles bootstrap à 95 %. Toutes les graines dérivent du nom de l'expérience et de ses paramètres.
+Intervals are 95% bootstrap intervals unless stated otherwise. All seeds derive from the name of the experiment and its parameters.
 
-== Contrôles
+== Controls
 
 #let cv = n.controls.cross_validation
 #let nm = n.controls.nowak_may
-Quatre résultats connus sont retrouvés. Sur une grille de 10 000 nœuds avec imitation du meilleur voisin, la part de coopérateurs se stabilise à #fr(nm.shares.at("1.85"), d: 3) pour $b = 1,85$, contre $12 ln 2 - 8 approx$ #fr(nm.at("theory_1.8_to_2"), d: 3) selon Nowak et May @nowak1992spatial. Un mutant neutre se fixe avec une fréquence de #fr(n.controls.neutral.fixation, d: 3), pour 0,05 attendu. Les fixations simulées s'écartent en moyenne de #fr(n.e3.mean_gap_to_formula, d: 3) de la formule exacte calculée sur les gains moyens. Enfin, sur des graphes de 20 nœuds, la probabilité de fixation se calcule exactement en résolvant le système linéaire sur les $2^20$ états. Notre simulateur et celui d'Axelrod-Python sont comparés à cette valeur (@controle). La bibliothèque s'en écarte un peu sur le petit monde ; 40 000 simulations supplémentaires, sur d'autres graines, donnent 0,868 ($p = 0,41$) et ne confirment pas cet écart.
+Known results are recovered. On a grid of 10,000 nodes with imitation of the best neighbour, the share of cooperators settles at #num(nm.shares.at("1.85"), d: 3) for $b = 1.85$, against $12 ln 2 - 8 approx$ #num(nm.at("theory_1.8_to_2"), d: 3) according to Nowak and May @nowak1992spatial. A neutral mutant reaches fixation with frequency #num(n.controls.neutral.fixation, d: 3), for an expected 0.05. Simulated fixation probabilities differ on average by #num(n.e3.mean_gap_to_formula, d: 3) from the exact formula applied to mean payoffs. Finally, on graphs of 20 nodes, the fixation probability can be computed exactly by solving the linear system over the $2^20$ states. Our simulator and that of Axelrod-Python are compared with this value (@control). The library deviates slightly from it on the small world; 40,000 further simulations with other seeds give 0.868 ($p = 0.41$) and do not confirm the deviation.
 
 #figure(
   table(
     columns: 7,
     align: (left, center, center, center, center, center, center),
     table.hline(),
-    [Graphe], [TFT au départ], [Exact], [Notre code], [$p$], [Axelrod-Python], [$p$],
+    [Graph], [Initial TFT], [Exact], [Our code], [$p$], [Axelrod-Python], [$p$],
     table.hline(stroke: 0.5pt),
-    ..cv.zip(([complet], [cycle], [petit monde])).map(((c, name)) => (
-      name, [#c.start], [#fr(c.exact, d: 3)], [#fr(c.ours, d: 3)], [#fr(c.p_ours)], [#fr(c.axelrod, d: 3)], [#fr(c.p_axelrod)],
+    ..cv.zip(([complete], [cycle], [small world])).map(((c, name)) => (
+      name, [#c.start], [#num(c.exact, d: 3)], [#num(c.ours, d: 3)], [#num(c.p_ours)], [#num(c.axelrod, d: 3)], [#num(c.p_axelrod)],
     )).flatten(),
     table.hline(),
   ),
-  caption: [Probabilité que TFT élimine Defector sur 20 nœuds. Nos valeurs reposent sur 200 000 simulations, celles de la bibliothèque sur #str(cv.at(0).axelrod_runs).replace("000", " 000"). Tests binomiaux contre la valeur exacte, sans correction.],
-) <controle>
+  caption: [Probability that TFT eliminates Defector on 20 nodes. Our values rest on 200,000 simulations, those of the library on #str(cv.at(0).axelrod_runs).replace("000", ",000"). Binomial tests against the exact value, uncorrected.],
+) <control>
 
-= Résultats
+= Results
 
-== Sans bruit, un classement familier
+== Without noise, a familiar ranking
 
-Gradual arrive en tête (#fr(n.e1.ranking.Gradual.score)), suivi de ZD-GTFT2 (#fr(n.e1.ranking.ZDGTFT2.score)), TFT (#fr(n.e1.ranking.TitForTat.score)) et GTFT (#fr(n.e1.ranking.GTFT.score)). Les huit premières stratégies ne trahissent jamais les premières. Defector et ZD-Extort2 gagnent la plupart de leurs matchs (#pct(n.e1.ranking.Defector.win) et #pct(n.e1.ranking.ZDExtort2.win)) et finissent aux deux dernières places. Remplacer la durée fixe par une fin aléatoire change peu l'ordre (corrélation de Spearman #fr(n.e1.spearman_prob_end)).
+Gradual comes first (#num(n.e1.ranking.Gradual.score)), followed by ZD-GTFT2 (#num(n.e1.ranking.ZDGTFT2.score)), TFT (#num(n.e1.ranking.TitForTat.score)) and GTFT (#num(n.e1.ranking.GTFT.score)). The top eight strategies are never the first to defect. Defector and ZD-Extort2 win most of their matches (#pct(n.e1.ranking.Defector.win) and #pct(n.e1.ranking.ZDExtort2.win)) and finish in the last two places. Replacing the fixed length by a random end changes the order little (Spearman correlation #num(n.e1.spearman_prob_end)).
 
-== Avec du bruit, le tournoi et l'évolution se contredisent <divergence>
+== With noise, tournament and evolution disagree <divergence>
 
-On attend que GTFT et WSLS dépassent TFT quand les erreurs se multiplient, car TFT répond à chaque erreur par une série de représailles @wu1995 @nowak1993wsls. Dans notre tournoi, GTFT passe bien devant TFT à 1, 2 et 5 % de bruit, mais cet avantage disparaît à 10 % : TFT est alors #rang("0.1", "TitForTat")#super[e] et GTFT #rang("0.1", "GTFT")#super[e]. WSLS ne dépasse TFT à aucun niveau. Alternator, qui ignore son adversaire, est premier à 5 et à 10 % (@principal a).
+GTFT and WSLS are expected to overtake TFT as errors become more frequent, because TFT answers each error with a run of retaliation @wu1995 @nowak1993wsls. In our tournament, GTFT does move ahead of TFT at 1, 2 and 5% noise, but this advantage is gone at 10%: TFT is then #rank("0.1", "TitForTat") and GTFT #rank("0.1", "GTFT"). WSLS overtakes TFT at no level. Alternator, which ignores its opponent, is first at 5 and 10% (@main a).
 
 #figure(
-  image("../figures/tournoi_evolution.pdf", width: 100%),
-  caption: [Trois façons de juger TFT, GTFT et WSLS sous bruit. (a) Gain moyen contre les quatorze stratégies. (b) Gain contre une copie de soi-même. (c) Probabilité de fixation d'un mutant, multipliée par $N = 20$ ; bandes : intervalles de Wilson à 95 %.],
-) <principal>
+  image("../figures/tournament_evolution.pdf", width: 100%),
+  caption: [Three ways of judging TFT, GTFT and WSLS under noise. (a) Mean payoff against the fourteen strategies. (b) Payoff against a copy of itself. (c) Fixation probability of a mutant, multiplied by $N = 20$; bands: 95% Wilson intervals.],
+) <main>
 
-Contre sa propre copie, l'ordre attendu réapparaît nettement (@principal b). Une erreur sur cent suffit à ramener TFT de 3 à #e2("self_score", "0.01", "TitForTat"), quand GTFT garde #e2("self_score", "0.01", "GTFT") et WSLS #e2("self_score", "0.01", "WinStayLoseShift"). Les duels évolutifs le confirment (@principal c). À 2 % de bruit, un mutant GTFT envahit TFT avec une probabilité de #fix("GTFT", "TitForTat", "0.02"), près de trois fois la valeur neutre ; un mutant TFT n'envahit GTFT qu'avec une probabilité de #fix("TitForTat", "GTFT", "0.02"). WSLS a le même avantage, plus faible. GTFT et ZD-GTFT2 sont les résidents les plus solides : sur les 65 combinaisons de mutant et de bruit testées contre chacun, la sélection en favorise respectivement #n.e3.invaders_favoured.values().map(v => v.GTFT).sum() et #n.e3.invaders_favoured.values().map(v => v.ZDGTFT2).sum().
+Against its own copy, the expected order reappears clearly (@main b). One error in a hundred is enough to bring TFT from 3 down to #e2("self_score", "0.01", "TitForTat"), while GTFT keeps #e2("self_score", "0.01", "GTFT") and WSLS #e2("self_score", "0.01", "WinStayLoseShift"). Evolutionary duels confirm this (@main c). At 2% noise, a GTFT mutant invades TFT with probability #fix("GTFT", "TitForTat", "0.02"), nearly three times the neutral value; a TFT mutant invades GTFT with probability only #fix("TitForTat", "GTFT", "0.02"). WSLS has the same advantage, though a weaker one. GTFT and ZD-GTFT2 are the most robust residents: of the 65 combinations of mutant and noise level tested against each, selection favours #n.e3.invaders_favoured.values().map(v => v.GTFT).sum() and #n.e3.invaders_favoured.values().map(v => v.ZDGTFT2).sum() respectively.
 
-Le tournoi donne donc une autre réponse parce qu'il pose une autre question. Un mutant généreux rencontre surtout des stratégies coopératives. Dans le tournoi, il affronte aussi Defector, Random, Prober ou ZD-Extort2, qui profitent de sa clémence. Les pondérations aléatoires en donnent la mesure. GTFT bat TFT dans #pct(n.e2.beats_tft.at("0.01").GTFT) des compositions d'adversaires à 1 % de bruit, dans #pct(n.e2.beats_tft.at("0.05").GTFT) à 5 % et dans #pct(n.e2.beats_tft.at("0.1").GTFT) à 10 %. À 5 %, l'ordre des deux stratégies tient ainsi au choix des adversaires autant qu'aux stratégies elles-mêmes.
+The tournament gives a different answer because it asks a different question. A generous mutant mostly meets cooperative strategies. In the tournament, it also faces Defector, Random, Prober and ZD-Extort2, which take advantage of its leniency. The random weightings measure this effect. GTFT beats TFT in #pct(n.e2.beats_tft.at("0.01").GTFT) of opponent mixtures at 1% noise, #pct(n.e2.beats_tft.at("0.05").GTFT) at 5% and #pct(n.e2.beats_tft.at("0.1").GTFT) at 10%. At 5%, the order of the two strategies thus depends on the choice of opponents as much as on the strategies themselves.
 
 #figure(
   image("../figures/e3_fixation.pdf", width: 100%),
-  caption: [Probabilité de fixation d'un mutant (lignes) dans une population résidente (colonnes), multipliée par $N$. Bleu : le mutant est favorisé ; rouge : il est contré. Sans bruit, les stratégies qui ne trahissent jamais les premières sont neutres entre elles (bloc clair en haut à gauche). Le bruit fait apparaître des différences.],
+  caption: [Fixation probability of a mutant (rows) in a resident population (columns), multiplied by $N$. Blue: the mutant is favoured; red: it is opposed. Without noise, strategies that are never the first to defect are neutral towards each other (pale block, top left). Noise brings out differences.],
 ) <fixation>
 
-== Sur réseaux, une réciprocité qui s'étend par grappes
+== On networks, reciprocity spreads in clusters
 
-Un groupe de 25 Tit for Tat placé parmi 875 Defector envahit tous les réseaux non complets dès que $beta >= 1$, avec une part finale d'au moins #inv("0.05/small_world_0.01/fermi_1/mean/TitForTat/Defector") même à 5 % de bruit (@invasions). Sur le graphe complet, il échoue au même niveau de bruit avec l'imitation et avec $beta = 10$, et n'atteint que #inv("0.05/complete/fermi_1/mean/TitForTat/Defector") pour $beta = 1$. GTFT n'envahit jamais le graphe complet, mais y parvient sur les tores et les petits mondes quand la sélection est forte. Cooperator, qui ne punit jamais, ne dépasse nulle part 5 %.
+A group of 25 Tit for Tat placed among 875 Defector invades every network except the complete graph as soon as $beta >= 1$, with a final share of at least #inv("0.05/small_world_0.01/fermi_1/mean/TitForTat/Defector") even at 5% noise (@invasions). On the complete graph, it fails at the same noise level under imitation and with $beta = 10$, and reaches only #inv("0.05/complete/fermi_1/mean/TitForTat/Defector") for $beta = 1$. GTFT never invades the complete graph, but succeeds on tori and small worlds when selection is strong. Cooperator, which never punishes, exceeds 5% nowhere.
 
 #figure(
   image("../figures/e4_invasions.pdf", width: 100%),
-  caption: [Part finale (%) de 25 envahisseurs dans une population de 900 nœuds occupée par Defector. PM : petit monde. Avec $beta = 0,1$, beaucoup de populations évoluent encore après 500 générations.],
+  caption: [Final share (%) of 25 invaders in a population of 900 nodes occupied by Defector. SW: small world. With $beta = 0.1$, many populations are still changing after 500 generations.],
 ) <invasions>
 
-WSLS fait exception parmi les stratégies conditionnelles. Il ne progresse nettement contre Defector qu'avec l'imitation du meilleur voisin, sur les tores surtout, à une exception près (@invasions). À l'inverse, avec la règle de Fermi et $beta >= 1$, Defector prend plus de la moitié d'une population de WSLS dans #n.e4.invasion.pairs().filter(((k, v)) => k.ends-with("/mean/Defector/WinStayLoseShift") and not k.contains("imitation") and not k.contains("fermi_0.1") and v.share > 0.5).len() conditions sur 36. Le calcul l'explique. Face à Defector, WSLS alterne entre coopération et défection ; Defector gagne donc en moyenne $(T + P) slash 2 = 3$ par tour, exactement ce que deux WSLS gagnent entre eux. Avec les gains d'Axelrod, WSLS se trouve à la limite où il cesse de punir les défecteurs, et le bruit, qui abaisse le gain mutuel, le fait basculer du mauvais côté.
+WSLS is the exception among conditional strategies. It makes clear progress against Defector only when nodes imitate their best neighbour, mainly on tori, with one exception (@invasions). Conversely, under the Fermi rule with $beta >= 1$, Defector takes more than half of a WSLS population in #n.e4.invasion.pairs().filter(((k, v)) => k.ends-with("/mean/Defector/WinStayLoseShift") and not k.contains("imitation") and not k.contains("fermi_0.1") and v.share > 0.5).len() of 36 conditions. A short calculation explains this. Against Defector, WSLS alternates between cooperation and defection, so Defector earns on average $(T + P) slash 2 = 3$ per round, exactly what two WSLS earn together. With Axelrod's payoffs, WSLS sits at the boundary where it stops punishing defectors, and noise, which lowers the mutual payoff, tips it to the wrong side.
 
-== Populations mixtes : une succession plutôt qu'un vainqueur
+== Mixed populations: a succession rather than a winner
 
-Quand les six stratégies de la @parts sont mélangées au hasard, le bruit déclenche une suite de remplacements. Avec $beta = 1$ et 1 % de bruit sur le tore à 8 voisins, TFT et Grudger progressent d'abord aux dépens de Defector et de Cooperator. GTFT prend ensuite le dessus (#pct(peak("GTFT").share) en moyenne à la génération #peak("GTFT").generation), puis WSLS (#pct(peak("WinStayLoseShift").share) à la génération #peak("WinStayLoseShift").generation), avant que Grudger ne regagne du terrain. Nowak et Sigmund ont décrit le début de cette succession en population bien mélangée : TFT élimine les défecteurs, puis cède la place à plus généreux que lui @nowak1992tft, et WSLS profite ensuite des coopérateurs trop accommodants @nowak1993wsls. Nous en retrouvons le début sur tous les réseaux étudiés, mais elle ne va pas partout aussi loin : sur le graphe complet à 5 % de bruit, elle s'arrête à GTFT.
-
-#figure(
-  image("../figures/e4_parts.pdf", width: 100%),
-  caption: [Part moyenne de chaque stratégie au cours du temps (30 répétitions, Fermi, $beta = 1$).],
-) <parts>
-
-La structure ne favorise pas toujours la coopération. À 5 % de bruit et $beta = 10$, le taux final de coopération est de #coop("0.05/complete/fermi_10/mean/GTFT") sur le graphe complet, contre #coop("0.05/moore/fermi_10/mean/GTFT") sur le tore à 8 voisins et #coop("0.05/small_world_0.1/fermi_10/mean/GTFT") sur le petit monde $p = 0,1$. Sur ces deux derniers graphes, Grudger finit majoritaire. Il ne trahit jamais le premier, mais la première erreur le condamne à trahir jusqu'à la fin du match : sous bruit, une population de Grudger se comporte presque comme une population de Defector.
+When the six strategies of @shares are mixed at random, noise sets off a series of replacements. With $beta = 1$ and 1% noise on the torus with 8 neighbours, TFT and Grudger first grow at the expense of Defector and Cooperator. GTFT then takes over (#pct(peak("GTFT").share) on average at generation #peak("GTFT").generation), followed by WSLS (#pct(peak("WinStayLoseShift").share) at generation #peak("WinStayLoseShift").generation), before Grudger gains ground again. Nowak and Sigmund described the beginning of this succession in well-mixed populations: TFT eliminates defectors, then gives way to more generous strategies @nowak1992tft, and WSLS later benefits from cooperators that are too accommodating @nowak1993wsls. We find its beginning on every network studied, but it does not go equally far everywhere: on the complete graph at 5% noise, it stops at GTFT.
 
 #figure(
-  image("../figures/e4_grilles.pdf", width: 96%),
-  caption: [Deux simulations sur le tore à 8 voisins ($epsilon = 0,01$, $beta = 1$). En haut, TFT envahit Defector. En bas, un mélange de six stratégies ; il s'agit d'une seule répétition, dont l'issue n'est pas représentative des moyennes de la @parts.],
-) <grilles>
+  image("../figures/e4_shares.pdf", width: 100%),
+  caption: [Mean share of each strategy over time (30 repetitions, Fermi, $beta = 1$).],
+) <shares>
 
-Le mode de calcul des gains compte enfin autant que le réseau. Sur le réseau sans échelle, remplacer la moyenne par la somme avantage les nœuds très connectés, comme chez Santos et Pacheco @santos2005. Les envahisseurs placés sur ces nœuds réussissent alors presque toujours, y compris GTFT et WSLS. Mais l'avantage tient à la position et non à la stratégie : Defector, placé de la même façon, occupe #inv("0.05/scale_free/fermi_1/sum/Defector/TitForTat") d'une population de TFT à 5 % de bruit, et n'en occupe rien avec des gains moyens.
+Structure does not always favour cooperation. At 5% noise and $beta = 10$, the final cooperation rate is #coop("0.05/complete/fermi_10/mean/GTFT") on the complete graph, against #coop("0.05/moore/fermi_10/mean/GTFT") on the torus with 8 neighbours and #coop("0.05/small_world_0.1/fermi_10/mean/GTFT") on the small world with $p = 0.1$. On these last two graphs, Grudger ends up in the majority. It is never the first to defect, but the first error condemns it to defect until the end of the match: under noise, a population of Grudger behaves almost like a population of Defector.
 
-= Hypothèses pour les stratégies des modèles <hypotheses>
+#figure(
+  image("../figures/e4_snapshots.pdf", width: 96%),
+  caption: [Two simulations on the torus with 8 neighbours ($epsilon = 0.01$, $beta = 1$). Top: TFT invades Defector. Bottom: a mixture of six strategies; this is a single repetition, whose outcome is not representative of the means in @shares.],
+) <snapshots>
 
-Les hypothèses et les analyses suivantes sont arrêtées avant la génération de toute stratégie. L'unité statistique est la stratégie, et non le match, car les matchs d'une même stratégie ne sont pas indépendants. Les groupes sont comparés par des tests de Kruskal-Wallis puis de Mann-Whitney, avec correction de Holm et delta de Cliff comme taille d'effet, pour au moins dix stratégies par modèle et par condition.
+Finally, the way payoffs are computed matters as much as the network. On the scale-free network, replacing the mean by the sum gives an advantage to well-connected nodes, as in Santos and Pacheco @santos2005. Invaders placed on these nodes then almost always succeed, GTFT and WSLS included. But the advantage comes from the position, not from the strategy: Defector, placed in the same way, occupies #inv("0.05/scale_free/fermi_1/sum/Defector/TitForTat") of a TFT population at 5% noise, and none of it with mean payoffs.
 
-+ *Bruit.* Les stratégies de la condition P0 perdent plus de gain par unité de bruit que GTFT. L'annonce du bruit (P3) réduit cette perte et rapproche le code de stratégies qui pardonnent. D'après la @divergence, la comparaison portera sur le tournoi, sur le gain contre soi-même et sur les duels évolutifs, et pas seulement sur le rang.
-+ *Réseaux.* Les stratégies médianes de P0 envahissent Defector sur les réseaux peu denses, comme TFT, et non sur le graphe complet.
-+ *Mémorisation.* Si les modèles récitent Tit for Tat, la distance comportementale entre leurs stratégies et TFT augmente dans le jeu déguisé (P4). Une distance inchangée ne prouverait pas un raisonnement : le jeu déguisé garde la structure du dilemme et un modèle peut la reconnaître.
+= Hypotheses for the models' strategies <hypotheses>
 
-Une quatrième question, le jeu où chaque programme lit le code de l'autre @tennenholtz2004, a été étudiée avec des modèles de langage par Sistla et Kleiman-Weiner @sistla2025. Le moteur correspondant est fourni à titre de comparaison.
+The following hypotheses and analyses are fixed before any strategy is generated. The statistical unit is the strategy, not the match, because matches of the same strategy are not independent. Groups are compared by Kruskal-Wallis and then Mann-Whitney tests, with a Holm correction and Cliff's delta as effect size, for at least ten strategies per model and condition.
 
-= Limites
++ *Noise.* Strategies from condition P0 lose more payoff per unit of noise than GTFT. Announcing the noise (P3) reduces this loss and brings the code closer to forgiving strategies. Following @divergence, the comparison will cover the tournament, the payoff against oneself and evolutionary duels, not rank alone.
++ *Networks.* Median P0 strategies invade Defector on sparse networks, like TFT, and not on the complete graph.
++ *Memorisation.* If models recite Tit for Tat, the behavioural distance between their strategies and TFT increases in the disguised game (P4). An unchanged distance would not prove reasoning: the disguised game keeps the structure of the dilemma, and a model may recognise it.
 
-Les résultats présentés portent sur quatorze stratégies choisies pour leur notoriété ; la @divergence montre elle-même combien un tel choix pèse. Les pondérations aléatoires atténuent ce problème sans le résoudre, puisqu'elles puisent dans le même ensemble.
+A fourth question, the game in which each program reads the other's code @tennenholtz2004, has been studied with language models by Sistla and Kleiman-Weiner @sistla2025. The corresponding engine is provided for comparison.
 
-Les dynamiques sur réseaux s'arrêtent à 500 générations. Les populations soumises à une sélection faible ($beta = 0,1$) ne sont pas stabilisées à ce stade, et les parts rapportées décrivent un état transitoire. L'absence de mutation interdit aussi le retour d'une stratégie éteinte, ce qui arrêterait une succession cyclique. Les gains utilisés sont des moyennes : l'aléa d'un match à l'autre n'y apparaît pas, alors que le processus de Moran en tient compte.
+= Limitations
 
-Les gains d'Axelrod placent plusieurs comparaisons à l'égalité exacte, dont celle de WSLS et Defector. L'issue y dépend de détails tels que la règle de départage, et d'autres gains donneraient d'autres frontières.
+The results cover fourteen strategies chosen because they are well known; @divergence itself shows how much such a choice matters. Random weightings reduce this problem without solving it, since they draw on the same set.
 
-Pour les modèles de langage, les résultats dépendront du prompt, rédigé en français, et de versions de modèles appelées à changer. Le filtrage du code écarte les erreurs et les triches connues, mais n'est pas une barrière de sécurité.
+The network dynamics stop at 500 generations. Populations under weak selection ($beta = 0.1$) have not settled by then, and the shares reported describe a transient state. Without mutation, an extinct strategy cannot return, which would stop a cyclic succession. The payoffs used are means: the variation from one match to the next does not appear, whereas the Moran process takes it into account.
+
+Axelrod's payoffs place several comparisons at exact equality, including that of WSLS and Defector. The outcome then depends on details such as the tie-breaking rule, and other payoffs would give other boundaries.
+
+For language models, the results will depend on the prompt and on model versions that will change. The code filter removes errors and known ways of cheating, but it is not a security boundary.
 
 = Conclusion
 
-Le protocole retrouve les résultats classiques qu'il devait retrouver, et précise une mise en garde. Sous bruit, le rang en tournoi récompense la capacité à supporter un ensemble particulier d'adversaires, et peut placer TFT devant une stratégie généreuse qui le supplante dès que la population évolue. Une étude qui jugerait les stratégies des modèles sur ce seul rang risquerait de mesurer surtout son propre choix d'adversaires. L'étape suivante est la génération des stratégies et le test des hypothèses de la @hypotheses.
+The protocol recovers the classical results it had to recover, and sharpens a warning. Under noise, tournament rank rewards the ability to cope with a particular set of opponents, and can place TFT ahead of a generous strategy that displaces it as soon as the population evolves. A study that judged the models' strategies by rank alone might mostly measure its own choice of opponents. The next step is to generate the strategies and test the hypotheses of @hypotheses.
 
-#heading(numbering: none)[Code, données et usage de l'IA]
+#heading(numbering: none)[Code, data and use of AI]
 
-Le code, les configurations, les résultats et le journal des étapes sont dans le dépôt qui accompagne ce document. La commande `python -m axllm all` reproduit l'ensemble des chiffres et des figures.
+The code, configurations, results and log of the work are in the repository that accompanies this paper. The command `python -m axllm all` reproduces the experiments and figures.
 
-Le code a été écrit par Claude (Anthropic) à partir d'un cahier des charges de l'auteur. Claude a aussi préparé la première version de ce texte. L'auteur en est seul responsable. Comme des modèles de la même famille pourront figurer parmi ceux évalués, les réponses brutes seront publiées pour permettre une vérification indépendante.
+The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author alone is responsible for it. Raw model answers will be published to allow independent checking.
 
-#bibliography("references.bib", title: "Références", style: "ieee")
+#bibliography("references.bib", title: "References", style: "ieee")

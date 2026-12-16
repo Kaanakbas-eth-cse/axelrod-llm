@@ -15,7 +15,7 @@ from axllm.seeds import derive_seed
 from axllm.validate import Verdict, validate_source
 
 PROMPTS = Path(__file__).resolve().parents[2] / "configs" / "prompts.yaml"
-CHARS_PER_TOKEN = 3.0  # cautious for French and code
+CHARS_PER_TOKEN = 3.0  # cautious for text and code
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,7 @@ def build_prompt(condition: str, noise: float) -> str:
     prompts = read_prompts()
     if condition == "P4":
         return prompts["disguised"]
-    addition = prompts["conditions"][condition].replace("{NOISE}", f"{noise:g}".replace(".", ","))
+    addition = prompts["conditions"][condition].replace("{NOISE}", f"{noise:g}")
     return prompts["base"].replace("{CONDITION}", addition)
 
 
