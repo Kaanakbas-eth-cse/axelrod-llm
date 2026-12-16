@@ -1,5 +1,7 @@
 """Checks against known results. They must hold before any new result is read."""
 
+from typing import ClassVar
+
 import axelrod as axl
 import numpy as np
 from axelrod.graph import Graph as AxelrodGraph
@@ -39,16 +41,46 @@ def defector_into_cooperator(n: int = 20, repetitions: int = 20000):
     return float(fixed.mean()), exact_fixation(payoffs.mean, 0, 1, n)
 
 
+class RecalledMatch:
+    """Stands in for ``axl.Match`` between Tit for Tat and Defector.
+
+    axelrod's process takes about a minute per run on this problem, because it plays every
+    match again at every step. These matches are deterministic, so their scores are played
+    once by axelrod and recalled. Selection, births and the graph remain axelrod's.
+    """
+
+    scores: ClassVar[dict[tuple[str, str], tuple[float, float]]] = {}
+
+    def __init__(self, players, turns=None, **_):
+        key = (players[0].name, players[1].name)
+        if key not in self.scores:
+            match = axl.Match([p.clone() for p in players], turns=turns, game=GAME)
+            match.play()
+            self.scores[key] = match.final_score_per_turn()
+        self.key = key
+
+    def play(self):
+        return None
+
+    def final_score_per_turn(self):
+        return self.scores[self.key]
+
+
 def _axelrod_run(edges: list[tuple[int, int]], start: list[int], seed: int) -> bool:
     players = [axl.TitForTat() if t == 0 else axl.Defector() for t in start]
     process = axl.MoranProcess(
-        players, turns=200, game=GAME, interaction_graph=AxelrodGraph(edges), seed=seed
+        players,
+        turns=200,
+        game=GAME,
+        interaction_graph=AxelrodGraph(edges),
+        seed=seed,
+        match_class=RecalledMatch,
     )
     process.play()
     return process.winning_strategy_name == "Tit For Tat"
 
 
-def cross_validate(graph_name: str, invaders: int, runs: int = 1000, n: int = 20, jobs: int = -2):
+def cross_validate(graph_name: str, invaders: int, runs: int = 5000, n: int = 20, jobs: int = -2):
     """Tit for Tat against Defector on a small graph: axelrod's process against ours."""
     if graph_name == "cycle":
         u = np.arange(n)
@@ -72,7 +104,7 @@ def cross_validate(graph_name: str, invaders: int, runs: int = 1000, n: int = 20
     wins = Parallel(n_jobs=jobs)(
         delayed(_axelrod_run)(edges, start.tolist(), seed) for seed in range(runs)
     )
-    # Our estimate has 200 times more runs, so treat it as the expected probability.
+    # Our estimate has 40 times more runs, so treat it as the expected probability.
     test = binomtest(int(sum(wins)), runs, ours)
     return {
         "graph": graph_name,

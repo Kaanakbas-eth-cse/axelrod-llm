@@ -71,6 +71,7 @@ def _run_tournament(path: Path) -> Path:
     tournament.ranking(long).to_csv(folder / "ranking.csv", index=False)
     if len(config.noise) > 1:
         tournament.noise_slopes(long).to_csv(folder / "slopes.csv", index=False)
+        tournament.ecology(long).to_csv(folder / "ecology.csv", index=False)
     else:
         specs = classical_specs(config.classical) + llm_specs(config.llm_root)
         classify(specs, config.jobs).to_csv(folder / "behaviour.csv", index=False)

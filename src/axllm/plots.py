@@ -1,0 +1,423 @@
+"""Figures, drawn only from result files. Labels are in French, like the article."""
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import yaml
+from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeNorm
+from matplotlib.ticker import FuncFormatter
+
+from axllm.config import NetworkConfig
+from axllm.runinfo import latest_run
+
+INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
+COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+NEUTRAL = "#b4b4b4"
+# One colour per strategy in every figure. The order keeps neighbours distinguishable.
+STRATEGY_COLOURS = {
+    "TitForTat": COLOURS[0],
+    "GTFT": COLOURS[1],
+    "WinStayLoseShift": COLOURS[2],
+    "Grudger": COLOURS[3],
+    "Defector": COLOURS[7],
+    "Cooperator": COLOURS[5],
+}
+SHORT = {
+    "TitForTat": "TFT",
+    "WinStayLoseShift": "WSLS",
+    "TitFor2Tats": "TF2T",
+    "SuspiciousTitForTat": "STFT",
+    "ZDExtort2": "ZD-Extort2",
+    "ZDGTFT2": "ZD-GTFT2",
+}
+GRAPHS = {
+    "von_neumann": "Tore, 4 voisins",
+    "moore": "Tore, 8 voisins",
+    "small_world_0.01": "Petit monde, p = 0,01",
+    "small_world_0.1": "Petit monde, p = 0,1",
+    "scale_free": "Sans échelle",
+    "complete": "Graphe complet",
+}
+RULES = {
+    "imitation": "Imitation",
+    "fermi_0.1": "Fermi, β = 0,1",
+    "fermi_1": "Fermi, β = 1",
+    "fermi_10": "Fermi, β = 10",
+}
+DIVERGING = LinearSegmentedColormap.from_list("d", ["#dc3c3d", "#efefef", "#1b64be"])
+SEQUENTIAL = LinearSegmentedColormap.from_list("s", ["#ffffff", "#9dc8f7", "#257de0", "#0e3d7e"])
+
+plt.rcParams.update(
+    {
+        "font.family": "DejaVu Sans",
+        "font.size": 8.5,
+        "axes.edgecolor": GRID,
+        "axes.labelcolor": INK,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.titlesize": 9,
+        "axes.titlelocation": "left",
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "text.color": INK,
+        "axes.grid": False,
+        "legend.frameon": False,
+        "savefig.dpi": 200,
+        "savefig.bbox": "tight",
+    }
+)
+
+
+def short(name: str) -> str:
+    return SHORT.get(name, name)
+
+
+def decimal(value: float, digits: int = 2) -> str:
+    return f"{value:.{digits}f}".replace(".", ",")
+
+
+def french_axis(axis, which: str = "both") -> None:
+    """Decimal commas on the ticks."""
+    formatter = FuncFormatter(lambda v, _: f"{v:.4g}".replace(".", ",").replace("-", "−"))
+    if which in ("x", "both"):
+        axis.xaxis.set_major_formatter(formatter)
+    if which in ("y", "both"):
+        axis.yaxis.set_major_formatter(formatter)
+
+
+def strategy_colours(names: list[str]) -> dict[str, str]:
+    """Fixed colours for the classical subset, two spare hues, then grey."""
+    spare = iter([COLOURS[6], COLOURS[4], *[NEUTRAL] * len(names)])
+    return {s: STRATEGY_COLOURS.get(s) or next(spare) for s in names}
+
+
+def family_colours(models: list[str]) -> dict[str, str]:
+    others = sorted(m for m in set(models) if m != "classical")
+    return {"classical": NEUTRAL} | dict(zip(others, COLOURS, strict=False))
+
+
+def _save(figure, output: Path, name: str) -> list[Path]:
+    output.mkdir(parents=True, exist_ok=True)
+    paths = [output / f"{name}.pdf", output / f"{name}.png"]
+    # Fixed metadata keeps the files identical from one run to the next.
+    figure.savefig(paths[0], metadata={"CreationDate": None})
+    figure.savefig(paths[1])
+    plt.close(figure)
+    return paths
+
+
+def _read(run: Path, file: str) -> pd.DataFrame:
+    return pd.read_parquet(run / file) if file.endswith("parquet") else pd.read_csv(run / file)
+
+
+def e1_ranking(run: Path, output: Path) -> list[Path]:
+    table = _read(run, "ranking.csv")
+    table = table[(table["variant"] == "fixed") & (table["noise"] == 0)].sort_values("score")
+    colours = family_colours(table["model"].tolist())
+    figure, axis = plt.subplots(figsize=(5.6, 0.6 + 0.21 * len(table)))
+    y = np.arange(len(table))
+    axis.hlines(y, table["score_low"], table["score_high"], color=MUTED, lw=1)
+    axis.scatter(table["score"], y, s=34, c=[colours[m] for m in table["model"]], zorder=3)
+    axis.set_yticks(y, [short(s) for s in table["strategy"]])
+    for position, value, high in zip(y, table["score"], table["score_high"], strict=True):
+        axis.annotate(decimal(value), (high, position), (7, 0), textcoords="offset points",
+                      va="center", fontsize=7.5, color=MUTED)  # fmt: skip
+    axis.set_xlabel("Gain moyen par tour (ε = 0)")
+    french_axis(axis, "x")
+    axis.tick_params(axis="y", length=0)
+    axis.grid(axis="x", color=GRID, lw=0.6)
+    axis.set_axisbelow(True)
+    axis.margins(x=0.1)
+    if len(colours) > 1:
+        for model, colour in colours.items():
+            label = "référence" if model == "classical" else model
+            axis.scatter([], [], s=34, c=colour, label=label)
+        axis.legend(loc="lower right")
+    return _save(figure, output, "e1_classement")
+
+
+def e2_noise(run: Path, output: Path) -> list[Path]:
+    """One panel per highlighted strategy or LLM group, the others in grey behind it."""
+    table = _read(run, "ranking.csv")
+    table = table[table["variant"] == "fixed"]
+    classical = table[table["model"] == "classical"]
+    wide = classical.pivot(index="noise", columns="strategy", values="score")
+    panels = [
+        ("TitForTat", wide["TitForTat"]),
+        ("GTFT", wide["GTFT"]),
+        ("WinStayLoseShift", wide["WinStayLoseShift"]),
+        ("Grudger", wide["Grudger"]),
+        ("TitFor2Tats", wide["TitFor2Tats"]),
+        ("ZDGTFT2", wide["ZDGTFT2"]),
+    ]
+    llm = table[table["model"] != "classical"]
+    for key, group in llm.groupby(["model", "condition"]):
+        panels.append((" ".join(key), group.groupby("noise")["score"].median()))
+    rows = int(np.ceil(len(panels) / 3))
+    figure, axes = plt.subplots(
+        rows, 3, figsize=(6.8, 1.9 * rows), sharex=True, sharey=True, squeeze=False
+    )
+    for axis, (name, line) in zip(axes.flat, panels, strict=False):
+        axis.plot(100 * wide.index, wide.to_numpy(), color="#d9d9d9", lw=0.8)
+        axis.plot(100 * line.index, line.to_numpy(), color=COLOURS[0], lw=2, marker="o", ms=4)
+        axis.set_title(short(name))
+        axis.grid(axis="y", color=GRID, lw=0.6)
+        french_axis(axis)
+    for axis in list(axes.flat)[len(panels) :]:
+        axis.set_visible(False)
+    figure.supxlabel("Bruit ε (%)", fontsize=8.5)
+    figure.supylabel("Gain moyen par tour", fontsize=8.5)
+    figure.tight_layout()
+    return _save(figure, output, "e2_bruit")
+
+
+def tournament_versus_evolution(e2: Path, e3: Path, output: Path) -> list[Path]:
+    """Tit for Tat, its forgiving variant and WSLS, judged in three ways."""
+    ranking, ecology = _read(e2, "ranking.csv"), _read(e2, "ecology.csv")
+    fixation = _read(e3, "fixation.csv")
+    n = yaml.safe_load((e3 / "config.yaml").read_text(encoding="utf-8"))["population"]
+    names = ["TitForTat", "GTFT", "WinStayLoseShift"]
+    figure, axes = plt.subplots(1, 3, figsize=(6.8, 2.5))
+    for name in names:
+        colour = STRATEGY_COLOURS[name]
+        line = ranking[(ranking["strategy"] == name) & (ranking["variant"] == "fixed")]
+        axes[0].plot(100 * line["noise"], line["score"], color=colour, lw=2, marker="o", ms=4)
+        line = ecology[ecology["strategy"] == name]
+        axes[1].plot(100 * line["noise"], line["self_score"], color=colour, lw=2, marker="o",
+                     ms=4, label=short(name))  # fmt: skip
+    for name in names[1:]:
+        for mutant, resident, style in ((name, names[0], "-"), (names[0], name, (0, (4, 2)))):
+            line = fixation[(fixation["mutant"] == mutant) & (fixation["resident"] == resident)]
+            x, y = 100 * line["noise"], n * line["fixation"]
+            axes[2].plot(x, y, color=STRATEGY_COLOURS[name], lw=2, ls=style, marker="o", ms=4)
+            axes[2].fill_between(x, n * line["low"], n * line["high"], lw=0, alpha=0.12,
+                                 color=STRATEGY_COLOURS[name])  # fmt: skip
+    axes[2].axhline(1, color=MUTED, lw=1, ls=(0, (6, 4)))
+    axes[2].annotate("neutre", (10, 1), (0, 3), textcoords="offset points", ha="right",
+                     fontsize=7, color=MUTED)  # fmt: skip
+    axes[2].plot([], [], color=INK, lw=1.5, label="envahit TFT")
+    axes[2].plot([], [], color=INK, lw=1.5, ls=(0, (4, 2)), label="envahi par TFT")
+    titles = ("a. Tournoi, 14 adversaires", "b. Contre sa copie", "c. Duel, fixation × N")
+    for axis, title in zip(axes, titles, strict=True):
+        axis.set_title(title)
+        axis.set_xlabel("Bruit ε (%)")
+        axis.grid(axis="y", color=GRID, lw=0.6)
+        french_axis(axis)
+    axes[0].set_ylabel("Gain moyen par tour")
+    axes[2].set_ylim(0, None)
+    handles, labels = axes[1].get_legend_handles_labels()
+    more, text = axes[2].get_legend_handles_labels()
+    figure.legend(handles + more, labels + text, ncols=5, loc="lower center",
+                  bbox_to_anchor=(0.5, -0.08))  # fmt: skip
+    figure.tight_layout()
+    return _save(figure, output, "tournoi_evolution")
+
+
+def e3_heatmap(run: Path, output: Path) -> list[Path]:
+    """Fixation probability times N: 1 is neutral, colours on a log scale."""
+    table = _read(run, "fixation.csv")
+    config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
+    n = config["population"]
+    levels = [e for e in (0.0, 0.05) if e in set(table["noise"])]
+    size = table["mutant"].nunique()
+    side = max(3.2, 0.2 * size + 0.8)
+    figure, axes = plt.subplots(1, len(levels), figsize=(side * len(levels), side), squeeze=False)
+    order = (
+        table[table["noise"] == levels[0]].groupby("resident")["fixation"].mean().sort_values()
+    ).index
+    for column, (axis, noise) in enumerate(zip(axes.flat, levels, strict=True)):
+        wide = table[table["noise"] == noise].pivot(
+            index="mutant", columns="resident", values="fixation"
+        )
+        wide = wide.loc[order, order]
+        values = np.log10(np.clip(wide.to_numpy() * n, 0.02, None))
+        image = axis.imshow(values, cmap=DIVERGING, norm=TwoSlopeNorm(0, -1.7, np.log10(n)))
+        names = [short(s) for s in order]
+        axis.set_xticks(range(size), names, rotation=90)
+        axis.set_yticks(range(size), names if column == 0 else [])
+        axis.tick_params(length=0)
+        axis.set_xlabel("Résident")
+        axis.set_title(f"ε = {decimal(noise)}")
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+    axes[0, 0].set_ylabel("Mutant")
+    bar = figure.colorbar(image, ax=axes, shrink=0.7, pad=0.02)
+    bar.set_ticks([-1.7, -1, 0, 1, np.log10(n)], labels=["0", "0,1", "1", "10", str(n)])
+    bar.set_label("Probabilité de fixation × N")
+    bar.outline.set_visible(False)
+    return _save(figure, output, "e3_fixation")
+
+
+def e4_shares(run: Path, output: Path, rule: str = "fermi_1") -> list[Path]:
+    """Mean share of each type over time, by graph (columns) and noise (rows)."""
+    table = _read(run, "trajectories.parquet")
+    table = table[(table["rule"] == rule) & (table["payoff"] == "mean")]
+    graphs = [g for g in GRAPHS if g in set(table["graph"])]
+    noises = sorted(table["noise"].unique())
+    figure, axes = plt.subplots(
+        len(noises), len(graphs), figsize=(1.45 * len(graphs), 1.6 * len(noises)),
+        sharex=True, sharey=True, squeeze=False,
+    )  # fmt: skip
+    names = list(dict.fromkeys(table["strategy"]))
+    colours = strategy_colours(names)
+    for i, noise in enumerate(noises):
+        for j, graph in enumerate(graphs):
+            axis = axes[i, j]
+            part = table[(table["noise"] == noise) & (table["graph"] == graph)]
+            for name in names:
+                line = part[part["strategy"] == name]
+                axis.plot(line["generation"] + 1, 100 * line["share"], color=colours[name], lw=1.5,
+                          label=short(name))  # fmt: skip
+            axis.set_xscale("log")
+            axis.grid(axis="y", color=GRID, lw=0.6)
+            if i == 0:
+                axis.set_title(GRAPHS[graph].replace(", ", "\n"), fontsize=7.5)
+            if j == 0:
+                axis.set_ylabel(f"ε = {decimal(noise)}\nPart (%)")
+    figure.supxlabel("Génération + 1 (échelle log)", fontsize=8.5)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    figure.legend(handles, labels, ncols=6, loc="lower center", bbox_to_anchor=(0.5, -0.06))
+    figure.tight_layout()
+    return _save(figure, output, "e4_parts")
+
+
+def e4_invasions(run: Path, output: Path) -> list[Path]:
+    """Final share of reciprocators seeded in a population of defectors."""
+    table = _read(run, "invasions.csv")
+    table = table[(table["resident"] == "Defector") & (table["payoff"] == "mean")]
+    graphs = [g for g in GRAPHS if g in set(table["graph"])]
+    rules = [r for r in RULES if r in set(table["rule"])]
+    noises = sorted(table["noise"].unique())
+    invaders = list(dict.fromkeys(table["invader"]))
+    figure, axes = plt.subplots(
+        len(noises), len(rules),
+        figsize=(1.75 * len(rules) + 0.6, (0.21 * len(invaders) + 0.55) * len(noises) + 0.6),
+        squeeze=False,
+    )  # fmt: skip
+    for i, noise in enumerate(noises):
+        for j, rule in enumerate(rules):
+            axis = axes[i, j]
+            part = table[(table["noise"] == noise) & (table["rule"] == rule)]
+            wide = part.pivot(index="invader", columns="graph", values="share")
+            wide = 100 * wide.loc[invaders, graphs]
+            axis.imshow(wide, cmap=SEQUENTIAL, vmin=0, vmax=100, aspect="auto")
+            for (r, c), value in np.ndenumerate(wide.to_numpy()):
+                axis.text(c, r, f"{value:.0f}", ha="center", va="center", fontsize=6,
+                          color="white" if value > 45 else INK)  # fmt: skip
+            labels = [g.replace("Tore, ", "").replace("Graphe ", "").replace("Petit monde", "PM")
+                      for g in map(GRAPHS.get, graphs)]  # fmt: skip
+            bottom = i == len(noises) - 1
+            axis.set_xticks(range(len(graphs)), labels if bottom else [], rotation=90)
+            axis.set_yticks(range(len(invaders)), map(short, invaders) if j == 0 else [])
+            axis.tick_params(length=0)
+            for spine in axis.spines.values():
+                spine.set_visible(False)
+            if i == 0:
+                axis.set_title(RULES[rule])
+            if j == 0:
+                axis.set_ylabel(f"ε = {decimal(noise)}")
+    figure.tight_layout()
+    return _save(figure, output, "e4_invasions")
+
+
+def e4_snapshots(run: Path, output: Path, noise: float = 0.01) -> list[Path]:
+    """Two runs replayed from their stored seeds on the Moore torus, at several times.
+
+    Top: Tit for Tat invading defectors. Bottom: six types mixed at random.
+    """
+    from axllm.network import build_graph, evolve, invader_nodes, select_specs
+    from axllm.payoff_matrix import compute_payoffs
+    from axllm.seeds import derive_seed
+
+    config = NetworkConfig(**yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8")))
+    specs = select_specs(config)  # the same types as the run being replayed
+    names = [s.id for s in specs]
+    palette = strategy_colours(names)
+    payoffs = compute_payoffs(specs, noise, config.turns, config.payoff_repetitions, config.jobs)
+    graph = build_graph("moore", config.nodes, derive_seed(config.name, "moore", 0))
+    side = int(round(config.nodes**0.5))
+    label = [config.name, noise, "moore", "fermi_1", "mean"]
+
+    seed_invasion = derive_seed(*label, "invasion", "TitForTat", "Defector", 0)
+    start_invasion = np.ones(graph.n, int)
+    start_invasion[invader_nodes("moore", graph, config.invaders)] = 0
+    seed_mix = derive_seed(*label, "mix", "", "", 0)
+    balanced = np.arange(graph.n) % len(names)
+    start_mix = np.random.default_rng(seed_mix).permutation(balanced)
+    rows = [
+        ("Invasion", [0, 5, 15, 30, 60], ["TitForTat", "Defector"], start_invasion, seed_invasion),
+        ("Mélange", [0, 20, 80, 250, 500], names, start_mix, seed_mix),
+    ]
+    figure, axes = plt.subplots(2, 5, figsize=(6.8, 3.2))
+    for row, (title, times, kinds, start, seed) in enumerate(rows):
+        index = [names.index(k) for k in kinds]
+        block = np.ix_(index, index)
+        colours = ListedColormap([palette[k] for k in kinds])
+        for axis, time in zip(axes[row], times, strict=True):
+            # The random stream does not depend on the horizon, so a shorter run is a prefix.
+            types = start
+            if time:
+                types = evolve(
+                    graph, start, payoffs.mean[block], payoffs.coop[block], 1.0, time, seed
+                )[0]
+            axis.imshow(types.reshape(side, side), cmap=colours, vmin=-0.5, vmax=len(kinds) - 0.5)
+            axis.set_xticks([])
+            axis.set_yticks([])
+            for spine in axis.spines.values():
+                spine.set_visible(False)
+            axis.set_title(f"génération {time}", fontsize=7.5)
+        axes[row, 0].set_ylabel(title)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=palette[n]) for n in names]
+    figure.legend(handles, map(short, names), ncols=6, loc="lower center",
+                  bbox_to_anchor=(0.5, -0.06), handlelength=1)  # fmt: skip
+    figure.tight_layout(h_pad=0.6, w_pad=0.4)
+    return _save(figure, output, "e4_grilles")
+
+
+def rejection_rates(strategies: Path, output: Path) -> list[Path]:
+    from axllm.summary import read_metas
+
+    metas = read_metas(strategies)
+    if metas.empty:
+        return []
+    metas["rejected_first"] = metas["first_reason"] != ""
+    wide = metas.groupby(["condition", "model"])["rejected_first"].mean().unstack() * 100
+    figure, axis = plt.subplots(figsize=(5, 2.6))
+    width = 0.8 / len(wide.columns)
+    for k, model in enumerate(wide.columns):
+        x = np.arange(len(wide)) + (k - (len(wide.columns) - 1) / 2) * width
+        axis.bar(x, wide[model], width * 0.9, color=COLOURS[k], label=model)
+    axis.set_xticks(range(len(wide)), wide.index)
+    axis.set_ylabel("Rejet au premier essai (%)")
+    axis.grid(axis="y", color=GRID, lw=0.6)
+    axis.set_axisbelow(True)
+    axis.legend()
+    return _save(figure, output, "rejets")
+
+
+def draw_all(results: Path, output: Path) -> list[Path]:
+    """Draw what the available runs allow."""
+    drawn: list[Path] = []
+    jobs = {
+        "e1": [e1_ranking],
+        "e2": [e2_noise],
+        "e3": [e3_heatmap],
+        "e4": [e4_shares, e4_invasions, e4_snapshots],
+    }
+    for name, functions in jobs.items():
+        run = latest_run(name, results)
+        for function in functions if run else []:
+            drawn += function(run, output)
+    e2, e3 = latest_run("e2", results), latest_run("e3", results)
+    if e2 and e3:
+        drawn += tournament_versus_evolution(e2, e3, output)
+    run = latest_run("e1", results)
+    if run:
+        config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
+        drawn += rejection_rates(Path(config["llm_root"]), output)
+    return drawn

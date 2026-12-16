@@ -107,3 +107,30 @@ def noise_slopes(long: pd.DataFrame) -> pd.DataFrame:
         rows.append([strategy, model, condition, slopes.mean(), low, high])
     columns = ["strategy", "model", "condition", "slope", "slope_low", "slope_high"]
     return pd.DataFrame(rows, columns=columns).sort_values("slope", ascending=False)
+
+
+def ecology(long: pd.DataFrame, draws: int = 20000, seed: int = 0) -> pd.DataFrame:
+    """How much the ranking owes to the set of opponents.
+
+    A round robin weighs all opponents equally, which is arbitrary. Redraw the weights
+    uniformly (flat Dirichlet) and report how often each strategy comes first, and how
+    often it beats Tit for Tat. ``self_score`` is the payoff against one's own copy.
+    """
+    import numpy as np
+
+    rows = []
+    fixed = long[long["variant"] == "fixed"]
+    for noise, group in fixed.groupby("noise"):
+        matrix = group.pivot_table(index="strategy", columns="opponent", values="score")
+        matrix = matrix[matrix.index]
+        weights = np.random.default_rng(seed).dirichlet(np.ones(len(matrix)), draws)
+        scores = weights @ matrix.to_numpy().T
+        first = np.bincount(scores.argmax(axis=1), minlength=len(matrix)) / draws
+        for i, name in enumerate(matrix.index):
+            row = [noise, name, matrix.iloc[i, i], first[i]]
+            if "TitForTat" in matrix.index:
+                reference = scores[:, matrix.index.get_loc("TitForTat")]
+                row.append(float((scores[:, i] > reference).mean()))
+            rows.append(row)
+    columns = ["noise", "strategy", "self_score", "first", "beats_tft"]
+    return pd.DataFrame(rows, columns=columns[: len(rows[0])])
