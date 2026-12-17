@@ -1,0 +1,11 @@
+model,condition,strategy,score
+llama3.1-8b,P0,llama3.1-8b/P0/s08,2.311839285714286
+llama3.1-8b,P1,llama3.1-8b/P1/s06,2.4137678571428576
+llama3.1-8b,P2,llama3.1-8b/P2/s01,2.481821428571429
+llama3.1-8b,P3,llama3.1-8b/P3/s09,1.985714285714286
+llama3.1-8b,P4,llama3.1-8b/P4/s00,2.304
+qwen2.5-coder-7b,P0,qwen2.5-coder-7b/P0/s07,2.5948928571428573
+qwen2.5-coder-7b,P1,qwen2.5-coder-7b/P1/s08,2.592875
+qwen2.5-coder-7b,P2,qwen2.5-coder-7b/P2/s00,2.5947500000000003
+qwen2.5-coder-7b,P3,qwen2.5-coder-7b/P3/s08,2.444214285714286
+qwen2.5-coder-7b,P4,qwen2.5-coder-7b/P4/s03,2.237857142857143

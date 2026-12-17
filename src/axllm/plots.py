@@ -389,8 +389,8 @@ def llm_overview(run: Path, output: Path) -> list[Path]:
     table = table.merge(behaviour[["strategy", "distance_to_tft"]], on="strategy")
     measures = [
         ("score", "a. Payoff without noise"),
-        ("slope", "b. Change in payoff per unit of ε"),
-        ("distance_to_tft", "c. Behavioural distance to TFT"),
+        ("slope", "b. Slope against ε"),
+        ("distance_to_tft", "c. Distance to TFT"),
     ]
     models = sorted(table["model"].unique())
     conditions = sorted(table["condition"].unique())

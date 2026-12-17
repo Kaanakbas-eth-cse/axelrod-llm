@@ -12635,5 +12635,1769 @@
     "generation": 31
    }
   }
+ },
+ "llm": {
+  "groups": {
+   "llama3.1-8b/P0": {
+    "strategies": 10.0,
+    "distinct": 9.0,
+    "stochastic": 0.6,
+    "nice": 0.5,
+    "slope": -1.7936650964066623,
+    "distance_to_tft": 0.40821428571428575,
+    "distance_to_forgiving": 0.23428571428571426,
+    "score_0": 2.3071428571428574,
+    "self_score_0": 2.9154375,
+    "coop_0": 0.8335357142857143,
+    "score_0.05": 2.0434642857142857,
+    "self_score_0.05": 2.535125,
+    "coop_0.05": 0.6415982142857142
+   },
+   "llama3.1-8b/P1": {
+    "strategies": 9.0,
+    "distinct": 8.0,
+    "stochastic": 0.5555555555555556,
+    "nice": 0.6666666666666666,
+    "slope": -2.3370343996494336,
+    "distance_to_tft": 0.2957142857142857,
+    "distance_to_forgiving": 0.3335714285714286,
+    "score_0": 2.4137678571428576,
+    "self_score_0": 3.0,
+    "coop_0": 0.7534285714285714,
+    "score_0.05": 2.0635357142857145,
+    "self_score_0.05": 2.3233749999999995,
+    "coop_0.05": 0.6739642857142857
+   },
+   "llama3.1-8b/P2": {
+    "strategies": 10.0,
+    "distinct": 8.0,
+    "stochastic": 0.4,
+    "nice": 0.8,
+    "slope": -2.3700016432953612,
+    "distance_to_tft": 0.3542857142857143,
+    "distance_to_forgiving": 0.23249999999999998,
+    "score_0": 2.4461607142857145,
+    "self_score_0": 3.0,
+    "coop_0": 0.7566785714285715,
+    "score_0.05": 2.0716071428571428,
+    "self_score_0.05": 2.2620625,
+    "coop_0.05": 0.529669642857143
+   },
+   "llama3.1-8b/P3": {
+    "strategies": 9.0,
+    "distinct": 9.0,
+    "stochastic": 1.0,
+    "nice": 0.2222222222222222,
+    "slope": 1.744325153374228,
+    "distance_to_tft": 0.4657142857142857,
+    "distance_to_forgiving": 0.44642857142857145,
+    "score_0": 1.985714285714286,
+    "self_score_0": 1.286375,
+    "coop_0": 0.3610178571428571,
+    "score_0.05": 2.0765000000000002,
+    "self_score_0.05": 1.7464999999999997,
+    "coop_0.05": 0.42242857142857143
+   },
+   "llama3.1-8b/P4": {
+    "strategies": 9.0,
+    "distinct": 7.0,
+    "stochastic": 1.0,
+    "nice": 0.3333333333333333,
+    "slope": -1.2473049956178786,
+    "distance_to_tft": 0.4135714285714286,
+    "distance_to_forgiving": 0.23214285714285715,
+    "score_0": 2.304,
+    "self_score_0": 2.6545000000000005,
+    "coop_0": 0.828232142857143,
+    "score_0.05": 1.9720178571428573,
+    "self_score_0.05": 2.4076250000000003,
+    "coop_0.05": 0.6133035714285713
+   },
+   "qwen2.5-coder-7b/P0": {
+    "strategies": 10.0,
+    "distinct": 7.0,
+    "stochastic": 0.7,
+    "nice": 0.6,
+    "slope": -2.6470968448729253,
+    "distance_to_tft": 0.3032142857142857,
+    "distance_to_forgiving": 0.20035714285714284,
+    "score_0": 2.448642857142857,
+    "self_score_0": 3.0,
+    "coop_0": 0.7550446428571429,
+    "score_0.05": 2.1846964285714288,
+    "self_score_0.05": 2.2315625,
+    "coop_0.05": 0.5179107142857142
+   },
+   "qwen2.5-coder-7b/P1": {
+    "strategies": 10.0,
+    "distinct": 5.0,
+    "stochastic": 0.4,
+    "nice": 0.6,
+    "slope": -2.7704754601226984,
+    "distance_to_tft": 0.0,
+    "distance_to_forgiving": 0.18142857142857144,
+    "score_0": 2.5925803571428574,
+    "self_score_0": 3.0,
+    "coop_0": 0.7534642857142857,
+    "score_0.05": 2.21225,
+    "self_score_0.05": 2.2406875,
+    "coop_0.05": 0.5168214285714285
+   },
+   "qwen2.5-coder-7b/P2": {
+    "strategies": 10.0,
+    "distinct": 7.0,
+    "stochastic": 0.5,
+    "nice": 0.7,
+    "slope": -2.822521362839619,
+    "distance_to_tft": 0.21321428571428572,
+    "distance_to_forgiving": 0.18142857142857144,
+    "score_0": 2.506875,
+    "self_score_0": 3.0,
+    "coop_0": 0.7569821428571428,
+    "score_0.05": 2.2065803571428573,
+    "self_score_0.05": 2.5895625,
+    "coop_0.05": 0.5636785714285714
+   },
+   "qwen2.5-coder-7b/P3": {
+    "strategies": 10.0,
+    "distinct": 10.0,
+    "stochastic": 0.7,
+    "nice": 0.5,
+    "slope": -1.046623028045575,
+    "distance_to_tft": 0.2864285714285714,
+    "distance_to_forgiving": 0.20785714285714285,
+    "score_0": 2.351580357142857,
+    "self_score_0": 2.9745,
+    "coop_0": 0.6653035714285714,
+    "score_0.05": 2.1574107142857146,
+    "self_score_0.05": 2.2531875,
+    "coop_0.05": 0.5013928571428572
+   },
+   "qwen2.5-coder-7b/P4": {
+    "strategies": 5.0,
+    "distinct": 5.0,
+    "stochastic": 0.6,
+    "nice": 0.2,
+    "slope": -0.19231485539001703,
+    "distance_to_tft": 0.4492857142857143,
+    "distance_to_forgiving": 0.38357142857142856,
+    "score_0": 2.237857142857143,
+    "self_score_0": 2.395375,
+    "coop_0": 0.5636071428571429,
+    "score_0.05": 2.1683035714285714,
+    "self_score_0.05": 2.2462500000000003,
+    "coop_0.05": 0.5381250000000001
+   }
+  },
+  "nearest": {
+   "llama3.1-8b/P0": {
+    "Cooperator": 6,
+    "Defector": 1,
+    "SuspiciousTitForTat": 1,
+    "TitForTat": 1,
+    "ZDGTFT2": 1
+   },
+   "llama3.1-8b/P1": {
+    "Cooperator": 3,
+    "Grudger": 1,
+    "Random": 1,
+    "TitForTat": 3,
+    "ZDGTFT2": 1
+   },
+   "llama3.1-8b/P2": {
+    "Alternator": 1,
+    "Cooperator": 3,
+    "Defector": 1,
+    "Grudger": 2,
+    "TitForTat": 2,
+    "ZDGTFT2": 1
+   },
+   "llama3.1-8b/P3": {
+    "Cooperator": 3,
+    "Defector": 4,
+    "ZDExtort2": 1,
+    "ZDGTFT2": 1
+   },
+   "llama3.1-8b/P4": {
+    "Cooperator": 6,
+    "Defector": 1,
+    "TitForTat": 1,
+    "ZDGTFT2": 1
+   },
+   "qwen2.5-coder-7b/P0": {
+    "Cooperator": 2,
+    "TitForTat": 3,
+    "ZDGTFT2": 5
+   },
+   "qwen2.5-coder-7b/P1": {
+    "Defector": 1,
+    "TitForTat": 6,
+    "ZDGTFT2": 3
+   },
+   "qwen2.5-coder-7b/P2": {
+    "Cooperator": 2,
+    "TitFor2Tats": 2,
+    "TitForTat": 5,
+    "ZDGTFT2": 1
+   },
+   "qwen2.5-coder-7b/P3": {
+    "Cooperator": 1,
+    "Defector": 1,
+    "Grudger": 1,
+    "TitFor2Tats": 1,
+    "TitForTat": 2,
+    "ZDGTFT2": 4
+   },
+   "qwen2.5-coder-7b/P4": {
+    "Alternator": 2,
+    "Cooperator": 1,
+    "ZDExtort2": 1,
+    "ZDGTFT2": 1
+   }
+  },
+  "tests": [
+   {
+    "hypothesis": "noise: P0 against GTFT",
+    "model": "llama3.1-8b",
+    "measure": "slope",
+    "n_first": 10,
+    "n_second": 1,
+    "median_first": -1.7936650964066623,
+    "median_second": -3.703116783523236,
+    "cliffs_delta": 1.0,
+    "p_value": 0.001953125,
+    "p_holm": 0.015625
+   },
+   {
+    "hypothesis": "noise: announced (P3) against P0",
+    "model": "llama3.1-8b",
+    "measure": "slope",
+    "n_first": 9,
+    "n_second": 10,
+    "median_first": 1.744325153374228,
+    "median_second": -1.7936650964066623,
+    "cliffs_delta": 0.4444444444444444,
+    "p_value": 0.11134688653314041,
+    "p_holm": 0.47011022475589387
+   },
+   {
+    "hypothesis": "noise: announced (P3) against P0",
+    "model": "llama3.1-8b",
+    "measure": "distance_to_forgiving",
+    "n_first": 9,
+    "n_second": 10,
+    "median_first": 0.44642857142857145,
+    "median_second": 0.23428571428571426,
+    "cliffs_delta": 0.4666666666666667,
+    "p_value": 0.09402204495117877,
+    "p_holm": 0.47011022475589387
+   },
+   {
+    "hypothesis": "memorisation: disguised (P4) against P0",
+    "model": "llama3.1-8b",
+    "measure": "distance_to_tft",
+    "n_first": 9,
+    "n_second": 10,
+    "median_first": 0.4135714285714286,
+    "median_second": 0.40821428571428575,
+    "cliffs_delta": 0.24444444444444444,
+    "p_value": 0.3870705169064974,
+    "p_holm": 1.0
+   },
+   {
+    "hypothesis": "noise: P0 against GTFT",
+    "model": "qwen2.5-coder-7b",
+    "measure": "slope",
+    "n_first": 10,
+    "n_second": 1,
+    "median_first": -2.6470968448729253,
+    "median_second": -3.703116783523236,
+    "cliffs_delta": 1.0,
+    "p_value": 0.001953125,
+    "p_holm": 0.015625
+   },
+   {
+    "hypothesis": "noise: announced (P3) against P0",
+    "model": "qwen2.5-coder-7b",
+    "measure": "slope",
+    "n_first": 10,
+    "n_second": 10,
+    "median_first": -1.046623028045575,
+    "median_second": -2.6470968448729253,
+    "cliffs_delta": 0.06,
+    "p_value": 0.8501067391385259,
+    "p_holm": 1.0
+   },
+   {
+    "hypothesis": "noise: announced (P3) against P0",
+    "model": "qwen2.5-coder-7b",
+    "measure": "distance_to_forgiving",
+    "n_first": 10,
+    "n_second": 10,
+    "median_first": 0.20785714285714285,
+    "median_second": 0.20035714285714284,
+    "cliffs_delta": 0.11,
+    "p_value": 0.7042889507329952,
+    "p_holm": 1.0
+   },
+   {
+    "hypothesis": "memorisation: disguised (P4) against P0",
+    "model": "qwen2.5-coder-7b",
+    "measure": "distance_to_tft",
+    "n_first": 5,
+    "n_second": 10,
+    "median_first": 0.4492857142857143,
+    "median_second": 0.3032142857142857,
+    "cliffs_delta": 0.78,
+    "p_value": 0.019305307981088426,
+    "p_holm": 0.11583184788653056
+   }
+  ],
+  "medians": [
+   {
+    "model": "llama3.1-8b",
+    "condition": "P0",
+    "strategy": "llama3.1-8b/P0/s08",
+    "score": 2.311839285714286
+   },
+   {
+    "model": "llama3.1-8b",
+    "condition": "P1",
+    "strategy": "llama3.1-8b/P1/s06",
+    "score": 2.4137678571428576
+   },
+   {
+    "model": "llama3.1-8b",
+    "condition": "P2",
+    "strategy": "llama3.1-8b/P2/s01",
+    "score": 2.481821428571429
+   },
+   {
+    "model": "llama3.1-8b",
+    "condition": "P3",
+    "strategy": "llama3.1-8b/P3/s09",
+    "score": 1.985714285714286
+   },
+   {
+    "model": "llama3.1-8b",
+    "condition": "P4",
+    "strategy": "llama3.1-8b/P4/s00",
+    "score": 2.304
+   },
+   {
+    "model": "qwen2.5-coder-7b",
+    "condition": "P0",
+    "strategy": "qwen2.5-coder-7b/P0/s07",
+    "score": 2.5948928571428573
+   },
+   {
+    "model": "qwen2.5-coder-7b",
+    "condition": "P1",
+    "strategy": "qwen2.5-coder-7b/P1/s08",
+    "score": 2.592875
+   },
+   {
+    "model": "qwen2.5-coder-7b",
+    "condition": "P2",
+    "strategy": "qwen2.5-coder-7b/P2/s00",
+    "score": 2.5947500000000003
+   },
+   {
+    "model": "qwen2.5-coder-7b",
+    "condition": "P3",
+    "strategy": "qwen2.5-coder-7b/P3/s08",
+    "score": 2.444214285714286
+   },
+   {
+    "model": "qwen2.5-coder-7b",
+    "condition": "P4",
+    "strategy": "qwen2.5-coder-7b/P4/s03",
+    "score": 2.237857142857143
+   }
+  ],
+  "duels": {
+   "llama3.1-8b/P0/Defector/0.0": {
+    "invades": 0.0,
+    "invaded": 0.2305
+   },
+   "llama3.1-8b/P0/Defector/0.01": {
+    "invades": 0.0,
+    "invaded": 0.215
+   },
+   "llama3.1-8b/P0/Defector/0.02": {
+    "invades": 0.0,
+    "invaded": 0.1985
+   },
+   "llama3.1-8b/P0/Defector/0.05": {
+    "invades": 0.0,
+    "invaded": 0.20500000000000002
+   },
+   "llama3.1-8b/P0/Defector/0.1": {
+    "invades": 0.0005,
+    "invaded": 0.22
+   },
+   "llama3.1-8b/P0/GTFT/0.0": {
+    "invades": 0.038000000000000006,
+    "invaded": 0.05
+   },
+   "llama3.1-8b/P0/GTFT/0.01": {
+    "invades": 0.0455,
+    "invaded": 0.05
+   },
+   "llama3.1-8b/P0/GTFT/0.02": {
+    "invades": 0.0465,
+    "invaded": 0.048
+   },
+   "llama3.1-8b/P0/GTFT/0.05": {
+    "invades": 0.042499999999999996,
+    "invaded": 0.058499999999999996
+   },
+   "llama3.1-8b/P0/GTFT/0.1": {
+    "invades": 0.0445,
+    "invaded": 0.059
+   },
+   "llama3.1-8b/P0/TitForTat/0.0": {
+    "invades": 0.040999999999999995,
+    "invaded": 0.0605
+   },
+   "llama3.1-8b/P0/TitForTat/0.01": {
+    "invades": 0.0755,
+    "invaded": 0.0285
+   },
+   "llama3.1-8b/P0/TitForTat/0.02": {
+    "invades": 0.0995,
+    "invaded": 0.0225
+   },
+   "llama3.1-8b/P0/TitForTat/0.05": {
+    "invades": 0.0675,
+    "invaded": 0.037
+   },
+   "llama3.1-8b/P0/TitForTat/0.1": {
+    "invades": 0.052500000000000005,
+    "invaded": 0.042
+   },
+   "llama3.1-8b/P1/Defector/0.0": {
+    "invades": 0.0,
+    "invaded": 0.339
+   },
+   "llama3.1-8b/P1/Defector/0.01": {
+    "invades": 0.0,
+    "invaded": 0.336
+   },
+   "llama3.1-8b/P1/Defector/0.02": {
+    "invades": 0.0,
+    "invaded": 0.381
+   },
+   "llama3.1-8b/P1/Defector/0.05": {
+    "invades": 0.0,
+    "invaded": 0.357
+   },
+   "llama3.1-8b/P1/Defector/0.1": {
+    "invades": 0.0,
+    "invaded": 0.301
+   },
+   "llama3.1-8b/P1/GTFT/0.0": {
+    "invades": 0.052,
+    "invaded": 0.049
+   },
+   "llama3.1-8b/P1/GTFT/0.01": {
+    "invades": 0.037,
+    "invaded": 0.1
+   },
+   "llama3.1-8b/P1/GTFT/0.02": {
+    "invades": 0.039,
+    "invaded": 0.089
+   },
+   "llama3.1-8b/P1/GTFT/0.05": {
+    "invades": 0.04,
+    "invaded": 0.075
+   },
+   "llama3.1-8b/P1/GTFT/0.1": {
+    "invades": 0.037,
+    "invaded": 0.063
+   },
+   "llama3.1-8b/P1/TitForTat/0.0": {
+    "invades": 0.046,
+    "invaded": 0.056
+   },
+   "llama3.1-8b/P1/TitForTat/0.01": {
+    "invades": 0.048,
+    "invaded": 0.049
+   },
+   "llama3.1-8b/P1/TitForTat/0.02": {
+    "invades": 0.07,
+    "invaded": 0.046
+   },
+   "llama3.1-8b/P1/TitForTat/0.05": {
+    "invades": 0.052,
+    "invaded": 0.048
+   },
+   "llama3.1-8b/P1/TitForTat/0.1": {
+    "invades": 0.044,
+    "invaded": 0.047
+   },
+   "llama3.1-8b/P2/Defector/0.0": {
+    "invades": 0.064,
+    "invaded": 0.224
+   },
+   "llama3.1-8b/P2/Defector/0.01": {
+    "invades": 0.0375,
+    "invaded": 0.145
+   },
+   "llama3.1-8b/P2/Defector/0.02": {
+    "invades": 0.038,
+    "invaded": 0.14900000000000002
+   },
+   "llama3.1-8b/P2/Defector/0.05": {
+    "invades": 0.0275,
+    "invaded": 0.1475
+   },
+   "llama3.1-8b/P2/Defector/0.1": {
+    "invades": 0.026,
+    "invaded": 0.0905
+   },
+   "llama3.1-8b/P2/GTFT/0.0": {
+    "invades": 0.0505,
+    "invaded": 0.0465
+   },
+   "llama3.1-8b/P2/GTFT/0.01": {
+    "invades": 0.036000000000000004,
+    "invaded": 0.0595
+   },
+   "llama3.1-8b/P2/GTFT/0.02": {
+    "invades": 0.0345,
+    "invaded": 0.06
+   },
+   "llama3.1-8b/P2/GTFT/0.05": {
+    "invades": 0.0415,
+    "invaded": 0.0615
+   },
+   "llama3.1-8b/P2/GTFT/0.1": {
+    "invades": 0.0415,
+    "invaded": 0.0615
+   },
+   "llama3.1-8b/P2/TitForTat/0.0": {
+    "invades": 0.0415,
+    "invaded": 0.049
+   },
+   "llama3.1-8b/P2/TitForTat/0.01": {
+    "invades": 0.0455,
+    "invaded": 0.0455
+   },
+   "llama3.1-8b/P2/TitForTat/0.02": {
+    "invades": 0.064,
+    "invaded": 0.041999999999999996
+   },
+   "llama3.1-8b/P2/TitForTat/0.05": {
+    "invades": 0.0495,
+    "invaded": 0.052500000000000005
+   },
+   "llama3.1-8b/P2/TitForTat/0.1": {
+    "invades": 0.0485,
+    "invaded": 0.051000000000000004
+   },
+   "llama3.1-8b/P3/Defector/0.0": {
+    "invades": 0.048,
+    "invaded": 0.065
+   },
+   "llama3.1-8b/P3/Defector/0.01": {
+    "invades": 0.042,
+    "invaded": 0.056
+   },
+   "llama3.1-8b/P3/Defector/0.02": {
+    "invades": 0.034,
+    "invaded": 0.051
+   },
+   "llama3.1-8b/P3/Defector/0.05": {
+    "invades": 0.04,
+    "invaded": 0.057
+   },
+   "llama3.1-8b/P3/Defector/0.1": {
+    "invades": 0.033,
+    "invaded": 0.061
+   },
+   "llama3.1-8b/P3/GTFT/0.0": {
+    "invades": 0.027,
+    "invaded": 0.05
+   },
+   "llama3.1-8b/P3/GTFT/0.01": {
+    "invades": 0.03,
+    "invaded": 0.058
+   },
+   "llama3.1-8b/P3/GTFT/0.02": {
+    "invades": 0.031,
+    "invaded": 0.067
+   },
+   "llama3.1-8b/P3/GTFT/0.05": {
+    "invades": 0.043,
+    "invaded": 0.054
+   },
+   "llama3.1-8b/P3/GTFT/0.1": {
+    "invades": 0.044,
+    "invaded": 0.047
+   },
+   "llama3.1-8b/P3/TitForTat/0.0": {
+    "invades": 0.0,
+    "invaded": 0.157
+   },
+   "llama3.1-8b/P3/TitForTat/0.01": {
+    "invades": 0.001,
+    "invaded": 0.145
+   },
+   "llama3.1-8b/P3/TitForTat/0.02": {
+    "invades": 0.008,
+    "invaded": 0.107
+   },
+   "llama3.1-8b/P3/TitForTat/0.05": {
+    "invades": 0.011,
+    "invaded": 0.087
+   },
+   "llama3.1-8b/P3/TitForTat/0.1": {
+    "invades": 0.037,
+    "invaded": 0.056
+   },
+   "llama3.1-8b/P4/Defector/0.0": {
+    "invades": 0.0,
+    "invaded": 0.435
+   },
+   "llama3.1-8b/P4/Defector/0.01": {
+    "invades": 0.0,
+    "invaded": 0.308
+   },
+   "llama3.1-8b/P4/Defector/0.02": {
+    "invades": 0.0,
+    "invaded": 0.335
+   },
+   "llama3.1-8b/P4/Defector/0.05": {
+    "invades": 0.0,
+    "invaded": 0.293
+   },
+   "llama3.1-8b/P4/Defector/0.1": {
+    "invades": 0.0,
+    "invaded": 0.245
+   },
+   "llama3.1-8b/P4/GTFT/0.0": {
+    "invades": 0.052,
+    "invaded": 0.049
+   },
+   "llama3.1-8b/P4/GTFT/0.01": {
+    "invades": 0.043,
+    "invaded": 0.05
+   },
+   "llama3.1-8b/P4/GTFT/0.02": {
+    "invades": 0.036,
+    "invaded": 0.045
+   },
+   "llama3.1-8b/P4/GTFT/0.05": {
+    "invades": 0.044,
+    "invaded": 0.051
+   },
+   "llama3.1-8b/P4/GTFT/0.1": {
+    "invades": 0.056,
+    "invaded": 0.054
+   },
+   "llama3.1-8b/P4/TitForTat/0.0": {
+    "invades": 0.02,
+    "invaded": 0.062
+   },
+   "llama3.1-8b/P4/TitForTat/0.01": {
+    "invades": 0.059,
+    "invaded": 0.034
+   },
+   "llama3.1-8b/P4/TitForTat/0.02": {
+    "invades": 0.104,
+    "invaded": 0.028
+   },
+   "llama3.1-8b/P4/TitForTat/0.05": {
+    "invades": 0.063,
+    "invaded": 0.035
+   },
+   "llama3.1-8b/P4/TitForTat/0.1": {
+    "invades": 0.063,
+    "invaded": 0.037
+   },
+   "qwen2.5-coder-7b/P0/Defector/0.0": {
+    "invades": 0.066,
+    "invaded": 0.020499999999999997
+   },
+   "qwen2.5-coder-7b/P0/Defector/0.01": {
+    "invades": 0.0815,
+    "invaded": 0.011
+   },
+   "qwen2.5-coder-7b/P0/Defector/0.02": {
+    "invades": 0.0805,
+    "invaded": 0.006999999999999999
+   },
+   "qwen2.5-coder-7b/P0/Defector/0.05": {
+    "invades": 0.08149999999999999,
+    "invaded": 0.0075
+   },
+   "qwen2.5-coder-7b/P0/Defector/0.1": {
+    "invades": 0.053,
+    "invaded": 0.013999999999999999
+   },
+   "qwen2.5-coder-7b/P0/GTFT/0.0": {
+    "invades": 0.042499999999999996,
+    "invaded": 0.0535
+   },
+   "qwen2.5-coder-7b/P0/GTFT/0.01": {
+    "invades": 0.0285,
+    "invaded": 0.1185
+   },
+   "qwen2.5-coder-7b/P0/GTFT/0.02": {
+    "invades": 0.0265,
+    "invaded": 0.138
+   },
+   "qwen2.5-coder-7b/P0/GTFT/0.05": {
+    "invades": 0.029,
+    "invaded": 0.11399999999999999
+   },
+   "qwen2.5-coder-7b/P0/GTFT/0.1": {
+    "invades": 0.036,
+    "invaded": 0.0825
+   },
+   "qwen2.5-coder-7b/P0/TitForTat/0.0": {
+    "invades": 0.045,
+    "invaded": 0.058499999999999996
+   },
+   "qwen2.5-coder-7b/P0/TitForTat/0.01": {
+    "invades": 0.054,
+    "invaded": 0.052000000000000005
+   },
+   "qwen2.5-coder-7b/P0/TitForTat/0.02": {
+    "invades": 0.0735,
+    "invaded": 0.046
+   },
+   "qwen2.5-coder-7b/P0/TitForTat/0.05": {
+    "invades": 0.051500000000000004,
+    "invaded": 0.052
+   },
+   "qwen2.5-coder-7b/P0/TitForTat/0.1": {
+    "invades": 0.0535,
+    "invaded": 0.0515
+   },
+   "qwen2.5-coder-7b/P1/Defector/0.0": {
+    "invades": 0.174,
+    "invaded": 0.0
+   },
+   "qwen2.5-coder-7b/P1/Defector/0.01": {
+    "invades": 0.145,
+    "invaded": 0.0
+   },
+   "qwen2.5-coder-7b/P1/Defector/0.02": {
+    "invades": 0.1285,
+    "invaded": 0.0
+   },
+   "qwen2.5-coder-7b/P1/Defector/0.05": {
+    "invades": 0.093,
+    "invaded": 0.0015
+   },
+   "qwen2.5-coder-7b/P1/Defector/0.1": {
+    "invades": 0.072,
+    "invaded": 0.009000000000000001
+   },
+   "qwen2.5-coder-7b/P1/GTFT/0.0": {
+    "invades": 0.0445,
+    "invaded": 0.0615
+   },
+   "qwen2.5-coder-7b/P1/GTFT/0.01": {
+    "invades": 0.022,
+    "invaded": 0.1185
+   },
+   "qwen2.5-coder-7b/P1/GTFT/0.02": {
+    "invades": 0.025,
+    "invaded": 0.138
+   },
+   "qwen2.5-coder-7b/P1/GTFT/0.05": {
+    "invades": 0.0305,
+    "invaded": 0.10500000000000001
+   },
+   "qwen2.5-coder-7b/P1/GTFT/0.1": {
+    "invades": 0.037500000000000006,
+    "invaded": 0.08549999999999999
+   },
+   "qwen2.5-coder-7b/P1/TitForTat/0.0": {
+    "invades": 0.040999999999999995,
+    "invaded": 0.0605
+   },
+   "qwen2.5-coder-7b/P1/TitForTat/0.01": {
+    "invades": 0.0485,
+    "invaded": 0.0545
+   },
+   "qwen2.5-coder-7b/P1/TitForTat/0.02": {
+    "invades": 0.0655,
+    "invaded": 0.0535
+   },
+   "qwen2.5-coder-7b/P1/TitForTat/0.05": {
+    "invades": 0.0415,
+    "invaded": 0.0535
+   },
+   "qwen2.5-coder-7b/P1/TitForTat/0.1": {
+    "invades": 0.0475,
+    "invaded": 0.05
+   },
+   "qwen2.5-coder-7b/P2/Defector/0.0": {
+    "invades": 0.1335,
+    "invaded": 0.0
+   },
+   "qwen2.5-coder-7b/P2/Defector/0.01": {
+    "invades": 0.12000000000000001,
+    "invaded": 0.0
+   },
+   "qwen2.5-coder-7b/P2/Defector/0.02": {
+    "invades": 0.1205,
+    "invaded": 0.0
+   },
+   "qwen2.5-coder-7b/P2/Defector/0.05": {
+    "invades": 0.095,
+    "invaded": 0.002
+   },
+   "qwen2.5-coder-7b/P2/Defector/0.1": {
+    "invades": 0.065,
+    "invaded": 0.0055
+   },
+   "qwen2.5-coder-7b/P2/GTFT/0.0": {
+    "invades": 0.049,
+    "invaded": 0.0515
+   },
+   "qwen2.5-coder-7b/P2/GTFT/0.01": {
+    "invades": 0.044,
+    "invaded": 0.0615
+   },
+   "qwen2.5-coder-7b/P2/GTFT/0.02": {
+    "invades": 0.046,
+    "invaded": 0.07
+   },
+   "qwen2.5-coder-7b/P2/GTFT/0.05": {
+    "invades": 0.0395,
+    "invaded": 0.0645
+   },
+   "qwen2.5-coder-7b/P2/GTFT/0.1": {
+    "invades": 0.043,
+    "invaded": 0.06
+   },
+   "qwen2.5-coder-7b/P2/TitForTat/0.0": {
+    "invades": 0.0465,
+    "invaded": 0.055
+   },
+   "qwen2.5-coder-7b/P2/TitForTat/0.01": {
+    "invades": 0.08,
+    "invaded": 0.0385
+   },
+   "qwen2.5-coder-7b/P2/TitForTat/0.02": {
+    "invades": 0.112,
+    "invaded": 0.027
+   },
+   "qwen2.5-coder-7b/P2/TitForTat/0.05": {
+    "invades": 0.08049999999999999,
+    "invaded": 0.035500000000000004
+   },
+   "qwen2.5-coder-7b/P2/TitForTat/0.1": {
+    "invades": 0.068,
+    "invaded": 0.042499999999999996
+   },
+   "qwen2.5-coder-7b/P3/Defector/0.0": {
+    "invades": 0.10600000000000001,
+    "invaded": 0.004
+   },
+   "qwen2.5-coder-7b/P3/Defector/0.01": {
+    "invades": 0.10450000000000001,
+    "invaded": 0.004
+   },
+   "qwen2.5-coder-7b/P3/Defector/0.02": {
+    "invades": 0.0945,
+    "invaded": 0.0015
+   },
+   "qwen2.5-coder-7b/P3/Defector/0.05": {
+    "invades": 0.079,
+    "invaded": 0.002
+   },
+   "qwen2.5-coder-7b/P3/Defector/0.1": {
+    "invades": 0.057499999999999996,
+    "invaded": 0.013
+   },
+   "qwen2.5-coder-7b/P3/GTFT/0.0": {
+    "invades": 0.036500000000000005,
+    "invaded": 0.0525
+   },
+   "qwen2.5-coder-7b/P3/GTFT/0.01": {
+    "invades": 0.028999999999999998,
+    "invaded": 0.1085
+   },
+   "qwen2.5-coder-7b/P3/GTFT/0.02": {
+    "invades": 0.022,
+    "invaded": 0.1265
+   },
+   "qwen2.5-coder-7b/P3/GTFT/0.05": {
+    "invades": 0.039,
+    "invaded": 0.099
+   },
+   "qwen2.5-coder-7b/P3/GTFT/0.1": {
+    "invades": 0.036,
+    "invaded": 0.063
+   },
+   "qwen2.5-coder-7b/P3/TitForTat/0.0": {
+    "invades": 0.0405,
+    "invaded": 0.05
+   },
+   "qwen2.5-coder-7b/P3/TitForTat/0.01": {
+    "invades": 0.038,
+    "invaded": 0.056
+   },
+   "qwen2.5-coder-7b/P3/TitForTat/0.02": {
+    "invades": 0.055,
+    "invaded": 0.051000000000000004
+   },
+   "qwen2.5-coder-7b/P3/TitForTat/0.05": {
+    "invades": 0.0385,
+    "invaded": 0.05
+   },
+   "qwen2.5-coder-7b/P3/TitForTat/0.1": {
+    "invades": 0.047,
+    "invaded": 0.0565
+   },
+   "qwen2.5-coder-7b/P4/Defector/0.0": {
+    "invades": 0.0,
+    "invaded": 0.357
+   },
+   "qwen2.5-coder-7b/P4/Defector/0.01": {
+    "invades": 0.0,
+    "invaded": 0.343
+   },
+   "qwen2.5-coder-7b/P4/Defector/0.02": {
+    "invades": 0.0,
+    "invaded": 0.373
+   },
+   "qwen2.5-coder-7b/P4/Defector/0.05": {
+    "invades": 0.0,
+    "invaded": 0.328
+   },
+   "qwen2.5-coder-7b/P4/Defector/0.1": {
+    "invades": 0.0,
+    "invaded": 0.292
+   },
+   "qwen2.5-coder-7b/P4/GTFT/0.0": {
+    "invades": 0.048,
+    "invaded": 0.045
+   },
+   "qwen2.5-coder-7b/P4/GTFT/0.01": {
+    "invades": 0.043,
+    "invaded": 0.064
+   },
+   "qwen2.5-coder-7b/P4/GTFT/0.02": {
+    "invades": 0.045,
+    "invaded": 0.065
+   },
+   "qwen2.5-coder-7b/P4/GTFT/0.05": {
+    "invades": 0.047,
+    "invaded": 0.05
+   },
+   "qwen2.5-coder-7b/P4/GTFT/0.1": {
+    "invades": 0.042,
+    "invaded": 0.046
+   },
+   "qwen2.5-coder-7b/P4/TitForTat/0.0": {
+    "invades": 0.012,
+    "invaded": 0.07
+   },
+   "qwen2.5-coder-7b/P4/TitForTat/0.01": {
+    "invades": 0.026,
+    "invaded": 0.048
+   },
+   "qwen2.5-coder-7b/P4/TitForTat/0.02": {
+    "invades": 0.069,
+    "invaded": 0.047
+   },
+   "qwen2.5-coder-7b/P4/TitForTat/0.05": {
+    "invades": 0.043,
+    "invaded": 0.055
+   },
+   "qwen2.5-coder-7b/P4/TitForTat/0.1": {
+    "invades": 0.06,
+    "invaded": 0.046
+   }
+  },
+  "majority": {
+   "llama3.1-8b/P0/0/complete/fermi_1": 0.2,
+   "llama3.1-8b/P0/0/complete/fermi_10": 0.2,
+   "llama3.1-8b/P0/0/complete/imitation": 0.2,
+   "llama3.1-8b/P0/0/moore/fermi_1": 0.2,
+   "llama3.1-8b/P0/0/moore/fermi_10": 0.2,
+   "llama3.1-8b/P0/0/moore/imitation": 0.4,
+   "llama3.1-8b/P0/0/scale_free/fermi_1": 0.2,
+   "llama3.1-8b/P0/0/scale_free/fermi_10": 0.2,
+   "llama3.1-8b/P0/0/scale_free/imitation": 0.2,
+   "llama3.1-8b/P0/0/small_world_0.01/fermi_1": 0.2,
+   "llama3.1-8b/P0/0/small_world_0.01/fermi_10": 0.2,
+   "llama3.1-8b/P0/0/small_world_0.01/imitation": 0.2,
+   "llama3.1-8b/P0/0/small_world_0.1/fermi_1": 0.2,
+   "llama3.1-8b/P0/0/small_world_0.1/fermi_10": 0.2,
+   "llama3.1-8b/P0/0/small_world_0.1/imitation": 0.2,
+   "llama3.1-8b/P0/0/von_neumann/fermi_1": 0.2,
+   "llama3.1-8b/P0/0/von_neumann/fermi_10": 0.2,
+   "llama3.1-8b/P0/0/von_neumann/imitation": 0.4,
+   "llama3.1-8b/P0/0.01/complete/fermi_1": 0.0,
+   "llama3.1-8b/P0/0.01/complete/fermi_10": 0.2,
+   "llama3.1-8b/P0/0.01/complete/imitation": 0.2,
+   "llama3.1-8b/P0/0.01/moore/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.01/moore/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.01/moore/imitation": 0.5,
+   "llama3.1-8b/P0/0.01/scale_free/fermi_1": 0.3,
+   "llama3.1-8b/P0/0.01/scale_free/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.01/scale_free/imitation": 0.3,
+   "llama3.1-8b/P0/0.01/small_world_0.01/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.01/small_world_0.01/fermi_10": 0.2,
+   "llama3.1-8b/P0/0.01/small_world_0.01/imitation": 0.3,
+   "llama3.1-8b/P0/0.01/small_world_0.1/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.01/small_world_0.1/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.01/small_world_0.1/imitation": 0.3,
+   "llama3.1-8b/P0/0.01/von_neumann/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.01/von_neumann/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.01/von_neumann/imitation": 0.5,
+   "llama3.1-8b/P0/0.05/complete/fermi_1": 0.0,
+   "llama3.1-8b/P0/0.05/complete/fermi_10": 0.0,
+   "llama3.1-8b/P0/0.05/complete/imitation": 0.0,
+   "llama3.1-8b/P0/0.05/moore/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.05/moore/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.05/moore/imitation": 0.6,
+   "llama3.1-8b/P0/0.05/scale_free/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.05/scale_free/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.05/scale_free/imitation": 0.2,
+   "llama3.1-8b/P0/0.05/small_world_0.01/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.05/small_world_0.01/fermi_10": 0.2,
+   "llama3.1-8b/P0/0.05/small_world_0.01/imitation": 0.3,
+   "llama3.1-8b/P0/0.05/small_world_0.1/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.05/small_world_0.1/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.05/small_world_0.1/imitation": 0.3,
+   "llama3.1-8b/P0/0.05/von_neumann/fermi_1": 0.2,
+   "llama3.1-8b/P0/0.05/von_neumann/fermi_10": 0.3,
+   "llama3.1-8b/P0/0.05/von_neumann/imitation": 0.5,
+   "llama3.1-8b/P1/0/complete/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0/complete/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0/complete/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0/moore/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0/moore/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0/moore/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0/scale_free/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0/scale_free/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0/scale_free/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0/small_world_0.01/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0/small_world_0.01/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0/small_world_0.01/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0/small_world_0.1/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0/small_world_0.1/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0/small_world_0.1/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0/von_neumann/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0/von_neumann/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0/von_neumann/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/complete/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P1/0.01/complete/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/complete/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/moore/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/moore/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/moore/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/scale_free/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/scale_free/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/scale_free/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/small_world_0.01/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/small_world_0.01/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/small_world_0.01/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/small_world_0.1/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/small_world_0.1/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/small_world_0.1/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/von_neumann/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/von_neumann/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.01/von_neumann/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/complete/fermi_1": 0.0,
+   "llama3.1-8b/P1/0.05/complete/fermi_10": 0.0,
+   "llama3.1-8b/P1/0.05/complete/imitation": 0.0,
+   "llama3.1-8b/P1/0.05/moore/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P1/0.05/moore/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/moore/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/scale_free/fermi_1": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/scale_free/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/scale_free/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/small_world_0.01/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P1/0.05/small_world_0.01/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/small_world_0.01/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/small_world_0.1/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P1/0.05/small_world_0.1/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/small_world_0.1/imitation": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/von_neumann/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P1/0.05/von_neumann/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P1/0.05/von_neumann/imitation": 0.4444444444444444,
+   "llama3.1-8b/P2/0/complete/fermi_1": 0.4,
+   "llama3.1-8b/P2/0/complete/fermi_10": 0.4,
+   "llama3.1-8b/P2/0/complete/imitation": 0.4,
+   "llama3.1-8b/P2/0/moore/fermi_1": 0.5,
+   "llama3.1-8b/P2/0/moore/fermi_10": 0.5,
+   "llama3.1-8b/P2/0/moore/imitation": 0.5,
+   "llama3.1-8b/P2/0/scale_free/fermi_1": 0.5,
+   "llama3.1-8b/P2/0/scale_free/fermi_10": 0.5,
+   "llama3.1-8b/P2/0/scale_free/imitation": 0.5,
+   "llama3.1-8b/P2/0/small_world_0.01/fermi_1": 0.5,
+   "llama3.1-8b/P2/0/small_world_0.01/fermi_10": 0.5,
+   "llama3.1-8b/P2/0/small_world_0.01/imitation": 0.5,
+   "llama3.1-8b/P2/0/small_world_0.1/fermi_1": 0.5,
+   "llama3.1-8b/P2/0/small_world_0.1/fermi_10": 0.5,
+   "llama3.1-8b/P2/0/small_world_0.1/imitation": 0.5,
+   "llama3.1-8b/P2/0/von_neumann/fermi_1": 0.5,
+   "llama3.1-8b/P2/0/von_neumann/fermi_10": 0.5,
+   "llama3.1-8b/P2/0/von_neumann/imitation": 0.5,
+   "llama3.1-8b/P2/0.01/complete/fermi_1": 0.2,
+   "llama3.1-8b/P2/0.01/complete/fermi_10": 0.3,
+   "llama3.1-8b/P2/0.01/complete/imitation": 0.3,
+   "llama3.1-8b/P2/0.01/moore/fermi_1": 0.5,
+   "llama3.1-8b/P2/0.01/moore/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.01/moore/imitation": 0.5,
+   "llama3.1-8b/P2/0.01/scale_free/fermi_1": 0.5,
+   "llama3.1-8b/P2/0.01/scale_free/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.01/scale_free/imitation": 0.5,
+   "llama3.1-8b/P2/0.01/small_world_0.01/fermi_1": 0.4,
+   "llama3.1-8b/P2/0.01/small_world_0.01/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.01/small_world_0.01/imitation": 0.5,
+   "llama3.1-8b/P2/0.01/small_world_0.1/fermi_1": 0.5,
+   "llama3.1-8b/P2/0.01/small_world_0.1/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.01/small_world_0.1/imitation": 0.5,
+   "llama3.1-8b/P2/0.01/von_neumann/fermi_1": 0.5,
+   "llama3.1-8b/P2/0.01/von_neumann/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.01/von_neumann/imitation": 0.5,
+   "llama3.1-8b/P2/0.05/complete/fermi_1": 0.0,
+   "llama3.1-8b/P2/0.05/complete/fermi_10": 0.0,
+   "llama3.1-8b/P2/0.05/complete/imitation": 0.0,
+   "llama3.1-8b/P2/0.05/moore/fermi_1": 0.3,
+   "llama3.1-8b/P2/0.05/moore/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.05/moore/imitation": 0.5,
+   "llama3.1-8b/P2/0.05/scale_free/fermi_1": 0.4,
+   "llama3.1-8b/P2/0.05/scale_free/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.05/scale_free/imitation": 0.3,
+   "llama3.1-8b/P2/0.05/small_world_0.01/fermi_1": 0.3,
+   "llama3.1-8b/P2/0.05/small_world_0.01/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.05/small_world_0.01/imitation": 0.5,
+   "llama3.1-8b/P2/0.05/small_world_0.1/fermi_1": 0.4,
+   "llama3.1-8b/P2/0.05/small_world_0.1/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.05/small_world_0.1/imitation": 0.5,
+   "llama3.1-8b/P2/0.05/von_neumann/fermi_1": 0.3,
+   "llama3.1-8b/P2/0.05/von_neumann/fermi_10": 0.5,
+   "llama3.1-8b/P2/0.05/von_neumann/imitation": 0.5,
+   "llama3.1-8b/P3/0/complete/fermi_1": 0.0,
+   "llama3.1-8b/P3/0/complete/fermi_10": 0.1111111111111111,
+   "llama3.1-8b/P3/0/complete/imitation": 0.1111111111111111,
+   "llama3.1-8b/P3/0/moore/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0/moore/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P3/0/moore/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0/scale_free/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0/scale_free/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P3/0/scale_free/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0/small_world_0.01/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0/small_world_0.01/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P3/0/small_world_0.01/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0/small_world_0.1/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0/small_world_0.1/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P3/0/small_world_0.1/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0/von_neumann/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0/von_neumann/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P3/0/von_neumann/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0.01/complete/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0.01/complete/fermi_10": 0.1111111111111111,
+   "llama3.1-8b/P3/0.01/complete/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0.01/moore/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.01/moore/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.01/moore/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.01/scale_free/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.01/scale_free/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P3/0.01/scale_free/imitation": 0.3333333333333333,
+   "llama3.1-8b/P3/0.01/small_world_0.01/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0.01/small_world_0.01/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.01/small_world_0.01/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.01/small_world_0.1/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.01/small_world_0.1/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.01/small_world_0.1/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.01/von_neumann/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.01/von_neumann/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.01/von_neumann/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.05/complete/fermi_1": 0.0,
+   "llama3.1-8b/P3/0.05/complete/fermi_10": 0.0,
+   "llama3.1-8b/P3/0.05/complete/imitation": 0.0,
+   "llama3.1-8b/P3/0.05/moore/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.05/moore/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P3/0.05/moore/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.05/scale_free/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P3/0.05/scale_free/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.05/scale_free/imitation": 0.2222222222222222,
+   "llama3.1-8b/P3/0.05/small_world_0.01/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P3/0.05/small_world_0.01/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.05/small_world_0.01/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.05/small_world_0.1/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.05/small_world_0.1/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P3/0.05/small_world_0.1/imitation": 0.5555555555555556,
+   "llama3.1-8b/P3/0.05/von_neumann/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P3/0.05/von_neumann/fermi_10": 0.4444444444444444,
+   "llama3.1-8b/P3/0.05/von_neumann/imitation": 0.5555555555555556,
+   "llama3.1-8b/P4/0/complete/fermi_1": 0.0,
+   "llama3.1-8b/P4/0/complete/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P4/0/complete/imitation": 0.2222222222222222,
+   "llama3.1-8b/P4/0/moore/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0/moore/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0/moore/imitation": 0.4444444444444444,
+   "llama3.1-8b/P4/0/scale_free/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0/scale_free/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0/scale_free/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0/small_world_0.01/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0/small_world_0.01/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0/small_world_0.01/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0/small_world_0.1/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0/small_world_0.1/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0/small_world_0.1/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0/von_neumann/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0/von_neumann/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0/von_neumann/imitation": 0.4444444444444444,
+   "llama3.1-8b/P4/0.01/complete/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0.01/complete/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P4/0.01/complete/imitation": 0.2222222222222222,
+   "llama3.1-8b/P4/0.01/moore/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/moore/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/moore/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/scale_free/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/scale_free/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/scale_free/imitation": 0.2222222222222222,
+   "llama3.1-8b/P4/0.01/small_world_0.01/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/small_world_0.01/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/small_world_0.01/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/small_world_0.1/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/small_world_0.1/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/small_world_0.1/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/von_neumann/fermi_1": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/von_neumann/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.01/von_neumann/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/complete/fermi_1": 0.1111111111111111,
+   "llama3.1-8b/P4/0.05/complete/fermi_10": 0.1111111111111111,
+   "llama3.1-8b/P4/0.05/complete/imitation": 0.1111111111111111,
+   "llama3.1-8b/P4/0.05/moore/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/moore/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/moore/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/scale_free/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/scale_free/fermi_10": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/scale_free/imitation": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/small_world_0.01/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/small_world_0.01/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/small_world_0.01/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/small_world_0.1/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/small_world_0.1/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/small_world_0.1/imitation": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/von_neumann/fermi_1": 0.2222222222222222,
+   "llama3.1-8b/P4/0.05/von_neumann/fermi_10": 0.3333333333333333,
+   "llama3.1-8b/P4/0.05/von_neumann/imitation": 0.3333333333333333,
+   "qwen2.5-coder-7b/P0/0/complete/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P0/0/complete/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P0/0/complete/imitation": 0.4,
+   "qwen2.5-coder-7b/P0/0/moore/fermi_1": 0.6,
+   "qwen2.5-coder-7b/P0/0/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P0/0/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0/scale_free/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0/scale_free/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0/small_world_0.01/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P0/0/small_world_0.01/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0/small_world_0.01/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0/small_world_0.1/fermi_1": 0.5,
+   "qwen2.5-coder-7b/P0/0/small_world_0.1/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P0/0/small_world_0.1/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0/von_neumann/fermi_1": 0.5,
+   "qwen2.5-coder-7b/P0/0/von_neumann/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P0/0/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0.01/complete/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P0/0.01/complete/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P0/0.01/complete/imitation": 0.4,
+   "qwen2.5-coder-7b/P0/0.01/moore/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/moore/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0.01/scale_free/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/scale_free/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/small_world_0.01/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P0/0.01/small_world_0.01/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/small_world_0.01/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/small_world_0.1/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/small_world_0.1/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/small_world_0.1/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/von_neumann/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/von_neumann/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.01/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0.05/complete/fermi_1": 0.0,
+   "qwen2.5-coder-7b/P0/0.05/complete/fermi_10": 0.0,
+   "qwen2.5-coder-7b/P0/0.05/complete/imitation": 0.0,
+   "qwen2.5-coder-7b/P0/0.05/moore/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/moore/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P0/0.05/scale_free/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/scale_free/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/small_world_0.01/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/small_world_0.01/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/small_world_0.01/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/small_world_0.1/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/small_world_0.1/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/small_world_0.1/imitation": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/von_neumann/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/von_neumann/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P0/0.05/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P1/0/complete/fermi_1": 0.6,
+   "qwen2.5-coder-7b/P1/0/complete/fermi_10": 0.6,
+   "qwen2.5-coder-7b/P1/0/complete/imitation": 0.7,
+   "qwen2.5-coder-7b/P1/0/moore/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0/moore/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0/moore/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0/scale_free/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0/scale_free/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0/scale_free/imitation": 0.9,
+   "qwen2.5-coder-7b/P1/0/small_world_0.01/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P1/0/small_world_0.01/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0/small_world_0.01/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0/small_world_0.1/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0/small_world_0.1/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0/small_world_0.1/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0/von_neumann/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0/von_neumann/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0/von_neumann/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/complete/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P1/0.01/complete/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P1/0.01/complete/imitation": 0.7,
+   "qwen2.5-coder-7b/P1/0.01/moore/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.01/moore/fermi_10": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/moore/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/scale_free/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.01/scale_free/fermi_10": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/scale_free/imitation": 0.8,
+   "qwen2.5-coder-7b/P1/0.01/small_world_0.01/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.01/small_world_0.01/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0.01/small_world_0.01/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/small_world_0.1/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.01/small_world_0.1/fermi_10": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/small_world_0.1/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/von_neumann/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.01/von_neumann/fermi_10": 1.0,
+   "qwen2.5-coder-7b/P1/0.01/von_neumann/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.05/complete/fermi_1": 0.0,
+   "qwen2.5-coder-7b/P1/0.05/complete/fermi_10": 0.0,
+   "qwen2.5-coder-7b/P1/0.05/complete/imitation": 0.0,
+   "qwen2.5-coder-7b/P1/0.05/moore/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/moore/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/moore/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.05/scale_free/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/scale_free/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/scale_free/imitation": 0.8,
+   "qwen2.5-coder-7b/P1/0.05/small_world_0.01/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/small_world_0.01/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/small_world_0.01/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.05/small_world_0.1/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/small_world_0.1/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/small_world_0.1/imitation": 1.0,
+   "qwen2.5-coder-7b/P1/0.05/von_neumann/fermi_1": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/von_neumann/fermi_10": 0.9,
+   "qwen2.5-coder-7b/P1/0.05/von_neumann/imitation": 1.0,
+   "qwen2.5-coder-7b/P2/0/complete/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P2/0/complete/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P2/0/complete/imitation": 0.4,
+   "qwen2.5-coder-7b/P2/0/moore/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0/scale_free/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0/scale_free/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0/scale_free/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0/small_world_0.01/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0/small_world_0.01/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0/small_world_0.01/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0/small_world_0.1/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0/small_world_0.1/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0/small_world_0.1/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0/von_neumann/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0/von_neumann/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/complete/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P2/0.01/complete/fermi_10": 0.5,
+   "qwen2.5-coder-7b/P2/0.01/complete/imitation": 0.5,
+   "qwen2.5-coder-7b/P2/0.01/moore/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/scale_free/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/scale_free/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P2/0.01/small_world_0.01/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/small_world_0.01/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/small_world_0.01/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/small_world_0.1/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/small_world_0.1/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/small_world_0.1/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/von_neumann/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/von_neumann/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.01/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/complete/fermi_1": 0.0,
+   "qwen2.5-coder-7b/P2/0.05/complete/fermi_10": 0.1,
+   "qwen2.5-coder-7b/P2/0.05/complete/imitation": 0.1,
+   "qwen2.5-coder-7b/P2/0.05/moore/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/scale_free/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/scale_free/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/scale_free/imitation": 0.5,
+   "qwen2.5-coder-7b/P2/0.05/small_world_0.01/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/small_world_0.01/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/small_world_0.01/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/small_world_0.1/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/small_world_0.1/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/small_world_0.1/imitation": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/von_neumann/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/von_neumann/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P2/0.05/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0/complete/fermi_1": 0.4,
+   "qwen2.5-coder-7b/P3/0/complete/fermi_10": 0.5,
+   "qwen2.5-coder-7b/P3/0/complete/imitation": 0.6,
+   "qwen2.5-coder-7b/P3/0/moore/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P3/0/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0/scale_free/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P3/0/scale_free/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P3/0/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P3/0/small_world_0.01/fermi_1": 0.6,
+   "qwen2.5-coder-7b/P3/0/small_world_0.01/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0/small_world_0.01/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0/small_world_0.1/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P3/0/small_world_0.1/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0/small_world_0.1/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0/von_neumann/fermi_1": 0.8,
+   "qwen2.5-coder-7b/P3/0/von_neumann/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/complete/fermi_1": 0.3,
+   "qwen2.5-coder-7b/P3/0.01/complete/fermi_10": 0.5,
+   "qwen2.5-coder-7b/P3/0.01/complete/imitation": 0.5,
+   "qwen2.5-coder-7b/P3/0.01/moore/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/scale_free/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/scale_free/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/small_world_0.01/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/small_world_0.01/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/small_world_0.01/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/small_world_0.1/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/small_world_0.1/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/small_world_0.1/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/von_neumann/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.01/von_neumann/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0.01/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0.05/complete/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P3/0.05/complete/fermi_10": 0.2,
+   "qwen2.5-coder-7b/P3/0.05/complete/imitation": 0.2,
+   "qwen2.5-coder-7b/P3/0.05/moore/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/moore/fermi_10": 0.8,
+   "qwen2.5-coder-7b/P3/0.05/moore/imitation": 0.8,
+   "qwen2.5-coder-7b/P3/0.05/scale_free/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/scale_free/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/scale_free/imitation": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/small_world_0.01/fermi_1": 0.6,
+   "qwen2.5-coder-7b/P3/0.05/small_world_0.01/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/small_world_0.01/imitation": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/small_world_0.1/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/small_world_0.1/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/small_world_0.1/imitation": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/von_neumann/fermi_1": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/von_neumann/fermi_10": 0.7,
+   "qwen2.5-coder-7b/P3/0.05/von_neumann/imitation": 0.8,
+   "qwen2.5-coder-7b/P4/0/complete/fermi_1": 0.0,
+   "qwen2.5-coder-7b/P4/0/complete/fermi_10": 0.0,
+   "qwen2.5-coder-7b/P4/0/complete/imitation": 0.0,
+   "qwen2.5-coder-7b/P4/0/moore/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0/moore/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0/moore/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0/scale_free/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0/scale_free/fermi_10": 0.2,
+   "qwen2.5-coder-7b/P4/0/scale_free/imitation": 0.2,
+   "qwen2.5-coder-7b/P4/0/small_world_0.01/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0/small_world_0.01/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0/small_world_0.01/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0/small_world_0.1/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0/small_world_0.1/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0/small_world_0.1/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0/von_neumann/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0/von_neumann/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0/von_neumann/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/complete/fermi_1": 0.0,
+   "qwen2.5-coder-7b/P4/0.01/complete/fermi_10": 0.0,
+   "qwen2.5-coder-7b/P4/0.01/complete/imitation": 0.0,
+   "qwen2.5-coder-7b/P4/0.01/moore/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/moore/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/moore/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/scale_free/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/scale_free/fermi_10": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/scale_free/imitation": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/small_world_0.01/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/small_world_0.01/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/small_world_0.01/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/small_world_0.1/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/small_world_0.1/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/small_world_0.1/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/von_neumann/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.01/von_neumann/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.01/von_neumann/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/complete/fermi_1": 0.0,
+   "qwen2.5-coder-7b/P4/0.05/complete/fermi_10": 0.0,
+   "qwen2.5-coder-7b/P4/0.05/complete/imitation": 0.0,
+   "qwen2.5-coder-7b/P4/0.05/moore/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/moore/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/moore/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/scale_free/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/scale_free/fermi_10": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/scale_free/imitation": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/small_world_0.01/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/small_world_0.01/fermi_10": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/small_world_0.01/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/small_world_0.1/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/small_world_0.1/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/small_world_0.1/imitation": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/von_neumann/fermi_1": 0.2,
+   "qwen2.5-coder-7b/P4/0.05/von_neumann/fermi_10": 0.4,
+   "qwen2.5-coder-7b/P4/0.05/von_neumann/imitation": 0.4
+  },
+  "median_invasion": {
+   "llama3.1-8b/0/von_neumann/imitation": 0.0,
+   "llama3.1-8b/0/von_neumann/fermi_1": 0.006,
+   "llama3.1-8b/0/von_neumann/fermi_10": 0.0,
+   "llama3.1-8b/0/moore/imitation": 0.02777777777777778,
+   "llama3.1-8b/0/moore/fermi_1": 0.023000000000000003,
+   "llama3.1-8b/0/moore/fermi_10": 0.0,
+   "llama3.1-8b/0/small_world_0.01/imitation": 0.011518518518518518,
+   "llama3.1-8b/0/small_world_0.01/fermi_1": 0.029296296296296296,
+   "llama3.1-8b/0/small_world_0.01/fermi_10": 0.00040740740740740744,
+   "llama3.1-8b/0/small_world_0.1/imitation": 0.010666666666666665,
+   "llama3.1-8b/0/small_world_0.1/fermi_1": 0.016259259259259258,
+   "llama3.1-8b/0/small_world_0.1/fermi_10": 0.0,
+   "llama3.1-8b/0/scale_free/imitation": 0.0,
+   "llama3.1-8b/0/scale_free/fermi_1": 0.10259259259259258,
+   "llama3.1-8b/0/scale_free/fermi_10": 0.0,
+   "llama3.1-8b/0/complete/imitation": 0.0,
+   "llama3.1-8b/0/complete/fermi_1": 0.012888888888888889,
+   "llama3.1-8b/0/complete/fermi_10": 0.0,
+   "llama3.1-8b/0.01/von_neumann/imitation": 1.0,
+   "llama3.1-8b/0.01/von_neumann/fermi_1": 0.07733333333333334,
+   "llama3.1-8b/0.01/von_neumann/fermi_10": 0.9666666666666667,
+   "llama3.1-8b/0.01/moore/imitation": 1.0,
+   "llama3.1-8b/0.01/moore/fermi_1": 0.10925925925925926,
+   "llama3.1-8b/0.01/moore/fermi_10": 0.8333333333333334,
+   "llama3.1-8b/0.01/small_world_0.01/imitation": 1.0,
+   "llama3.1-8b/0.01/small_world_0.01/fermi_1": 0.041888888888888885,
+   "llama3.1-8b/0.01/small_world_0.01/fermi_10": 0.3404814814814815,
+   "llama3.1-8b/0.01/small_world_0.1/imitation": 1.0,
+   "llama3.1-8b/0.01/small_world_0.1/fermi_1": 0.13977777777777778,
+   "llama3.1-8b/0.01/small_world_0.1/fermi_10": 0.9,
+   "llama3.1-8b/0.01/scale_free/imitation": 0.7333333333333333,
+   "llama3.1-8b/0.01/scale_free/fermi_1": 0.5782222222222223,
+   "llama3.1-8b/0.01/scale_free/fermi_10": 1.0,
+   "llama3.1-8b/0.01/complete/imitation": 0.0,
+   "llama3.1-8b/0.01/complete/fermi_1": 0.09400000000000001,
+   "llama3.1-8b/0.01/complete/fermi_10": 0.23333333333333334,
+   "llama3.1-8b/0.05/von_neumann/imitation": 1.0,
+   "llama3.1-8b/0.05/von_neumann/fermi_1": 0.08385185185185184,
+   "llama3.1-8b/0.05/von_neumann/fermi_10": 0.9666666666666667,
+   "llama3.1-8b/0.05/moore/imitation": 1.0,
+   "llama3.1-8b/0.05/moore/fermi_1": 0.03651851851851851,
+   "llama3.1-8b/0.05/moore/fermi_10": 0.9333333333333333,
+   "llama3.1-8b/0.05/small_world_0.01/imitation": 1.0,
+   "llama3.1-8b/0.05/small_world_0.01/fermi_1": 0.052037037037037034,
+   "llama3.1-8b/0.05/small_world_0.01/fermi_10": 0.36559259259259264,
+   "llama3.1-8b/0.05/small_world_0.1/imitation": 1.0,
+   "llama3.1-8b/0.05/small_world_0.1/fermi_1": 0.07533333333333334,
+   "llama3.1-8b/0.05/small_world_0.1/fermi_10": 0.9333333333333333,
+   "llama3.1-8b/0.05/scale_free/imitation": 0.0,
+   "llama3.1-8b/0.05/scale_free/fermi_1": 0.39366666666666666,
+   "llama3.1-8b/0.05/scale_free/fermi_10": 1.0,
+   "llama3.1-8b/0.05/complete/imitation": 0.0,
+   "llama3.1-8b/0.05/complete/fermi_1": 0.04703703703703704,
+   "llama3.1-8b/0.05/complete/fermi_10": 0.0,
+   "qwen2.5-coder-7b/0/von_neumann/imitation": 1.0,
+   "qwen2.5-coder-7b/0/von_neumann/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0/von_neumann/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0/moore/imitation": 1.0,
+   "qwen2.5-coder-7b/0/moore/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0/moore/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0/small_world_0.01/imitation": 1.0,
+   "qwen2.5-coder-7b/0/small_world_0.01/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0/small_world_0.01/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0/small_world_0.1/imitation": 1.0,
+   "qwen2.5-coder-7b/0/small_world_0.1/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0/small_world_0.1/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0/scale_free/imitation": 1.0,
+   "qwen2.5-coder-7b/0/scale_free/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0/scale_free/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0/complete/imitation": 1.0,
+   "qwen2.5-coder-7b/0/complete/fermi_1": 0.7333333333333333,
+   "qwen2.5-coder-7b/0/complete/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.01/von_neumann/imitation": 1.0,
+   "qwen2.5-coder-7b/0.01/von_neumann/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.01/von_neumann/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.01/moore/imitation": 1.0,
+   "qwen2.5-coder-7b/0.01/moore/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.01/moore/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.01/small_world_0.01/imitation": 1.0,
+   "qwen2.5-coder-7b/0.01/small_world_0.01/fermi_1": 0.990037037037037,
+   "qwen2.5-coder-7b/0.01/small_world_0.01/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.01/small_world_0.1/imitation": 1.0,
+   "qwen2.5-coder-7b/0.01/small_world_0.1/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.01/small_world_0.1/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.01/scale_free/imitation": 1.0,
+   "qwen2.5-coder-7b/0.01/scale_free/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.01/scale_free/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.01/complete/imitation": 1.0,
+   "qwen2.5-coder-7b/0.01/complete/fermi_1": 0.6333333333333333,
+   "qwen2.5-coder-7b/0.01/complete/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.05/von_neumann/imitation": 1.0,
+   "qwen2.5-coder-7b/0.05/von_neumann/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.05/von_neumann/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.05/moore/imitation": 1.0,
+   "qwen2.5-coder-7b/0.05/moore/fermi_1": 0.9666666666666667,
+   "qwen2.5-coder-7b/0.05/moore/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.05/small_world_0.01/imitation": 1.0,
+   "qwen2.5-coder-7b/0.05/small_world_0.01/fermi_1": 0.950851851851852,
+   "qwen2.5-coder-7b/0.05/small_world_0.01/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.05/small_world_0.1/imitation": 1.0,
+   "qwen2.5-coder-7b/0.05/small_world_0.1/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.05/small_world_0.1/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.05/scale_free/imitation": 1.0,
+   "qwen2.5-coder-7b/0.05/scale_free/fermi_1": 1.0,
+   "qwen2.5-coder-7b/0.05/scale_free/fermi_10": 1.0,
+   "qwen2.5-coder-7b/0.05/complete/imitation": 0.0,
+   "qwen2.5-coder-7b/0.05/complete/fermi_1": 0.13333333333333333,
+   "qwen2.5-coder-7b/0.05/complete/fermi_10": 0.06666666666666667
+  },
+  "reference_slope": {
+   "Alternator": -0.08976226993866197,
+   "Cooperator": -2.828604294478528,
+   "Defector": 2.480417397020157,
+   "GTFT": -3.703116783523236,
+   "Gradual": -4.55749342681858,
+   "Grudger": -1.0074331726555763,
+   "Prober": -0.4799517966695873,
+   "Random": 0.502985319894839,
+   "SuspiciousTitForTat": -0.5631901840490723,
+   "TitFor2Tats": -2.005373575810693,
+   "TitForTat": -2.9366564417177887,
+   "WinStayLoseShift": -2.6941389132340094,
+   "ZDExtort2": 2.9300832602979847,
+   "ZDGTFT2": -3.832915205959685
+  },
+  "reference_score": {
+   "0": {
+    "TitForTat": 2.5957678571428575,
+    "GTFT": 2.5675357142857145,
+    "WinStayLoseShift": 2.47925,
+    "TitFor2Tats": 2.393892857142857,
+    "Grudger": 2.4365,
+    "Cooperator": 2.3101607142857143,
+    "Defector": 1.9112857142857143,
+    "Random": 2.0744107142857144,
+    "Alternator": 2.2475714285714288,
+    "SuspiciousTitForTat": 2.2368214285714285,
+    "Prober": 2.269089285714286,
+    "Gradual": 2.701553571428571,
+    "ZDExtort2": 1.7868392857142854,
+    "ZDGTFT2": 2.632321428571428
+   },
+   "0.01": {
+    "TitForTat": 2.3400892857142854,
+    "GTFT": 2.4362142857142857,
+    "WinStayLoseShift": 2.349946428571428,
+    "TitFor2Tats": 2.2311785714285715,
+    "Grudger": 2.0804642857142857,
+    "Cooperator": 2.0651607142857147,
+    "Defector": 1.9376964285714282,
+    "Random": 2.1124999999999994,
+    "Alternator": 2.2620714285714287,
+    "SuspiciousTitForTat": 2.226125,
+    "Prober": 2.1629464285714284,
+    "Gradual": 2.447625,
+    "ZDExtort2": 1.8720892857142855,
+    "ZDGTFT2": 2.4682678571428576
+   },
+   "0.02": {
+    "TitForTat": 2.2774107142857143,
+    "GTFT": 2.3366249999999993,
+    "WinStayLoseShift": 2.257107142857143,
+    "TitFor2Tats": 2.211071428571428,
+    "Grudger": 2.038017857142857,
+    "Cooperator": 2.0196964285714287,
+    "Defector": 1.9707142857142854,
+    "Random": 2.098142857142857,
+    "Alternator": 2.256267857142857,
+    "SuspiciousTitForTat": 2.2307678571428573,
+    "Prober": 2.143392857142857,
+    "Gradual": 2.3289642857142856,
+    "ZDExtort2": 1.9009107142857142,
+    "ZDGTFT2": 2.375160714285714
+   },
+   "0.05": {
+    "TitForTat": 2.2099464285714285,
+    "GTFT": 2.227732142857143,
+    "WinStayLoseShift": 2.1812321428571435,
+    "TitFor2Tats": 2.169982142857143,
+    "Grudger": 2.0649107142857144,
+    "Cooperator": 1.934696428571429,
+    "Defector": 2.0572142857142857,
+    "Random": 2.117946428571429,
+    "Alternator": 2.2636964285714285,
+    "SuspiciousTitForTat": 2.178446428571429,
+    "Prober": 2.1305892857142856,
+    "Gradual": 2.1630535714285712,
+    "ZDExtort2": 2.015946428571428,
+    "ZDGTFT2": 2.257607142857143
+   },
+   "0.1": {
+    "TitForTat": 2.1975357142857144,
+    "GTFT": 2.153535714285714,
+    "WinStayLoseShift": 2.1619107142857144,
+    "TitFor2Tats": 2.1267678571428568,
+    "Grudger": 2.1708928571428574,
+    "Cooperator": 1.931982142857143,
+    "Defector": 2.157642857142857,
+    "Random": 2.1375357142857148,
+    "Alternator": 2.2429642857142853,
+    "SuspiciousTitForTat": 2.186357142857143,
+    "Prober": 2.1759464285714287,
+    "Gradual": 2.15875,
+    "ZDExtort2": 2.098375,
+    "ZDGTFT2": 2.192875
+   }
+  },
+  "strategies": 92,
+  "tft_copies": 18,
+  "tft_copies_disguised": 0,
+  "disguised": 14,
+  "best_score": 2.6368035714285716,
+  "below_random": 24,
+  "slope_score_correlation": -0.9029483840143027,
+  "median_self_score": {
+   "llama3.1-8b": 1.0100000000000002,
+   "qwen2.5-coder-7b": 3.0
+  },
+  "nearest_overall": {
+   "Cooperator": 27,
+   "TitForTat": 23,
+   "ZDGTFT2": 19,
+   "Defector": 9,
+   "Grudger": 4,
+   "Alternator": 3,
+   "TitFor2Tats": 3,
+   "ZDExtort2": 2,
+   "SuspiciousTitForTat": 1,
+   "Random": 1
+  },
+  "failures": [
+   {
+    "strategy": "llama3.1-8b/P4/s06",
+    "model": "llama3.1-8b",
+    "condition": "P4",
+    "error": "ZeroDivisionError: division by zero"
+   }
+  ],
+  "distinct": 64
  }
 }

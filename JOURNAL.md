@@ -118,3 +118,37 @@ English. The prompts were originally in French, as in the specification; no stra
 generated, so no result is affected. Only text changed, not the experiments.
 
 The author also ruled out paid APIs. Strategies will come from open models running locally.
+
+### 12. Two local models
+
+Ollama was installed, then Qwen2.5-Coder 7B (`dae161e27b0e`) and Llama 3.1 8B
+(`46e0c10c039e`). The first download of Ollama spent a night suspended because the computer was
+asleep, and the resumed file had the wrong checksum. It was discarded and downloaded again.
+
+Four trial answers, one per model in P0 and P4, were read to check the pipeline. They showed
+that many strategies would be random, which inflates their distance to Tit for Tat. The analysis
+plan was then committed (`79785f7`) before the sample was read. The generated strategies got
+their own experiment, so that the baseline does not depend on them.
+
+A mistake followed: the code formatter rewrote two of the generated strategies. They were
+restored from the raw answers. The folder is now excluded from formatting, and a test compares
+every stored program with its checksum.
+
+Generation took 2 h 44, about an hour of it with the computer asleep: 100 answers, 93 valid, 141
+calls. The five rejections of Qwen in the disguised game were read one by one. Four of the
+programs kept creating an unseeded generator up to the last attempt and the fifth ended without
+code; the rule was not relaxed.
+
+### 13. Study of the generated strategies
+
+The first run stopped: a validated program divides by zero in some matches. No score had been
+computed. Such programs are now left out and reported; an error in a reference strategy still
+stops the run. The second run took 12 minutes.
+
+The first planned test gives the opposite of the hypothesis: the generated strategies lose less
+to noise than GTFT. Before writing that they are robust, the levels were checked. They are lower
+than GTFT's, and the slope mostly reflects the payoff without noise. The measure was badly
+chosen. The test stays in the article, with this explanation.
+
+The code of the median strategies was also read. Qwen's is Tit for Tat by name. Llama's contains
+an index error that makes it open with a defection.

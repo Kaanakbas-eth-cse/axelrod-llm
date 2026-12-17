@@ -36,7 +36,14 @@ HEADERS = {
     "model": "Model", "condition": "Condition",
     "hypothesis": "Planned test", "measure": "Measure", "n_first": "n", "n_second": "n (other)",
     "median_first": "Median", "median_second": "Median (other)", "cliffs_delta": "Cliff's delta",
-    "p_value": "p", "p_holm": "p (Holm)", "invader": "Invader",
+    "p_value": "p", "p_holm": "p (Holm)", "invader": "Invader", "error": "Error",
+    "strategies": "Strategies", "valid": "Valid", "corrected": "Corrected",
+    "rejected_first_attempt": "Rejected at first", "first_reason": "Reason", "count": "Count",
+    "distinct": "Distinct", "stochastic": "Stochastic", "slope": "Slope",
+    "distance_to_forgiving": "Distance to forgiving", "score_0": "Payoff, ε = 0",
+    "self_score_0": "Own copy, ε = 0", "coop_0": "Cooperation, ε = 0",
+    "score_0.05": "Payoff, ε = 0.05", "self_score_0.05": "Own copy, ε = 0.05",
+    "coop_0.05": "Cooperation, ε = 0.05",
 }  # fmt: skip
 VALUES = {True: "yes", False: "no"}
 
@@ -267,8 +274,8 @@ def _generation(root: str) -> str:
 
 
 def _llm(run: Path) -> tuple[str, dict]:
-    read = {n: pd.read_csv(run / f"{n}.csv") for n in
-            ("panel", "behaviour", "duels", "invasions", "tests", "medians", "failures")}  # fmt: skip
+    files = ("panel", "behaviour", "duels", "invasions", "tests", "medians", "failures")
+    read = {name: pd.read_csv(run / f"{name}.csv") for name in files}
     panel, behaviour = read["panel"], read["behaviour"]
     keys = ["model", "condition"]
     slope = slopes(panel)
@@ -297,6 +304,11 @@ def _llm(run: Path) -> tuple[str, dict]:
     middle = middle[middle["condition"] == "P0"]
     wide = middle.pivot_table(index=["model", "noise", "rule"], columns="graph", values="share")
     references = panel[panel["model"] == "classical"].set_index("strategy")
+    quiet = panel[panel["noise"] == 0].merge(slope[["strategy", "slope"]], on="strategy")
+    score = quiet.set_index("strategy")["score"]
+    mine = quiet[quiet["model"] != "classical"]
+    copies = behaviour[behaviour["distance_to_tft"] == 0]
+    middle_p0 = panel[panel["strategy"].isin(middle["strategy"]) & (panel["noise"] == 0)]
     data = {
         "groups": {"/".join(k): r.to_dict() for k, r in table.iterrows()},
         "nearest": {"/".join(k): r[r > 0].to_dict() for k, r in nearest.iterrows()},
@@ -316,6 +328,14 @@ def _llm(run: Path) -> tuple[str, dict]:
             f"{e:g}": g["score"].to_dict() for e, g in references.groupby("noise")
         },
         "strategies": len(behaviour),
+        "tft_copies": len(copies),
+        "tft_copies_disguised": int((copies["condition"] == "P4").sum()),
+        "disguised": int((behaviour["condition"] == "P4").sum()),
+        "best_score": mine["score"].max(),
+        "below_random": int((mine["score"] < score.get("Random", 0)).sum()),
+        "slope_score_correlation": mine[["slope", "score"]].corr("spearman").iloc[0, 1],
+        "median_self_score": middle_p0.set_index("model")["self_score"].to_dict(),
+        "nearest_overall": behaviour["nearest"].value_counts().to_dict(),
         "failures": read["failures"].to_dict("records"),
         "distinct": int(behaviour["behaviour_id"].nunique()),
     }  # fmt: skip

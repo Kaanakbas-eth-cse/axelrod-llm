@@ -1,0 +1,2 @@
+strategy,model,condition,error
+llama3.1-8b/P4/s06,llama3.1-8b,P4,ZeroDivisionError: division by zero

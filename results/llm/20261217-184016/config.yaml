@@ -1,0 +1,51 @@
+name: llm
+llm_root: strategies/llm
+results_root: results
+classical: null
+turns: 200
+noise:
+- 0.0
+- 0.01
+- 0.02
+- 0.05
+- 0.1
+jobs: -2
+repetitions: 20
+population: 20
+moran_repetitions: 1000
+payoff_repetitions: 50
+networks:
+  name: llm
+  llm_root: null
+  results_root: results
+  classical:
+  - TitForTat
+  - GTFT
+  - WinStayLoseShift
+  - Grudger
+  - Defector
+  - Cooperator
+  turns: 200
+  noise:
+  - 0.0
+  - 0.01
+  - 0.05
+  jobs: -2
+  payoff_repetitions: 50
+  nodes: 900
+  graphs:
+  - von_neumann
+  - moore
+  - small_world_0.01
+  - small_world_0.1
+  - scale_free
+  - complete
+  betas:
+  - 1.0
+  - 10.0
+  imitation: true
+  sum_graphs: []
+  mutation: 0.0
+  repetitions: 30
+  generations: 500
+  invaders: 25

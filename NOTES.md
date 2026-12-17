@@ -20,6 +20,18 @@ duels. The tournament measures something else, the payoff against fourteen oppon
 of which exploit leniency. Parameters were not tuned to obtain the expected order; the
 mismatch became a result of the article.
 
+### Generated strategies
+
+- They are not mixed with the references. Each one is judged alone against the fixed panel, so
+  that its score does not depend on the other samples and the baseline stays unchanged.
+- The loss of payoff per unit of noise, chosen in advance, is a poor measure of robustness. It
+  depends on the starting level (rank correlation about -0.9 with the payoff without noise).
+  The planned tests are reported as announced, with the payoff at each noise level beside them.
+- Validation plays few situations. A program that passes it and crashes later is left out of
+  every table and listed in the summary. The rule was added after such a crash stopped the first
+  run, before any score was computed.
+- A random strategy differs from Tit for Tat by construction, so its distance is inflated.
+
 ## Positioning
 
 - Noise was already tested by Willis et al. (arXiv 2501.16173), at 10% only.
@@ -31,12 +43,16 @@ mismatch became a result of the article.
 ## Limits
 
 **Data**
-- No LLM strategy has been generated yet.
-- Ten strategies per model and condition will only reveal large effects.
+- The sample comes from two small quantised models. It says nothing about larger ones.
+- Ten strategies per model and condition only reveal large effects.
+- Strategies rejected by the checks are missing from the comparisons. Qwen in the disguised game
+  keeps five out of ten, so that group is selected.
 - The reference set is a choice, and ranks depend strongly on it.
 
 **Models**
-- Results will depend on the prompt.
+- Results depend on the prompt. The disguised game also changes the programming interface, which
+  may explain part of a difference with P0.
+- Sample 0 of P0 and P4 may repeat trial answers read before the plan was fixed (same seeds).
 - Model versions change. Raw answers and dates are kept.
 - Generation cannot always be replayed exactly, depending on the provider. The analysis of the
   stored answers can.
