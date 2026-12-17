@@ -73,3 +73,15 @@ def test_planned_tests_use_one_row_per_strategy():
     assert tests["p_holm"].iloc[2] == 1
     medians = median_strategies(pd.DataFrame(panel))
     assert medians.set_index("condition").loc["P0", "strategy"] == "m/P0/s05"
+
+
+def test_a_crash_is_recorded_for_generated_code_only(tmp_path):
+    from axllm.llm_study import _guarded
+
+    def crash(spec, noise, config):
+        raise ZeroDivisionError("division by zero")
+
+    generated = Spec("m/P0/s00", str(tmp_path), "m", "P0")
+    assert _guarded(crash, generated, 0.0, None) == (None, "ZeroDivisionError: division by zero")
+    with pytest.raises(ZeroDivisionError):
+        _guarded(crash, Spec("TitForTat"), 0.0, None)

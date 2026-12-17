@@ -119,6 +119,7 @@ def _run_study(path: Path) -> Path:
         "behaviour": study.behaviour,
         "duels": study.duels,
         "invasions": study.invasions,
+        "failures": study.failures,
         "tests": planned_tests(study.panel, study.behaviour),
         "medians": median_strategies(study.panel),
     }

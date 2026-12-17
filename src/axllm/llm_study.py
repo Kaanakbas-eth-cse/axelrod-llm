@@ -33,6 +33,7 @@ class Study:
     behaviour: pd.DataFrame
     duels: pd.DataFrame
     invasions: pd.DataFrame
+    failures: pd.DataFrame
 
 
 def _panel(spec: Spec, noise: float, config: LLMStudyConfig) -> dict:
@@ -90,6 +91,17 @@ def _evolution(spec: Spec, noise: float, config: LLMStudyConfig) -> tuple[list, 
     return duels, invasions
 
 
+def _guarded(function, spec: Spec, noise: float, config: LLMStudyConfig):
+    """Result and error message. Validation tries few situations, so a generated program can
+    still crash here. An error with a reference strategy is ours and must stop the run."""
+    try:
+        return function(spec, noise, config), None
+    except Exception as error:
+        if not spec.is_llm:
+            raise
+        return None, f"{type(error).__name__}: {error}"
+
+
 def _behaviour(generated: list[Spec], jobs: int) -> pd.DataFrame:
     table = classify(generated, jobs)
     vectors = Parallel(n_jobs=jobs)(
@@ -110,17 +122,28 @@ def run_study(config: LLMStudyConfig) -> Study:
         raise RuntimeError(f"no valid strategy under {config.llm_root}")
     everyone = classical_specs(config.classical) + generated
     panel = Parallel(n_jobs=config.jobs)(
-        delayed(_panel)(s, noise, config) for s in everyone for noise in config.noise
+        delayed(_guarded)(_panel, s, noise, config) for s in everyone for noise in config.noise
     )
     evolution = Parallel(n_jobs=config.jobs)(
-        delayed(_evolution)(s, noise, config) for s in generated for noise in config.noise
+        delayed(_guarded)(_evolution, s, noise, config) for s in generated for noise in config.noise
     )
-    return Study(
-        pd.DataFrame(panel),
-        _behaviour(generated, config.jobs),
-        pd.DataFrame([row for duels, _ in evolution for row in duels]),
-        pd.DataFrame([row for _, invasions in evolution for row in invasions]),
-    )
+    # A program that crashes once is a faulty program: it leaves every table.
+    failures: dict[str, str] = {}
+    for specs, results in ((everyone, panel), (generated, evolution)):
+        played = [s for s in specs for _ in config.noise]
+        for spec, (_, error) in zip(played, results, strict=True):
+            if error:
+                failures.setdefault(spec.id, error)
+    sound = [s for s in generated if s.id not in failures]
+    tables = [
+        pd.DataFrame([row for row, _ in panel if row]),
+        _behaviour(sound, config.jobs),
+        pd.DataFrame([row for done, _ in evolution if done for row in done[0]]),
+        pd.DataFrame([row for done, _ in evolution if done for row in done[1]]),
+    ]
+    tables = [t[~t["strategy"].isin(failures)].reset_index(drop=True) for t in tables]
+    lost = [(s.id, s.model, s.condition, failures[s.id]) for s in generated if s.id in failures]
+    return Study(*tables, pd.DataFrame(lost, columns=["strategy", "model", "condition", "error"]))
 
 
 def slopes(panel: pd.DataFrame) -> pd.DataFrame:

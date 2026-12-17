@@ -268,7 +268,7 @@ def _generation(root: str) -> str:
 
 def _llm(run: Path) -> tuple[str, dict]:
     read = {n: pd.read_csv(run / f"{n}.csv") for n in
-            ("panel", "behaviour", "duels", "invasions", "tests", "medians")}  # fmt: skip
+            ("panel", "behaviour", "duels", "invasions", "tests", "medians", "failures")}  # fmt: skip
     panel, behaviour = read["panel"], read["behaviour"]
     keys = ["model", "condition"]
     slope = slopes(panel)
@@ -316,6 +316,7 @@ def _llm(run: Path) -> tuple[str, dict]:
             f"{e:g}": g["score"].to_dict() for e, g in references.groupby("noise")
         },
         "strategies": len(behaviour),
+        "failures": read["failures"].to_dict("records"),
         "distinct": int(behaviour["behaviour_id"].nunique()),
     }  # fmt: skip
     text = (
@@ -323,6 +324,8 @@ def _llm(run: Path) -> tuple[str, dict]:
         + markdown(table.reset_index())
         + "\n\nPlanned tests, Holm correction over all rows:\n\n"
         + markdown(read["tests"])
+        + "\n\nValidated programs that crashed during the study, left out of every table:\n\n"
+        + markdown(read["failures"])
         + "\n\nNearest reference strategy:\n\n"
         + markdown(nearest.reset_index())
         + "\n\nFinal share of the P0 strategy of median payoff, invading Defector:\n\n"
