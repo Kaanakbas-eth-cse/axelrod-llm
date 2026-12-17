@@ -46,7 +46,8 @@
   #v(0.2em)
   #text(size: 11.5pt)[Baseline results, and a first test \ on strategies written by two small language models]
   #v(0.5em)
-  kakbas \
+  Kaan Akbas \
+  #text(size: 9.5pt)[Student in Computational Science and Engineering, ETH Zürich] \
   #text(size: 9.5pt)[17 December 2026 · working paper]
 ]
 
@@ -240,6 +241,6 @@ The first sample adds a second warning: the loss of payoff under noise is no bet
 
 The code, configurations, results and log of the work are in the repository that accompanies this paper. The command `python -m axllm all` reproduces the experiments and figures.
 
-The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author alone is responsible for it. Raw model answers will be published to allow independent checking.
+The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author alone is responsible for it. The raw model answers are included in the repository to allow independent checking.
 
 #bibliography("references.bib", title: "References", style: "ieee")
