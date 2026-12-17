@@ -18,6 +18,7 @@ EXPERIMENTS = {
     "e2": "e2_noise.yaml",
     "e3": "e3_moran.yaml",
     "e4": "e4_networks.yaml",
+    "llm": "llm.yaml",
 }
 
 
@@ -105,6 +106,27 @@ def _run_networks(path: Path) -> Path:
     return finish(folder)
 
 
+def _run_study(path: Path) -> Path:
+    from axllm.config import LLMStudyConfig
+    from axllm.llm_study import median_strategies, planned_tests, run_study
+    from axllm.runinfo import finish, new_run
+
+    config = load(path, LLMStudyConfig)
+    folder = new_run(config)
+    study = run_study(config)
+    tables = {
+        "panel": study.panel,
+        "behaviour": study.behaviour,
+        "duels": study.duels,
+        "invasions": study.invasions,
+        "tests": planned_tests(study.panel, study.behaviour),
+        "medians": median_strategies(study.panel),
+    }
+    for name, table in tables.items():
+        table.to_csv(folder / f"{name}.csv", index=False)
+    return finish(folder)
+
+
 def _run_controls(path: Path) -> Path:
     from axllm.config import Experiment
     from axllm.controls import run_controls
@@ -123,6 +145,7 @@ RUNNERS = {
     "e2": _run_tournament,
     "e3": _run_moran,
     "e4": _run_networks,
+    "llm": _run_study,
 }
 
 

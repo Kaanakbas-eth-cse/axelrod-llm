@@ -1,0 +1,18 @@
+# Generated strategies, each against the same 14 references, its own copy, and in evolution.
+name: llm
+llm_root: strategies/llm
+repetitions: 20
+noise: [0.0, 0.01, 0.02, 0.05, 0.10]
+population: 20
+moran_repetitions: 1000
+payoff_repetitions: 50
+networks:
+  name: llm
+  nodes: 900
+  graphs: [von_neumann, moore, small_world_0.01, small_world_0.1, scale_free, complete]
+  betas: [1.0, 10.0]
+  imitation: true
+  noise: [0.0, 0.01, 0.05]
+  repetitions: 30
+  generations: 500
+  invaders: 25

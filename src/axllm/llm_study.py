@@ -1,0 +1,173 @@
+"""Generated strategies, each judged alone against the same fixed panel.
+
+The baseline experiments stay free of generated strategies. Adding a hundred of them to a
+round robin would change every rank and make each score depend on the other samples. Here a
+strategy only meets the reference set, its own copy and, for evolution, one resident.
+"""
+
+from dataclasses import dataclass
+from itertools import product
+
+import numpy as np
+import pandas as pd
+from joblib import Parallel, delayed
+from scipy.stats import mannwhitneyu, wilcoxon
+
+from axllm.analysis import cliffs_delta, holm
+from axllm.classify import classify, hamming, probe_vector
+from axllm.config import LLMStudyConfig
+from axllm.engine import play_repeated
+from axllm.moran import simulate_fixation
+from axllm.network import _condition
+from axllm.payoff_matrix import compute_payoffs
+from axllm.registry import Spec, classical_specs, llm_specs, make_player
+from axllm.seeds import derive_seed
+
+FORGIVING = ["GTFT", "TitFor2Tats", "ZDGTFT2"]
+DUELS = ["TitForTat", "GTFT", "Defector"]
+
+
+@dataclass
+class Study:
+    panel: pd.DataFrame
+    behaviour: pd.DataFrame
+    duels: pd.DataFrame
+    invasions: pd.DataFrame
+
+
+def _panel(spec: Spec, noise: float, config: LLMStudyConfig) -> dict:
+    """Mean payoff and cooperation against the references, and against one's own copy."""
+    scores, coops = [], []
+    for other in classical_specs(config.classical):
+        results = play_repeated(
+            spec, other, range(config.repetitions), config.name, config.turns, noise
+        )
+        scores.append(np.mean([r.score_a for r in results]))
+        coops.append(np.mean([r.coop_a for r in results]))
+    copies = play_repeated(spec, spec, range(config.repetitions), config.name, config.turns, noise)
+    return {
+        "strategy": spec.id,
+        "model": spec.model,
+        "condition": spec.condition,
+        "noise": noise,
+        "score": np.mean(scores),
+        "coop": np.mean(coops),
+        "self_score": np.mean([(r.score_a + r.score_b) / 2 for r in copies]),
+        "self_coop": np.mean([(r.coop_a + r.coop_b) / 2 for r in copies]),
+    }
+
+
+def _evolution(spec: Spec, noise: float, config: LLMStudyConfig) -> tuple[list, list]:
+    """Moran duels both ways, then invasions of Defector on graphs."""
+    specs = [spec, *classical_specs(DUELS)]
+    payoffs = compute_payoffs(specs, noise, config.turns, config.payoff_repetitions, jobs=1)
+    origin = {"model": spec.model, "condition": spec.condition}
+    duels, invasions = [], []
+    for k, other in enumerate(DUELS, start=1):
+        row = {"strategy": spec.id, **origin, "noise": noise, "opponent": other}
+        for side, a, b in (("invades", 0, k), ("invaded", k, 0)):
+            seed = derive_seed(config.name, specs[a].id, specs[b].id, noise)
+            fixed, _ = simulate_fixation(
+                payoffs, a, b, config.population, config.moran_repetitions, seed
+            )
+            row[side] = fixed.mean()
+        duels.append(row)
+    net = config.networks
+    if noise in net.noise:
+        rules = ([None] if net.imitation else []) + net.betas
+        for graph, beta in product(net.graphs, rules):
+            rows, _ = _condition(
+                net, [s.id for s in specs], payoffs.mean, payoffs.coop, noise, graph, beta, True,
+                (0, specs.index(Spec("Defector"))),
+            )  # fmt: skip
+            shares = [r["share"] for r in rows if r["strategy"] == spec.id]
+            invasions.append(
+                {
+                    "strategy": spec.id, **origin, "noise": noise, "graph": graph,
+                    "rule": rows[0]["rule"], "share": np.mean(shares),
+                }
+            )  # fmt: skip
+    return duels, invasions
+
+
+def _behaviour(generated: list[Spec], jobs: int) -> pd.DataFrame:
+    table = classify(generated, jobs)
+    vectors = Parallel(n_jobs=jobs)(
+        delayed(probe_vector)(s) for s in generated + classical_specs(FORGIVING)
+    )
+    forgiving = vectors[len(generated) :]
+    mine = vectors[: len(generated)]
+    table["distance_to_forgiving"] = [min(hamming(v, f) for f in forgiving) for v in mine]
+    table["stochastic"] = [make_player(s, 0).classifier["stochastic"] for s in generated]
+    # Same moves against every probe: the same strategy for our purposes.
+    table["behaviour_id"] = pd.factorize(pd.Series([v.tobytes() for v in mine]))[0]
+    return table
+
+
+def run_study(config: LLMStudyConfig) -> Study:
+    generated = llm_specs(config.llm_root)
+    if not generated:
+        raise RuntimeError(f"no valid strategy under {config.llm_root}")
+    everyone = classical_specs(config.classical) + generated
+    panel = Parallel(n_jobs=config.jobs)(
+        delayed(_panel)(s, noise, config) for s in everyone for noise in config.noise
+    )
+    evolution = Parallel(n_jobs=config.jobs)(
+        delayed(_evolution)(s, noise, config) for s in generated for noise in config.noise
+    )
+    return Study(
+        pd.DataFrame(panel),
+        _behaviour(generated, config.jobs),
+        pd.DataFrame([row for duels, _ in evolution for row in duels]),
+        pd.DataFrame([row for _, invasions in evolution for row in invasions]),
+    )
+
+
+def slopes(panel: pd.DataFrame) -> pd.DataFrame:
+    """Least-squares slope of the panel payoff against the noise level."""
+    rows = [
+        [*key, np.polyfit(g["noise"], g["score"], 1)[0]]
+        for key, g in panel.groupby(["strategy", "model", "condition"])
+    ]
+    return pd.DataFrame(rows, columns=["strategy", "model", "condition", "slope"])
+
+
+def planned_tests(panel: pd.DataFrame, behaviour: pd.DataFrame) -> pd.DataFrame:
+    """The tests announced in the article, one strategy per observation, Holm over all."""
+    slope = slopes(panel)
+    reference = float(slope.loc[slope["strategy"] == "GTFT", "slope"].iloc[0])
+    table = behaviour.merge(slope[["strategy", "slope"]], on="strategy")
+    rows = []
+    for model, group in table.groupby("model"):
+        by = {c: g for c, g in group.groupby("condition")}
+        if "P0" not in by:
+            continue
+        base = by["P0"]
+        gap = base["slope"] - reference
+        p = float(wilcoxon(gap).pvalue) if (gap != 0).any() else 1.0
+        rows.append(["noise: P0 against GTFT", model, "slope", len(base), 1, base["slope"].median(),
+                     reference, float(np.sign(gap).mean()), p])  # fmt: skip
+        for name, condition, column in (
+            ("noise: announced (P3) against P0", "P3", "slope"),
+            ("noise: announced (P3) against P0", "P3", "distance_to_forgiving"),
+            ("memorisation: disguised (P4) against P0", "P4", "distance_to_tft"),
+        ):
+            if condition in by:
+                x, y = by[condition][column].to_numpy(), base[column].to_numpy()
+                rows.append([name, model, column, len(x), len(y), np.median(x), np.median(y),
+                             cliffs_delta(x, y), float(mannwhitneyu(x, y).pvalue)])  # fmt: skip
+    columns = ["hypothesis", "model", "measure", "n_first", "n_second", "median_first",
+               "median_second", "cliffs_delta", "p_value"]  # fmt: skip
+    tests = pd.DataFrame(rows, columns=columns)
+    tests["p_holm"] = holm(tests["p_value"].to_numpy())
+    return tests
+
+
+def median_strategies(panel: pd.DataFrame) -> pd.DataFrame:
+    """The strategy of median payoff without noise, for each model and condition."""
+    quiet = panel[(panel["noise"] == 0) & (panel["model"] != "classical")]
+    rows = []
+    for _, group in quiet.groupby(["model", "condition"]):
+        ordered = group.sort_values(["score", "strategy"], ascending=[False, True])
+        rows.append(ordered.iloc[(len(ordered) - 1) // 2])
+    return pd.DataFrame(rows)[["model", "condition", "strategy", "score"]].reset_index(drop=True)

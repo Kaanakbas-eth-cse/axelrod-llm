@@ -49,3 +49,27 @@ def test_behaviour_of_known_strategies():
 
 def test_spec_is_hashable():
     assert len({Spec("TitForTat"), Spec("TitForTat")}) == 1
+
+
+def test_planned_tests_use_one_row_per_strategy():
+    from axllm.llm_study import median_strategies, planned_tests
+
+    panel, behaviour = [], []
+    for i in range(10):
+        for condition, slope, distance in (("P0", -4 - i, 0.1), ("P3", -i, 0.1), ("P4", -4, 0.5)):
+            name = f"m/{condition}/s{i:02d}"
+            key = {"strategy": name, "model": "m", "condition": condition}
+            panel += [key | {"noise": e, "score": 2.5 + i / 100 + slope * e} for e in (0.0, 0.1)]
+            behaviour.append(
+                key | {"distance_to_tft": distance + i / 100, "distance_to_forgiving": 0.2}
+            )
+    gtft = {"strategy": "GTFT", "model": "classical", "condition": "-"}
+    panel += [gtft | {"noise": e, "score": 2.6 - 3 * e} for e in (0.0, 0.1)]
+    tests = planned_tests(pd.DataFrame(panel), pd.DataFrame(behaviour))
+    assert list(tests["n_first"]) == [10, 10, 10, 10]
+    assert tests["cliffs_delta"].iloc[0] == -1  # every P0 strategy loses more than GTFT
+    assert tests["cliffs_delta"].iloc[3] == 1
+    assert (tests["p_holm"] >= tests["p_value"]).all()
+    assert tests["p_holm"].iloc[2] == 1
+    medians = median_strategies(pd.DataFrame(panel))
+    assert medians.set_index("condition").loc["P0", "strategy"] == "m/P0/s05"

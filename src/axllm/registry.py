@@ -85,9 +85,11 @@ def classical_specs(names: list[str] | None = None) -> list[Spec]:
     return [Spec(n) for n in (names or CLASSICAL)]
 
 
-def llm_specs(root: str | Path) -> list[Spec]:
+def llm_specs(root: str | Path | None) -> list[Spec]:
     """All generated strategies under ``root`` whose validation succeeded."""
-    specs = []
+    specs: list[Spec] = []
+    if root is None:
+        return specs
     for meta_path in sorted(Path(root).glob("*/*/*/meta.json")):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         if meta["status"] == "valid":

@@ -47,7 +47,7 @@ class Experiment(Strict):
     """Fields shared by all experiments."""
 
     name: str
-    llm_root: str = "strategies/llm"
+    llm_root: str | None = None  # None keeps generated strategies out
     results_root: str = "results"
     classical: list[str] | None = None  # None means the 14 reference strategies
     turns: int = 200
@@ -78,6 +78,14 @@ class NetworkConfig(Experiment):
     repetitions: int = 30
     generations: int = 500
     invaders: int = 25
+
+
+class LLMStudyConfig(Experiment):
+    repetitions: int = 20
+    population: int = 20
+    moran_repetitions: int = 1000
+    payoff_repetitions: int = 50
+    networks: NetworkConfig
 
 
 def load(path: str | Path, model: type[BaseModel]) -> BaseModel:

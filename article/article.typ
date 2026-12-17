@@ -159,11 +159,11 @@ Finally, the way payoffs are computed matters as much as the network. On the sca
 
 = Hypotheses for the models' strategies <hypotheses>
 
-The following hypotheses and analyses are fixed before any strategy is generated. The statistical unit is the strategy, not the match, because matches of the same strategy are not independent. Groups are compared by Kruskal-Wallis and then Mann-Whitney tests, with a Holm correction and Cliff's delta as effect size, for at least ten strategies per model and condition.
+The hypotheses and analyses below were fixed before any generated strategy was read or played; the history of the repository shows the order. Each generated strategy is judged alone, against the same fourteen references and its own copy, so that its score does not depend on the other samples and the baseline above stays unchanged. The statistical unit is the strategy, not the match, because matches of the same strategy are not independent. Tests are rank tests with a Holm correction over all planned tests, and Cliff's delta as effect size.
 
-+ *Noise.* Strategies from condition P0 lose more payoff per unit of noise than GTFT. Announcing the noise (P3) reduces this loss and brings the code closer to forgiving strategies. Following @divergence, the comparison will cover the tournament, the payoff against oneself and evolutionary duels, not rank alone.
-+ *Networks.* Median P0 strategies invade Defector on sparse networks, like TFT, and not on the complete graph.
-+ *Memorisation.* If models recite Tit for Tat, the behavioural distance between their strategies and TFT increases in the disguised game (P4). An unchanged distance would not prove reasoning: the disguised game keeps the structure of the dilemma, and a model may recognise it.
++ *Noise.* Strategies from condition P0 lose more payoff per unit of noise than GTFT (Wilcoxon test on the slopes). Announcing the noise (P3) reduces this loss and brings behaviour closer to that of forgiving strategies (Mann-Whitney tests, P3 against P0). Following @divergence, we also report the payoff against oneself and evolutionary duels, not rank alone.
++ *Networks.* The P0 strategy of median payoff invades Defector on sparse networks, like TFT, and not on the complete graph.
++ *Memorisation.* If models recite Tit for Tat, the behavioural distance between their strategies and TFT increases in the disguised game (Mann-Whitney test, P4 against P0). An unchanged distance would not prove reasoning: the disguised game keeps the structure of the dilemma, and a model may recognise it.
 
 A fourth question, the game in which each program reads the other's code @tennenholtz2004, has been studied with language models by Sistla and Kleiman-Weiner @sistla2025. The corresponding engine is provided for comparison.
 
