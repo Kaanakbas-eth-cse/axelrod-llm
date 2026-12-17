@@ -99,8 +99,14 @@ boundary: use a container or a virtual machine for models you do not trust.
 |---|---|
 | `configs/` | prompts, models, one file per experiment |
 | `src/axllm/` | generation, sandbox, tournament, Moran process, networks, figures |
+| `strategies/` | raw model answers and the code extracted from them |
 | `tests/` | unit tests, checks against known results, one end-to-end run |
 | `results/`, `figures/` | output of the published run |
 | `article/` | Typst source, bibliography, PDF |
 
 
+
+## License
+
+[MIT](LICENSE), © 2026 Kaan Akbas. The programs in `strategies/` were written by Qwen2.5-Coder
+and Llama 3.1; the terms of those models may also apply to them.
