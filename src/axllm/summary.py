@@ -11,6 +11,7 @@ import pandas as pd
 import yaml
 
 from axllm.analysis import compare_groups
+from axllm.llm_study import slopes
 from axllm.plots import GRAPHS, RULES, decimal, short
 from axllm.runinfo import latest_run
 
@@ -33,6 +34,9 @@ HEADERS = {
     "start": "Invaders", "exact": "Exact", "ours": "axllm", "p_ours": "p (axllm)",
     "axelrod_runs": "axelrod runs", "p_axelrod": "p (axelrod)",
     "model": "Model", "condition": "Condition",
+    "hypothesis": "Planned test", "measure": "Measure", "n_first": "n", "n_second": "n (other)",
+    "median_first": "Median", "median_second": "Median (other)", "cliffs_delta": "Cliff's delta",
+    "p_value": "p", "p_holm": "p (Holm)", "invader": "Invader",
 }  # fmt: skip
 VALUES = {True: "yes", False: "no"}
 
@@ -262,26 +266,92 @@ def _generation(root: str) -> str:
     )
 
 
+def _llm(run: Path) -> tuple[str, dict]:
+    read = {n: pd.read_csv(run / f"{n}.csv") for n in
+            ("panel", "behaviour", "duels", "invasions", "tests", "medians")}  # fmt: skip
+    panel, behaviour = read["panel"], read["behaviour"]
+    keys = ["model", "condition"]
+    slope = slopes(panel)
+    llm = panel[panel["model"] != "classical"]
+    groups = behaviour.groupby(keys)
+    table = pd.DataFrame(
+        {
+            "strategies": groups.size(),
+            "distinct": groups["behaviour_id"].nunique(),
+            "stochastic": groups["stochastic"].mean(),
+            "nice": groups["nice"].mean(),
+            "slope": slope[slope["model"] != "classical"].groupby(keys)["slope"].median(),
+            "distance_to_tft": groups["distance_to_tft"].median(),
+            "distance_to_forgiving": groups["distance_to_forgiving"].median(),
+        }
+    )
+    for noise in (0.0, 0.05):
+        at = llm[llm["noise"] == noise].groupby(keys)[["score", "self_score", "coop"]].median()
+        table = table.join(at.add_suffix(f"_{noise:g}"))
+    nearest = behaviour.groupby([*keys, "nearest"]).size().unstack(fill_value=0)
+    duels = read["duels"].groupby([*keys, "opponent", "noise"])[["invades", "invaded"]].median()
+    invasions = read["invasions"]
+    held = invasions.assign(majority=invasions["share"] > 0.5)
+    held = held.groupby([*keys, "noise", "graph", "rule"])["majority"].mean().reset_index()
+    middle = invasions[invasions["strategy"].isin(read["medians"]["strategy"])]
+    middle = middle[middle["condition"] == "P0"]
+    wide = middle.pivot_table(index=["model", "noise", "rule"], columns="graph", values="share")
+    references = panel[panel["model"] == "classical"].set_index("strategy")
+    data = {
+        "groups": {"/".join(k): r.to_dict() for k, r in table.iterrows()},
+        "nearest": {"/".join(k): r[r > 0].to_dict() for k, r in nearest.iterrows()},
+        "tests": read["tests"].to_dict("records"),
+        "medians": read["medians"].to_dict("records"),
+        "duels": {"/".join(map(str, k)): r.to_dict() for k, r in duels.iterrows()},
+        "majority": {
+            f"{r.model}/{r.condition}/{r.noise:g}/{r.graph}/{r.rule}": r.majority
+            for r in held.itertuples()
+        },
+        "median_invasion": {
+            f"{r.model}/{r.noise:g}/{r.graph}/{r.rule}": r.share for r in middle.itertuples()
+        },
+        "reference_slope": slope[slope["model"] == "classical"]
+        .set_index("strategy")["slope"].to_dict(),
+        "reference_score": {
+            f"{e:g}": g["score"].to_dict() for e, g in references.groupby("noise")
+        },
+        "strategies": len(behaviour),
+        "distinct": int(behaviour["behaviour_id"].nunique()),
+    }  # fmt: skip
+    text = (
+        "Medians by group, except counts and the shares of stochastic and nice strategies:\n\n"
+        + markdown(table.reset_index())
+        + "\n\nPlanned tests, Holm correction over all rows:\n\n"
+        + markdown(read["tests"])
+        + "\n\nNearest reference strategy:\n\n"
+        + markdown(nearest.reset_index())
+        + "\n\nFinal share of the P0 strategy of median payoff, invading Defector:\n\n"
+        + markdown(wide.reset_index())
+    )
+    return text, data
+
+
 SECTIONS = {
     "controls": ("Controls", _controls),
     "e1": ("E1: tournament without noise", _e1),
     "e2": ("E2: effect of noise", _e2),
     "e3": ("E3: Moran process", _e3),
     "e4": ("E4: networks", _e4),
+    "llm": ("Generated strategies", _llm),
 }
 
 
 def write_summary(results: Path) -> Path:
     runs = {name: latest_run(name, results) for name in SECTIONS}
     llm_root = "strategies/llm"
-    if runs["e1"]:
-        config = yaml.safe_load((runs["e1"] / "config.yaml").read_text(encoding="utf-8"))
+    if runs["llm"]:
+        config = yaml.safe_load((runs["llm"] / "config.yaml").read_text(encoding="utf-8"))
         llm_root = config["llm_root"]
     parts = [
         "# Results",
         "Written by `python -m axllm figures`. Do not edit by hand. Intervals are 95% bootstrap "
         "intervals unless stated otherwise.",
-        "## Generated strategies",
+        "## Generation",
         _generation(llm_root),
     ]
     numbers = {}

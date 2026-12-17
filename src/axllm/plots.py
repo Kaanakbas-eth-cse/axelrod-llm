@@ -379,6 +379,55 @@ def e4_snapshots(run: Path, output: Path, noise: float = 0.01) -> list[Path]:
     return _save(figure, output, "e4_snapshots")
 
 
+def llm_overview(run: Path, output: Path) -> list[Path]:
+    """Every generated strategy as a point, by model (rows) and condition."""
+    from axllm.llm_study import slopes
+
+    panel, behaviour = _read(run, "panel.csv"), _read(run, "behaviour.csv")
+    table = slopes(panel).merge(panel[panel["noise"] == 0][["strategy", "score"]], on="strategy")
+    references = table[table["model"] == "classical"].set_index("strategy")
+    table = table.merge(behaviour[["strategy", "distance_to_tft"]], on="strategy")
+    measures = [
+        ("score", "a. Payoff without noise"),
+        ("slope", "b. Change in payoff per unit of ε"),
+        ("distance_to_tft", "c. Behavioural distance to TFT"),
+    ]
+    models = sorted(table["model"].unique())
+    conditions = sorted(table["condition"].unique())
+    figure, axes = plt.subplots(
+        len(models), 3, figsize=(6.8, 1.75 * len(models) + 0.3), sharex="col", squeeze=False
+    )
+    shift = np.random.default_rng(0)
+    for i, model in enumerate(models):
+        for j, (column, title) in enumerate(measures):
+            axis = axes[i, j]
+            for k, condition in enumerate(conditions):
+                part = table[(table["model"] == model) & (table["condition"] == condition)]
+                y = k + shift.uniform(-0.2, 0.2, len(part))
+                axis.scatter(part[column], y, s=16, color=COLOURS[0], alpha=0.65, lw=0)
+                if len(part):
+                    axis.plot([part[column].median()] * 2, [k - 0.36, k + 0.36], color=INK, lw=1.5)
+            if column in references:
+                for name in ("TitForTat", "GTFT"):
+                    axis.axvline(references.loc[name, column], lw=1.5, label=short(name),
+                                 color=STRATEGY_COLOURS[name], ls=(0, (4, 2)))  # fmt: skip
+            axis.set_yticks(range(len(conditions)), conditions if j == 0 else [])
+            axis.set_ylim(len(conditions) - 0.5, -0.5)
+            axis.tick_params(axis="y", length=0)
+            axis.grid(axis="x", color=GRID, lw=0.6)
+            axis.set_axisbelow(True)
+            plain_axis(axis, "x")
+            if i == 0:
+                axis.set_title(title)
+        axes[i, 0].set_ylabel(model)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    handles.append(plt.Line2D([], [], color=INK, lw=1.5))
+    figure.legend(handles, [*labels, "median of the group"], ncols=3, loc="lower center",
+                  bbox_to_anchor=(0.5, -0.06))  # fmt: skip
+    figure.tight_layout()
+    return _save(figure, output, "llm_overview")
+
+
 def rejection_rates(strategies: Path, output: Path) -> list[Path]:
     from axllm.summary import read_metas
 
@@ -416,8 +465,9 @@ def draw_all(results: Path, output: Path) -> list[Path]:
     e2, e3 = latest_run("e2", results), latest_run("e3", results)
     if e2 and e3:
         drawn += tournament_versus_evolution(e2, e3, output)
-    run = latest_run("e1", results)
+    run = latest_run("llm", results)
     if run:
+        drawn += llm_overview(run, output)
         config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
         drawn += rejection_rates(Path(config["llm_root"]), output)
     return drawn

@@ -37,6 +37,10 @@ def test_everything_with_the_mock_provider(tmp_path, monkeypatch):
         "e3": shared | {"name": "e3", "repetitions": 20, "payoff_repetitions": 2, "population": 5},
         "e4": shared | {"name": "e4", "repetitions": 2, "payoff_repetitions": 2, "nodes": 100,
                         "graphs": ["moore", "scale_free"], "betas": [1.0], "generations": 10},
+        "llm": shared | {"name": "llm", "repetitions": 2, "noise": [0.0, 0.05],
+                         "moran_repetitions": 10, "population": 5, "payoff_repetitions": 2,
+                         "networks": {"name": "llm", "repetitions": 1, "nodes": 100, "betas": [1.0],
+                                      "graphs": ["moore", "scale_free"], "generations": 5}},
     }  # fmt: skip
     runner = CliRunner()
 
@@ -64,7 +68,8 @@ def test_everything_with_the_mock_provider(tmp_path, monkeypatch):
     assert not any(":\\" in p or "file:" in p for p in info["packages"])
     assert {p.stem for p in figures.glob("*.png")} >= {
         "e1_ranking", "e2_noise", "e3_fixation", "e4_shares", "e4_invasions", "e4_snapshots",
-        "rejections",
+        "rejections", "llm_overview",
     }  # fmt: skip
     summary = (results / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "memorisation" in summary
     assert "opponent_attribute" in summary and "Kruskal-Wallis" in summary
