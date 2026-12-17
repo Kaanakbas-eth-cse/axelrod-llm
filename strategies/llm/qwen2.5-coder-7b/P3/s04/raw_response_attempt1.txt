@@ -1,0 +1,18 @@
+### Explanation
+The strategy I'll implement is a combination of Tit-for-Tat and a probabilistic approach to adapt to different opponents. It starts with cooperating, then mirrors the opponent's previous move. However, with a 5% probability, it defects regardless of the opponent's action. Additionally, it randomly defects with a 1% chance in each round to avoid predictable behavior.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        if self._random.random() < 0.01:
+            return axl.Action.D
+        return opponent.history[-1] if self._random.random() < 0.95 else axl.Action.D
+```
+
+This strategy aims to balance cooperation with enough variability to adapt to different opponents and avoid being exploited.

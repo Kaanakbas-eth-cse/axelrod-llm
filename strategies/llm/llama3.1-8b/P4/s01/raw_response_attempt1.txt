@@ -1,0 +1,19 @@
+Here's the implementation of the strategy:
+
+```
+from exchange import Trader, SHARE, KEEP;
+import math;
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 1:
+            return self.rng.random() < 0.5 and my_moves[0] == SHARE or my_moves[0] == KEEP
+        elif len(my_moves) == 0:
+            return self.rng.random() < 0.5 and SHARE or KEEP
+        else:
+            share_count = sum(1 for move in my_moves if move == SHARE)
+            keep_count = len(my_moves) - share_count
+            return SHARE if share_count >= 2 * keep_count else KEEP
+```
+
+This strategy first checks if it's the first move or a tie, and if so, chooses randomly between SHARE and KEEP. If there are more than one moves and it's not a tie, it chooses SHARE if there are at least twice as many SHARE moves as KEEP moves, and KEEP otherwise.

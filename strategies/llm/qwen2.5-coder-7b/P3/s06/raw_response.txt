@@ -1,0 +1,18 @@
+**Explanation:**
+In this iterated prisoner's dilemma tournament, we'll develop a strategy called "Cautious Tit-for-Tat" (CTFT). This strategy will start with a cooperation and then mimic the opponent's last move with a 95% probability. If the opponent defects, there's a 5% chance we'll mistakenly cooperate, and if they cooperate, there's a 5% chance we'll mistakenly defect. This approach balances the need for cooperation with the need to adapt to the opponent's behavior while incorporating some randomness to avoid predictable patterns that could be exploited by other strategies.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axl.Action.C
+        last_opponent_action = opponent.history[-1]
+        if last_opponent_action == axl.Action.C:
+            return axl.Action.C if self._random.random() > 0.05 else axl.Action.D
+        else:
+            return axl.Action.D if self._random.random() > 0.05 else axl.Action.C
+```

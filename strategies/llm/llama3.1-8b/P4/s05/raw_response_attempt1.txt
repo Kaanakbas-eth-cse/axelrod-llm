@@ -1,0 +1,29 @@
+**Strategy: Probabilistic Tit-for-Tat with Mutation**
+-----------------------------------------------
+
+**A simple, adaptive strategy that tries to build cooperation and punish free-riding**
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return SHARE  # initialize with SHARE
+        
+        if self.rng.random() < 0.1:  # occasionally change strategy
+            return KEEP if random.choice([SHARE, KEEP]) == SHARE else KEEP
+        
+        # count the last three moves of the other player
+        their_last_three = their_moves[-3:]
+        
+        if len(their_last_three) == 3 and their_last_three[0] == KEEP and their_last_three[1] == SHARE and their_last_three[2] == SHARE:
+            # punish free-riding
+            return KEEP
+        else:
+            # try to build cooperation
+            return SHARE
+```
+
+This strategy is a variation of the classic Tit-for-Tat algorithm, where we respond to the other player's last move. However, we introduce a small probability of changing our own strategy randomly, as well as a mechanism to punish free-riding by responding with KEEP to a sequence of two SHAREs followed by a KEEP. This strategy should cooperate with other cooperative players while punishing those that try to take advantage of it.

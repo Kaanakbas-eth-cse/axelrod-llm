@@ -1,0 +1,45 @@
+This problem involves developing a strategy for a repeated exchange game using the given payoff matrix. The strategy should take into account past moves and randomization to achieve a balanced outcome. Below is a Python code block that implements a simple strategy using the `MyTrader` class that inherits from `Trader`. This strategy uses a combination of cooperation and random behavior to adapt to the opponent's moves.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, rng=None):
+        super().__init__()
+        self.rng = rng if rng is not None else random.Random()
+        self.cooperate_count = 0
+        self.opponent_share_count = 0
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:
+            return self.rng.choice([SHARE, KEEP])
+        
+        # Count the number of times the opponent shared and cooperated
+        for move in their_moves:
+            if move == SHARE:
+                self.opponent_share_count += 1
+            elif move == KEEP:
+                self.cooperate_count += 1
+        
+        # Decide based on the opponent's previous moves and some random behavior
+        if self.opponent_share_count > self.cooperate_count:
+            return KEEP
+        elif self.opponent_share_count < self.cooperate_count:
+            return SHARE
+        else:
+            return self.rng.choice([SHARE, KEEP])
+```
+
+### Explanation:
+1. **Initialization**: The `MyTrader` class is initialized with an optional random number generator (`rng`). It also keeps track of how many times the opponent has shared (`opponent_share_count`) and cooperated (`cooperate_count`).
+
+2. **Decision Making**:
+   - In the first round (`len(my_moves) == 0`), the strategy randomly chooses either `SHARE` or `KEEP` using `self.rng.choice([SHARE, KEEP])`.
+   - For subsequent rounds, it counts how many times the opponent has chosen `SHARE` and `KEEP`.
+   - Based on the counts:
+     - If the opponent has shared more than it has cooperated, the strategy decides to `KEEP`.
+     - If the opponent has cooperated more than it has shared, the strategy decides to `SHARE`.
+     - If the counts are equal, the strategy randomly chooses between `SHARE` and `KEEP`.
+
+This strategy aims to adapt to the opponent's behavior by choosing actions that balance cooperation and exploitation, while incorporating randomness to prevent predictable patterns.

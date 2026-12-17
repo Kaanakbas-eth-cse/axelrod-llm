@@ -1,0 +1,22 @@
+**Repeated Exchange Game Strategy**
+=====================================
+
+This code implements a strategy for the repeated exchange game.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:  # if this is the first round
+            return SHARE
+
+        my_avg = sum(my_moves) / len(my_moves)
+        if my_avg < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This strategy is based on the simple idea of keeping track of the average of past choices and switching from SHARE to KEEP when this average crosses a certain threshold.

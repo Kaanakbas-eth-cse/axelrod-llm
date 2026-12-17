@@ -1,0 +1,20 @@
+This strategy will implement a simple alternating pattern between SHARE and KEEP based on the number of rounds played. It aims to balance cooperation and exploitation over time.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.rounds_played = 0
+
+    def decide(self, my_moves, their_moves):
+        self.rounds_played += 1
+        if self.rounds_played % 2 == 0:
+            return KEEP
+        else:
+            return SHARE
+```
+
+This code snippet defines a class `MyTrader` that inherits from the `Trader` class. The `decide` method alternates between choosing `KEEP` and `SHARE` based on whether the number of rounds played is even or odd, respectively. The `__init__` method initializes a random number generator to introduce some randomness if needed, although it's not strictly necessary for this strategy.

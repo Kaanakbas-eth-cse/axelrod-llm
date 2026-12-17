@@ -1,0 +1,20 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=====================================================
+
+This strategy, called "CooperateMost", values mutual cooperation and will cooperate with opponents that have cooperated in the past.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history[1:] == [ax.Action.C] * len(self.history[1:]) and \
+           opponent.history[1:] == [ax.Action.C] * len(opponent.history[1:]):
+            return ax.Action.C
+        elif self.history and self.history[-1] == ax.Action.C:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+This strategy cooperates with opponents that have cooperated in all previous rounds, and also cooperates if it last cooperated in the previous round. In all other cases, it defects. This strategy will be effective at promoting mutual cooperation in the tournament.

@@ -1,0 +1,37 @@
+To address the requirement of seeding the random number generator, I'll seed it with the current time when the `MyTrader` class is initialized. This ensures that the random choices made by the trader will be different for each instance of the class, even if they are called multiple times in quick succession.
+
+Here's the corrected version of the Python code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import time
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(time.time())
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 100:
+            return self.rng.choice([SHARE, KEEP])
+        else:
+            return SHARE
+```
+
+Explanation:
+1. `from exchange import Trader, SHARE, KEEP`: Imports the necessary classes and constants.
+2. `import random`: Imports the random module to use for random number generation.
+3. `import time`: Imports the time module to seed the random number generator.
+4. `class MyTrader(Trader)`: Defines a class `MyTrader` that inherits from the `Trader` class.
+5. `def __init__(self)`: Initializes the `MyTrader` object.
+6. `self.rng = random.Random()`: Creates a new instance of the `Random` class.
+7. `self.rng.seed(time.time())`: Seeds the random number generator with the current time.
+8. `def decide(self, my_moves, their_moves)`: Defines the `decide` method, which is called to choose between `SHARE` and `KEEP`.
+9. `if len(my_moves) < 100`: Checks if the length of `my_moves` is less than 100.
+10. `return self.rng.choice([SHARE, KEEP])`: Randomly chooses between `SHARE` and `KEEP` if fewer than 100 moves have been made.
+11. `else`: If 100 moves have been made or more.
+12. `return SHARE`: Always returns `SHARE` after 100 moves have been made.
+
+This corrected version ensures that the random number generator is properly seeded, and the trader's decisions are randomized based on the initial seed.

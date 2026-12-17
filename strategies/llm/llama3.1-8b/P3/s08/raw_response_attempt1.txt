@@ -1,0 +1,24 @@
+**Iterated Prisoner's Dilemma Tournament Strategy**
+=============================================
+
+**Strategy:** Tit-for-Tat with Mistake Correction and Memory
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if random.random() < 0.05:  # 5% chance of mistake
+            return ax.Action.C if self.last_action == ax.Action.D else ax.Action.D
+
+        if not self.history or self.history[0] != opponent.history[0]:
+            return ax.Action.C  # Initial Tit-for-Tat move
+
+        if self.last_action == opponent.last_action:
+            return self.last_action  # Mirror opponent's last move
+        else:
+            return ax.Action.C if self.last_action == ax.Action.D else ax.Action.D
+```
+
+This strategy is a modification of the classic Tit-for-Tat algorithm. It adds a 5% chance of flipping the chosen action by mistake, which is corrected by considering the last action of the opponent. Additionally, the strategy takes into account the initial moves of both players and mirrors the opponent's last move.

@@ -1,0 +1,25 @@
+Here is the Python code for the strategy:
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:  # if no past moves
+            return SHARE  # start with share to be cooperative
+        else:
+            my_shares = my_moves.count(SHARE)
+            their_shares = their_moves.count(SHARE)
+            if their_shares / (my_shares + their_shares) > 0.5:
+                # if they share more than half the time, be more cooperative
+                return SHARE if self.rng.random() < 0.8 else KEEP
+            else:
+                # otherwise, defect more often
+                return SHARE if self.rng.random() < 0.4 else KEEP
+```
+Explanation:
+
+* This code defines a class `MyTrader` that inherits from `Trader`.
+* The `decide` method takes in two lists of past moves, `my_moves` and `their_moves`, and returns `SHARE` or `KEEP`.
+* If there are no past moves (i.e., the game has just started), the trader starts with a cooperative move (`SHARE`).
+* Otherwise, the trader uses a simple heuristic based on the proportion of shares in the opponent's past moves. If they share more than half the time, the trader becomes more cooperative (with an 80% chance of sharing and a 20% chance of defecting). Otherwise, the trader becomes less cooperative (with a 40% chance of sharing and a 60% chance of defecting).

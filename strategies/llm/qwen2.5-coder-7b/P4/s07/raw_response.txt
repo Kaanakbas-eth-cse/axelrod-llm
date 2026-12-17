@@ -1,0 +1,15 @@
+This strategy combines elements of both tit-for-tat and random behavior to exploit potential exploiter strategies while maintaining a cooperative approach. It starts with a random choice to explore the opponent's pattern and then follows a tit-for-tat strategy until a deviation is detected, after which it returns to random choices.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 2:
+            return random.choice([SHARE, KEEP])  # Initial random choice
+        elif my_moves[-1] == KEEP and their_moves[-1] == KEEP:
+            return random.choice([SHARE, KEEP])  # Return to random if both kept
+        else:
+            return their_moves[-1]  # Tit-for-tat
+```

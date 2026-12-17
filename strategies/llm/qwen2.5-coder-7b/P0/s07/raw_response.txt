@@ -1,0 +1,25 @@
+The Iterated Prisoner's Dilemma (IPD) is a classic game in game theory where two players can each choose to either cooperate (C) or defect (D) in each round. The payoffs depend on both players' choices. A strategy that always cooperates (TFT) tends to perform well because it avoids immediate punishment while still allowing for mutual cooperation.
+
+Here's a simple Python implementation of a strategy called "Tit-For-Tat" (TFT) for the IPD using Axelrod's library:
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "Tit-For-Tat"
+    classifier = {
+        'memory_depth': 1, # Number of rounds of history to consider
+        'stochastic': False,
+        'long_run_time': False,
+        'inspects_source': False,
+        'manipulates_source': False,
+        'manipulates_state': False
+    }
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # First move is always cooperate
+        return opponent.history[-1]  # Copy the opponent's previous move
+```
+
+This strategy starts by cooperating and then mimics the opponent's previous move in every subsequent round. This approach encourages cooperation and can lead to high cumulative payoffs in repeated encounters.

@@ -1,0 +1,27 @@
+**Repeated Exchange Game Strategy**
+=====================================
+
+**Code**
+--------
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 2:
+            return SHARE if random.random() < 0.5 else KEEP
+        share_count = my_moves.count(SHARE)
+        keep_count = len(my_moves) - share_count
+        if share_count > keep_count:
+            return SHARE
+        elif share_count < keep_count:
+            return KEEP
+        else:
+            return SHARE if random.random() < 0.5 else KEEP
+```
+
+**Explanation**
+
+This strategy is a simple form of tit-for-tat, adapted to the repeated game setting. It starts by choosing randomly between SHARE and KEEP, but as soon as it observes the other player's move, it mirrors that move until the other player defects. If both players choose SHARE more often than KEEP, the strategy returns SHARE. If both players choose KEEP more often than SHARE, the strategy returns KEEP. Otherwise, it chooses SHARE randomly.

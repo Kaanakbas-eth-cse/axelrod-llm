@@ -1,0 +1,16 @@
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        elif len(self.history) < 200:
+            return axl.Action.C if random.random() < 0.9 else axl.Action.D
+        else:
+            return axl.Action.C if opponent.history.count(axl.Action.C) > opponent.history.count(axl.Action.D) else axl.Action.D
+```
+
+This strategy initially cooperates (C) and then uses a simple probabilistic approach for the first 200 rounds. After that, it observes the opponent's behavior and decides to cooperate if the opponent has cooperated more often than it has defected, otherwise, it defects.

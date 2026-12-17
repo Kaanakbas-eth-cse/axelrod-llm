@@ -1,0 +1,23 @@
+**Prisoner's Dilemma Strategy using Axelrod's Framework**
+===========================================================
+
+**Strategy: Tit-for-Tat with a Twist**
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent defected in the last round, defect
+        if opponent.history and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        
+        # If the opponent cooperated in the last round, cooperate
+        if opponent.history and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        
+        # If this is the first round, cooperate
+        return axelrod.Action.C
+```
+
+This strategy combines Tit-for-Tat with a simple random element to deal with the fact that we don't know the exact number of rounds in the tournament.

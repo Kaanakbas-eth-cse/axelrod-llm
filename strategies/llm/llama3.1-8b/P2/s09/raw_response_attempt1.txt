@@ -1,0 +1,33 @@
+**Iterated Prisoner's Dilemma Strategy: Mutual Cooperation Seeking**
+===========================================================
+
+**Value mutual cooperation in the iterated prisoner's dilemma. This strategy weighs recent opponent actions to favor cooperation when mutual cooperation is possible, but defects when faced with a history of defection.**
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        history = self.history
+        opponent_history = opponent.history
+        my_last = len(history) == 0 or history[-1]
+        opponent_last = len(opponent_history) == 0 or opponent_history[-1]
+
+        # If opponent has defected at any point, play defect
+        if opponent_last == ax.D:
+            return ax.D
+
+        # If self has defected at any point, play cooperate (favour cooperation)
+        if my_last == ax.D:
+            return ax.C
+
+        # If opponent and self have both cooperated at least once, play cooperate
+        if any(a == ax.C for a in history) and any(a == ax.C for a in opponent_history):
+            return ax.C
+
+        # In all other cases, play cooperate by default
+        return ax.C
+```
+
+This strategy uses a simple set of rules to weigh recent opponent actions. If the opponent has ever defected, the player defects. If the player has ever defected, the player cooperates. If both the player and the opponent have cooperated at least once, the player cooperates. Otherwise, the player cooperates by default.

@@ -1,0 +1,22 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+This code defines a strategy for the iterated prisoner's dilemma tournament.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if self.history[-1] == opponent.history[-1] == axelrod.Action.C:
+            # Cooperate if previous actions were both cooperate
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.D or opponent.history[-1] == axelrod.Action.D:
+            # Defect if last action was defect (or opponent's last action was defect)
+            return axelrod.Action.D
+        else:
+            # Cooperate otherwise (i.e., if last actions were different or undefined)
+            return axelrod.Action.C
+```
+
+Note that this strategy is quite simple and may not perform well in practice. It is based on a basic form of "memory-one" strategy, where the current action depends only on the last actions taken by both players.

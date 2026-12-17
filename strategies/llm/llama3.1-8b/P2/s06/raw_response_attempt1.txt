@@ -1,0 +1,23 @@
+Here is the Python code for the iterated prisoner's dilemma strategy that values mutual cooperation:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if opponent.history and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        elif len(opponent.history) >= 3 and opponent.history[-1] == axelrod.Action.C and opponent.history[-2] == axelrod.Action.D and opponent.history[-3] == axelrod.Action.D:
+            return axelrod.Action.C
+        elif len(opponent.history) >= 2 and opponent.history[-1] == axelrod.Action.C and opponent.history[-2] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.C
+```
+
+This strategy, named LLMStrategy, works as follows:
+
+* If the opponent has defected on the last move, it defects as well to prevent exploitation.
+* If the opponent has cooperated on the last move, but defected on the previous move, it cooperates to encourage cooperation.
+* If the opponent has cooperated on the last two moves, it cooperates as well to maintain cooperation.
+* Otherwise, it cooperates to prioritize mutual cooperation.

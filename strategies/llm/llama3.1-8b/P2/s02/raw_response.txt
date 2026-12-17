@@ -1,0 +1,17 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Description**: A simple tit-for-tat strategy with a twist, favoring mutual cooperation when possible.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if opponent.history and opponent.history[-1] == ax.Action.D:
+            return ax.Action.D
+        else:
+            return ax.Action.C
+```
+
+Note: In the above code, `ax` is an alias for `axelrod`. The corrected code uses the correct names for actions (`ax.Action.D` instead of `.D`) and imports only `axelrod` module.

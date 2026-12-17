@@ -1,0 +1,16 @@
+This problem involves implementing a strategy for a repeated exchange game where the goal is to maximize points based on the choices made by the player and the opponent. The strategy provided is a simple example that alternates between `SHARE` and `KEEP` based on a random number.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```

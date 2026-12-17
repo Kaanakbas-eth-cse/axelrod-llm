@@ -1,0 +1,25 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+
+This code defines a strategy for the iterated prisoner's dilemma tournament, a classic game in game theory. The strategy, named `LLMStrategy`, inherits from `axelrod.Player` and uses a simple probabilistic approach to decide between cooperation and defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if self.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        if len(opponent.history) > 1 and opponent.history[-2:] == [axelrod.Action.C, axelrod.Action.C]:
+            return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+This strategy works as follows:
+
+1. If the game is just starting, cooperate.
+2. If the opponent last played a defection, defect.
+3. If the opponent played two cooperative moves in a row, defect.
+
+This strategy uses the game history, but does not access any other attributes or methods of the opponent.

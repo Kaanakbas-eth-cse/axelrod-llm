@@ -1,0 +1,36 @@
+To develop a strategy for this repeated exchange game, we can use the concept of Tit for Tat (TFT). TFT is a simple yet effective strategy where a player starts by cooperating and then mimics the opponent's previous move. This strategy is effective because it is nice (always cooperates first), retaliates against defection, and is forgiving (returns to cooperation after a defection).
+
+Here's the Python code for the MyTrader class using TFT:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.first_round = True
+
+    def decide(self, my_moves, their_moves):
+        if self.first_round:
+            self.first_round = False
+            return SHARE
+        else:
+            return their_moves[-1]
+```
+
+Explanation:
+1. `from exchange import Trader, SHARE, KEEP;`: Imports the necessary classes and constants.
+2. `import random;`: Imports the random module for generating random numbers if needed.
+3. `class MyTrader(Trader):`: Defines a class `MyTrader` that inherits from `Trader`.
+4. `def __init__(self):`: Initializes the trader with a random number generator and a flag to indicate the first round.
+5. `self.rng = random.Random();`: Creates a random number generator.
+6. `self.first_round = True;`: Sets a flag to indicate that this is the first round.
+7. `def decide(self, my_moves, their_moves):`: Defines the method `decide` that takes two lists of past choices.
+8. `if self.first_round:`: Checks if it's the first round.
+9. `self.first_round = False;`: Sets the flag to False after the first round.
+10. `return SHARE;`: Returns `SHARE` on the first round.
+11. `else:`: If it's not the first round.
+12. `return their_moves[-1];`: Returns the opponent's previous move (i.e., the last element in the `their_moves` list).
+
+This strategy is simple but effective in many situations and can help you achieve a good performance in the repeated exchange game.

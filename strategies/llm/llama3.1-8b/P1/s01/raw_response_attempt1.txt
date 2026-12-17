@@ -1,0 +1,14 @@
+Here's a basic tit-for-tat strategy implemented in Python:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history or opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy cooperates in the first round and copies the opponent's last move in subsequent rounds. It follows the exact contract and does not use any additional imports beyond what is allowed.

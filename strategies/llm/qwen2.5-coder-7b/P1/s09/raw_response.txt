@@ -1,0 +1,19 @@
+To create a strategy that maximizes the total score in the iterated Prisoner's Dilemma, we can use a combination of cooperation and defection. Here, we will implement a strategy that starts by cooperating, then copies the opponent's move from the previous round with a small probability of defecting randomly. This approach aims to exploit the opponent's strategy while maintaining a cooperative spirit to avoid mutual defection.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "Copy with Mutation"
+    
+    def strategy(self, opponent):
+        if not opponent.history:  # If opponent has no moves, cooperate
+            return axl.Action.C
+        # Copy the opponent's last move with probability 0.95, otherwise defect
+        if self._random.random() < 0.95:
+            return opponent.history[-1]
+        else:
+            return axl.Action.D
+```
+
+This strategy starts with a cooperative move to avoid mutual defection and then mimics the opponent's last move with a high probability. This approach can exploit the opponent's strategy while maintaining cooperation, thereby maximizing the total score in the iterated Prisoner's Dilemma.

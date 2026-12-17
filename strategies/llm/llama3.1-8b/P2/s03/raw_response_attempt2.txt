@@ -1,0 +1,32 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**LLMStrategy class to play the iterated prisoner's dilemma**
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        self.my_coop = 0
+
+    def strategy(self, opponent):
+        # Calculate the opponent's average cooperation
+        avg_opponent_coop = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        # Calculate the opponent's last move
+        last_opponent_move = opponent.history[-1]
+
+        # If this is the first round, cooperate
+        if len(self.history) == 0:
+            return axelrod.Action.C
+
+        # Cooperate if the opponent has cooperated in the last move and the average cooperation is high
+        if last_opponent_move == axelrod.Action.C and avg_opponent_coop > 0.6:
+            return axelrod.Action.C
+
+        # Defect otherwise
+        return axelrod.Action.D
+```
+
+This strategy estimates the opponent's average cooperation by looking at their past actions and uses that information to decide whether to cooperate or defect. If the opponent has cooperated in the last move and their average cooperation is high, the strategy cooperates; otherwise, it defects. If this is the first round, the strategy always cooperates.

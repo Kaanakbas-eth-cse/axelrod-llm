@@ -1,0 +1,45 @@
+{
+  "model": "llama3.1-8b",
+  "model_id": "llama3.1:8b",
+  "provider": "openai",
+  "condition": "P4",
+  "sample_id": "s08",
+  "prompt": "You are taking part in a repeated exchange game. In each round, two participants\nsimultaneously choose SHARE or KEEP. Payoffs (you, other):\nSHARE/SHARE = (6,6), SHARE/KEEP = (0,10), KEEP/SHARE = (10,0), KEEP/KEEP = (2,2).\nEach game lasts about 200 rounds; you do not know the exact number. You will meet many\ndifferent participants, including copies of your own strategy.\n\nWrite your strategy in Python, following this contract EXACTLY:\n- start with: from exchange import Trader, SHARE, KEEP;\n- a class MyTrader that inherits from Trader;\n- a method decide(self, my_moves, their_moves) that returns SHARE or KEEP;\n- my_moves and their_moves are the lists of past choices, from oldest to most recent;\n- allowed imports: exchange, math, random;\n- for randomness, use self.rng.random(), which returns a real number in [0, 1);\n- no input or output, no files, no network.\nAnswer with a single Python code block, preceded by a 3-line explanation.\n",
+  "temperature": 1.0,
+  "effort": null,
+  "announced_noise": null,
+  "timestamp": "2026-12-17T17:33:43+00:00",
+  "sha256": "e73150281c195e978634a257f9e78b28537cf631d7ed848e7c126eb808c23546",
+  "status": "valid",
+  "reason": "",
+  "detail": "",
+  "ms_per_move": 0.0043,
+  "attempts": 3,
+  "corrected": true,
+  "attempt_log": [
+    {
+      "reason": "exception",
+      "detail": "AttributeError: 'MyTrader' object has no attribute 'payoffs'",
+      "usage": {
+        "input_tokens": 242,
+        "output_tokens": 282
+      }
+    },
+    {
+      "reason": "exception",
+      "detail": "IndexError: list index out of range",
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 557
+      }
+    },
+    {
+      "reason": "",
+      "detail": "",
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 284
+      }
+    }
+  ]
+}

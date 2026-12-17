@@ -1,0 +1,13 @@
+A popular strategy in the Iterated Prisoner's Dilemma is Tit-For-Tat (TFT), which starts with cooperating and then mirrors the opponent's previous move. Here's how you can implement a simple version of TFT using the Axelrod framework in Python:
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axl.Action.C  # Cooperate on the first move
+        return opponent.history[-1]  # Mirror the opponent's last move
+```
+
+This strategy class `LLMStrategy` inherits from `axl.Player` and implements the `strategy` method. It cooperates on the first move and then always mirrors the opponent's previous action in subsequent rounds.

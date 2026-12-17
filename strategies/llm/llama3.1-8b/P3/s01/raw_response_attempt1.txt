@@ -1,0 +1,21 @@
+Here's a basic tit-for-tat strategy, which is a well-known cooperative strategy in iterated prisoner's dilemma.
+
+```
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        self.last_opponent_action = ax.Action.C
+        if len(opponent.history) == 0:
+            return ax.Action.C
+        else:
+            if random.random() < 0.05:
+                self.last_opponent_action = ax.Action.C if self.last_opponent_action == ax.Action.D else ax.Action.D
+            if opponent.history[-1] == ax.Action.C:
+                return ax.Action.C
+            else:
+                return ax.Action.D if random.random() < 0.05 else self.last_opponent_action
+```
+
+This class uses the provided random generator from axelrod to simulate mistakes, and it will cooperate in the first round and then imitate the opponent's last action unless a mistake is made, in which case it flips its last action. If the opponent defects, it will defect with some probability.

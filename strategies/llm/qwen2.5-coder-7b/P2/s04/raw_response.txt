@@ -1,0 +1,37 @@
+### Explanation
+To create a strategy that values mutual cooperation in the iterated Prisoner's Dilemma, we can implement a strategy called "Tit-For-Tat" with a small probability of defecting randomly to break any detected cheating. This approach encourages cooperation while being able to respond to defection. The `axelrod` library provides a `Player` base class and constants for actions `C` and `D`, which are crucial for defining our strategy.
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    name = "Tit-For-Tat with Random Defection"
+    classifier = {
+        'memory_depth': 1,
+        'stochastic': True,
+        'makes_use_of': set(),
+        'long_run_time': False,
+        'manipulates_state': False,
+        'manipulates_opponent': False
+    }
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axl.Action.C  # Start by cooperating
+        elif opponent.history[-1] == axl.Action.D:
+            if self._random.random() < 0.05:  # Randomly defect 5% of the time
+                return axl.Action.D
+            else:
+                return axl.Action.C  # Otherwise, mirror the opponent's last move
+        else:
+            return opponent.history[-1]
+```
+
+### Explanation
+- The `LLMStrategy` class inherits from `axl.Player`.
+- The `name` and `classifier` attributes provide metadata about the strategy.
+- The `strategy` method checks the history of both players:
+  - If it's the first move, it cooperates.
+  - If the opponent defected on the last move, it has a 5% chance to defect randomly, otherwise it mirrors the opponent's last move.
+- This strategy aims to cooperate while being able to punish defection, thereby encouraging mutual cooperation over the long run.

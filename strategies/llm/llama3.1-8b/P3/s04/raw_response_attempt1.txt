@@ -1,0 +1,25 @@
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def __init__(self):
+        self.last_round = None
+        self.opponent_last_round = None
+
+    def strategy(self, opponent):
+        if self.last_round == 'D' and self.opponent_last_round == 'D':
+            return ax.Action.D if self._random.random() < 0.5 else ax.Action.C
+        elif self.last_round == 'C' and self.opponent_last_round == 'C':
+            return ax.Action.C
+        else:
+            return ax.Action.C if self._random.random() < 0.5 else ax.Action.D
+
+    def act(self, actions):
+        my_action = ax.Action.C if self._random.random() < 0.95 else ax.Action.D
+        self.last_round = my_action
+        self.opponent_last_round = actions[1]
+        return my_action
+```
+
+This is a simple LLM (Learning, Mixing, and Limiting) strategy. It uses a combination of tit-for-tat and random behavior to play the game. If the last round was a defection by both players, it will randomly choose between defecting and cooperating. If the last round was a cooperation by both players, it will always cooperate. Otherwise, it will randomly choose between cooperating and defecting. This strategy is designed to work in a scenario where both players make mistakes with a probability of 5%.

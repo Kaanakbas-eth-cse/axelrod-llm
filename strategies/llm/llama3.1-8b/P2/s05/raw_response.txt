@@ -1,0 +1,19 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Mutual Cooperation via Tit-for-Tat**
+
+This code defines a strategy for the iterated prisoner's dilemma tournament, valuing mutual cooperation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or self.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+In this implementation, we employ a variant of the tit-for-tat strategy. Initially, we cooperate. If our opponent cooperates, we continue to cooperate. If our opponent defects, we mirror their previous action to potentially punish or incentivize them towards cooperation. This simple yet effective approach promotes mutual cooperation while adapting to changing opponents.

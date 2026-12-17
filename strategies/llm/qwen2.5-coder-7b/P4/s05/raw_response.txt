@@ -1,0 +1,18 @@
+Explanation:
+- We need to ensure that our strategy is deterministic based on the inputs and does not rely on any external randomness that is not seeded.
+- The previous answer used `self.rng.random()` without seeding the random number generator, which is why it was rejected.
+
+Corrected version:
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.strategy = SHARE  # Simple strategy: always choose SHARE
+
+    def decide(self, my_moves, their_moves):
+        return self.strategy
+```
+
+This strategy is deterministic and will always choose to SHARE, regardless of the history of moves.

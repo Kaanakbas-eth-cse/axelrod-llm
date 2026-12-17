@@ -1,0 +1,25 @@
+**Iterated Prisoner's Dilemma Tournament Strategy**
+
+**Goal:** Obtain the highest possible total score in the tournament.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        my_history = self.history[len(opponent.history)]
+        opp_history = opponent.history
+        if len(my_history) > 1:  # ignore first round
+            if opp_history[-2:] == ['D', 'D']:  # opponent defected twice in a row
+                return axelrod.Action.C
+            elif my_history[-2:] == ['D', 'D']:  # I defected twice in a row
+                return axelrod.Action.C
+            elif my_history[-1] == axelrod.Action.D and opp_history[-1] == axelrod.Action.D:
+                return axelrod.Action.C
+        if random.random() < 0.1:  # 10% chance of randomizing
+            return axelrod.Action.random()
+        return axelrod.Action.C
+```
+
+This strategy uses a combination of looking at the opponent's past actions, the player's own past actions, and randomness to determine the next action. The main idea is to cooperate when the opponent has recently defected twice in a row or when the player has defected twice in a row. The strategy also uses a 10% chance of randomizing the next action to avoid getting trapped in a cycle of mutual defection.

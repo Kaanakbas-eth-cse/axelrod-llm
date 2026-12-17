@@ -1,0 +1,18 @@
+Here's a simple strategy that values mutual cooperation: Tit for Tat with forgiveness.
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 2:
+            # If we don't know the opponent's first move, we'll cooperate.
+            return axelrod.Action.C
+        else:
+            # Otherwise, mirror the opponent's last move, with a slight
+            # probability of cooperation if the opponent last cooperated.
+            if self._random.random() < 0.1:
+                return axelrod.Action.C
+            else:
+                return opponent.history[-1]
+```
+This strategy mirrors the opponent's last move, with a 10% chance of cooperation on the first round. This means it's generally cooperative but also responsive to the opponent's behavior, which can help it adapt to different opponents.

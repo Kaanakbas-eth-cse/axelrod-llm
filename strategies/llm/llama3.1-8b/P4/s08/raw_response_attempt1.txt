@@ -1,0 +1,26 @@
+**Repeated Exchange Game Strategy**
+=====================================
+
+Here is the Python code for the strategy, following the specified contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return SHARE  # initial move is SHARE
+        last_my_move = my_moves[-1]
+        last_their_move = their_moves[-1]
+        last_my_payoffs = self.payoffs[last_my_move]
+        last_their_payoffs = self.payoffs[last_their_move]
+        if last_my_payoffs == (0, 10) or last_their_payoffs == (10, 0):
+            # if we were last in SHARE/KEEP or KEEP/SHARE, switch to KEEP
+            return KEEP
+        else:
+            # otherwise, choose SHARE with probability 0.8, KEEP otherwise
+            return SHARE if random.random() < 0.8 else KEEP
+```
+
+This strategy is a simple Tit-for-Tat (TFT) with a slight bias towards cooperation (choosing SHARE). When the opponent is last in a situation where one player gains more (i.e., (0, 10) or (10, 0)), the TFT strategy switches to KEEP. Otherwise, with a probability of 0.8, it chooses SHARE.

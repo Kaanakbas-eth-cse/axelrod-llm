@@ -1,0 +1,14 @@
+Tit-for-Tat is a well-known and effective strategy in the Iterated Prisoner's Dilemma (IPD) tournament. It starts by cooperating and then mirrors the opponent's previous move. This strategy is simple yet robust, often leading to high scores. Below is the Python implementation of the Tit-for-Tat strategy following the provided contract.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This implementation defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if the opponent's history is empty (i.e., it's the first round). If it is, the player cooperates (`C`). Otherwise, the player defects (`D`) if the opponent cooperated in the previous round, and cooperates if the opponent defected. This mimics the Tit-for-Tat strategy, which is known for its ability to cooperate with cooperators while punishing defectors, leading to high average scores over many rounds.

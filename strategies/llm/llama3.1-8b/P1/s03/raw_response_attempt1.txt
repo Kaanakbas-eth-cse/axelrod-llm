@@ -1,0 +1,24 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Basic Tit-For-Tat with Memory and Adaptation**
+
+Here is a Python implementation of a strategy that adapts to the opponent's behavior over time:
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:  # initial move
+            return axelrod.Action.C
+
+        opponent_first_move = opponent.history[0]
+        if opponent_first_move == axelrod.Action.C:  # opponent cooperated first
+            return axelrod.Action.C
+
+        if opponent.history.count(axelrod.Action.C) > len(opponent.history) / 2:
+            return axelrod.Action.C
+
+        return axelrod.Action.D
+```
+This strategy is a variant of Tit-For-Tat, where the player starts by cooperating, then mirrors the opponent's last move. If the opponent cooperates more often than not, the player switches to cooperating as well. If the opponent defects more often than not, the player defects. This strategy is designed to be robust and adaptive in a large tournament setting.

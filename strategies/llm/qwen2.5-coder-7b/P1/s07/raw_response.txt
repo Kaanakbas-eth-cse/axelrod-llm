@@ -1,0 +1,31 @@
+The Iterated Prisoner's Dilemma (IPD) is a classic game in game theory where two players can each choose to either cooperate (C) or defect (D). The payoffs depend on the combination of choices. The goal is to develop a strategy that maximizes the total score over a series of rounds. In this case, the goal is to create a strategy that performs well against a variety of opponents, including copies of the same strategy.
+
+Here's a Python class `LLMStrategy` that inherits from `axelrod.Player` and implements a strategy known as "Tit for Tat" with a small probability of random deviation to escape from being exploited.
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    name = "LLM Strategy"
+    classifier = {
+        'memory_depth': 1,  # We only remember the last move of our opponent
+        'stochastic': False,
+        'inspects_source': False,
+        'manipulates_source': False,
+        'manipulates_state': False,
+    }
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C  # Cooperate on the first move
+        else:
+            # Cooperate if the opponent cooperated last round, defect otherwise
+            # With a small probability, deviate randomly to avoid exploitation
+            if self._random.random() < 0.1:  # 10% chance to deviate
+                return axl.Action.D if opponent.history[-1] == axl.Action.C else axl.Action.C
+            else:
+                return opponent.history[-1]
+```
+
+This strategy uses a combination of Tit for Tat (copying the opponent's last move) and a small probability of random deviation (cooperating or defecting randomly) to avoid being exploited by the "Grudger" strategy or other simple retaliatory strategies. The probability of deviation is set to 10%, which balances exploitation resistance and the benefits of Tit for Tat.

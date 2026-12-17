@@ -1,0 +1,20 @@
+Explanation: The provided strategy was rejected because it used an unseeded random function, which can lead to inconsistent behavior across multiple runs. To correct this, we need to seed the random number generator with a fixed value or the current time to ensure reproducibility.
+
+Corrected Python code block:
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import time
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.rng.seed(int(time.time()))  # Seed the random number generator
+
+    def decide(self, my_moves, their_moves):
+        # Example strategy: Share if the opponent has kept more than 50% of the time
+        if their_moves.count(KEEP) > 0.5 * len(their_moves):
+            return SHARE
+        else:
+            return KEEP
+```

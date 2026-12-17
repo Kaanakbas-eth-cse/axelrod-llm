@@ -1,0 +1,20 @@
+**Repeated Exchange Game Strategy**
+=====================================
+
+**Strategic Description:** A tit-for-tat strategy with occasional cooperation to increase overall payoff.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # If this is the first round or they never cooperated, stick to tit-for-tat
+        if len(my_moves) == 0 or (my_moves[-1] == SHARE and their_moves[-1] == KEEP):
+            return KEEP if random.random() < 0.9 else SHARE
+        # If they cooperated last round, reciprocate their last move
+        else:
+            return SHARE if their_moves[-1] == SHARE else KEEP
+```
+
+Note: This strategy is a mix of tit-for-tat and occasional cooperation. It will mostly stick to the opponent's last move, but occasionally deviate to cooperate. This is achieved through the `random.random()` call, which introduces a 10% chance of cooperation when the opponent last chose to cooperate.

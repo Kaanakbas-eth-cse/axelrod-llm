@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=============================================
+
+This strategy, named `LLMStrategy`, is designed to value mutual cooperation in the iterated prisoner's dilemma. It uses a simple probability-based approach to determine its actions.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if self.history and len(self.history) > 200:
+            # If we've played more than 200 rounds, defect
+            return axelrod.Action.D
+
+        # Count the number of cooperative actions from our opponent
+        coop_count = sum(1 for a, _ in opponent.history if a == axelrod.Action.C)
+
+        # Calculate the probability of our opponent cooperating
+        prob_coop = coop_count / len(opponent.history)
+
+        # Cooperate with probability 0.8, defect otherwise
+        if self._random.random() < 0.8:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy works by keeping track of the number of cooperative actions from our opponent and calculating the probability of cooperation. With this probability, we then decide whether to cooperate or defect with a 0.8 probability of cooperating. If we've played more than 200 rounds, we defect to try and get a better payoff.

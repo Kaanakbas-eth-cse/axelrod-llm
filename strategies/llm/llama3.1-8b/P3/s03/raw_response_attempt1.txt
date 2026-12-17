@@ -1,0 +1,20 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+This is a strategy for the iterated prisoner's dilemma, a class that inherits from `axelrod.Player` with a method `strategy` that returns either `C` or `D` based on the opponent's history and a random factor.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 3:
+            return ax.Action.C
+        else:
+            cooperate_prob = 0.5 + (self._random.random() - 0.5) * 0.3
+            cooperate_prob *= 1 + 0.1 if opponent.history[-1] == ax.Action.C else -0.1
+            cooperate_prob *= 0.8 if len([a for a in opponent.history[-5:] if a == ax.Action.C]) >= 3 else 1.2
+            return ax.Action.C if cooperate_prob > self._random.random() else ax.Action.D
+```
+
+In this strategy, a player starts by cooperating if the opponent has less than 3 actions in their history. After that, the player calculates a cooperation probability based on three factors: a random factor (`0.5 + (self._random.random() - 0.5) * 0.3`), the last action of the opponent (`1 + 0.1` if the opponent cooperated and `-0.1` if they defected), and the opponent's cooperation history (`0.8` if the opponent cooperated in at least 3 of the last 5 actions and `1.2` otherwise). The player cooperates if the cooperation probability is higher than a new random number.

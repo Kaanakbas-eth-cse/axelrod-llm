@@ -1,0 +1,30 @@
+**Iterated Prisoner's Dilemma Tournament Strategy**
+=============================================
+
+**Strategy Overview**
+-------------------
+
+This strategy, `LLMStrategy`, is designed to adapt to the opponent's behavior over time. It starts by cooperating, and then adjusts its behavior based on the opponent's past actions.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # If this is the first move, cooperate
+        if len(self.history) == 1:
+            return ax.Action.C
+
+        # Count the number of times the opponent has cooperated and defected
+        opponent_coop = len([move for move in opponent.history if move == ax.Action.C])
+        opponent_defect = len([move for move in opponent.history if move == ax.Action.D])
+
+        # If the opponent has mostly cooperated, cooperate; otherwise, defect
+        if opponent_coop > opponent_defect:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+Note: This strategy is a simple example and may not perform optimally in all situations. The iterated prisoner's dilemma is a complex problem, and there are many other strategies that may perform better.

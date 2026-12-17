@@ -1,0 +1,18 @@
+**Iterated Prisoner's Dilemma Strategy: Cooperate-Then-Defect**
+===========================================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 2:
+            return ax.Action.C
+        else:
+            recent_rounds = opponent.history[-2:]
+            if recent_rounds == [ax.Action.C, ax.Action.C]:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+```
+This code defines a strategy that initially cooperates and then defects if the opponent has not cooperated in the last two rounds.

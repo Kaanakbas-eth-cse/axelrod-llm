@@ -1,0 +1,33 @@
+The strategy I will use is a combination of Tit-for-Tat (TFT) and a certain level of noise. TFT is a well-known strategy in the iterated prisoner's dilemma that cooperates on the first move and then mirrors the opponent's previous move. However, to account for the possibility of the opponent defecting due to random noise, I will occasionally defect with a small probability. This approach aims to balance cooperation with a level of risk-taking to counteract noise.
+
+Here is the Python code implementing this strategy:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "Noisy Tit-for-Tat"
+    classifier = {
+        "memory_depth": 1,
+        "stochastic": True,
+        "long_run_time": False,
+        "manipulates_opponent": False,
+        "inspects_source": False,
+    }
+
+    def strategy(self, opponent):
+        if not self.history:  # First move: always cooperate
+            return axelrod.Action.C
+        else:
+            last_opponent_move = opponent.history[-1]
+            # With probability 0.05, defect regardless of the opponent's move
+            if self._random.random() < 0.05:
+                return axelrod.Action.D
+            else:
+                # Otherwise, cooperate or defect based on the opponent's last move
+                return last_opponent_move
+```
+
+Explanation:
+- **LLMStrategy Class**: Inherits from `axelrod.Player` and defines the necessary class attributes.
+- **strategy Method**: Implements the logic for the strategy. If it's the first move, it always cooperates. For subsequent moves, it checks the opponent's last move and decides to either cooperate or defect based on this move, with a small probability of defecting regardless of the opponent's move. This helps to counteract any potential noise in the opponent's behavior.

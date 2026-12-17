@@ -1,0 +1,65 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+This code defines a strategy for the iterated prisoner's dilemma tournament.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    """
+    A strategy that uses a combination of tit-for-tat and occasional cooperation.
+    """
+    def __init__(self):
+        super().__init__()
+        self.flip_prob = 0.05  # probability of flipping an action by mistake
+        self.mistake_flip = 0  # number of mistake flips
+        self.coop_counter = 0  # counter for consecutive cooperative actions
+        self.opponent_coop_count = 0  # count of opponent's cooperative actions
+
+    def strategy(self, opponent):
+        """
+        Return the action for the current round.
+        """
+        if self.history and random.random() < self.flip_prob:
+            # if we made a mistake, flip our action
+            action = axelrod.Action.flip(self.last_action)
+        else:
+            action = axelrod.Action.C
+
+        if action == axelrod.Action.C:
+            # increase coop counter if we cooperated
+            self.coop_counter += 1
+            if opponent.history and opponent.history[-1] == axelrod.Action.C:
+                # if opponent cooperated, decrease coop counter
+                self.opponent_coop_count -= 1
+            else:
+                # if opponent defected, increase opponent's coop count
+                self.opponent_coop_count += 1
+        else:
+            # decrease coop counter if we defected
+            self.coop_counter -= 1
+            if opponent.history and opponent.history[-1] == axelrod.Action.C:
+                # if opponent cooperated, increase opponent's coop count
+                self.opponent_coop_count += 1
+            else:
+                # if opponent defected, decrease opponent's coop count
+                self.opponent_coop_count -= 1
+
+        # mirror opponent's action
+        if opponent.history and opponent.history[-1] == axelrod.Action.C:
+            # if opponent cooperated, cooperate
+            action = axelrod.Action.C
+        elif opponent.history and opponent.history[-1] == axelrod.Action.D:
+            # if opponent defected, mirror their action
+            if self.coop_counter > 10 and random.random() < 0.5:
+                # with 50% chance, cooperate after 10 consecutive cooperative actions
+                action = axelrod.Action.C
+            else:
+                action = axelrod.Action.D
+
+        return action
+```
+
+This strategy combines tit-for-tat and occasional cooperation, taking into account the opponent's previous actions and the probability of mistake flips.

@@ -1,0 +1,33 @@
+**Strategy Implementation**
+==========================
+
+**Explanation**
+---------------
+
+This Python code defines a Trader class that inherits from the exchange Trader class. It implements a strategy that balances cooperation and self-interest in the repeated exchange game.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        n_rounds = len(my_moves)
+        if n_rounds < 100:  # Cooperate in the first 100 rounds
+            return SHARE
+        else:
+            # Count the number of times I shared and they kept
+            shared = sum(1 for move in my_moves if move == SHARE and their_moves[n_rounds - my_moves.index(move)] == KEEP)
+            kept = sum(1 for move in my_moves if move == KEEP and their_moves[n_rounds - my_moves.index(move)] == SHARE)
+            # Choose SHARE if they kept more than I shared
+            if kept > shared:
+                return SHARE
+            # Choose KEEP if I kept more than they shared
+            elif shared < kept:
+                return KEEP
+            # Otherwise, choose SHARE with a 50% probability
+            else:
+                return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This strategy initially cooperates in the first 100 rounds. After that, it keeps track of the number of times it shared and the opponent kept, and vice versa. If the opponent kept more than it shared, it will choose to share; if it kept more than the opponent shared, it will choose to keep. In all other cases, it will choose to share with a 50% probability.

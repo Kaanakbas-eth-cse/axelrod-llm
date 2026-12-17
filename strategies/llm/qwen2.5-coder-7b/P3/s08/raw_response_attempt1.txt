@@ -1,0 +1,18 @@
+This Python code implements a strategy for the Iterated Prisoner's Dilemma tournament that uses a combination of Tit-for-Tat (TFT) and a probabilistic approach to occasionally defect, with a focus on exploiting defectors and punishing cooperators. The strategy takes into account the probability of actions being flipped by mistake and adjusts its behavior accordingly.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        if opponent.history[-1] == axl.Action.D:
+            return axl.Action.D
+        if self.history[-1] == axl.Action.D:
+            if self._random.random() < 0.1:
+                return axl.Action.C
+            else:
+                return axl.Action.D
+        return axl.Action.C
+```

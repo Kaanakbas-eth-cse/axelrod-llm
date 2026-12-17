@@ -1,0 +1,19 @@
+**Strategy Implementation for Iterated Prisoner's Dilemma**
+===========================================================
+
+This code defines the `LLMStrategy` class, which inherits from `axelrod.Player`. It implements a strategy that values mutual cooperation and is designed to perform well in iterated prisoner's dilemma tournaments.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Check if opponent cooperated last turn
+        if len(opponent.history) > 1 and opponent.history[-1] == ax.C:
+            return ax.C
+        # Choose to defect with probability 0.7, otherwise cooperate
+        return ax.D if self._random.random() < 0.7 else ax.C
+```
+
+This strategy works by checking if the opponent cooperated in the previous round. If they did, it cooperates in the current round, as this is likely to be part of a mutual cooperation. Otherwise, it defects with a 70% probability, which is a heuristic to encourage the opponent to cooperate and avoid a series of mutual defections. The use of the random generator is restricted to the `self._random.random()` method, as per the contract.

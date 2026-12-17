@@ -1,0 +1,27 @@
+**Iterated Prisoner's Dilemma Strategy**
+
+This code implements a strategy for the iterated prisoner's dilemma, using a combination of tit-for-tat and randomization to adapt to opponents.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if opponent.history[-1] == ax.Action.D:
+            # Tit-for-tat: retaliate against a defect
+            if self._random.random() < 0.05:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+        else:
+            # Cooperate with a cooperator and defect with a defector, with some randomness
+            if self._random.random() < 0.05:
+                return ax.Action.C
+            elif opponent.history.count(ax.Action.D) > self.history.count(ax.Action.D):
+                return ax.Action.D
+            else:
+                return ax.Action.C
+```
+
+Note that this strategy uses a simplified version of tit-for-tat, where the player will retaliate with a defect only if the opponent has already defected in the previous round. If the opponent cooperated in the previous round, the player will cooperate with probability 0.95, but will defect with a small probability (0.05) to inject some randomness into the strategy. If the player has seen more defections from the opponent than they themselves have defected, they will defect.

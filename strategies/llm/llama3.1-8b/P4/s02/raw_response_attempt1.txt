@@ -1,0 +1,25 @@
+**Strategies for a Repeated Exchange Game**
+=====================================
+
+This code defines a class `MyTrader` that inherits from `Trader` and implements a strategy for the repeated exchange game.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.mean = 0
+
+    def decide(self, my_moves, their_moves):
+        share_count = my_moves.count(SHARE)
+        keep_count = len(my_moves) - share_count
+        self.mean = (self.mean * share_count + 0 * KEEP_count) / (share_count + keep_count)
+        if self.mean > 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this code, we use a simple strategy that keeps track of the proportion of times the trader chooses to `SHARE`. If this proportion is greater than 0.5, the trader chooses `SHARE` in the next round. Otherwise, the trader chooses `KEEP`. This strategy is a basic example and may not perform optimally in this game.

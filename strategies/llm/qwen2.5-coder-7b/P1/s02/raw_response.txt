@@ -1,0 +1,14 @@
+The strategy we'll implement is based on the Tit-For-Tat strategy, which is a classic and effective approach in the Prisoner's Dilemma. This strategy starts by cooperating and then mimics the previous move of the opponent. This strategy works well against most opponents and is simple, making it difficult for an opponent to exploit. If the opponent defects, the Tit-For-Tat strategy also defects in the next round, but if the opponent cooperates, the strategy cooperates again, promoting mutual cooperation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = 'Tit-For-Tat'
+    
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```

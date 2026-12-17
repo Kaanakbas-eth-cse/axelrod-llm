@@ -1,0 +1,28 @@
+**Reinforcement Learning Strategy for Repeated Exchange Game**
+
+**Game Payoffs:** SHARE/SHARE = (6,6), SHARE/KEEP = (0,10), KEEP/SHARE = (10,0), KEEP/KEEP = (2,2).
+
+**Strategy:** MyTrader class inherits from Trader and uses a simple reinforcement learning approach to adapt to different participants.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # no past moves, initial decision
+            return SHARE
+
+        my_shares = [m for m, t in zip(my_moves, their_moves) if m == SHARE]
+        my_keeps = [m for m, t in zip(my_moves, their_moves) if m == KEEP]
+        their_shares = [t for m, t in zip(my_moves, their_moves) if m == SHARE]
+        their_keeps = [t for m, t in zip(my_moves, their_moves) if m == KEEP]
+
+        # if I have kept more often than shared, and they have shared more often than kept
+        if len(my_keeps) > len(my_shares) and len(their_shares) > len(their_keeps):
+            return KEEP
+        else:
+            return SHARE
+```
+I added an `import random` statement at the beginning to resolve the `NameError` caused by the absence of `random` module in the import list.

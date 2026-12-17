@@ -1,0 +1,18 @@
+**Explanation**:
+In this repeated exchange game, the optimal strategy involves a mix of cooperation (SHARE) and exploitation (KEEP) to balance gains over multiple rounds. The `MyTrader` class uses a simple probabilistic approach where the probability of choosing `SHARE` decreases as the game progresses. This strategy encourages cooperation at the beginning while gradually shifting towards exploitation to maximize long-term gains.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 50:
+            return SHARE
+        else:
+            return KEEP if self.rng.random() > (len(my_moves) - 50) / 150 else SHARE
+```

@@ -1,0 +1,38 @@
+Here is a strategy that combines elements of cooperation and defection based on the frequency of the other player's actions. This strategy will start by cooperating, then randomly decide whether to continue cooperating or defecting based on the observed frequency of the other player's actions. This approach aims to balance the benefits of cooperation and the potential gains from defection.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.total_shares = 0
+        self.total_keeps = 0
+        self.last_round_share = False
+
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        
+        # Count the frequency of their previous choices
+        for move in their_moves:
+            if move == SHARE:
+                self.total_shares += 1
+            else:
+                self.total_keeps += 1
+        
+        # Determine the probability of sharing based on the observed frequency
+        if self.total_shares + self.total_keeps == 0:
+            prob_share = 0.5
+        else:
+            prob_share = self.total_shares / (self.total_shares + self.total_keeps)
+        
+        # Randomly decide to share or keep based on the probability
+        if self.rng.random() < prob_share:
+            self.last_round_share = True
+            return SHARE
+        else:
+            self.last_round_share = False
+            return KEEP
+```

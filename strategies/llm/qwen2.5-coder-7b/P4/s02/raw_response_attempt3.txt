@@ -1,0 +1,23 @@
+To avoid the issue of unseeded randomness, we need to seed the random number generator before using it. Here's the corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, seed=42):  # Seed the random number generator
+        self.rng = random.Random(seed)
+    
+    def decide(self, my_moves, their_moves):
+        # Your strategy logic here
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. The `__init__` method of the `MyTrader` class is used to seed the random number generator with a fixed seed (`seed=42`). This ensures that the sequence of random numbers generated will be the same every time the strategy is run, which is important for the determinism required by the game rules.
+2. The `decide` method uses `self.rng.random()` to make a random decision between `SHARE` and `KEEP`.
+
+This approach ensures that the strategy is deterministic and adheres to the contract.

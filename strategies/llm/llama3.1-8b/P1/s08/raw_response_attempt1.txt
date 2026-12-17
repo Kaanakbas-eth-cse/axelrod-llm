@@ -1,0 +1,49 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Name:** TitForTatWithMemory
+
+**Strategy Description:** A variation of the classic TitForTat strategy that incorporates memory of past opponent actions to adapt to changing opponents.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.my_history = []
+        self.opponent_history = []
+        self.opp_coop_counts = {}
+        self.my_coop_counts = {}
+
+    def strategy(self, opponent):
+        # Get opponent's last action
+        last_opponent_action = opponent.history[-1]
+
+        # If opponent defected, retaliate
+        if last_opponent_action == axelrod.Action.D:
+            return axelrod.Action.D
+
+        # If opponent cooperated, imitate
+        else:
+            self.my_history.append(axelrod.Action.C)
+            self.opponent_history.append(axelrod.Action.C)
+            self.my_coop_counts[opponent] = self.my_coop_counts.get(opponent, 0) + 1
+            self.opp_coop_counts[opponent] = self.opp_coop_counts.get(opponent, 0) + 1
+            return axelrod.Action.C
+
+    def remember(self, opponent_action):
+        self.my_history.append(opponent_action)
+        self.opponent_history.append(opponent_action)
+
+    def update_history(self, opponent, opponent_action):
+        self.my_history.append(opponent_action)
+        self.opponent_history.append(opponent_action)
+        self.my_coop_counts[opponent] = self.my_coop_counts.get(opponent, 0) + 1
+        self.opp_coop_counts[opponent] = self.opp_coop_counts.get(opponent, 0) + 1
+
+    def opponent_memo(self, opponent):
+        return self.opp_coop_counts.get(opponent, 0) > self.my_coop_counts.get(opponent, 0)
+```
+
+This strategy uses a simple memory-based approach to adapt to opponents that consistently cooperate or defect. It also keeps track of the number of times each opponent has cooperated or defected against it. The TitForTat strategy is well-known for its robustness and high payoff in repeated games. This variation adds a memory component to adapt to changing opponents.

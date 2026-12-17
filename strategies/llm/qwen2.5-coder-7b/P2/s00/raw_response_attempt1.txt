@@ -1,0 +1,22 @@
+The strategy we will use is a combination of Tit-For-Tat and a bit of randomness. Tit-For-Tat is a classic strategy that cooperates on the first move and then mimics the opponent's previous move. By introducing a small amount of randomness, we increase the chances of cooperation even against opponents that try to exploit Tit-For-Tat.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = 'LLMStrategy'
+    classifier = {
+        'memory_depth': 1,  # We only need to remember the opponent's last move
+        'stochastic': True,
+        'inspects_opponent_history': True,
+        'tft_probability': 0.9  # Probability of copying opponent's last move
+    }
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if self._random.random() < self.classifier['tft_probability']:
+            return opponent.history[-1]  # Mimic opponent's last move
+        else:
+            return axelrod.Action.C  # Cooperate randomly with probability (1 - tft_probability)
+```

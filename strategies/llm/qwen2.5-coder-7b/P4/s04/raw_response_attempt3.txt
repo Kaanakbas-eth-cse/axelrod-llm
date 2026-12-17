@@ -1,0 +1,13 @@
+From exchange import Trader, SHARE, KEEP;
+import random as random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 100:
+            return random.choice([SHARE, KEEP])
+        else:
+            their_last_move = their_moves[-1]
+            if their_last_move == SHARE:
+                return KEEP
+            else:
+                return SHARE

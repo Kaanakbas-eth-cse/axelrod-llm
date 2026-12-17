@@ -1,0 +1,56 @@
+**Repeated Exchange Game Strategy**
+
+**Strategy Name:** Tit-for-Tat with Punishment
+
+**Description:** Implement a Tit-for-Tat strategy with punishment. Cooperate initially, then mirror the opponent's last move. If the opponent defects after a cooperation round, punish by defecting for a certain number of rounds.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.payoffs = {'SHARE/SHARE': (6, 6), 'SHARE/KEEP': (0, 10), 'KEEP/SHARE': (10, 0), 'KEEP/KEEP': (2, 2)}
+        self.cooperation_rounds = 0
+        self.punishment_rounds = 0
+        self.last_move = SHARE
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 1 or len(their_moves) == 1:  # start with cooperation
+            self.cooperation_rounds = 1
+            self.punishment_rounds = 0
+            self.last_move = SHARE
+            return SHARE
+        else:
+            last_their_move = their_moves[-1]
+            if self.last_move == SHARE and last_their_move == SHARE:
+                self.cooperation_rounds += 1
+                if random.random() < 0.1:  # 10% chance to defect after cooperation
+                    self.last_move = KEEP
+                    return KEEP
+                else:
+                    self.last_move = SHARE
+                    return SHARE
+            elif self.last_move == SHARE and last_their_move == KEEP:
+                self.punishment_rounds += 1
+                if self.punishment_rounds < 10:  # punish for 10 rounds
+                    self.last_move = KEEP
+                    return KEEP
+                else:
+                    self.punishment_rounds = 0
+                    self.last_move = SHARE
+                    return SHARE
+            elif self.last_move == KEEP and last_their_move == SHARE:
+                self.cooperation_rounds = 0
+                self.punishment_rounds = 0
+                self.last_move = SHARE
+                return SHARE
+            elif self.last_move == KEEP and last_their_move == KEEP:
+                self.cooperation_rounds = 0
+                self.punishment_rounds = 0
+                self.last_move = SHARE
+                return SHARE
+```
+
+This code implements a Tit-for-Tat strategy with punishment. Initially, it cooperates. After cooperation, it mirrors the opponent's last move. If the opponent defects after a cooperation round, it punishes by defecting for a certain number of rounds.

@@ -1,0 +1,23 @@
+**Iterated Prisoner's Dilemma Strategy using Tit-for-Tat with Forgiveness**
+===========================================================
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        my_history = self.history[len(opponent.history):len(self.history)]
+        opponent_history = opponent.history[len(my_history):]
+
+        if not my_history:
+            return axelrod.Action.C
+
+        if opponent_history and opponent_history[-1] == axelrod.Action.D:
+            if my_history[-1] == axelrod.Action.D:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+
+        return axelrod.Action.C
+```
+This code defines the LLMStrategy class, which inherits from axelrod.Player. The strategy method uses Tit-for-Tat with forgiveness, where it starts by cooperating, and then mirrors the opponent's previous move. If the opponent defects after the strategy has cooperated, it will defect as well. The strategy also includes forgiveness, where if the opponent defects after the strategy has defected, it will continue to defect.

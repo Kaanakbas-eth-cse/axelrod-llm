@@ -1,0 +1,23 @@
+**Iterated Prisoner's Dilemma Strategy: LLMStrategy**
+======================================================
+
+This class implements a strategy for the Iterated Prisoner's Dilemma tournament, prioritizing mutual cooperation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:  # First round
+            return axelrod.Action.C  # Always cooperate on the first move
+        elif self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # If opponent cooperated, cooperate too
+        elif len(self.history) < 100:  # First 100 rounds: explore
+            return axelrod.Action.random(self._random)  # Randomize action
+        elif opponent.history.count(axelrod.Action.C) > len(opponent.history) / 2:
+            return axelrod.Action.C  # If opponent cooperates more than half the time, cooperate
+        else:
+            return axelrod.Action.D  # Otherwise, defect
+```
+
+This strategy starts by cooperating in the first round. It then follows a mix of cooperation and randomization to explore the opponent's behavior. As the game progresses, it adapts by cooperating if the opponent has cooperated more than half the time, and defecting otherwise.

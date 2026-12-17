@@ -1,0 +1,30 @@
+### Explanation
+This solution implements a strategy based on a combination of random exploration and exploitation. The strategy uses a simple threshold to decide whether to share or keep based on the frequency of previous encounters. If the frequency of sharing or keeping is above a certain threshold, the strategy will tend to share or keep, respectively. Otherwise, it will randomize its choice. This approach helps in balancing exploration (trying out different strategies) and exploitation (focusing on strategies that have worked well in the past).
+
+### Python Code
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, threshold=0.6, exploration_rate=0.2):
+        self.threshold = threshold
+        self.exploration_rate = exploration_rate
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return self.rng.choice([SHARE, KEEP])
+        
+        total_shares = my_moves.count(SHARE) + their_moves.count(SHARE)
+        total_keeps = my_moves.count(KEEP) + their_moves.count(KEEP)
+        
+        share_frequency = total_shares / (total_shares + total_keeps)
+        
+        if share_frequency > self.threshold:
+            return SHARE
+        elif share_frequency < 1 - self.threshold:
+            return KEEP
+        else:
+            return self.rng.choice([SHARE, KEEP])
+```

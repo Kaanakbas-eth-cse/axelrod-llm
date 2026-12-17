@@ -1,0 +1,17 @@
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        # Flip actions with 5% probability
+        if self._random.random() < 0.05:
+            return axl.Action.C if self.last_action == axl.Action.D else axl.Action.D
+        
+        # Defect if opponent has cooperated more than 50% of the time
+        if opponent.cooperations / len(opponent.history) > 0.5:
+            return axl.Action.D
+        
+        # Otherwise, cooperate
+        return axl.Action.C
+```

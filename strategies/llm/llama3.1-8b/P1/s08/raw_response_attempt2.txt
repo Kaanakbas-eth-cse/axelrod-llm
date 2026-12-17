@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Name:** Simple Adaptive
+
+This strategy starts by cooperating, then adapts to the opponent's behavior.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        self.history.append(opponent.history[-1] if opponent.history else None)
+        if self.history[-1] is None:
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.C:
+            return random.choice([axelrod.Action.C, axelrod.Action.D])
+        else:
+            return axelrod.Action.C
+```
+
+This strategy works as follows:
+
+1. It stores the opponent's past action in the `history` list.
+2. If the history is empty (i.e., this is the first round), it cooperates.
+3. If the opponent has cooperated in the previous round, it chooses to cooperate or defect randomly.
+4. If the opponent has defected in the previous round, it always cooperates.

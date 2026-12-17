@@ -1,0 +1,26 @@
+**Repeated Exchange Game Strategy in Python**
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return SHARE
+        if not their_moves:
+            return SHARE
+        n = len(my_moves)
+        recent_my = my_moves[-1]
+        recent_their = their_moves[-1]
+        if recent_my == SHARE and recent_their == SHARE:
+            return SHARE
+        elif recent_my == SHARE and recent_their == KEEP:
+            return SHARE
+        elif recent_my == KEEP and recent_their == SHARE:
+            return KEEP
+        elif recent_my == KEEP and recent_their == KEEP:
+            return KEEP
+        else:
+            return SHARE if self.rng.random() < 0.3 else KEEP
+```
+This code defines a class `MyTrader` that inherits from `Trader`. The `decide` method returns `SHARE` or `KEEP` based on the past choices of the player and the opponent. If there are no past choices, it defaults to `SHARE`. If both players have chosen `SHARE` recently, it chooses `SHARE`. If the opponent chose `KEEP` and the player chose `SHARE` recently, the player chooses `KEEP` with a probability of 0.3, otherwise it chooses `SHARE`.

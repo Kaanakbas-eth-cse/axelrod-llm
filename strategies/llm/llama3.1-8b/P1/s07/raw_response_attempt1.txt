@@ -1,0 +1,49 @@
+**Iterated Prisoner's Dilemma Strategy**
+
+**Strategy Overview:** A simple and effective strategy that adapts to different opponents by using a combination of tit-for-tat and forgiving behavior.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self, name):
+        super().__init__(name)
+        self.opponent_action_counts = {'C': 0, 'D': 0}
+
+    def strategy(self, opponent):
+        if not self.history or not opponent.history:
+            # If this is the first round, cooperate
+            return axelrod.Action.C
+
+        opponent_action = opponent.history[-1]
+        if opponent_action == axelrod.Action.C:
+            # If opponent cooperated last round, cooperate this round
+            return axelrod.Action.C
+        elif opponent_action == axelrod.Action.D:
+            # If opponent defected last round, defect this round if our score is higher
+            if self.score > opponent.score:
+                return axelrod.Action.D
+            else:
+                # Otherwise, cooperate this round
+                return axelrod.Action.C
+
+        # If the opponent's last action was a defect, calculate the probability of cooperating
+        # based on the number of rounds played and the opponent's past actions
+        rounds_played = len(self.history)
+        probability = random.random()
+        if rounds_played < 50 or probability < 0.5 * (1 + self.opponent_action_counts['D']):
+            # If we haven't played many rounds or the probability is low, cooperate
+            return axelrod.Action.C
+        else:
+            # Otherwise, defect
+            return axelrod.Action.D
+
+        # Update opponent action counts
+        if opponent_action == axelrod.Action.C:
+            self.opponent_action_counts['C'] += 1
+        elif opponent_action == axelrod.Action.D:
+            self.opponent_action_counts['D'] += 1
+```
+
+Note that the `LLMStrategy` class inherits from `axelrod.Player` and has an `__init__` method to initialize the player's name and a dictionary to keep track of the opponent's action counts. The `strategy` method implements the adaptive strategy described above.

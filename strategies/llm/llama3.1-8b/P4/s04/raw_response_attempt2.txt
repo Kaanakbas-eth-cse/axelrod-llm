@@ -1,0 +1,27 @@
+Here is the corrected Python code that meets the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # If no previous moves, share
+        my_share = my_moves.count(SHARE)
+        their_share = their_moves.count(SHARE)
+        if my_share > their_share and self.rng.random() < 0.5:  # If I share more than the other, share with 50% chance
+            return SHARE
+        elif their_share > my_share:  # If the other shares more, keep
+            return KEEP
+        else:  # If we share equally, keep with 50% chance
+            return KEEP if self.rng.random() < 0.5 else SHARE
+```
+
+This code follows the contract by:
+
+* Starting with the required import statement
+* Defining a class `MyTrader` that inherits from `Trader`
+* Defining a method `decide` that takes two lists `my_moves` and `their_moves` as input and returns either `SHARE` or `KEEP`
+* Using the `random` module to generate random numbers using `self.rng.random()`
+* Only using allowed imports and no other input or output.

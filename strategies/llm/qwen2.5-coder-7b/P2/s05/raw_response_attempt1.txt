@@ -1,0 +1,12 @@
+To address the Iterated Prisoner's Dilemma, a strategy that values mutual cooperation can be implemented using the "Tit-For-Tat" approach. This strategy starts by cooperating and then mirrors the opponent's previous move. If the opponent defects, the strategy defects in the next round and continues to do so until the opponent cooperates again. Here is the Python code for this strategy:
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C
+        else:
+            return opponent.history[-1]
+```

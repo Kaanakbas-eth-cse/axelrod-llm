@@ -1,0 +1,23 @@
+To ensure the strategy is reproducible and follows the contract, we need to seed the random number generator using a fixed seed. Here's a corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, seed=42):
+        self.rng = random.Random(seed)
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 10:
+            return SHARE  # Initially share to establish cooperation
+        else:
+            # Use the last move to decide
+            their_last_move = their_moves[-1]
+            if their_last_move == KEEP:
+                return SHARE  # If the opponent kept last time, share this time
+            else:
+                return KEEP  # If the opponent shared last time, keep this time
+```
+
+This version includes a seed for the random number generator, ensuring that the strategy is reproducible. The `decide` method uses the opponent's last move to decide whether to share or keep, following the contract.

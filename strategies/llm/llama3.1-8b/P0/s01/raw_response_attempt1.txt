@@ -1,0 +1,18 @@
+Here's a basic tit-for-tat strategy implemented in Python:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'last_opponent_move'):
+            self.last_opponent_move = None
+
+        if self.history[-1] == axelrod.Action.C and self.last_opponent_move == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            self.last_opponent_move = opponent.history[-1]
+            return axelrod.Action.D
+```
+
+This strategy starts by cooperating and then mirrors the opponent's last move. If the opponent has never moved before, it will cooperate. If the opponent defects, the strategy will defect.

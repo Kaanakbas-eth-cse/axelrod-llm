@@ -1,0 +1,21 @@
+This game scenario describes a classic instance of the Prisoner's Dilemma, where cooperation (SHARING) is often favored over defection (KEEPING) despite potential immediate losses if the other party defects. My strategy will aim to balance cooperation and defection based on the history of moves.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 10:
+            return self.rng.choice([SHARE, KEEP])
+        else:
+            recent_theirs = their_moves[-10:]
+            if recent_theirs.count(KEEP) > recent_theirs.count(SHARE):
+                return KEEP
+            else:
+                return SHARE
+```

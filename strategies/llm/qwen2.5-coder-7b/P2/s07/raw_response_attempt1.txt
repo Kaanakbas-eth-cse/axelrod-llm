@@ -1,0 +1,27 @@
+To develop a strategy that values mutual cooperation in the Iterated Prisoner's Dilemma, we can use a probabilistic approach that starts with cooperation and gradually becomes more likely to defect if the opponent defects frequently. Here's a possible implementation:
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    def __init__(self):
+        super(LLMStrategy, self).__init__()
+        self.cooperate_probability = 0.9
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # Start with cooperation
+
+        # Calculate the probability of cooperating based on opponent's previous actions
+        opponent_defect_rate = sum(1 for action in opponent.history if action == axl.Action.D) / len(opponent.history)
+        self.cooperate_probability = 0.1 + 0.8 * (1 - opponent_defect_rate)
+
+        # Make the decision based on the calculated probability
+        if self._random.random() < self.cooperate_probability:
+            return axl.Action.C
+        else:
+            return axl.Action.D
+```
+
+This strategy starts with cooperation and then adjusts the probability of cooperating based on the opponent's previous actions. If the opponent defects frequently, the probability of cooperating decreases, encouraging defection to maximize the player's payoff while still valuing mutual cooperation.

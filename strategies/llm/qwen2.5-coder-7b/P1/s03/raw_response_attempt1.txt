@@ -1,0 +1,19 @@
+The iterated prisoner's dilemma tournament requires a strategy that can adapt to different opponents while trying to maximize the total score. One effective strategy is to use a combination of cooperation and defection based on the opponent's past actions. The proposed strategy, `LLMStrategy`, uses a probabilistic approach to decide whether to cooperate or defect, taking into account the opponent's recent behavior and a certain degree of exploration to avoid being exploited by deterministic strategies.
+
+```python
+import axelrod as axl
+import math
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:  # First move, cooperate
+            return axl.Action.C
+        opponent_recent_defections = opponent.history.count(axl.Action.D)
+        if opponent_recent_defections > len(opponent.history) / 2:
+            # If opponent defects more than half the time, defect
+            return axl.Action.D
+        # Otherwise, cooperate with a certain probability
+        return axl.Action.C if self._random.random() < 0.7 else axl.Action.D
+```
+
+This strategy begins by cooperating in the first round. It then analyzes the opponent's behavior over time, defecting if the opponent has defected more than half of the time. If not, it cooperates with a probability of 0.7, otherwise defecting. This approach allows the strategy to explore different strategies of its opponent while also being capable of adapting to their behavior.

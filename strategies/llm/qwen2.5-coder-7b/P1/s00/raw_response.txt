@@ -1,0 +1,16 @@
+To maximize your total score in the iterated prisoner's dilemma tournament, a common and effective strategy is to use the Tit-For-Tat algorithm. This strategy starts by cooperating and then mirrors the opponent's previous move in subsequent rounds. If the opponent defects, it will defect the next round, and if the opponent cooperates, it will cooperate the next round. This strategy is simple yet effective as it fosters mutual cooperation while also punishing defection.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = 'Tit For Tat'
+    
+    def strategy(self, opponent):
+        if not self.history:  # First move
+            return axl.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if it is the first move and returns `C` (cooperate) if true. For subsequent moves, it returns the opponent's last action, effectively playing Tit-For-Tat.

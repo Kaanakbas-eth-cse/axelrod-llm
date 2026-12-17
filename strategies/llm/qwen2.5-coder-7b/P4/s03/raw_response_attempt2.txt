@@ -1,0 +1,25 @@
+To address the rejection due to unseeded randomness, we need to seed the random number generator using the current time to ensure that each run of the strategy is different. Here is the corrected version of the Python code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import time
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.rng.seed(int(time.time()))  # Seed the random number generator
+
+    def decide(self, my_moves, their_moves):
+        # Implement your strategy here
+        if len(my_moves) == 0:
+            return SHARE  # Initial move can be anything
+        elif my_moves[-1] == SHARE and their_moves[-1] == SHARE:
+            return KEEP  # Continue sharing if both chose to share
+        elif my_moves[-1] == KEEP and their_moves[-1] == KEEP:
+            return SHARE  # Switch to sharing if both chose to keep
+        else:
+            return KEEP  # Otherwise, keep
+```
+
+This code initializes the random number generator with a seed based on the current time, ensuring that each run will produce a different sequence of random numbers. The strategy itself is a simple one that tries to alternate between sharing and keeping based on the previous moves.
