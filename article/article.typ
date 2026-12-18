@@ -241,6 +241,6 @@ The first sample adds a second warning: the loss of payoff under noise is no bet
 
 The code, configurations, results and log of the work are in the repository that accompanies this paper. The command `python -m axllm all` reproduces the experiments and figures.
 
-The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author alone is responsible for it. The raw model answers are included in the repository to allow independent checking.
+The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author has read and approved the final version and is solely responsible for its content. The raw model answers are included in the repository to allow independent checking.
 
 #bibliography("references.bib", title: "References", style: "ieee")
