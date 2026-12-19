@@ -154,11 +154,14 @@ The result of test 3 is reported whatever it is. No further sample will be drawn
 
 ## Positioning
 
-- Noise was already tested by Willis et al. (arXiv 2501.16173), at 10% only.
-- The open-source game (Q4) was studied by Sistla and Kleiman-Weiner (arXiv 2512.00371). The
-  engine is provided without any claim of novelty.
-- Han et al. (arXiv 2411.10294) placed LLMs on networks, playing move by move.
-- The literature search was quick. It must be redone before any submission.
+- The literature search was redone on 19 December 2026 with a written protocol
+  (`article/literature_search.md`).
+- Noise was already tested for strategies written as code, at 10% only: Willis et al. (AAMAS 2025)
+  and two extensions by Zúñiga Bolívar (arXiv 2605.29874 and 2608.10262).
+- The open-source game (Q4) was studied by Sistla and Kleiman-Weiner (NeurIPS 2025). The engine is
+  provided without any claim of novelty.
+- Language models were placed on networks by several groups, always playing move by move.
+- That several levels of judgement can disagree is not new either (Knight et al. 2018).
 
 ## Limits
 

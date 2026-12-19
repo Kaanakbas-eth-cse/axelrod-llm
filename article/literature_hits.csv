@@ -1,0 +1,388 @@
+year,title,venue,identifier,queries,source
+2026,Do LLMs Possess Strategic Intelligence? Testing LLMs in Iterated Prisoner’s Dilemmas,Research Square,https://doi.org/10.21203/rs.3.rs-8405969/v1,1 2 9 12,openalex
+2026,Evolving Personalities in Chaos: An LLM-Augmented Framework for Character Discovery in the Iterated Prisoners Dilemma under Environmental Stress,arXiv,https://doi.org/10.48550/arxiv.2601.02407,1 2 9,openalex
+2026,Large Language Models in Networked Prisoner’s Dilemma,DSpace - NTUA (National Technical University of Athens),https://doi.org/10.26240/heal.ntua.32815,1 2 9,openalex
+2025,Nicer than Humans: How Do Large Language Models Behave in the Prisoner's Dilemma?,Proceedings of the International AAAI Conference on Web and Social Media,https://doi.org/10.1609/icwsm.v19i1.35829,1 2 9,openalex
+2025,Playing repeated games with large language models,Nature Human Behaviour,https://doi.org/10.1038/s41562-025-02172-y,1 3 6,openalex
+2025,Will Systems of LLM Agents Lead to Cooperation: An Investigation into a Social Dilemma,Adaptive Agents and Multi-Agents Systems,https://doi.org/10.65109/zohx8824,2 8 12,openalex
+2026,Gender Dynamics and Homophily in a Social Network of LLM Agents,SocArXiv (OSF Preprints),https://doi.org/10.31235/osf.io/5jrfn_v1,4 8,openalex
+2026,LLM-Mediated Demand Response Coordination in Smart Microgrids,arXiv,http://arxiv.org/abs/2606.11050v1,4 6,arxiv
+2026,Not a Monolith: Lab-Level Divergence in the Cooperative Equilibria of Chinese Frontier LLM Agents,arXiv,http://arxiv.org/abs/2608.10262v1,2 8,arxiv
+2026,Payoff scaling shapes cooperation in LLM agents across languages,arXiv,http://arxiv.org/abs/2601.19082v3,1 4,arxiv
+2026,ProxyWar: Dynamic Assessment of LLM Code Generation in Game Arenas,ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion),https://doi.org/10.1145/3744916.3773220,5 10,openalex
+2026,Strategic Amnesia in LLM Agents playing the Iterated Prisoner’s Dilemma,CEUR Workshop Proceedings,https://openalex.org/W7239512444,1 2,openalex
+2026,Successful strategies in the voluntarily repeated Prisoner’s Dilemma,Journal of Theoretical Biology,https://doi.org/10.1016/j.jtbi.2026.112598,9 13,openalex
+2026,The Butterfly Defects: Tracing Cooperation in LLM Agent Networks,arXiv,http://arxiv.org/abs/2610.32726v1,1 4,arxiv
+2026,When Cooperation Predictions Become Reasons to Defect: Policy Defaults in LLM Assistance for Social Dilemmas,Proceedings of the AAAI/ACM Conference on AI Ethics and Society,https://doi.org/10.1609/aies.v9i4.43327,2 9,openalex
+2026,When trust collides: Exploring human-LLM cooperation intention through the prisoner’s dilemma,International Journal of Human-Computer Studies,https://doi.org/10.1016/j.ijhcs.2026.103740,2 9,openalex
+2025,Cultural Evolution of Cooperation among LLM Agents,Adaptive Agents and Multi-Agents Systems,https://doi.org/10.65109/jnmb7739,2 4,openalex
+2025,Do LLMs trust AI regulation? Emerging behaviour of game-theoretic LLM agents,arXiv,http://arxiv.org/abs/2504.08640v1,3 6,arxiv
+2025,Evaluating LLMs in Open-Source Games,arXiv,http://arxiv.org/abs/2512.00371v1,3 5,arxiv
+2025,NetworkGames: Simulating Cooperation in Network Games with Personality-driven LLM Agents,arXiv,http://arxiv.org/abs/2511.21783v2,1 4,arxiv
+2025,Opponent Shaping in LLM Agents,arXiv,http://arxiv.org/abs/2510.08255v1,1 2,arxiv
+2025,Strategic Intelligence in Large Language Models: Evidence from evolutionary Game Theory,arXiv,http://arxiv.org/abs/2507.02618v1,1 3,arxiv
+2025,"Understanding LLM Agent Behaviours via Game Theory: Strategy Recognition, Biases and Multi-Agent Dynamics",arXiv,http://arxiv.org/abs/2512.07462v2,6 9,arxiv
+2025,Will Systems of LLM Agents Cooperate: An Investigation into a Social Dilemma,arXiv,http://arxiv.org/abs/2501.16173v1,1 3,arxiv
+2024,Moral Alignment for LLM Agents,arXiv,http://arxiv.org/abs/2410.01639v4,1 2,arxiv
+2018,The Influence of Opponent Strategy and Psychopathic Traits on Point Gains and Cooperation in the Iterated Prisoner's Dilemma,Digital Scholarship - UNLV (University of Nevada Reno),https://doi.org/10.34917/14279563,9 12,openalex
+2013,Forgiver Triumphs in Alternating Prisoner's Dilemma,PLoS ONE,https://doi.org/10.1371/journal.pone.0080814,9 13,openalex
+2013,Testing theoretical game theory results on a large scale : prisoner's dilemma on Facebook,DSpace@MIT (Massachusetts Institute of Technology),https://openalex.org/W1483817205,9 12,openalex
+2012,"Oyun: A New, Free Program for Iterated Prisoner's Dilemma Tournaments in the Classroom",Evolution: Education and Outreach,https://doi.org/10.1007/s12052-012-0434-x,1 12,openalex
+2026,"""Are You Sure?"": An Empirical Study of Human Perception Vulnerability in LLM-Driven Agentic Systems",arXiv,https://doi.org/10.48550/arxiv.2602.21127,8,openalex
+2026,A Survey on LLMs from a Human-Centric Perspective,ACM Computing Surveys,https://doi.org/10.1145/3859364,8,openalex
+2026,A survey on LLM-as-a-judge,The Innovation,https://doi.org/10.1016/j.xinn.2025.101253,10,openalex
+2026,Agentic AI Networking for Heterogeneous Unmanned Aerial Systems in Low-Altitude Wireless Networks,arXiv,http://arxiv.org/abs/2609.19538v1,4,arxiv
+2026,"Agentic AI Orchestration of Heterogeneous Economic Models for Rapid, Multi-scenario Analysis of Energy Crises",arXiv,http://arxiv.org/abs/2607.23313v2,7,arxiv
+2026,Agentic-V2X: Small Language Model Agents for Deadline-Aware V2X Scheduling in 5G/6G Networks,arXiv,http://arxiv.org/abs/2607.04290v1,4,arxiv
+2026,AgonEvolve: Co-Evolutionary LLM Code Evolution for Adversarial Game Strategy Synthesis,arXiv,https://doi.org/10.48550/arxiv.2606.10389,10,openalex
+2026,Algorithmic cooperation: A comparison with human play in the infinitely repeated prisoner’s dilemma,Games and Economic Behavior,https://doi.org/10.1016/j.geb.2026.06.001,2,openalex
+2026,Answer or Compute? Direct Inference vs. Code Generation for LLM Game-State Understanding in RTS Games,Workshop for Research on Agent Language Models (REALM),https://doi.org/10.18653/2026.realm-1.10,10,openalex
+2026,AutoRPA: Efficient GUI Automation through LLM-Driven Code Synthesis from Interactions,International Conference on Machine Learning,https://doi.org/10.48550/arxiv.2605.21082,10,openalex
+2026,Beyond Scalar Rewards: Dense Feedback for LLM Policy Synthesis in Sequential Social Dilemmas,arXiv,https://doi.org/10.48550/arxiv.2603.19453,2,openalex
+2026,Byzantine Cheap Talk: Adversarial Resilience and Topology Effects in LLM Coordination Games,arXiv,http://arxiv.org/abs/2606.07790v1,4,arxiv
+2026,CANDO: Cooperative Agentic Network for Layout Design Optimization,arXiv,http://arxiv.org/abs/2610.10044v2,4,arxiv
+2026,CATArena: Evaluating Evolutionary Capabilities of Code Agents via Iterative Tournaments,International Conference on Machine Learning,https://doi.org/10.48550/arxiv.2510.26852,5,openalex
+2026,Can Vibe Coding Beat Graduate CS Students? An LLM vs. Human Coding Tournament on Market-driven Strategic Planning,Adaptive Agents and Multi-Agents Systems,https://doi.org/10.65109/seot8410,5,openalex
+2026,Chemical reasoning in LLMs unlocks strategy-aware synthesis planning and reaction mechanism elucidation,Matter,https://doi.org/10.1016/j.matt.2026.102812,10,openalex
+2026,Code World Models for General Game Playing,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2510.04542,10,openalex
+2026,Collective cooperation without individual fidelity in LLM agents,arXiv,https://doi.org/10.48550/arxiv.2606.30454,4,openalex
+2026,Competition and Cooperation of LLM Agents in Games,arXiv,https://doi.org/10.48550/arxiv.2604.00487,4,openalex
+2026,Convergence of Replicator Dynamics in the Repeated Prisoner's Dilemma with Restarts,arXiv,https://doi.org/10.48550/arxiv.2606.18965,13,openalex
+2026,CoopEval: Benchmarking Cooperation-Sustaining Mechanisms and LLM Agents in Social Dilemmas,International Conference on Machine Learning,https://doi.org/10.48550/arxiv.2604.15267,2,openalex
+2026,Cooperation Collapse in the Harmony Game: Revisiting Scodel and Minas Through Evolutionary Game Theory,Games,https://doi.org/10.3390/g17020014,3,openalex
+2026,Cooperation Without Adaptation: LLM Agents in a Collective-Risk Dilemma,arXiv,https://doi.org/10.48550/arxiv.2610.22882,2,openalex
+2026,DataSciBench: An LLM Agent Benchmark for Data Science,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),https://doi.org/10.18653/v1/2026.findings-acl.181,4,openalex
+2026,Digital Red Queen: Adversarial Program Evolution in Core War with LLMs,Genetic and Evolutionary Computation Conference (GECCO),https://doi.org/10.1145/3795095.3805116,8,openalex
+2026,Direct Reciprocity on Structured Populations: Network-Dependent Cooperation Thresholds in the Iterated Prisoner’s Dilemma,Research Square,https://doi.org/10.21203/rs.3.rs-10827695/v1,14,openalex
+2026,Do LLM-derived graph priors improve multi-agent coordination?,arXiv,http://arxiv.org/abs/2604.17191v1,4,arxiv
+2026,Emergent Behavior in Iterated Prisoner's Dilemma,Authorea,https://doi.org/10.22541/au.177023560.04735734/v1,12,openalex
+2026,Emergent Kin-Based Behavior in LLM Artificial Societies: the Case of Sugarscape,CEUR Workshop Proceedings,https://openalex.org/W7239682344,8,openalex
+2026,Empowering the creative design process through LLM-based support tools,International Journal of Design Creativity and Innovation,https://doi.org/10.1080/21650349.2026.2696854,8,openalex
+2026,Equilibrium Language Models,International Conference on Learning Representations,https://openalex.org/W7236526016,7,openalex
+2026,Equilibrium Semantics and Strong Equivalence for Higher-Order Logic Programs,arXiv,http://arxiv.org/abs/2606.02387v1,7,arxiv
+2026,Ethos e eros: estética e desejo em Salomé de Oscar Wilde e Richard Bruce Nugent,Digital Library of Theses and Dissertations  (Universidade de São Paulo),https://doi.org/10.11606/d.8.2026.tde-05082026-111701,11,openalex
+2026,Evaluating Counterfactual Strategic Reasoning in Large Language Models,"Workshop on Generation, Evaluation and Metrics (GEM)",https://doi.org/10.18653/v1/2026.gem-main.31,6,openalex
+2026,Evaluating Memory Structure in LLM Agents,arXiv,https://doi.org/10.48550/arxiv.2602.11243,8,openalex
+2026,"EvoLLM v3.0 — Phase 3 registered mixed-model tournament: receipts, analyses and post hoc audit",Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.20248614,1,openalex
+2026,Evolutionary Dynamics of Cooperation in Next-Generation LLM Agent Systems: A Cross-Provider Empirical Extension,arXiv,https://doi.org/10.48550/arxiv.2605.29874,8,openalex
+2026,Evolutionary Game Theory Without Evolution: Emergent Equilibria in LLM Agent Populations on Networks,Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.20432106,8,openalex
+2026,"Exploring the Topology and Memory of Consensus: How LLM Agents Agree, Fragment, or Settle When Forming Conventions",arXiv,https://doi.org/10.48550/arxiv.2606.04197,8,openalex
+2026,FAIR: Framing AI’s Role in Programming Competitions — Understanding How LLMs Are Changing the Game in Competitive Programming,CHI Conference on Human Factors in Computing Systems,https://doi.org/10.1145/3772318.3791410,5,openalex
+2026,Firewalls to Secure Dynamic LLM Agentic Networks,Transactions on machine learning research,https://doi.org/10.48550/arxiv.2502.01822,4,openalex
+2026,Forgiveness under Scarcity and Abundance: A Ledger-Theoretic and Game-Theoretic Analysis,Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.21399536,9,openalex
+2026,From LLM Reasoning to Autonomous AI Agents: A Comprehensive Review,IEEE Access,https://doi.org/10.1109/access.2026.3698694,5,openalex
+2026,From LLM narratives to parameterized cooperation policies in multi-agent systems,Frontiers in Artificial Intelligence,https://doi.org/10.3389/frai.2026.1820827,4,openalex
+2026,Fuzzing Large Language Models to Elicit Hidden Behaviours,Lecture notes in computer science,https://doi.org/10.1007/978-3-032-45236-8_26,6,openalex
+2026,GBQA: A Game Benchmark for Evaluating LLMs as Quality Assurance Engineers,arXiv,https://doi.org/10.48550/arxiv.2604.02648,10,openalex
+2026,Game Arena: Strategic LLM Evaluation in Competitive Environments,arXiv,https://doi.org/10.48550/arxiv.2609.31473,5,openalex
+2026,Game-Theoretic Co-Evolution for LLM-Based Heuristic Discovery,International Conference on Machine Learning,https://doi.org/10.48550/arxiv.2601.22896,10,openalex
+2026,Game-Theoretic Lens on LLM-based Multi-Agent Systems,arXiv,https://doi.org/10.48550/arxiv.2601.15047,10,openalex
+2026,Game-Theoretic Licensing and NLP Patent Landscaping in LLMs: A Survey,Journal of Intelligent Decision Making and Information Science,https://doi.org/10.17762/jidmis.v3.6585,10,openalex
+2026,Graph-theoretic Agreement Framework for Multi-agent LLM Systems,arXiv,http://arxiv.org/abs/2603.00121v1,4,arxiv
+2026,Healthcare Mechanisms from Policy-as-Code Search under Strategic Provider Response,arXiv,http://arxiv.org/abs/2605.30680v1,7,arxiv
+2026,How Communication Resource Disparities Hinder Cooperation and Coordination among Autonomous LLM Agents,arXiv,http://arxiv.org/abs/2612.24761v1,1,arxiv
+2026,How Selection Shapes Diversity in LLM Ecosystems,arXiv,https://doi.org/10.48550/arxiv.2612.03445,8,openalex
+2026,How large language models judge and influence human cooperation,PNAS Nexus,https://doi.org/10.1093/pnasnexus/pgag297,3,openalex
+2026,Humans Are More Diverse: Frontier LLMs Show Extreme Policies in Idealised AI Development Races,arXiv,http://arxiv.org/abs/2608.01193v1,6,arxiv
+2026,"ICM Out! Better Tournament Strategy from Computed Continuations, vs. Solvers and LLMs",arXiv,https://doi.org/10.48550/arxiv.2608.09586,5,openalex
+2026,InfoSynth: Information-Guided Benchmark Synthesis for LLMs,arXiv,https://doi.org/10.48550/arxiv.2601.00575,10,openalex
+2026,InteractBench: Benchmarking LLMs on Competitive Programming under Unrevealed Information,International Conference on Machine Learning,https://doi.org/10.48550/arxiv.2608.29632,5,openalex
+2026,LLM Prompt Evaluation for Educational Applications,arXiv,https://doi.org/10.48550/arxiv.2601.16134,5,openalex
+2026,LLMs are Greedy Agents: Effects of RL Fine-tuning on Decision-Making Abilities,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2504.16078,8,openalex
+2026,"Language Barriers, Internal Migration, and Labor Markets in General Equilibrium",SSRN Electronic Journal,https://doi.org/10.2139/ssrn.7805460,7,openalex
+2026,Large Language Models over Networks: Collaborative Intelligence under Resource Constraints,arXiv,http://arxiv.org/abs/2605.08626v2,4,arxiv
+2026,Large language models converge on competitive rationality but diverge on cooperation across providers and generations,arXiv,https://doi.org/10.48550/arxiv.2604.18596,6,openalex
+2026,Large language models instantiate evolutionarily robust strategies of cooperation,PNAS Nexus,https://doi.org/10.1093/pnasnexus/pgag210,3,openalex
+2026,LivingArena: Do LLMs Know What Other LLMs Don’t? Peer-Probing as Scalable Evaluation,Conference on Empirical Methods in Natural Language Processing (EMNLP),https://doi.org/10.18653/2026.emnlp-industry.176,5,openalex
+2026,MEMENTO: Teaching LLMs to Manage Their Context,,https://doi.org/10.52202/087202-0621,5,openalex
+2026,MINDGAMES: A Live Arena for Evaluating Social and Strategic Reasoning in Multi-Agent LLMs,arXiv,http://arxiv.org/abs/2605.29512v1,1,arxiv
+2026,MORES: Mobile Reasoning-as-a-Service via Distributed LLM Inference-Time Scaling,arXiv,http://arxiv.org/abs/2607.08116v1,4,arxiv
+2026,Modeling Human Behavior in the Prisoner's Dilemma with Large Language Models,arXiv,https://doi.org/10.48550/arxiv.2610.23860,1,openalex
+2026,Multi-Level Analysis of Communication in Multi-Agent LLM Games,arXiv,http://arxiv.org/abs/2611.40554v1,1,arxiv
+2026,"Multimodal large language models, LLM agents, behavioral safety, agent security, prompt injection, safety evaluation",Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.23200542,8,openalex
+2026,Network reciprocity shapes evolutionary cybersecurity dynamics,Applied Mathematics and Computation,https://doi.org/10.1016/j.amc.2026.130374,8,openalex
+2026,Noise-Induced Regime Transitions in the Iterated Prisoner's Dilemma: A Computational Study of Strategy Robustness,Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.18665488,12,openalex
+2026,ORION: An Outcome-Driven LLM Advisor for RL-Based Multi-Domain 6G Slice Placement,arXiv,http://arxiv.org/abs/2610.41563v1,4,arxiv
+2026,Optimization Workshop Notes for Mathematical Programming with Equilibrium Constraints (MPECs): Verification of MPEC Hypotheses,arXiv,http://arxiv.org/abs/2604.20988v1,7,arxiv
+2026,Payoff equivalence and complete strategy spaces of direct reciprocity,Proceedings of the National Academy of Sciences,https://doi.org/10.1073/pnas.2518486123,14,openalex
+2026,"Playing Against the Machine: Cooperation, Communication, and Strategy Heterogeneity in Repeated Prisoner's Dilemma",arXiv,https://doi.org/10.48550/arxiv.2603.15852,9,openalex
+2026,Playing social deduction games with reinforcement fine-tuned large language models,arXiv,https://doi.org/10.48550/arxiv.2610.04261,6,openalex
+2026,Post-Training at the Edge of Detectability: A Game-Theoretic Approach to Fine-Tuning,arXiv,http://arxiv.org/abs/2607.26358v2,7,arxiv
+2026,Prompt Infection: LLM-to-LLM Prompt Injection within Multi-agent Systems,Lecture notes in computer science,https://doi.org/10.1007/978-3-032-16092-8_28,4,openalex
+2026,Prompt Sensitivity to Context in LLM Multi-Agent Decision-Making: a Prisoner’s Dilemma Case Study,AMS Degree Thesis (University of Bologna),https://openalex.org/W7149880578,2,openalex
+2026,Provocable Forgiveness in Noisy Brand--Consumer Systems:An Agent-Based Study of Repeated Interaction,Northeast Journal of Complex Systems,https://doi.org/10.63562/2577-8439.1179,9,openalex
+2026,Repeated strategies and negative implementation errors shape induced game types in the iterated Prisoner’s Dilemma,Scientific Reports,https://doi.org/10.1038/s41598-026-72270-y,12,openalex
+2026,RevengeBench: Reverse Engineering Code-Space Policies from Behavioral Experiments,arXiv,http://arxiv.org/abs/2606.26094v2,5,arxiv
+2026,"Reviving, reproducing, and revisiting Axelrod’s second tournament",Communications AI & Computing,https://doi.org/10.1038/s44488-026-00016-w,12,openalex
+2026,Reward Is Enough: LLMs Are In-Context Reinforcement Learners,International Conference on Learning Representations,https://doi.org/10.18130/j11w-tm37,5,openalex
+2026,SCSimulator: An Exploratory Visual Analytics Framework for Partner Selection in Supply Chains through LLM-driven Multi-Agent Simulation,arXiv,http://arxiv.org/abs/2601.14566v1,4,arxiv
+2026,SODE: Analyzing Social Dynamics in LLM Agents,arXiv,http://arxiv.org/abs/2605.23949v1,3,arxiv
+2026,Social Behavior Among Autonomous AI: How Large Language Models Interact in Dynamic Networks,arXiv,http://arxiv.org/abs/2609.16013v1,4,arxiv
+2026,Social Networks of LLM Agents,arXiv,https://doi.org/10.48550/arxiv.2607.03695,4,openalex
+2026,Social physics in the age of artificial intelligence,arXiv,http://arxiv.org/abs/2603.16900v1,3,arxiv
+2026,"Storm in the Psyche: Encounters of Thought, Knowledge, and Consciousness",,https://doi.org/10.47909/978-9908-9784-3-7.15,11,openalex
+2026,Strategies of cooperation and defection in five large language models,arXiv,http://arxiv.org/abs/2601.09849v1,3,arxiv
+2026,TactiNavi: Serving and Revising an LLM Game Coach with Explicit Strategy Conditions,arXiv,https://doi.org/10.48550/arxiv.2611.04772,10,openalex
+2026,The Butterfly Effect in LLM Social Simulations: From Architecture Sensitivity to Robustness Audits,arXiv,http://arxiv.org/abs/2610.28981v1,4,arxiv
+2026,The Imitation Game: When LLMs Learn to Reason Like Programs via Code-Centric Reasoning Data Synthesis,Conference on Empirical Methods in Natural Language Processing (EMNLP),https://doi.org/10.18653/2026.emnlp-main.1561,10,openalex
+2026,The Landscape of Agentic Reinforcement Learning for LLMs: A Survey,Transactions on machine learning research,https://doi.org/10.48550/arxiv.2509.02547,4,openalex
+2026,The Open-Strategy Dictator Game: Cooperation Under Mutual Transparency,arXiv,https://doi.org/10.48550/arxiv.2608.14913,5,openalex
+2026,Tracking Representations in LLM Reasoning Traces for Iterated Games,arXiv,https://doi.org/10.48550/arxiv.2611.23403,2,openalex
+2026,Wall of Counterarguments: A Preemptive Defense of the SIE Framework,Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.19194782,11,openalex
+2026,Warzone Ecology: The Violence of Planetary Repair in Iraq,University of California Press eBooks,https://doi.org/10.1525/luminos.285,11,openalex
+2026,Weight-Space Programming for Materials Science,arXiv,http://arxiv.org/abs/2611.22013v1,7,arxiv
+2026,Weight-Space Response Oracles: Generalizing Program Equilibrium from Code to Neural Weights,arXiv,http://arxiv.org/abs/2612.26840v1,7,arxiv
+2026,When Extremists Enter LLM Societies: Investigating Extreme Behavior in Multi-Agent Systems,arXiv,http://arxiv.org/abs/2610.19863v2,1,arxiv
+2026,When Is Collective Intelligence a Lottery? Multi-Agent Scaling Laws for Memetic Drift in LLMs,arXiv,https://doi.org/10.48550/arxiv.2603.24676,8,openalex
+2026,Wikipedia in the Era of LLMs: Evolution and Risks,Transactions on machine learning research,https://doi.org/10.48550/arxiv.2503.02879,10,openalex
+2025,"A Comprehensive Survey on Multi-Agent Cooperative Decision-Making: Scenarios, Approaches, Challenges and Perspectives",arXiv,http://arxiv.org/abs/2503.13415v2,3,arxiv
+2025,A Review of LLM-Assisted Ideation,arXiv,https://doi.org/10.48550/arxiv.2503.00946,8,openalex
+2025,A Survey on Code Generation with LLM-based Agents,arXiv,https://doi.org/10.48550/arxiv.2508.00083,10,openalex
+2025,AIOS: LLM Agent Operating System,,https://doi.org/10.52202/087201-0412,4,openalex
+2025,AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions,neural information processing systems,https://doi.org/10.52202/085713-5729,5,openalex
+2025,Adaptive Human-Agent Teaming: A Review of Empirical Studies from the Process Dynamics Perspective,arXiv,https://doi.org/10.48550/arxiv.2504.10918,8,openalex
+2025,Agentic LLMs in the supply chain: towards autonomous multi-agent consensus-seeking,International Journal of Production Research,https://doi.org/10.1080/00207543.2025.2604311,4,openalex
+2025,An Empirical Study of Agent Developer Practices in AI Agent Frameworks,arXiv,https://doi.org/10.48550/arxiv.2512.01939,8,openalex
+2025,An LLM-Powered Cooperative Framework for Large-Scale Multi-Vehicle Navigation,arXiv,http://arxiv.org/abs/2510.07825v1,4,arxiv
+2025,Biological Cooperation as a Model for Stable AI Alignment: An Evolutionary Game Theory Approach,Zenodo (CERN European Organization for Nuclear Research),https://doi.org/10.5281/zenodo.19483740,3,openalex
+2025,CFBench: A Comprehensive Constraints-Following Benchmark for LLMs,Proceedings of the conference - Association for Computational Linguistics. Meeting,https://doi.org/10.18653/v1/2025.acl-long.1581,5,openalex
+2025,Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2409.04109,5,openalex
+2025,Can LLMs effectively provide game-theoretic-based scenarios for cybersecurity?,arXiv,http://arxiv.org/abs/2508.05670v1,6,arxiv
+2025,Can large language models overcome opportunistic behavior in the prisoner's dilemma?,Advances in Engineering Research Possibilities and Challenges,https://doi.org/10.63313/aerpc.2005,1,openalex
+2025,Cardiverse: Harnessing LLMs for Novel Card Game Prototyping,Conference on Empirical Methods in Natural Language Processing (EMNLP),https://doi.org/10.18653/v1/2025.emnlp-main.1511,10,openalex
+2025,CoLLMLight: Cooperative Large Language Model Agents for Network-Wide Traffic Signal Control,arXiv,http://arxiv.org/abs/2503.11739v1,4,arxiv
+2025,Comparing Human and LLM Generated Code: The Jury is Still Out!,arXiv,https://doi.org/10.48550/arxiv.2501.16857,10,openalex
+2025,Cooperative Resilience within the Iterated Prisoner’s Dilemma,ALIFE,https://doi.org/10.1162/isal.a.917,12,openalex
+2025,Direct reciprocity in asynchronous interactions,arXiv,https://doi.org/10.48550/arxiv.2506.04264,14,openalex
+2025,Evolutionary game analysis of stakeholder privacy management in the AIGC model,Operations Research Perspectives,https://doi.org/10.1016/j.orp.2025.100327,3,openalex
+2025,"From Agentification to Self-Evolving Agentic AI for Wireless Networks: Concepts, Approaches, and Future Research Directions",arXiv,http://arxiv.org/abs/2510.05596v1,4,arxiv
+2025,Game Theory Meets Large Language Models: A Systematic Survey,International Joint Conference on Artificial Intelligence,https://doi.org/10.24963/ijcai.2025/1184,3,openalex
+2025,Game Theory Meets Large Language Models: A Systematic Survey with Taxonomy and New Frontiers,arXiv,https://doi.org/10.48550/arxiv.2502.09053,3,openalex
+2025,Game-theory behaviour of large language models: The case of Keynesian beauty contests,Economics and Business Review/The Poznań University of Economics Review,https://doi.org/10.18559/ebr.2025.2.2182,6,openalex
+2025,How Far Are We on the Decision-Making of LLMs? Evaluating LLMs' Gaming Ability in Multi-Agent Environments,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2403.11807,2,openalex
+2025,HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agent,ACM Transactions on Software Engineering and Methodology,https://doi.org/10.1145/3715109,10,openalex
+2025,Identifying Cooperative Personalities in Multi-agent Contexts through Personality Steering with Representation Engineering,arXiv,http://arxiv.org/abs/2503.12722v1,1,arxiv
+2025,Impact of Task Phrasing on Presumptions in Large Language Models,Proceedings of Machine Learning Research,https://doi.org/10.48550/arxiv.2605.00436,1,openalex
+2025,Integrating machine behavior into human subject experiments: a user-friendly toolkit and an application to framed prisoner’s dilemmas,Experimental Economics,https://doi.org/10.1017/eec.2025.10038,2,openalex
+2025,Interpretable Risk Mitigation in LLM Agent Systems,arXiv,http://arxiv.org/abs/2505.10670v1,1,arxiv
+2025,LLM-Based Agents for Tool Learning: A Survey,Data Science and Engineering,https://doi.org/10.1007/s41019-025-00296-9,4,openalex
+2025,LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey,arXiv,https://doi.org/10.48550/arxiv.2505.00753,8,openalex
+2025,LLM-Powered GUI Agents in Phone Automation: Surveying Progress and Prospects,Transactions on machine learning research,https://doi.org/10.20944/preprints202501.0413.v1,8,openalex
+2025,"LLM-based Agents Suffer from Hallucinations: A Survey of Taxonomy, Methods, and Directions",arXiv,https://doi.org/10.48550/arxiv.2509.18970,8,openalex
+2025,Large language models replicate and predict human cooperation across experiments in game theory,arXiv,https://doi.org/10.48550/arxiv.2511.04500,3,openalex
+2025,Life at the Boundary of Chemical Kinetics and Program Execution,arXiv,http://arxiv.org/abs/2503.19177v1,7,arxiv
+2025,LiveCodeBench Pro: How Do Olympiad Medalists Judge LLMs in Competitive Programming?,neural information processing systems,https://doi.org/10.52202/085713-3502,5,openalex
+2025,Magpie: Alignment Data Synthesis from Scratch by Prompting Aligned LLMs with Nothing,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2406.08464,10,openalex
+2025,Multi-Agent Collaboration Mechanisms: A Survey of LLMs,arXiv,http://arxiv.org/abs/2501.06322v1,4,arxiv
+2025,MultiAgentBench : Evaluating the Collaboration and Competition of LLM agents,Proceedings of the conference - Association for Computational Linguistics. Meeting,https://doi.org/10.18653/v1/2025.acl-long.421,4,openalex
+2025,Pearce's Characterisation in an Epistemic Domain,arXiv,http://arxiv.org/abs/2502.09221v1,7,arxiv
+2025,Playing games with Large language models: Randomness and strategy,arXiv,https://doi.org/10.48550/arxiv.2503.02582,6,openalex
+2025,ReasonBENCH: Benchmarking the (In)Stability of LLM Reasoning,arXiv,https://doi.org/10.48550/arxiv.2512.07795,8,openalex
+2025,"SKATE, a Scalable Tournament Eval: Weaker LLMs differentiate between stronger ones using verifiable challenges",arXiv,https://doi.org/10.48550/arxiv.2508.06111,5,openalex
+2025,Safety Game: Inference-Time Alignment of Black-Box LLMs via Constrained Optimization,arXiv,http://arxiv.org/abs/2510.09330v3,7,arxiv
+2025,Searching for Optimal Solutions with LLMs via Bayesian Optimization,International Conference on Learning Representations,https://openalex.org/W7236509035,5,openalex
+2025,Shapley-Coop: Credit Assignment for Emergent Cooperation in Self-Interested LLM Agents,neural information processing systems,https://doi.org/10.52202/085713-2965,4,openalex
+2025,Simulating Market Equilibrium with Large Language Models,Hawaii International Conference on System Sciences (HICSS),https://doi.org/10.24251/hicss.2025.599,7,openalex
+2025,Social preferences with unstable interactive reasoning: Large language models in economic trust games,arXiv,https://doi.org/10.17605/osf.io/qg6eh,6,openalex
+2025,Stable strategies of direct and indirect reciprocity across all social dilemmas,PNAS Nexus,https://doi.org/10.1093/pnasnexus/pgaf154,14,openalex
+2025,Static network structure cannot stabilize cooperation among large language model agents,PLoS ONE,https://doi.org/10.1371/journal.pone.0320094,4,openalex
+2025,The Emerged Security and Privacy of LLM Agent: A Survey with Case Studies,ACM Computing Surveys,https://doi.org/10.1145/3773080,4,openalex
+2025,The Learning Approach to Games,arXiv,http://arxiv.org/abs/2503.00227v4,7,arxiv
+2025,The Power of Stories: Narrative Priming in Networked Multi-Agent LLM Interactions,Lecture notes in computer science,https://doi.org/10.1007/978-3-032-09315-8_11,4,openalex
+2025,The SPACE Program. I. The featureless spectrum of HD 86226 c challenges sub-Neptune atmosphere trends,arXiv,http://arxiv.org/abs/2507.13439v2,7,arxiv
+2025,Towards Game Level Generation Through LLM and GAN,Annals of Computer Science and Information Systems,https://doi.org/10.15439/2025f1909,10,openalex
+2025,Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents,arXiv,https://doi.org/10.48550/arxiv.2503.24047,5,openalex
+2025,UrzaGPT: LoRA-Tuned Large Language Models for Card Selection in Collectible Card Games,arXiv,https://doi.org/10.48550/arxiv.2508.08382,6,openalex
+2024,A Comprehensive Study of Knowledge Editing for Large Language Models,arXiv,https://doi.org/10.48550/arxiv.2401.01286,6,openalex
+2024,A Successful Strategy for Multichannel Iterated Prisoner’s Dilemma,International Joint Conference on Artificial Intelligence,https://doi.org/10.24963/ijcai.2024/31,1,openalex
+2024,A Survey on Self-Evolution of Large Language Models,arXiv,https://doi.org/10.48550/arxiv.2404.14387,6,openalex
+2024,"A survey on LLM-based multi-agent systems: workflow, infrastructure, and challenges",Vicinagearth,https://doi.org/10.1007/s44336-024-00009-2,2,openalex
+2024,Adaptive coordination promotes collective cooperation in repeated social dilemmas,arXiv,https://doi.org/10.48550/arxiv.2403.03497,9,openalex
+2024,An evolutionary model of personality traits related to cooperative behavior using a large language model,Scientific Reports,https://doi.org/10.1038/s41598-024-55903-y,3,openalex
+2024,BLEnD: A Benchmark for LLMs on Everyday Knowledge in Diverse Cultures and Languages,neural information processing systems,https://doi.org/10.52202/079017-2483,5,openalex
+2024,Can Large Language Models Transform Computational Social Science?,Computational Linguistics,https://doi.org/10.1162/coli_a_00502,6,openalex
+2024,Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents,neural information processing systems,https://doi.org/10.52202/079017-3548,4,openalex
+2024,Directed reciprocity subverts cooperation in highly adaptive populations,Scientific Reports,https://doi.org/10.1038/s41598-024-80408-z,14,openalex
+2024,Dominant strategy in repeated games on networks,arXiv,https://doi.org/10.48550/arxiv.2409.04696,13,openalex
+2024,EAI: Emotional Decision-Making of LLMs in Strategic Games and Ethical Dilemmas,neural information processing systems,https://doi.org/10.52202/079017-1709,2,openalex
+2024,Economics Arena for Large Language Models,arXiv,https://doi.org/10.48550/arxiv.2401.01735,6,openalex
+2024,Evidence of direct and indirect reciprocity in network-structured economic games,Communications Psychology,https://doi.org/10.1038/s44271-024-00098-1,14,openalex
+2024,EvoPrompt: Connecting LLMs with Evolutionary Algorithms Yields Powerful Prompt Optimizers,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2309.08532,5,openalex
+2024,Evolutionary Computation in the Era of Large Language Model: Survey and Roadmap,IEEE Transactions on Evolutionary Computation,https://doi.org/10.1109/tevc.2024.3506731,3,openalex
+2024,Evolutionary Game Theory: A General Review,Yildiz Social Science Review,https://doi.org/10.51803/yssr.1525146,3,openalex
+2024,Exploring Collaboration Mechanisms for LLM Agents: A Social Psychology View,Proceedings of the conference - Association for Computational Linguistics. Meeting,https://doi.org/10.18653/v1/2024.acl-long.782,4,openalex
+2024,"From LLMs to LLM-based Agents for Software Engineering: A Survey of Current, Challenges and Future",arXiv,https://doi.org/10.48550/arxiv.2408.02479,10,openalex
+2024,GTBench: Uncovering the Strategic Reasoning Capabilities of LLMs via Game-Theoretic Evaluations,neural information processing systems,https://doi.org/10.52202/079017-0885,2,openalex
+2024,GameBench: Evaluating Strategic Reasoning Abilities of LLM Agents,arXiv,https://doi.org/10.48550/arxiv.2406.06613,4,openalex
+2024,Homogenization Effects of Large Language Models on Human Creative Ideation,Creativity and Cognition,https://doi.org/10.1145/3635636.3656204,6,openalex
+2024,How Beginning Programmers and Code LLMs (Mis)read Each Other,CHI Conference on Human Factors in Computing Systems,https://doi.org/10.1145/3613904.3642706,10,openalex
+2024,Integrated Design and Governance of Agentic AI Systems through Adaptive Information Modulation,arXiv,http://arxiv.org/abs/2409.10372v4,4,arxiv
+2024,LLM as a Mastermind: A Survey of Strategic Reasoning with Large Language Models,,https://doi.org/10.52202/087200-0024,6,openalex
+2024,LLMs and generative agent-based models for complex systems research,Physics of Life Reviews,https://doi.org/10.1016/j.plrev.2024.10.013,3,openalex
+2024,Large Language Models and Games: A Survey and Roadmap,IEEE Transactions on Games,https://doi.org/10.1109/tg.2024.3461510,6,openalex
+2024,Large Language Monkeys: Scaling Inference Compute with Repeated Sampling,arXiv,https://doi.org/10.48550/arxiv.2407.21787,6,openalex
+2024,Large language models empowered agent-based modeling and simulation: a survey and perspectives,Humanities and Social Sciences Communications,https://doi.org/10.1057/s41599-024-03611-3,6,openalex
+2024,New memory-one strategies of the Iterated Prisoner’s Dilemma: a new framework to programmed human-AI interaction,Discover Psychology,https://doi.org/10.1007/s44202-024-00133-6,2,openalex
+2024,Path Integral Monte Carlo Simulation of Superfluid Ring Lattices,arXiv,http://arxiv.org/abs/2406.03959v1,7,arxiv
+2024,Persuasion Games using Large Language Models,arXiv,https://doi.org/10.48550/arxiv.2408.15879,6,openalex
+2024,Player-Driven Emergence in LLM-Driven Game Narrative,IEEE Conference on Games (CoG),https://doi.org/10.1109/cog60054.2024.10645607,10,openalex
+2024,Properties of winning Iterated Prisoner’s Dilemma strategies,PLoS Computational Biology,https://doi.org/10.1371/journal.pcbi.1012644,12,openalex
+2024,See What LLMs Cannot Answer: A Self-Challenge Framework for Uncovering LLM Weaknesses,,https://doi.org/10.52202/087200-0175,5,openalex
+2024,Small LLMs Are Weak Tool Learners: A Multi-LLM Agent,Conference on Empirical Methods in Natural Language Processing (EMNLP),https://doi.org/10.18653/v1/2024.emnlp-main.929,4,openalex
+2024,Strategic Insights in Human and Large Language Model Tactics at Word Guessing Games,arXiv,https://doi.org/10.48550/arxiv.2409.11112,6,openalex
+2024,Strategic Interactions between Large Language Models-based Agents in Beauty Contests,arXiv,http://arxiv.org/abs/2404.08492v2,6,arxiv
+2024,The Consensus Game: Language Model Generation via Equilibrium Search,International Conference on Learning Representations,https://doi.org/10.48550/arxiv.2310.09139,7,openalex
+2024,The Earth is Flat because...: Investigating LLMs’ Belief towards Misinformation via Persuasive Conversation,Proceedings of the conference - Association for Computational Linguistics. Meeting,https://doi.org/10.18653/v1/2024.acl-long.858,5,openalex
+2024,"The co-evolution of direct, indirect and generalized reciprocity",arXiv,https://doi.org/10.48550/arxiv.2411.03488,14,openalex
+2024,Towards Collaborative Intelligence: Propagating Intentions and Reasoning for Multi-Agent Coordination with Large Language Models,arXiv,http://arxiv.org/abs/2407.12532v1,4,arxiv
+2024,"WorldCoder, a Model-Based LLM Agent: Building World Models by Writing Code and Interacting with the Environment",neural information processing systems,https://doi.org/10.52202/079017-2243,10,openalex
+2023,Balancing Cooperativeness and Adaptiveness in the (Noisy) Iterated Prisoner's Dilemma,arXiv,https://doi.org/10.48550/arxiv.2303.03519,12,openalex
+2023,Direct reciprocity among humans,Ethology,https://doi.org/10.1111/eth.13407,14,openalex
+2023,Evaluating the Moral Beliefs Encoded in LLMs,neural information processing systems,https://doi.org/10.52202/075280-2256,2,openalex
+2023,Grouping promotes both partnership and rivalry with long memory in direct reciprocity,PLoS Computational Biology,https://doi.org/10.1371/journal.pcbi.1011228,14,openalex
+2023,Large Language Models: Their Success and Impact,Forecasting,https://doi.org/10.3390/forecast5030030,6,openalex
+2023,Mutation enhances cooperation in direct reciprocity,Proceedings of the National Academy of Sciences,https://doi.org/10.1073/pnas.2221080120,14,openalex
+2023,Past-present temporal programs over finite traces,arXiv,http://arxiv.org/abs/2307.12620v2,7,arxiv
+2023,Reputation and reciprocity,Physics of Life Reviews,https://doi.org/10.1016/j.plrev.2023.05.002,14,openalex
+2023,Role play with large language models,Nature,https://doi.org/10.1038/s41586-023-06647-8,6,openalex
+2023,Self-Confirming Transformer for Belief-Conditioned Adaptation in Offline Multi-Agent Reinforcement Learning,arXiv,http://arxiv.org/abs/2310.04579v2,1,arxiv
+2023,Study on knowledge cooperation of interdisciplinary research team based on evolutionary game theory,Mathematical Biosciences & Engineering,https://doi.org/10.3934/mbe.2023386,3,openalex
+2023,"The Machine Psychology of Cooperation: Can GPT models operationalise prompts for altruism, cooperation, competitiveness and selfishness in economic games?",arXiv,http://arxiv.org/abs/2305.07970v2,6,arxiv
+2023,The cognitive anthropology of moralistic culture,theses.fr (ABES),https://doi.org/10.70675/eb504fd4z1da1z41daz901bz26acc5197a48,11,openalex
+2023,The future of theoretical evolutionary game theory,Philosophical Transactions of the Royal Society B: Biological Sciences,https://doi.org/10.1098/rstb.2021.0508,3,openalex
+2022,"Beyond Reciprocity: Forgiveness, Generosity, and Punishment in Continuing Dyadic Interactions",Journal of Theoretical Social Psychology,https://doi.org/10.1155/2022/7259257,9,openalex
+2022,Commitment with Signaling under Double-sided Information Asymmetry,arXiv,http://arxiv.org/abs/2212.11446v3,7,arxiv
+2022,Conditional investment strategy in evolutionary trust games with repeated group interactions,Information Sciences,https://doi.org/10.1016/j.ins.2022.07.073,13,openalex
+2022,Designing an Automatic Agent for Repeated Language–based Persuasion Games,Transactions of the Association for Computational Linguistics,https://doi.org/10.1162/tacl_a_00462,6,openalex
+2022,Direct reciprocity between individuals that use different strategy spaces,PLoS Computational Biology,https://doi.org/10.1371/journal.pcbi.1010149,14,openalex
+2022,Evolution of direct reciprocity in group-structured populations,Scientific Reports,https://doi.org/10.1038/s41598-022-23467-4,14,openalex
+2022,Higher-order Games with Dependent Types,arXiv,http://arxiv.org/abs/2212.07735v2,7,arxiv
+2022,On the Impact of Player Capability on Congestion Games,arXiv,http://arxiv.org/abs/2205.09905v2,7,arxiv
+2022,Prisoner's Dilemma in Quantum Perspective,University of North Texas Digital Library (University of North Texas),https://doi.org/10.12794/metadc1944244,12,openalex
+2022,Probabilistic memory-one strategies to dominate the iterated prisoner’s dilemma over networks,Simulation Modelling Practice and Theory,https://doi.org/10.1016/j.simpat.2022.102582,13,openalex
+2022,The role of evolutionary game theory in spatial and non-spatial models of the survival of cooperation in cancer: a review,Journal of The Royal Society Interface,https://doi.org/10.1098/rsif.2022.0346,3,openalex
+2022,mPD: Introduction of a single player prisoner's dilemma application for medical experiments,Computer Methods and Programs in Biomedicine,https://doi.org/10.1016/j.cmpb.2022.106695,9,openalex
+2021,"A bibliometric study of research topics, collaboration, and centrality in the iterated prisoner’s dilemma",Humanities and Social Sciences Communications,https://doi.org/10.1057/s41599-021-00718-9,1,openalex
+2020,Automated formulation and resolution of limit analysis problems,arXiv,http://arxiv.org/abs/2005.04779v1,7,arxiv
+2020,"Battlefield as Purgatorial for the American Self: Tim O’Brien’s Vindication of the Vietnam War Experience in If I Die in a Combat Zone, Going After Cacciato and The Things They Carried",Institutional Repositories DataBase (IRDB),https://openalex.org/W3117486691,11,openalex
+2020,Cooperation in Harsh Environments : The Effects of Noise in Iterated Prisoner's Dilemma,Research Repository (Delft University of Technology),https://openalex.org/W3107213126,12,openalex
+2020,Five rules for friendly rivalry in direct reciprocity,Scientific Reports,https://doi.org/10.1038/s41598-020-73855-x,14,openalex
+2020,Implementing Dynamic Answer Set Programming,arXiv,http://arxiv.org/abs/2002.06916v2,7,arxiv
+2020,Multiscale Deep Equilibrium Models,neural information processing systems,https://doi.org/10.48550/arxiv.2006.08656,7,openalex
+2020,The instability of globalization: applying evolutionary game theory to global trade cooperation,Public Choice,https://doi.org/10.1007/s11127-020-00799-1,3,openalex
+2020,"Volume 8, Issue 1",The AAG Review of Books,https://doi.org/10.1080/2325548x.2020.1689070,11,openalex
+2019,Counterfactual thinking in cooperation dynamics,arXiv,http://arxiv.org/abs/1912.08946v1,3,arxiv
+2019,Direct Reciprocity in Games of Choice,Digital Access to Scholarship at Harvard (DASH) (Harvard University),https://openalex.org/W3082268427,14,openalex
+2019,Direct reciprocity and model-predictive rationality explain network reciprocity over social ties,Scientific Reports,https://doi.org/10.1038/s41598-019-41547-w,14,openalex
+2019,Forgiveness and repentance in early modern drama,University of Birmingham Institutional Research Archive (University of Birmingham),https://openalex.org/W3206926799,9,openalex
+2019,Review: A Genetic Algorithm Approach to the Iterated Prisoner’s Dilemma,Undergraduate Research in Natural and Clinical Science and Technology (URNCST) Journal,https://doi.org/10.26685/urncst.155,1,openalex
+2019,Solving equilibrium problems using extended mathematical programming,Mathematical Programming Computation,https://doi.org/10.1007/s12532-019-00156-4,7,openalex
+2019,"The Amphibian, Melioristic Agenda for Dividuals: Tropological Oscillations versus Tropological Settlements",Scholarship@Western (Western University),https://openalex.org/W3000264437,11,openalex
+2019,Unethical Behavior and Group Identity in Contests,Journal of Economic Psychology,https://doi.org/10.1016/j.joep.2019.03.001,11,openalex
+2018,Backward Induction for Repeated Games,Electronic Proceedings in Theoretical Computer Science,https://doi.org/10.4204/eptcs.275.5,6,openalex
+2018,Cooperation enhanced by the coevolution of teaching activity in evolutionary prisoner's dilemma games with voluntary participation,PLoS ONE,https://doi.org/10.1371/journal.pone.0193151,13,openalex
+2018,Crosstalk in concurrent repeated games impedes direct reciprocity and requires stronger levels of forgiveness,Nature Communications,https://doi.org/10.1038/s41467-017-02721-8,14,openalex
+2018,Evolution reinforces cooperation with the emergence of self-recognition mechanisms: An empirical study of strategies in the Moran process for the iterated prisoner’s dilemma,PLoS ONE,https://doi.org/10.1371/journal.pone.0204981,12,openalex
+2018,Evolutionary Game Theory: A Renaissance,Games,https://doi.org/10.3390/g9020031,3,openalex
+2018,Payoff Control in the Iterated Prisoner's Dilemma,International Joint Conference on Artificial Intelligence,https://doi.org/10.24963/ijcai.2018/41,12,openalex
+2018,Temporal Answer Set Programming on Finite Traces,arXiv,http://arxiv.org/abs/1804.10227v1,7,arxiv
+2018,Testing the effect of cooperative/competitive priming on the Prisoner’s Dilemma. A replication study,PLoS ONE,https://doi.org/10.1371/journal.pone.0209263,9,openalex
+2017,Computational Structure Of Evolved Forgiveness Systems.,W&M Publish (College of William & Mary),https://doi.org/10.21220/s2g373,9,openalex
+2017,Evolutionary prisoner’s dilemma games coevolving on adaptive networks,Journal of Complex Networks,https://doi.org/10.1093/comnet/cnx018,13,openalex
+2017,From model checking to equilibrium checking: Reactive modules for rational verification,Artificial Intelligence,https://doi.org/10.1016/j.artint.2017.04.003,7,openalex
+2017,"Learning Islam: Identity, Education, and Empire",eScholarship (California Digital Library),https://openalex.org/W2783608935,11,openalex
+2017,Memory- n strategies of direct reciprocity,Proceedings of the National Academy of Sciences,https://doi.org/10.1073/pnas.1621239114,14,openalex
+2017,Plath Profiles volume 9,Plath profiles,https://openalex.org/W2616570799,11,openalex
+2017,Reconceptualizing the Whistleblower's Dilemma,bepress Legal Repository,https://openalex.org/W2642065046,9,openalex
+2017,Reinforcement learning produces dominant strategies for the Iterated Prisoner’s Dilemma,PLoS ONE,https://doi.org/10.1371/journal.pone.0188046,12,openalex
+2016,(Im)material Encounters: Ghosts and Objects at the Bancroft Ranch House Museum,eScholarship (California Digital Library),https://openalex.org/W2887215465,11,openalex
+2016,A Socio-Psychological Approach to the Iterated Prisoner's Dilemma,UWSpace (University of Waterloo),https://openalex.org/W2564812578,1,openalex
+2016,An Open Framework for the Reproducible Study of the Iterated Prisoner’s Dilemma,Journal of Open Research Software,https://doi.org/10.5334/jors.125,1,openalex
+2016,Comparing reactive and memory-one strategies of direct reciprocity,Scientific Reports,https://doi.org/10.1038/srep25676,14,openalex
+2016,Prisoner’s dilemma on directed networks,Journal of Statistical Mechanics: Theory and Experiment,https://doi.org/10.1088/1742-5468/aa4f97,13,openalex
+2016,Semi-equilibrium models for paracoherent answer set programs,Artificial Intelligence,https://doi.org/10.1016/j.artint.2016.01.011,7,openalex
+2015,A Programming Model for Sustainable Software,ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion),https://doi.org/10.1109/icse.2015.89,7,openalex
+2015,Coordinated vigilance provides evidence for direct reciprocity in coral reef fishes,Scientific Reports,https://doi.org/10.1038/srep14556,14,openalex
+2015,"DEMONIC programming: a computational language for single-particle equilibrium thermodynamics, and its formal semantics",arXiv,http://arxiv.org/abs/1511.01566v1,7,arxiv
+2015,Efficient reduction of Kappa models by static inspection of the rule-set,arXiv,http://arxiv.org/abs/1501.00440v1,7,arxiv
+2015,Exploiting Evolutionary Modeling to Prevail in Iterated Prisoner’s Dilemma Tournaments,IEEE Transactions on Computational Intelligence and AI in Games,https://doi.org/10.1109/tciaig.2015.2439061,1,openalex
+2015,Feminine In/Auspiciousness in Indian Literature in English,TSpace (University of Toronto),https://openalex.org/W2776381166,11,openalex
+2015,How Evolutionary Dynamics Affects Network Reciprocity in Prisoner’s Dilemma,Journal of Artificial Societies and Social Simulation,https://doi.org/10.18564/jasss.2726,13,openalex
+2015,Modeling Mathematical Programs with Equilibrium Constraints in Pyomo,OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information),https://doi.org/10.2172/1195764,7,openalex
+2015,Modelling the Evolution of Programming Languages,arXiv,https://doi.org/10.48550/arxiv.1510.04440,7,openalex
+2015,Punctuated equilibrium in the large-scale evolution of programming languages,Journal of The Royal Society Interface,https://doi.org/10.1098/rsif.2015.0249,7,openalex
+2015,Umorismo and critical reading in Boccaccio's vernacular and Latin opere 'minori',Digital Access to Scholarship at Harvard (DASH) (Harvard University),https://openalex.org/W2108322916,11,openalex
+2015,Wayreading Chamorro Literature from Guam,eScholarship (California Digital Library),https://openalex.org/W3030054488,11,openalex
+2015,What You Gotta Know to Play Good in the Iterated Prisoner’s Dilemma,Games,https://doi.org/10.3390/g6030175,1,openalex
+2014,Boosting cooperation by involving extortion in spatial prisoner's dilemma games,Physical Review E,https://doi.org/10.1103/physreve.90.062102,13,openalex
+2014,Capturing equilibrium models in modal logic,Journal of Applied Logic,https://doi.org/10.1016/j.jal.2013.12.003,7,openalex
+2014,Cyclic dominance in evolutionary games: a review,Journal of The Royal Society Interface,https://doi.org/10.1098/rsif.2014.0735,13,openalex
+2014,Dynamic motifs of strategies in prisoner’s dilemma games,Journal of the Korean Physical Society,https://doi.org/10.3938/jkps.65.1709,13,openalex
+2014,Evolution of extortion in structured populations,Physical Review E,https://doi.org/10.1103/physreve.89.022804,14,openalex
+2014,Limit Cycles Sparked by Mutation in the Repeated Prisoner's Dilemma,International Journal of Bifurcation and Chaos,https://doi.org/10.1142/s0218127414300353,13,openalex
+2013,An Examination of Equilibria in the Multi-Site Iterated Prisoner's Dilemma,RIT Scholar Works (Rochester Institute of Technology),https://openalex.org/W2311339451,1,openalex
+2013,Cooperation Optimized Design for Information Dissemination in Vehicular Networks using Evolutionary Game Theory,arXiv,https://doi.org/10.48550/arxiv.1301.1268,3,openalex
+2013,Deciphering the Enigma of Human Creativity: Can a Digital Computer Think?,Journal of Computer Science & Systems Biology,https://doi.org/10.4172/jcsb.1000120,11,openalex
+2013,Evolution of repeated prisoner's dilemma play under logit dynamics,Journal of Economic Dynamics and Control,https://doi.org/10.1016/j.jedc.2013.06.012,12,openalex
+2013,Heterogeneous Strategy Learning in the Iterated Prisoner’s Dilemma,OpenstarTs (Univeristy of Trieste https://www.units.it/),https://openalex.org/W2131779127,12,openalex
+2013,"Intention Recognition, Commitment and Their Roles in the Evolution of Cooperation: From Artificial Intelligence Techniques to Evolutionary Game Theory Models","Studies in applied philosophy, epistemology and rational ethics",https://doi.org/10.1007/978-3-642-37512-5,3,openalex
+2013,The Effect of Memory Size on the Evolutionary Stability of Strategies in Iterated Prisoner's Dilemma,IEEE Transactions on Evolutionary Computation,https://doi.org/10.1109/tevc.2013.2286492,12,openalex
+2013,The Effects of Temperature Priming on Cooperation in the Iterated Prisoner's Dilemma,Evolutionary Psychology,https://doi.org/10.1177/147470491301100106,1,openalex
+2012,A Strongly Grounded Stable Model Semantics for Full Propositional Language,arXiv,http://arxiv.org/abs/1211.2986v2,7,arxiv
+2012,Collaborative Learning in Online Study Groups: An Evolutionary Game Theory Perspective,Journal of Information Technology Education: Research,https://doi.org/10.28945/1574,3,openalex
+2012,"Contesting Nationalisms: Gender, Globalization, and Cultural Representation in Nigerian Beauty Pageants",eScholarship (California Digital Library),https://openalex.org/W2596549743,11,openalex
+2012,Direct reciprocity in structured populations,Proceedings of the National Academy of Sciences,https://doi.org/10.1073/pnas.1206694109,14,openalex
+2012,Generosity Pays in the Presence of Direct Reciprocity: A Comprehensive Study of 2×2 Repeated Games,PLoS ONE,https://doi.org/10.1371/journal.pone.0035135,14,openalex
+2011,AN APPLICATION PROGRAM TO ANALYZE EQUILIBRIUM pH USING VB.NET,JURNAL ILMIAH SAINS,https://doi.org/10.35799/jis.11.1.2011.44,7,openalex
+2011,CNO and F abundances in the barium star HD 123396,arXiv,http://arxiv.org/abs/1107.3461v3,7,arxiv
+2011,Intergroup Prisoner’s Dilemma with Intragroup Power Dynamics,Games,https://doi.org/10.3390/g2010021,9,openalex
+2011,Learning to cooperate in the Iterated Prisoner’s Dilemma by means of social attachments,Journal of the Brazilian Computer Society,https://doi.org/10.1007/s13173-011-0038-2,1,openalex
+2011,Modules based on the geochemical model PHREEQC for use in scripting and programming languages,Computers & Geosciences,https://doi.org/10.1016/j.cageo.2011.02.005,7,openalex
+2011,The Modal Logic of Equilibrium Models,Lecture notes in computer science,https://doi.org/10.1007/978-3-642-24364-6_10,7,openalex
+2010,Critical Dynamics in the Evolution of Stochastic Strategies for the Iterated Prisoner's Dilemma,PLoS Computational Biology,https://doi.org/10.1371/journal.pcbi.1000948,13,openalex
+2010,Heterogeneous Aspirations Promote Cooperation in the Prisoner's Dilemma Game,PLoS ONE,https://doi.org/10.1371/journal.pone.0015117,13,openalex
+2009,ACT-R based memory models of iterated prisoner's dilemma,Boğaziçi University - AVESIS,https://openalex.org/W7240289876,1,openalex
+2009,"Characterising equilibrium logic and nested logic programs: Reductions and complexity,",Theory and Practice of Logic Programming,https://doi.org/10.1017/s147106840999010x,7,openalex
+2009,Evolutionary game theory: Temporal and spatial effects beyond replicator dynamics,Physics of Life Reviews,https://doi.org/10.1016/j.plrev.2009.08.001,3,openalex
+2009,Optimal Strategies of the Iterated Prisoner's Dilemma Problem for Multiple Conflicting Objectives,IEEE Transactions on Evolutionary Computation,https://doi.org/10.1109/tevc.2008.2009459,1,openalex
+2009,Selection of dynamical rules in spatial Prisoner's Dilemma games,Europhysics Letters (EPL),https://doi.org/10.1209/0295-5075/87/18007,13,openalex
+2009,Selection of noise level in strategy adoption for spatial social dilemmas,Physical Review E,https://doi.org/10.1103/physreve.80.056112,13,openalex
+2008,Evolutionary Game Theory and Population Dynamics,Lecture notes in mathematics,https://doi.org/10.1007/978-3-540-78362-6_5,3,openalex
+2008,Evolutionary prisoner’s dilemma game on Newman-Watts networks,Physical Review E,https://doi.org/10.1103/physreve.77.026109,13,openalex
+2008,Spreading mechanisms of cooperation for the evolutionary Prisoner's Dilemma games,Banach Center Publications,https://doi.org/10.4064/bc80-0-10,13,openalex
+2007,Cooperation enhanced by inhomogeneous activity of teaching for evolutionary Prisoner's Dilemma games,Europhysics Letters (EPL),https://doi.org/10.1209/0295-5075/77/30004,13,openalex
+2007,Cooperation enhanced by the difference between interaction and learning neighborhoods for evolutionary spatial prisoner’s dilemma games,Physical Review E,https://doi.org/10.1103/physreve.75.041114,13,openalex
+2007,Coordinating team players within a noisy Iterated Prisoner’s Dilemma tournament,Theoretical Computer Science,https://doi.org/10.1016/j.tcs.2007.03.015,12,openalex
+2007,Education as a healing process,eScholarship@McGill (McGill),https://doi.org/10.82308/44799,11,openalex
+2007,Evolutionary games on graphs,Physics Reports,https://doi.org/10.1016/j.physrep.2007.04.004,13,openalex
+2007,Heretical reading : freedom as question and process in postmodern American novel and technological pedagogy,Texas ScholarWorks (Texas Digital Library),https://openalex.org/W1938660230,11,openalex
+2007,Self-forgiveness: A narrative phenomenological study,Duquesne Scholarship Collection (Duquesne University),https://openalex.org/W2742462873,9,openalex
+2007,Speaking the Same Language: The Cooperative Effects of Labeling in the Prisoner's Dilemma,Journal of Conflict Resolution,https://doi.org/10.1177/0022002707300834,1,openalex
+2007,"Tit-for-tat or win-stay, lose-shift?",Journal of Theoretical Biology,https://doi.org/10.1016/j.jtbi.2007.03.027,12,openalex
+2006,Nonequilibrium dynamics of language games on complex networks,Physical Review E,https://doi.org/10.1103/physreve.74.036105,6,openalex
+2005,SAFIR: A Thermal and Structural Program for Modeling Structures Under Fire,Engineering Journal,https://doi.org/10.62913/engj.v42i3.856,7,openalex
+2005,Social Functions of Emotions in Social Dilemmas,RePub (Erasmus University Rotterdam),https://openalex.org/W1532297700,9,openalex
+2005,"The good, the bad and the discriminator—Errors in direct and indirect reciprocity",Journal of Theoretical Biology,https://doi.org/10.1016/j.jtbi.2005.08.045,14,openalex
+2005,Thermodynamic modelling of supercritical fluid–solid phase equilibrium data,Computers & Chemical Engineering,https://doi.org/10.1016/j.compchemeng.2005.04.001,7,openalex
+2004,Forgiveness and Failure of the Heart,The Scholars Repository - LLU (Loma Linda University),https://openalex.org/W3033102512,9,openalex
+2004,Interconnected learning automata playing Iterated Prisoner's Dilemma,NVA (Nasjonalt vitenarkiv),https://openalex.org/W188062546,1,openalex
+2004,Synonymous theories in answer set programming and equilibrium logic,European Conference on Artificial Intelligence,https://openalex.org/W114126544,7,openalex
+2003,Evolutionary game dynamics,Bulletin of the American Mathematical Society,https://doi.org/10.1090/s0273-0979-03-00988-1,3,openalex
+2002,A standard computable general equilibrium (CGE) model in GAMS,"AgEcon Search (University of Minnesota, USA)",https://doi.org/10.22004/ag.econ.42483,7,openalex
+2002,Evolutionary prisoner’s dilemma games with voluntary participation,"Physical review. E, Statistical physics, plasmas, fluids, and related interdisciplinary topics",https://doi.org/10.1103/physreve.66.062903,13,openalex
+2001,Evolution of cooperation without reciprocity,Nature,https://doi.org/10.1038/35106555,14,openalex
+2001,Simulating How to Cooperate in Iterated Chicken and Prisoner's Dilemma Games,Series in machine perception and artificial intelligence,https://doi.org/10.1142/9789812797612_0008,12,openalex
+1999,Evolutionary game theory,Current Biology,https://doi.org/10.1016/s0960-9822(99)80321-2,3,openalex
+1996,Computing solutions for large general equilibrium models using GEMPACK,Computational Economics,https://doi.org/10.1007/bf00123638,7,openalex
+1996,"Long Island Historical Journal, Volume 09, Number 1 (Fall 1996)",Academic Commons (Stony Brook University),https://openalex.org/W7198926553,11,openalex
+1996,Preferential partner selection in an evolutionary study of Prisoner's Dilemma,Biosystems,https://doi.org/10.1016/0303-2647(95)01548-5,13,openalex
+1996,Spatialization and greater generosity in the stochastic Prisoner's Dilemma,Biosystems,https://doi.org/10.1016/0303-2647(95)01541-8,12,openalex
+1995,How to Cope with Noise in the Iterated Prisoner's Dilemma,Journal of Conflict Resolution,https://doi.org/10.1177/0022002795039001008,12,openalex
+1990,Hysteria and the scene of feminine representation.,UA Campus Repository (The University of Arizona),https://openalex.org/W761076484,11,openalex
+1990,Programming Languages as Thought Models.,,https://openalex.org/W23059770,7,openalex
+1988,GEMPACK: General-purpose software for applied general equilibrium and other economic modellers,Computational Economics,https://doi.org/10.1007/bf00436280,7,openalex
+1988,Learning In Equilibrium Models of Arbitration,National Bureau of Economic Research,https://doi.org/10.3386/w2547,7,openalex
+1985,Dickens and the romantic vision of childhood,Summit (Simon Fraser University),https://openalex.org/W872345675,11,openalex
+1975,The psychology of inference and expectation: some preliminary remarks,University of Minnesota Digital Conservancy (University of Minnesota),https://openalex.org/W2741330206,11,openalex
+,The Agent’s Dilemma: A Comparative Study of LLM-Based Architectures in Strategic Decision-Making,AMS Degree Thesis (University of Bologna),https://openalex.org/W7148202222,2,openalex
+,The Second Renaissance,PhilPapers (PhilPapers Foundation),https://openalex.org/W7221840996,11,openalex
