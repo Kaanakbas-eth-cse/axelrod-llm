@@ -1,0 +1,6 @@
+strategy,model,condition,error
+deepseek-coder-v2-16b/P3/s01,deepseek-coder-v2-16b,P3,IndexError: list index out of range
+deepseek-coder-v2-16b/P3/s03,deepseek-coder-v2-16b,P3,IndexError: list index out of range
+deepseek-coder-v2-16b/P3/s15,deepseek-coder-v2-16b,P3,IndexError: list index out of range
+llama3.1-8b/P4/s06,llama3.1-8b,P4,ZeroDivisionError: division by zero
+mistral-7b/P2/s09,mistral-7b,P2,TypeError: only 0-dimensional arrays can be converted to Python scalars

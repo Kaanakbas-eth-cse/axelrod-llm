@@ -425,8 +425,48 @@ def llm_levels(run: Path, output: Path) -> list[Path]:
         ("self_score", "b. Against its own copy"),
         ("invaded", "c. Taken over by GTFT"),
     ]
-    return _strategy_points(table[table["model"] != "classical"], references, measures, output,
-                            "llm_levels")  # fmt: skip
+    table = table[table["model"] != "classical"]
+    models = sorted(table["model"].unique())
+    figure, axes = plt.subplots(1, 3, figsize=(6.8, 0.5 * len(models) + 1.1))
+    shift = np.random.default_rng(0)
+    for j, (axis, (column, title)) in enumerate(zip(axes, measures, strict=True)):
+        for k, model in enumerate(models):
+            part = table[table["model"] == model]
+            neutral = part["condition"] == "P0"
+            for rows, colour, order in (
+                (part[~neutral], NEUTRAL, 2),
+                (part[neutral], COLOURS[0], 3),
+            ):
+                y = k + shift.uniform(-0.26, 0.26, len(rows))
+                axis.scatter(rows[column], y, s=11, color=colour, alpha=0.75, lw=0, zorder=order)
+            if neutral.any():
+                middle = part.loc[neutral, column].median()
+                axis.plot([middle] * 2, [k - 0.4, k + 0.4], color=INK, lw=1.8, zorder=4)
+        axis.set_title(title)
+        _reference_lines(axis, references, column)
+        axis.set_yticks(range(len(models)), models if j == 0 else [])
+        axis.set_ylim(len(models) - 0.5, -0.5)
+        axis.tick_params(axis="y", length=0)
+        axis.grid(axis="x", color=GRID, lw=0.6)
+        axis.set_axisbelow(True)
+        plain_axis(axis, "x")
+    handles, labels = axes[0].get_legend_handles_labels()
+    dot = {"ls": "", "marker": "o", "ms": 4}
+    handles += [plt.Line2D([], [], color=COLOURS[0], **dot),
+                plt.Line2D([], [], color=NEUTRAL, **dot),
+                plt.Line2D([], [], color=INK, lw=1.8)]  # fmt: skip
+    figure.legend(handles, [*labels, "P0", "P1 to P4", "median of P0"], ncols=5,
+                  loc="upper center", bbox_to_anchor=(0.5, 0.02))  # fmt: skip
+    figure.tight_layout()
+    return _save(figure, output, "llm_levels")
+
+
+def _reference_lines(axis, references, column: str) -> None:
+    if column in references:
+        for ref in ("TitForTat", "GTFT"):
+            if pd.notna(references.loc[ref, column]):
+                axis.axvline(references.loc[ref, column], lw=1.5, label=short(ref),
+                             color=STRATEGY_COLOURS[ref], ls=(0, (4, 2)))  # fmt: skip
 
 
 def _strategy_points(table, references, measures, output: Path, name: str) -> list[Path]:
@@ -445,11 +485,7 @@ def _strategy_points(table, references, measures, output: Path, name: str) -> li
                 axis.scatter(part[column], y, s=16, color=COLOURS[0], alpha=0.65, lw=0)
                 if len(part):
                     axis.plot([part[column].median()] * 2, [k - 0.36, k + 0.36], color=INK, lw=1.5)
-            if column in references:
-                for ref in ("TitForTat", "GTFT"):
-                    if pd.notna(references.loc[ref, column]):
-                        axis.axvline(references.loc[ref, column], lw=1.5, label=short(ref),
-                                     color=STRATEGY_COLOURS[ref], ls=(0, (4, 2)))  # fmt: skip
+            _reference_lines(axis, references, column)
             axis.set_yticks(range(len(conditions)), conditions if j == 0 else [])
             axis.set_ylim(len(conditions) - 0.5, -0.5)
             axis.tick_params(axis="y", length=0)
@@ -484,7 +520,7 @@ def rejection_rates(strategies: Path, output: Path) -> list[Path]:
     axis.set_ylabel("Rejected at first attempt (%)")
     axis.grid(axis="y", color=GRID, lw=0.6)
     axis.set_axisbelow(True)
-    axis.legend()
+    axis.legend(ncols=3, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=7)
     return _save(figure, output, "rejections")
 
 

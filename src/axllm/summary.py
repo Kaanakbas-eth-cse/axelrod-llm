@@ -275,7 +275,7 @@ def _generation(root: str) -> str:
 
 def _llm(run: Path) -> tuple[str, dict]:
     """The pilot keeps its own section and numbers; the second sample adds its own."""
-    from axllm.llm_study import is_pilot
+    from axllm.llm_study import compare_levels, is_pilot
 
     files = ("panel", "behaviour", "duels", "invasions", "tests", "medians", "failures")
     read = {name: pd.read_csv(run / f"{name}.csv") for name in files}
@@ -299,7 +299,20 @@ def _llm(run: Path) -> tuple[str, dict]:
         return out
 
     text, data = _llm_sample(part(True))
-    main_text, main = _llm_sample(part(False), main=True)
+    second = part(False)
+    main_text, main = _llm_sample(second, main=True)
+    main["compare_levels"] = compare_levels(second["panel"], second["behaviour"], second["duels"])
+    metas = read_metas(config["llm_root"])
+    ids = metas["model"] + "/" + metas["condition"] + "/" + metas["sample_id"]
+    metas = metas[[not is_pilot(i, pilot) for i in ids]]
+    valid = metas.assign(valid=metas["status"] == "valid").groupby("model")["valid"]
+    main["generation"] = {
+        "answers": len(metas),
+        "valid": int((metas["status"] == "valid").sum()),
+        "by_model": valid.agg(["size", "sum"]).rename(columns={"size": "answers", "sum": "valid"})
+        .to_dict("index"),
+        "final_reasons": metas.loc[metas["status"] != "valid", "reason"].value_counts().to_dict(),
+    }  # fmt: skip
     main["confirmatory"] = confirmatory.to_dict("records")
     data["main"] = main
     text = (
@@ -308,10 +321,28 @@ def _llm(run: Path) -> tuple[str, dict]:
         + "\n\n### Second sample\n\n"
         + "Tests fixed in NOTES.md before generation, pilot left out, Holm within each rank:\n\n"
         + markdown(confirmatory)
+        + "\n\nHow many strategies do at least as well as GTFT, and whether the three levels rank "
+        "them alike (Spearman). Not planned:\n\n"
+        + markdown(_levels_table(main["compare_levels"]))
         + "\n\n"
         + main_text
     )
     return text, data
+
+
+def _levels_table(levels: dict) -> pd.DataFrame:
+    rows = []
+    for noise, at in levels.items():
+        good, rho = at["at_least_gtft"], at["rank_correlation"]
+        rows.append({
+            "ε": noise, "Strategies": at["strategies"], "Tournament": good["score"],
+            "Own copy": good["self_score"], "GTFT mutant": good["invaded"],
+            "All three": good["all"],
+            "ρ tournament, own copy": rho["score/self_score"],
+            "ρ tournament, taken over": rho["score/invaded"],
+            "ρ own copy, taken over": rho["self_score/invaded"],
+        })  # fmt: skip
+    return pd.DataFrame(rows)
 
 
 def _llm_sample(read: dict[str, pd.DataFrame], main: bool = False) -> tuple[str, dict]:

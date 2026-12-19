@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from axllm.llm_study import confirmatory_tests, is_pilot
+from axllm.llm_study import compare_levels, confirmatory_tests, is_pilot
 
 
 def test_pilot_is_read_from_the_sample_index():
@@ -42,3 +42,15 @@ def test_confirmatory_tests_leave_the_pilot_out():
     assert primary.loc["size: 14B against 7B", "n_second"] == 6
     assert len(primary) == 7
     assert (tests["p_holm"] >= tests["p_value"]).all()
+
+
+def test_levels_need_all_three_to_match_gtft():
+    panel, behaviour, duels = _tables()
+    behaviour["behaviour_id"] = 0
+    best = "qwen2.5-coder-7b/P0/s00"
+    panel.loc[panel["strategy"] == best, ["score", "self_score"]] = [2.3, 2.9]
+    assert compare_levels(panel, behaviour, duels)["0.05"]["at_least_gtft"]["all"] == 0
+    duels.loc[duels["strategy"] == best, "invaded"] = 0.02
+    result = compare_levels(panel, behaviour, duels)["0.05"]
+    assert result["at_least_gtft"] == {"score": 1, "self_score": 1, "invaded": 1, "all": 1}
+    assert result["p0_distinct"]["n"] == 1

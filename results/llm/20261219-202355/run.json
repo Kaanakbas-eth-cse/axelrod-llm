@@ -1,5 +1,5 @@
 {
-  "git_commit": "19854fbb1f5a1bbd456303fbf5bbecbdb1145cb8",
+  "git_commit": "fdd8c26f644846e3e7c47bf06028a9494e2c969f",
   "uncommitted_code": false,
   "python": "3.11.9",
   "platform": "Windows",
@@ -10,7 +10,6 @@
     "anthropic==2.21.0",
     "anyio==4.16.0",
     "Axelrod==4.14.0",
-    "# Editable Git install with no remote (axllm==0.1.0)",
     "click==8.5.1",
     "cloudpickle==3.1.3",
     "colorama==0.4.6",

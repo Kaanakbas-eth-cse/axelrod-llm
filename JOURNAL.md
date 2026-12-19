@@ -152,3 +152,40 @@ chosen. The test stays in the article, with this explanation.
 
 The code of the median strategies was also read. Qwen's is Tit for Tat by name. Llama's contains
 an index error that makes it open with a defection.
+
+### 14. Review, and a second plan
+
+A review of the article raised four points: the part on language models was too thin for what it
+claimed, the two network results seemed to contradict each other, repetitions were few, and the
+guarantees of the code checks were unclear. It also asked for a better measure of robustness and
+for the three levels of evaluation to be named.
+
+The networks came first. Running each pair of reciprocal strategies as an invasion showed a
+cycle: GTFT beats Grudger, WSLS beats GTFT, Grudger beats WSLS. It explains both results.
+
+For the measure, the slope was replaced by levels at 5% noise. The second plan was committed
+(`981ca92`) before any new answer existed, and the first sample became a pilot. At the author's
+request, four open models were added: Qwen2.5-Coder 14B (`9ec8897f747e`), Mistral 7B
+(`6577803aa9a0`), Gemma 2 9B (`ff02c3702f32`) and DeepSeek-Coder-V2 16B (`63fb193b3a9b`). The
+author then asked for twenty strategies per condition instead of ten. The plan was revised
+(`5089354`) while the first new answers were being generated, before any was analysed.
+
+### 15. Second sample
+
+Generation took about ten hours on the laptop: 483 answers in the final run, 361 valid. Mistral
+fails more often than it succeeds. DeepSeek creates an unseeded generator in all twenty programs
+of the disguised game, even after two corrections. The rule was not relaxed.
+
+E4 was run again with 100 repetitions (six minutes). Every sentence of the article about networks
+was compared with the new tables. One was too broad: Cooperator stays under 5% only when payoffs
+are averaged.
+
+The study of all the strategies took 52 minutes. The pilot tests came out identical to the first
+run. In the second sample, P0 strategies are below GTFT at the three levels; announcing the
+noise, disguising the game and the size of the model show nothing. The pilot's hint of
+memorisation did not come back.
+
+Two analyses were added afterwards and are marked as such in the article. The first counts each
+distinct behaviour once, because many programs are the same strategy; the result on the GTFT
+mutant weakens. The second asks whether the three levels agree. They mostly do without noise,
+hardly at 5%, and no program matches GTFT at all three.

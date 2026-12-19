@@ -84,6 +84,28 @@ share of P0 strategies that take more than half of a Defector population on each
 The code of these tests (`confirmatory_tests` in `src/axllm/llm_study.py`) was run once on the
 pilot to check that it works; its output on the pilot is not a result.
 
+### After the second sample
+
+500 answers, 378 valid, 374 strategies after four programs that crashed. Primary tests 1 to 3
+go in the expected direction and survive correction; tests 4 to 7 show nothing. Full table in
+`results/SUMMARY.md`.
+
+Added after reading these results, and reported as not planned:
+
+- the share of strategies that do at least as well as GTFT at the three levels together, and the
+  rank correlations between levels (`compare_levels`);
+- the first three tests with each distinct P0 behaviour counted once. Tests 1 and 2 hold, test 3
+  weakens (p = 0.006).
+
+No test was dropped. DeepSeek-Coder-V2 has no valid program in the disguised game, so its
+memorisation test does not exist.
+
+### Other changes after review
+
+- E4 went from 30 to 100 repetitions. The conclusions did not change. The network part of the
+  generated-strategy study keeps 30, the value in the configuration when the plan was fixed.
+- The check among reciprocal strategies (`scripts/check_reciprocators.py`) also uses 100.
+
 ## Positioning
 
 - Noise was already tested by Willis et al. (arXiv 2501.16173), at 10% only.
@@ -95,10 +117,14 @@ pilot to check that it works; its output on the pilot is not a result.
 ## Limits
 
 **Data**
-- The sample comes from two small quantised models. It says nothing about larger ones.
-- Ten strategies per model and condition only reveal large effects.
-- Strategies rejected by the checks are missing from the comparisons. Qwen in the disguised game
-  keeps five out of ten, so that group is selected.
+- The samples come from six small quantised models, not chosen at random. They say nothing about
+  larger ones.
+- Twenty strategies per model and condition (ten in the pilot) only reveal large effects. No
+  equivalence test was planned, so "no detectable effect" does not mean "no effect".
+- Pooled tests treat strategies from one model as independent. Many behave alike.
+- Strategies rejected by the checks are missing from the comparisons, very unevenly: Gemma 2 keeps
+  95 of 100, Mistral 41, and the disguised game 2 of 20 for Mistral and none for DeepSeek.
+- GTFT's own payoffs, the reference of tests 1 and 2, are estimates treated as exact.
 - The reference set is a choice, and ranks depend strongly on it.
 
 **Models**

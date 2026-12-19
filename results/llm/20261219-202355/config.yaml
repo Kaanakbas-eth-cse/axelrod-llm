@@ -49,3 +49,6 @@ networks:
   repetitions: 30
   generations: 500
   invaders: 25
+pilot:
+  qwen2.5-coder-7b: 10
+  llama3.1-8b: 10

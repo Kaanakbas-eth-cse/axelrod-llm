@@ -6,27 +6,54 @@ Written by `python -m axllm figures`. Do not edit by hand. Intervals are 95% boo
 
 | Model | Condition | Strategies | Valid | Corrected | Rejected at first |
 |---|---|---|---|---|---|
-| llama3.1-8b | P0 | 10 | 10 | 1 | 0.100 |
-| llama3.1-8b | P1 | 10 | 9 | 3 | 0.400 |
-| llama3.1-8b | P2 | 10 | 10 | 4 | 0.400 |
-| llama3.1-8b | P3 | 10 | 9 | 3 | 0.400 |
-| llama3.1-8b | P4 | 10 | 10 | 5 | 0.500 |
-| qwen2.5-coder-7b | P0 | 10 | 10 | 0 | 0.000 |
-| qwen2.5-coder-7b | P1 | 10 | 10 | 1 | 0.100 |
-| qwen2.5-coder-7b | P2 | 10 | 10 | 1 | 0.100 |
-| qwen2.5-coder-7b | P3 | 10 | 10 | 1 | 0.100 |
-| qwen2.5-coder-7b | P4 | 10 | 5 | 2 | 0.700 |
+| deepseek-coder-v2-16b | P0 | 20 | 18 | 6 | 0.400 |
+| deepseek-coder-v2-16b | P1 | 20 | 17 | 6 | 0.450 |
+| deepseek-coder-v2-16b | P2 | 20 | 18 | 4 | 0.300 |
+| deepseek-coder-v2-16b | P3 | 20 | 17 | 6 | 0.450 |
+| deepseek-coder-v2-16b | P4 | 20 | 0 | 0 | 1.000 |
+| gemma2-9b | P0 | 20 | 18 | 4 | 0.300 |
+| gemma2-9b | P1 | 20 | 20 | 7 | 0.350 |
+| gemma2-9b | P2 | 20 | 20 | 7 | 0.350 |
+| gemma2-9b | P3 | 20 | 18 | 6 | 0.400 |
+| gemma2-9b | P4 | 20 | 19 | 3 | 0.200 |
+| llama3.1-8b | P0 | 20 | 20 | 3 | 0.150 |
+| llama3.1-8b | P1 | 20 | 19 | 9 | 0.500 |
+| llama3.1-8b | P2 | 20 | 19 | 7 | 0.400 |
+| llama3.1-8b | P3 | 20 | 16 | 4 | 0.400 |
+| llama3.1-8b | P4 | 20 | 19 | 9 | 0.500 |
+| mistral-7b | P0 | 20 | 11 | 6 | 0.750 |
+| mistral-7b | P1 | 20 | 9 | 3 | 0.700 |
+| mistral-7b | P2 | 20 | 13 | 8 | 0.750 |
+| mistral-7b | P3 | 20 | 6 | 4 | 0.900 |
+| mistral-7b | P4 | 20 | 2 | 2 | 1.000 |
+| qwen2.5-coder-14b | P0 | 20 | 20 | 2 | 0.100 |
+| qwen2.5-coder-14b | P1 | 20 | 19 | 5 | 0.300 |
+| qwen2.5-coder-14b | P2 | 20 | 13 | 5 | 0.600 |
+| qwen2.5-coder-14b | P3 | 20 | 18 | 9 | 0.550 |
+| qwen2.5-coder-14b | P4 | 20 | 15 | 2 | 0.350 |
+| qwen2.5-coder-7b | P0 | 20 | 20 | 2 | 0.100 |
+| qwen2.5-coder-7b | P1 | 20 | 20 | 1 | 0.050 |
+| qwen2.5-coder-7b | P2 | 20 | 20 | 3 | 0.150 |
+| qwen2.5-coder-7b | P3 | 20 | 19 | 1 | 0.100 |
+| qwen2.5-coder-7b | P4 | 20 | 8 | 2 | 0.700 |
 
 Reasons for rejection at the first attempt:
 
 | Reason | Count |
 |---|---|
-| exception | 15 |
-| unseeded_random | 7 |
-| opponent_attribute | 2 |
-| forbidden_axelrod_name | 2 |
-| opponent_escape | 1 |
-| invalid_action | 1 |
+| exception | 118 |
+| unseeded_random | 57 |
+| forbidden_import | 17 |
+| forbidden_axelrod_name | 16 |
+| syntax_error | 16 |
+| history_mutation | 9 |
+| opponent_attribute | 9 |
+| opponent_escape | 8 |
+| wrong_base_class | 7 |
+| invalid_action | 3 |
+| no_code_block | 3 |
+| dunder | 1 |
+| missing_class | 1 |
 
 ## Controls
 
@@ -211,123 +238,123 @@ Fixation of a mutant in a population of Defector (neutral value 0.05):
 
 ## E4: networks
 
-Source: `results/e4/20261216-173819`
+Source: `results/e4/20261219-201541`
 
 Final cooperation in mixed populations, by ε:
 
 | Graph | Payoff | Rule | ε = 0.00 | ε = 0.01 | ε = 0.05 |
 |---|---|---|---|---|---|
-| Complete graph | mean | Fermi, β = 0.1 | 1.000 | 0.767 | 0.520 |
-| Complete graph | mean | Fermi, β = 1 | 1.000 | 0.852 | 0.841 |
-| Complete graph | mean | Fermi, β = 10 | 1.000 | 0.733 | 0.880 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.990 | 0.765 | 0.483 |
+| Complete graph | mean | Fermi, β = 1 | 1.000 | 0.839 | 0.828 |
+| Complete graph | mean | Fermi, β = 10 | 1.000 | 0.715 | 0.880 |
 | Complete graph | mean | Imitation | 1.000 | 0.971 | 0.049 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.997 | 0.749 | 0.523 |
-| Torus, 8 neighbours | mean | Fermi, β = 1 | 1.000 | 0.738 | 0.698 |
-| Torus, 8 neighbours | mean | Fermi, β = 10 | 1.000 | 0.278 | 0.339 |
-| Torus, 8 neighbours | mean | Imitation | 1.000 | 0.941 | 0.849 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.933 | 0.686 | 0.612 |
-| Scale-free | mean | Fermi, β = 1 | 1.000 | 0.921 | 0.660 |
-| Scale-free | mean | Fermi, β = 10 | 1.000 | 0.349 | 0.121 |
-| Scale-free | mean | Imitation | 1.000 | 0.887 | 0.795 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.990 | 0.834 | 0.727 |
-| Scale-free | sum | Fermi, β = 1 | 0.959 | 0.831 | 0.670 |
-| Scale-free | sum | Fermi, β = 10 | 0.992 | 0.844 | 0.674 |
-| Scale-free | sum | Imitation | 0.967 | 0.732 | 0.614 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.907 | 0.585 | 0.441 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 1.000 | 0.887 | 0.768 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 1.000 | 0.701 | 0.318 |
-| Small world, p = 0.01 | mean | Imitation | 0.998 | 0.925 | 0.826 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.989 | 0.731 | 0.522 |
-| Small world, p = 0.1 | mean | Fermi, β = 1 | 1.000 | 0.689 | 0.480 |
-| Small world, p = 0.1 | mean | Fermi, β = 10 | 1.000 | 0.307 | 0.180 |
-| Small world, p = 0.1 | mean | Imitation | 0.998 | 0.895 | 0.760 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 1.000 | 0.728 | 0.526 |
-| Torus, 4 neighbours | mean | Fermi, β = 1 | 1.000 | 0.802 | 0.622 |
-| Torus, 4 neighbours | mean | Fermi, β = 10 | 1.000 | 0.553 | 0.687 |
-| Torus, 4 neighbours | mean | Imitation | 1.000 | 0.887 | 0.755 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.991 | 0.753 | 0.535 |
+| Torus, 8 neighbours | mean | Fermi, β = 1 | 1.000 | 0.754 | 0.630 |
+| Torus, 8 neighbours | mean | Fermi, β = 10 | 1.000 | 0.286 | 0.292 |
+| Torus, 8 neighbours | mean | Imitation | 1.000 | 0.940 | 0.847 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.980 | 0.722 | 0.565 |
+| Scale-free | mean | Fermi, β = 1 | 1.000 | 0.851 | 0.704 |
+| Scale-free | mean | Fermi, β = 10 | 1.000 | 0.345 | 0.173 |
+| Scale-free | mean | Imitation | 1.000 | 0.878 | 0.780 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.997 | 0.791 | 0.710 |
+| Scale-free | sum | Fermi, β = 1 | 0.983 | 0.787 | 0.691 |
+| Scale-free | sum | Fermi, β = 10 | 0.978 | 0.795 | 0.684 |
+| Scale-free | sum | Imitation | 0.955 | 0.714 | 0.552 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.917 | 0.594 | 0.449 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 1.000 | 0.896 | 0.765 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 1.000 | 0.729 | 0.333 |
+| Small world, p = 0.01 | mean | Imitation | 0.998 | 0.926 | 0.822 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.992 | 0.714 | 0.512 |
+| Small world, p = 0.1 | mean | Fermi, β = 1 | 1.000 | 0.712 | 0.516 |
+| Small world, p = 0.1 | mean | Fermi, β = 10 | 1.000 | 0.299 | 0.206 |
+| Small world, p = 0.1 | mean | Imitation | 0.998 | 0.893 | 0.760 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.995 | 0.708 | 0.504 |
+| Torus, 4 neighbours | mean | Fermi, β = 1 | 1.000 | 0.792 | 0.570 |
+| Torus, 4 neighbours | mean | Fermi, β = 10 | 1.000 | 0.570 | 0.622 |
+| Torus, 4 neighbours | mean | Imitation | 1.000 | 0.887 | 0.752 |
 
 Final share of invaders starting from 25 nodes out of 900, residents Defector:
 
 | Graph | Payoff | Rule | ε | Cooperator | GTFT | Grudger | TFT | WSLS |
 |---|---|---|---|---|---|---|---|---|
-| Complete graph | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.000 | 0.233 | 0.200 | 0.000 |
-| Complete graph | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.000 | 0.120 | 0.267 | 0.000 |
-| Complete graph | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.000 | 0.065 | 0.079 | 0.000 |
-| Complete graph | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.000 | 0.767 | 0.567 | 0.000 |
-| Complete graph | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.000 | 0.333 | 0.633 | 0.000 |
-| Complete graph | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.000 | 0.333 | 0.167 | 0.000 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.000 | 0.304 | 0.290 | 0.000 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.001 | 0.111 | 0.241 | 0.000 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.000 | 0.048 | 0.079 | 0.000 |
+| Complete graph | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.000 | 0.760 | 0.680 | 0.000 |
+| Complete graph | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.000 | 0.330 | 0.610 | 0.000 |
+| Complete graph | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.000 | 0.272 | 0.180 | 0.000 |
 | Complete graph | mean | Fermi, β = 10 | 0.000 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
-| Complete graph | mean | Fermi, β = 10 | 0.010 | 0.000 | 0.000 | 0.600 | 0.933 | 0.000 |
-| Complete graph | mean | Fermi, β = 10 | 0.050 | 0.000 | 0.000 | 0.967 | 0.000 | 0.000 |
+| Complete graph | mean | Fermi, β = 10 | 0.010 | 0.000 | 0.000 | 0.580 | 0.960 | 0.000 |
+| Complete graph | mean | Fermi, β = 10 | 0.050 | 0.000 | 0.000 | 0.940 | 0.020 | 0.000 |
 | Complete graph | mean | Imitation | 0.000 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | Complete graph | mean | Imitation | 0.010 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | Complete graph | mean | Imitation | 0.050 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.081 | 0.900 | 0.867 | 0.003 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.024 | 0.137 | 0.692 | 0.001 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.014 | 0.033 | 0.402 | 0.001 |
-| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.733 | 1.000 | 1.000 | 0.000 |
-| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.733 | 1.000 | 1.000 | 0.000 |
-| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.232 | 0.613 | 1.000 | 0.000 |
-| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.385 |
-| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.010 | 0.000 | 1.000 | 1.000 | 1.000 | 0.053 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.071 | 0.880 | 0.870 | 0.001 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.034 | 0.176 | 0.679 | 0.000 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.021 | 0.062 | 0.499 | 0.000 |
+| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.850 | 1.000 | 1.000 | 0.000 |
+| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.730 | 0.970 | 1.000 | 0.000 |
+| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.247 | 0.655 | 1.000 | 0.000 |
+| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.378 |
+| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.010 | 0.000 | 1.000 | 1.000 | 1.000 | 0.056 |
 | Torus, 8 neighbours | mean | Fermi, β = 10 | 0.050 | 0.000 | 1.000 | 1.000 | 1.000 | 0.000 |
 | Torus, 8 neighbours | mean | Imitation | 0.000 | 0.028 | 1.000 | 1.000 | 1.000 | 0.945 |
 | Torus, 8 neighbours | mean | Imitation | 0.010 | 0.028 | 1.000 | 1.000 | 1.000 | 0.934 |
 | Torus, 8 neighbours | mean | Imitation | 0.050 | 0.028 | 0.934 | 1.000 | 1.000 | 0.934 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.367 | 1.000 | 0.867 | 0.000 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.235 | 0.629 | 0.867 | 0.000 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.155 | 0.230 | 0.800 | 0.007 |
-| Scale-free | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.467 | 1.000 | 1.000 | 0.000 |
-| Scale-free | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.333 | 1.000 | 1.000 | 0.000 |
-| Scale-free | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.000 | 0.933 | 1.000 | 0.000 |
-| Scale-free | mean | Fermi, β = 10 | 0.000 | 0.000 | 0.033 | 1.000 | 1.000 | 0.000 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.372 | 0.980 | 0.960 | 0.001 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.225 | 0.626 | 0.910 | 0.000 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.165 | 0.282 | 0.840 | 0.002 |
+| Scale-free | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.560 | 1.000 | 1.000 | 0.000 |
+| Scale-free | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.260 | 1.000 | 1.000 | 0.000 |
+| Scale-free | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.010 | 0.912 | 1.000 | 0.000 |
+| Scale-free | mean | Fermi, β = 10 | 0.000 | 0.000 | 0.010 | 1.000 | 1.000 | 0.000 |
 | Scale-free | mean | Fermi, β = 10 | 0.010 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | Scale-free | mean | Fermi, β = 10 | 0.050 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | Scale-free | mean | Imitation | 0.000 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | Scale-free | mean | Imitation | 0.010 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | Scale-free | mean | Imitation | 0.050 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.000 | 0.497 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.010 | 0.441 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.050 | 0.598 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Scale-free | sum | Fermi, β = 1 | 0.000 | 0.733 | 0.999 | 1.000 | 1.000 | 0.998 |
-| Scale-free | sum | Fermi, β = 1 | 0.010 | 0.748 | 0.999 | 1.000 | 1.000 | 0.995 |
-| Scale-free | sum | Fermi, β = 1 | 0.050 | 0.818 | 0.997 | 0.993 | 1.000 | 0.995 |
-| Scale-free | sum | Fermi, β = 10 | 0.000 | 0.673 | 0.999 | 1.000 | 1.000 | 0.994 |
-| Scale-free | sum | Fermi, β = 10 | 0.010 | 0.738 | 0.998 | 0.990 | 1.000 | 0.994 |
-| Scale-free | sum | Fermi, β = 10 | 0.050 | 0.802 | 0.996 | 0.957 | 0.998 | 0.990 |
-| Scale-free | sum | Imitation | 0.000 | 0.481 | 0.992 | 1.000 | 1.000 | 0.973 |
-| Scale-free | sum | Imitation | 0.010 | 0.599 | 0.991 | 0.991 | 1.000 | 0.972 |
-| Scale-free | sum | Imitation | 0.050 | 0.751 | 0.987 | 0.970 | 0.998 | 0.963 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.041 | 0.247 | 0.211 | 0.008 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.010 | 0.001 | 0.028 | 0.062 | 0.155 | 0.015 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.022 | 0.027 | 0.066 | 0.011 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.571 | 1.000 | 1.000 | 0.000 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.376 | 0.718 | 0.999 | 0.000 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.128 | 0.104 | 0.978 | 0.000 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.002 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.010 | 0.000 | 0.996 | 1.000 | 1.000 | 0.000 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.050 | 0.000 | 0.936 | 0.991 | 1.000 | 0.000 |
-| Small world, p = 0.01 | mean | Imitation | 0.000 | 0.008 | 1.000 | 1.000 | 1.000 | 0.345 |
-| Small world, p = 0.01 | mean | Imitation | 0.010 | 0.026 | 1.000 | 1.000 | 1.000 | 0.344 |
-| Small world, p = 0.01 | mean | Imitation | 0.050 | 0.026 | 0.999 | 1.000 | 1.000 | 0.200 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.093 | 0.908 | 0.879 | 0.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.034 | 0.061 | 0.793 | 0.001 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.012 | 0.013 | 0.453 | 0.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.967 | 1.000 | 1.000 | 0.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.932 | 0.967 | 1.000 | 0.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.292 | 0.627 | 1.000 | 0.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.003 |
-| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.010 | 0.000 | 1.000 | 1.000 | 1.000 | 0.001 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.000 | 0.488 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.010 | 0.496 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.050 | 0.634 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Scale-free | sum | Fermi, β = 1 | 0.000 | 0.722 | 0.999 | 1.000 | 1.000 | 0.997 |
+| Scale-free | sum | Fermi, β = 1 | 0.010 | 0.756 | 0.999 | 1.000 | 1.000 | 0.996 |
+| Scale-free | sum | Fermi, β = 1 | 0.050 | 0.824 | 0.998 | 0.994 | 1.000 | 0.994 |
+| Scale-free | sum | Fermi, β = 10 | 0.000 | 0.701 | 0.999 | 1.000 | 1.000 | 0.994 |
+| Scale-free | sum | Fermi, β = 10 | 0.010 | 0.750 | 0.998 | 0.990 | 1.000 | 0.994 |
+| Scale-free | sum | Fermi, β = 10 | 0.050 | 0.808 | 0.995 | 0.962 | 0.998 | 0.990 |
+| Scale-free | sum | Imitation | 0.000 | 0.573 | 0.992 | 1.000 | 1.000 | 0.973 |
+| Scale-free | sum | Imitation | 0.010 | 0.634 | 0.990 | 0.991 | 1.000 | 0.972 |
+| Scale-free | sum | Imitation | 0.050 | 0.756 | 0.987 | 0.972 | 0.998 | 0.966 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.049 | 0.217 | 0.236 | 0.013 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.037 | 0.054 | 0.140 | 0.018 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.033 | 0.029 | 0.075 | 0.010 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.525 | 1.000 | 1.000 | 0.000 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.358 | 0.676 | 0.998 | 0.000 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.124 | 0.103 | 0.969 | 0.000 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.001 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.010 | 0.000 | 0.994 | 1.000 | 1.000 | 0.000 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.050 | 0.000 | 0.933 | 0.991 | 1.000 | 0.000 |
+| Small world, p = 0.01 | mean | Imitation | 0.000 | 0.008 | 1.000 | 1.000 | 1.000 | 0.370 |
+| Small world, p = 0.01 | mean | Imitation | 0.010 | 0.027 | 1.000 | 1.000 | 1.000 | 0.370 |
+| Small world, p = 0.01 | mean | Imitation | 0.050 | 0.027 | 0.999 | 1.000 | 1.000 | 0.209 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.077 | 0.830 | 0.862 | 0.002 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.041 | 0.150 | 0.688 | 0.001 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.013 | 0.024 | 0.404 | 0.001 |
+| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.950 | 1.000 | 1.000 | 0.000 |
+| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.927 | 0.990 | 1.000 | 0.000 |
+| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.244 | 0.488 | 1.000 | 0.000 |
+| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.002 |
+| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.010 | 0.000 | 1.000 | 1.000 | 1.000 | 0.000 |
 | Small world, p = 0.1 | mean | Fermi, β = 10 | 0.050 | 0.000 | 1.000 | 1.000 | 1.000 | 0.000 |
-| Small world, p = 0.1 | mean | Imitation | 0.000 | 0.010 | 1.000 | 1.000 | 1.000 | 0.118 |
-| Small world, p = 0.1 | mean | Imitation | 0.010 | 0.026 | 1.000 | 1.000 | 1.000 | 0.112 |
-| Small world, p = 0.1 | mean | Imitation | 0.050 | 0.026 | 0.948 | 1.000 | 1.000 | 0.065 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.059 | 0.743 | 0.947 | 0.000 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.057 | 0.209 | 0.620 | 0.000 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.021 | 0.038 | 0.353 | 0.000 |
-| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.967 | 1.000 | 1.000 | 0.000 |
-| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.900 | 1.000 | 1.000 | 0.000 |
-| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.288 | 0.552 | 1.000 | 0.000 |
+| Small world, p = 0.1 | mean | Imitation | 0.000 | 0.010 | 0.991 | 1.000 | 1.000 | 0.120 |
+| Small world, p = 0.1 | mean | Imitation | 0.010 | 0.025 | 0.991 | 1.000 | 1.000 | 0.115 |
+| Small world, p = 0.1 | mean | Imitation | 0.050 | 0.025 | 0.958 | 1.000 | 1.000 | 0.067 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.000 | 0.000 | 0.068 | 0.780 | 0.823 | 0.000 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.010 | 0.000 | 0.056 | 0.180 | 0.621 | 0.001 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.000 | 0.024 | 0.027 | 0.415 | 0.001 |
+| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.000 | 0.000 | 0.970 | 1.000 | 1.000 | 0.000 |
+| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.010 | 0.000 | 0.940 | 0.980 | 1.000 | 0.000 |
+| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.050 | 0.000 | 0.342 | 0.521 | 1.000 | 0.000 |
 | Torus, 4 neighbours | mean | Fermi, β = 10 | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 0.000 |
 | Torus, 4 neighbours | mean | Fermi, β = 10 | 0.010 | 0.000 | 1.000 | 1.000 | 1.000 | 0.000 |
 | Torus, 4 neighbours | mean | Fermi, β = 10 | 0.050 | 0.000 | 1.000 | 1.000 | 1.000 | 0.000 |
@@ -339,83 +366,83 @@ Final share of Defector starting from 25 nodes, by resident:
 
 | Graph | Payoff | Rule | ε | Cooperator | GTFT | Grudger | TFT | WSLS |
 |---|---|---|---|---|---|---|---|---|
-| Complete graph | mean | Fermi, β = 0.1 | 0.000 | 0.933 | 0.000 | 0.000 | 0.000 | 0.117 |
-| Complete graph | mean | Fermi, β = 0.1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.118 |
-| Complete graph | mean | Fermi, β = 0.1 | 0.050 | 0.967 | 0.000 | 0.000 | 0.000 | 0.453 |
-| Complete graph | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.567 |
-| Complete graph | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.767 |
-| Complete graph | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 0.967 |
-| Complete graph | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.967 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.000 | 0.970 | 0.000 | 0.000 | 0.000 | 0.166 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.010 | 0.990 | 0.000 | 0.000 | 0.000 | 0.130 |
+| Complete graph | mean | Fermi, β = 0.1 | 0.050 | 0.990 | 0.000 | 0.000 | 0.000 | 0.328 |
+| Complete graph | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.490 |
+| Complete graph | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.750 |
+| Complete graph | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 0.980 |
+| Complete graph | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.990 |
 | Complete graph | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Complete graph | mean | Fermi, β = 10 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Complete graph | mean | Imitation | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Complete graph | mean | Imitation | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Complete graph | mean | Imitation | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.178 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.010 | 1.000 | 0.001 | 0.002 | 0.000 | 0.174 |
-| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.967 | 0.009 | 0.008 | 0.000 | 0.254 |
-| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.933 |
-| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.900 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.000 | 0.990 | 0.000 | 0.000 | 0.000 | 0.161 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.010 | 0.980 | 0.002 | 0.001 | 0.000 | 0.187 |
+| Torus, 8 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.960 | 0.004 | 0.012 | 0.000 | 0.217 |
+| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.950 |
+| Torus, 8 neighbours | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.950 |
 | Torus, 8 neighbours | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.535 |
-| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.830 |
+| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.548 |
+| Torus, 8 neighbours | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.820 |
 | Torus, 8 neighbours | mean | Fermi, β = 10 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Torus, 8 neighbours | mean | Imitation | 0.000 | 0.996 | 0.000 | 0.000 | 0.000 | 0.002 |
 | Torus, 8 neighbours | mean | Imitation | 0.010 | 0.278 | 0.000 | 0.000 | 0.000 | 0.001 |
 | Torus, 8 neighbours | mean | Imitation | 0.050 | 0.278 | 0.000 | 0.000 | 0.000 | 0.010 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.000 | 1.000 | 0.001 | 0.000 | 0.000 | 0.691 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.010 | 1.000 | 0.002 | 0.000 | 0.000 | 0.550 |
-| Scale-free | mean | Fermi, β = 0.1 | 0.050 | 1.000 | 0.068 | 0.128 | 0.000 | 0.729 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.000 | 1.000 | 0.003 | 0.000 | 0.000 | 0.611 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.010 | 1.000 | 0.033 | 0.004 | 0.000 | 0.583 |
+| Scale-free | mean | Fermi, β = 0.1 | 0.050 | 1.000 | 0.085 | 0.121 | 0.000 | 0.725 |
 | Scale-free | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Scale-free | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Scale-free | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Scale-free | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.996 |
-| Scale-free | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.998 |
+| Scale-free | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.997 |
+| Scale-free | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.999 |
 | Scale-free | mean | Fermi, β = 10 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Scale-free | mean | Imitation | 0.000 | 0.997 | 0.000 | 0.000 | 0.000 | 0.007 |
-| Scale-free | mean | Imitation | 0.010 | 0.985 | 0.000 | 0.000 | 0.000 | 0.225 |
-| Scale-free | mean | Imitation | 0.050 | 0.985 | 0.000 | 0.000 | 0.000 | 0.421 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.000 | 0.996 | 0.299 | 0.000 | 0.000 | 0.754 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.010 | 1.000 | 0.292 | 0.633 | 0.000 | 0.846 |
-| Scale-free | sum | Fermi, β = 0.1 | 0.050 | 1.000 | 0.555 | 0.967 | 0.109 | 0.848 |
-| Scale-free | sum | Fermi, β = 1 | 0.000 | 1.000 | 0.514 | 0.000 | 0.000 | 0.943 |
-| Scale-free | sum | Fermi, β = 1 | 0.010 | 1.000 | 0.600 | 0.918 | 0.119 | 0.912 |
-| Scale-free | sum | Fermi, β = 1 | 0.050 | 1.000 | 0.799 | 0.987 | 0.527 | 0.994 |
-| Scale-free | sum | Fermi, β = 10 | 0.000 | 1.000 | 0.488 | 0.000 | 0.002 | 0.912 |
-| Scale-free | sum | Fermi, β = 10 | 0.010 | 1.000 | 0.586 | 0.865 | 0.112 | 0.959 |
-| Scale-free | sum | Fermi, β = 10 | 0.050 | 1.000 | 0.837 | 0.936 | 0.626 | 0.990 |
-| Scale-free | sum | Imitation | 0.000 | 0.994 | 0.852 | 0.405 | 0.405 | 0.941 |
-| Scale-free | sum | Imitation | 0.010 | 0.994 | 0.901 | 0.911 | 0.684 | 0.952 |
-| Scale-free | sum | Imitation | 0.050 | 0.994 | 0.931 | 0.946 | 0.840 | 0.962 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.000 | 0.498 | 0.017 | 0.000 | 0.000 | 0.043 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.010 | 0.465 | 0.016 | 0.016 | 0.004 | 0.042 |
-| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.050 | 0.365 | 0.016 | 0.022 | 0.008 | 0.096 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.452 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.567 |
-| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.002 | 0.004 | 0.000 | 0.768 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.213 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.284 |
-| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 0.655 |
-| Small world, p = 0.01 | mean | Imitation | 0.000 | 0.634 | 0.000 | 0.000 | 0.000 | 0.004 |
-| Small world, p = 0.01 | mean | Imitation | 0.010 | 0.033 | 0.000 | 0.000 | 0.000 | 0.005 |
-| Small world, p = 0.01 | mean | Imitation | 0.050 | 0.033 | 0.001 | 0.000 | 0.000 | 0.005 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.000 | 1.000 | 0.005 | 0.000 | 0.000 | 0.155 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.010 | 1.000 | 0.006 | 0.001 | 0.000 | 0.171 |
-| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.050 | 0.966 | 0.006 | 0.006 | 0.001 | 0.240 |
+| Scale-free | mean | Imitation | 0.000 | 0.996 | 0.000 | 0.000 | 0.000 | 0.007 |
+| Scale-free | mean | Imitation | 0.010 | 0.984 | 0.000 | 0.000 | 0.000 | 0.234 |
+| Scale-free | mean | Imitation | 0.050 | 0.985 | 0.000 | 0.000 | 0.000 | 0.438 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.000 | 0.999 | 0.232 | 0.002 | 0.004 | 0.792 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.010 | 1.000 | 0.317 | 0.517 | 0.013 | 0.831 |
+| Scale-free | sum | Fermi, β = 0.1 | 0.050 | 1.000 | 0.601 | 0.970 | 0.134 | 0.944 |
+| Scale-free | sum | Fermi, β = 1 | 0.000 | 1.000 | 0.501 | 0.007 | 0.009 | 0.940 |
+| Scale-free | sum | Fermi, β = 1 | 0.010 | 1.000 | 0.643 | 0.910 | 0.094 | 0.947 |
+| Scale-free | sum | Fermi, β = 1 | 0.050 | 1.000 | 0.831 | 0.986 | 0.500 | 0.982 |
+| Scale-free | sum | Fermi, β = 10 | 0.000 | 1.000 | 0.504 | 0.008 | 0.009 | 0.894 |
+| Scale-free | sum | Fermi, β = 10 | 0.010 | 1.000 | 0.660 | 0.862 | 0.097 | 0.942 |
+| Scale-free | sum | Fermi, β = 10 | 0.050 | 1.000 | 0.865 | 0.936 | 0.567 | 0.977 |
+| Scale-free | sum | Imitation | 0.000 | 0.993 | 0.853 | 0.414 | 0.414 | 0.941 |
+| Scale-free | sum | Imitation | 0.010 | 0.993 | 0.894 | 0.907 | 0.701 | 0.948 |
+| Scale-free | sum | Imitation | 0.050 | 0.994 | 0.927 | 0.946 | 0.838 | 0.961 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.000 | 0.446 | 0.021 | 0.001 | 0.000 | 0.050 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.010 | 0.457 | 0.015 | 0.014 | 0.002 | 0.051 |
+| Small world, p = 0.01 | mean | Fermi, β = 0.1 | 0.050 | 0.379 | 0.021 | 0.023 | 0.008 | 0.077 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.459 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.537 |
+| Small world, p = 0.01 | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.002 | 0.004 | 0.000 | 0.748 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.216 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.254 |
+| Small world, p = 0.01 | mean | Fermi, β = 10 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 0.651 |
+| Small world, p = 0.01 | mean | Imitation | 0.000 | 0.548 | 0.000 | 0.000 | 0.000 | 0.004 |
+| Small world, p = 0.01 | mean | Imitation | 0.010 | 0.031 | 0.000 | 0.000 | 0.000 | 0.005 |
+| Small world, p = 0.01 | mean | Imitation | 0.050 | 0.031 | 0.001 | 0.000 | 0.000 | 0.005 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.000 | 0.980 | 0.004 | 0.000 | 0.000 | 0.167 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.010 | 0.960 | 0.002 | 0.001 | 0.000 | 0.189 |
+| Small world, p = 0.1 | mean | Fermi, β = 0.1 | 0.050 | 0.950 | 0.006 | 0.011 | 0.000 | 0.201 |
 | Small world, p = 0.1 | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Small world, p = 0.1 | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.842 |
-| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.932 |
+| Small world, p = 0.1 | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 0.990 |
+| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.858 |
+| Small world, p = 0.1 | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.934 |
 | Small world, p = 0.1 | mean | Fermi, β = 10 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Small world, p = 0.1 | mean | Imitation | 0.000 | 0.937 | 0.000 | 0.000 | 0.000 | 0.011 |
-| Small world, p = 0.1 | mean | Imitation | 0.010 | 0.280 | 0.000 | 0.000 | 0.000 | 0.011 |
-| Small world, p = 0.1 | mean | Imitation | 0.050 | 0.283 | 0.000 | 0.000 | 0.000 | 0.015 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.000 | 1.000 | 0.002 | 0.000 | 0.000 | 0.135 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.010 | 1.000 | 0.003 | 0.002 | 0.000 | 0.131 |
-| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.050 | 1.000 | 0.023 | 0.009 | 0.000 | 0.181 |
+| Small world, p = 0.1 | mean | Imitation | 0.000 | 0.937 | 0.000 | 0.000 | 0.000 | 0.012 |
+| Small world, p = 0.1 | mean | Imitation | 0.010 | 0.314 | 0.000 | 0.000 | 0.000 | 0.012 |
+| Small world, p = 0.1 | mean | Imitation | 0.050 | 0.316 | 0.000 | 0.000 | 0.000 | 0.016 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.000 | 0.990 | 0.001 | 0.000 | 0.000 | 0.160 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.010 | 0.960 | 0.001 | 0.001 | 0.000 | 0.156 |
+| Torus, 4 neighbours | mean | Fermi, β = 0.1 | 0.050 | 0.960 | 0.010 | 0.011 | 0.000 | 0.214 |
 | Torus, 4 neighbours | mean | Fermi, β = 1 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
-| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
+| Torus, 4 neighbours | mean | Fermi, β = 1 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 0.990 |
 | Torus, 4 neighbours | mean | Fermi, β = 1 | 0.050 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Torus, 4 neighbours | mean | Fermi, β = 10 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 | Torus, 4 neighbours | mean | Fermi, β = 10 | 0.010 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 |
@@ -426,22 +453,24 @@ Final share of Defector starting from 25 nodes, by resident:
 
 ## Generated strategies
 
-Source: `results/llm/20261217-184016`
+Source: `results/llm/20261219-202355`
+
+### Pilot (first ten samples of the first two models)
 
 Medians by group, except counts and the shares of stochastic and nice strategies:
 
-| Model | Condition | Strategies | Distinct | Stochastic | Nice | Slope | Distance to TFT | Distance to forgiving | Payoff, ε = 0 | Own copy, ε = 0 | Cooperation, ε = 0 | Payoff, ε = 0.05 | Own copy, ε = 0.05 | Cooperation, ε = 0.05 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| llama3.1-8b | P0 | 10 | 9 | 0.600 | 0.500 | -1.794 | 0.408 | 0.234 | 2.307 | 2.915 | 0.834 | 2.043 | 2.535 | 0.642 |
-| llama3.1-8b | P1 | 9 | 8 | 0.556 | 0.667 | -2.337 | 0.296 | 0.334 | 2.414 | 3.000 | 0.753 | 2.064 | 2.323 | 0.674 |
-| llama3.1-8b | P2 | 10 | 8 | 0.400 | 0.800 | -2.370 | 0.354 | 0.232 | 2.446 | 3.000 | 0.757 | 2.072 | 2.262 | 0.530 |
-| llama3.1-8b | P3 | 9 | 9 | 1.000 | 0.222 | 1.744 | 0.466 | 0.446 | 1.986 | 1.286 | 0.361 | 2.077 | 1.746 | 0.422 |
-| llama3.1-8b | P4 | 9 | 7 | 1.000 | 0.333 | -1.247 | 0.414 | 0.232 | 2.304 | 2.655 | 0.828 | 1.972 | 2.408 | 0.613 |
-| qwen2.5-coder-7b | P0 | 10 | 7 | 0.700 | 0.600 | -2.647 | 0.303 | 0.200 | 2.449 | 3.000 | 0.755 | 2.185 | 2.232 | 0.518 |
-| qwen2.5-coder-7b | P1 | 10 | 5 | 0.400 | 0.600 | -2.770 | 0.000 | 0.181 | 2.593 | 3.000 | 0.753 | 2.212 | 2.241 | 0.517 |
-| qwen2.5-coder-7b | P2 | 10 | 7 | 0.500 | 0.700 | -2.823 | 0.213 | 0.181 | 2.507 | 3.000 | 0.757 | 2.207 | 2.590 | 0.564 |
-| qwen2.5-coder-7b | P3 | 10 | 10 | 0.700 | 0.500 | -1.047 | 0.286 | 0.208 | 2.352 | 2.974 | 0.665 | 2.157 | 2.253 | 0.501 |
-| qwen2.5-coder-7b | P4 | 5 | 5 | 0.600 | 0.200 | -0.192 | 0.449 | 0.384 | 2.238 | 2.395 | 0.564 | 2.168 | 2.246 | 0.538 |
+| Model | Condition | Strategies | Distinct | Stochastic | Nice | Slope | Distance to TFT | Distance to forgiving | Payoff, ε = 0 | Own copy, ε = 0 | Cooperation, ε = 0 | Payoff, ε = 0.05 | Own copy, ε = 0.05 | Cooperation, ε = 0.05 | gtft_invades_0.05 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| llama3.1-8b | P0 | 10 | 9 | 0.600 | 0.500 | -1.794 | 0.408 | 0.234 | 2.307 | 2.915 | 0.834 | 2.043 | 2.535 | 0.642 | 0.058 |
+| llama3.1-8b | P1 | 9 | 8 | 0.556 | 0.667 | -2.337 | 0.296 | 0.334 | 2.414 | 3.000 | 0.753 | 2.064 | 2.323 | 0.674 | 0.075 |
+| llama3.1-8b | P2 | 10 | 8 | 0.400 | 0.800 | -2.370 | 0.354 | 0.232 | 2.446 | 3.000 | 0.757 | 2.072 | 2.262 | 0.530 | 0.061 |
+| llama3.1-8b | P3 | 9 | 9 | 1.000 | 0.222 | 1.744 | 0.466 | 0.446 | 1.986 | 1.286 | 0.361 | 2.077 | 1.746 | 0.422 | 0.054 |
+| llama3.1-8b | P4 | 9 | 7 | 1.000 | 0.333 | -1.247 | 0.414 | 0.232 | 2.304 | 2.655 | 0.828 | 1.972 | 2.408 | 0.613 | 0.051 |
+| qwen2.5-coder-7b | P0 | 10 | 7 | 0.700 | 0.600 | -2.647 | 0.303 | 0.200 | 2.449 | 3.000 | 0.755 | 2.185 | 2.232 | 0.518 | 0.114 |
+| qwen2.5-coder-7b | P1 | 10 | 5 | 0.400 | 0.600 | -2.770 | 0.000 | 0.181 | 2.593 | 3.000 | 0.753 | 2.212 | 2.241 | 0.517 | 0.105 |
+| qwen2.5-coder-7b | P2 | 10 | 7 | 0.500 | 0.700 | -2.823 | 0.213 | 0.181 | 2.507 | 3.000 | 0.757 | 2.207 | 2.590 | 0.564 | 0.065 |
+| qwen2.5-coder-7b | P3 | 10 | 10 | 0.700 | 0.500 | -1.047 | 0.286 | 0.208 | 2.352 | 2.974 | 0.665 | 2.157 | 2.253 | 0.501 | 0.099 |
+| qwen2.5-coder-7b | P4 | 5 | 5 | 0.600 | 0.200 | -0.192 | 0.449 | 0.384 | 2.238 | 2.395 | 0.564 | 2.168 | 2.246 | 0.538 | 0.050 |
 
 Planned tests, Holm correction over all rows:
 
@@ -499,3 +528,96 @@ Final share of the P0 strategy of median payoff, invading Defector:
 | qwen2.5-coder-7b | 0.050 | fermi_1 | 0.133 | 0.967 | 1.000 | 0.951 | 1.000 | 1.000 |
 | qwen2.5-coder-7b | 0.050 | fermi_10 | 0.067 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
 | qwen2.5-coder-7b | 0.050 | imitation | 0.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+### Second sample
+
+Tests fixed in NOTES.md before generation, pilot left out, Holm within each rank:
+
+| rank | Planned test | Model | Measure | n | n (other) | Median | Median (other) | Cliff's delta | p | p (Holm) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| primary | robustness: tournament, P0 against GTFT | all models | score | 87 | 1 | 2.179 | 2.228 | -0.747 | 0.000 | 0.000 |
+| primary | robustness: own copy, P0 against GTFT | all models | self_score | 87 | 1 | 2.266 | 2.856 | -0.724 | 0.000 | 0.000 |
+| primary | robustness: GTFT mutant, P0 against neutral | all models | invaded | 87 | 1 | 0.099 | 0.050 | 0.483 | 0.000 | 0.000 |
+| primary | noise announced: P3 against P0 | all models | score | 72 | 87 | 2.174 | 2.179 | -0.049 | 0.595 | 1.000 |
+| primary | noise announced: P3 against P0 | all models | self_score | 72 | 87 | 2.281 | 2.266 | 0.080 | 0.389 | 1.000 |
+| primary | memorisation: P4 against P0 | all models | distance_to_tft | 48 | 87 | 0.295 | 0.295 | -0.014 | 0.895 | 1.000 |
+| primary | size: 14B against 7B | Qwen2.5-Coder | score | 85 | 42 | 2.208 | 2.197 | 0.111 | 0.309 | 1.000 |
+| secondary | robustness: tournament, P0 against GTFT | deepseek-coder-v2-16b | score | 18 | 1 | 2.146 | 2.228 | -0.889 | 0.000 | 0.006 |
+| secondary | robustness: own copy, P0 against GTFT | deepseek-coder-v2-16b | self_score | 18 | 1 | 2.317 | 2.856 | -0.556 | 0.002 | 0.056 |
+| secondary | robustness: GTFT mutant, P0 against neutral | deepseek-coder-v2-16b | invaded | 18 | 1 | 0.076 | 0.050 | 0.444 | 0.024 | 0.497 |
+| secondary | noise announced: P3 against P0 | deepseek-coder-v2-16b | score | 14 | 18 | 2.148 | 2.146 | 0.008 | 0.985 | 1.000 |
+| secondary | noise announced: P3 against P0 | deepseek-coder-v2-16b | self_score | 14 | 18 | 2.271 | 2.317 | -0.111 | 0.608 | 1.000 |
+| secondary | robustness: tournament, P0 against GTFT | gemma2-9b | score | 18 | 1 | 2.215 | 2.228 | -0.667 | 0.018 | 0.401 |
+| secondary | robustness: own copy, P0 against GTFT | gemma2-9b | self_score | 18 | 1 | 2.266 | 2.856 | -0.889 | 0.000 | 0.001 |
+| secondary | robustness: GTFT mutant, P0 against neutral | gemma2-9b | invaded | 18 | 1 | 0.096 | 0.050 | 0.444 | 0.008 | 0.219 |
+| secondary | noise announced: P3 against P0 | gemma2-9b | score | 18 | 18 | 2.204 | 2.215 | -0.093 | 0.646 | 1.000 |
+| secondary | noise announced: P3 against P0 | gemma2-9b | self_score | 18 | 18 | 2.268 | 2.266 | 0.074 | 0.716 | 1.000 |
+| secondary | memorisation: P4 against P0 | gemma2-9b | distance_to_tft | 19 | 18 | 0.296 | 0.222 | 0.012 | 0.963 | 1.000 |
+| secondary | robustness: tournament, P0 against GTFT | llama3.1-8b | score | 10 | 1 | 2.062 | 2.228 | -1.000 | 0.002 | 0.056 |
+| secondary | robustness: own copy, P0 against GTFT | llama3.1-8b | self_score | 10 | 1 | 1.525 | 2.856 | -0.800 | 0.004 | 0.105 |
+| secondary | robustness: GTFT mutant, P0 against neutral | llama3.1-8b | invaded | 10 | 1 | 0.079 | 0.050 | 0.200 | 0.193 | 1.000 |
+| secondary | noise announced: P3 against P0 | llama3.1-8b | score | 7 | 10 | 2.140 | 2.062 | 0.229 | 0.475 | 1.000 |
+| secondary | noise announced: P3 against P0 | llama3.1-8b | self_score | 7 | 10 | 2.402 | 1.525 | 0.571 | 0.055 | 1.000 |
+| secondary | memorisation: P4 against P0 | llama3.1-8b | distance_to_tft | 9 | 10 | 0.435 | 0.378 | 0.233 | 0.414 | 1.000 |
+| secondary | robustness: tournament, P0 against GTFT | mistral-7b | score | 11 | 1 | 2.125 | 2.228 | -1.000 | 0.001 | 0.029 |
+| secondary | robustness: own copy, P0 against GTFT | mistral-7b | self_score | 11 | 1 | 2.314 | 2.856 | -0.455 | 0.014 | 0.314 |
+| secondary | robustness: GTFT mutant, P0 against neutral | mistral-7b | invaded | 11 | 1 | 0.054 | 0.050 | 0.182 | 0.391 | 1.000 |
+| secondary | noise announced: P3 against P0 | mistral-7b | score | 6 | 11 | 2.090 | 2.125 | -0.212 | 0.525 | 1.000 |
+| secondary | noise announced: P3 against P0 | mistral-7b | self_score | 6 | 11 | 2.620 | 2.314 | 0.212 | 0.525 | 1.000 |
+| secondary | memorisation: P4 against P0 | mistral-7b | distance_to_tft | 2 | 11 | 0.464 | 0.362 | 0.091 | 0.921 | 1.000 |
+| secondary | robustness: tournament, P0 against GTFT | qwen2.5-coder-14b | score | 20 | 1 | 2.202 | 2.228 | -0.800 | 0.000 | 0.003 |
+| secondary | robustness: own copy, P0 against GTFT | qwen2.5-coder-14b | self_score | 20 | 1 | 2.258 | 2.856 | -0.900 | 0.000 | 0.000 |
+| secondary | robustness: GTFT mutant, P0 against neutral | qwen2.5-coder-14b | invaded | 20 | 1 | 0.124 | 0.050 | 0.800 | 0.000 | 0.001 |
+| secondary | noise announced: P3 against P0 | qwen2.5-coder-14b | score | 18 | 20 | 2.190 | 2.202 | -0.161 | 0.405 | 1.000 |
+| secondary | noise announced: P3 against P0 | qwen2.5-coder-14b | self_score | 18 | 20 | 2.290 | 2.258 | 0.239 | 0.214 | 1.000 |
+| secondary | memorisation: P4 against P0 | qwen2.5-coder-14b | distance_to_tft | 15 | 20 | 0.208 | 0.255 | -0.187 | 0.349 | 1.000 |
+| secondary | robustness: tournament, P0 against GTFT | qwen2.5-coder-7b | score | 10 | 1 | 2.224 | 2.228 | 0.000 | 0.432 | 1.000 |
+| secondary | robustness: own copy, P0 against GTFT | qwen2.5-coder-7b | self_score | 10 | 1 | 2.314 | 2.856 | -0.600 | 0.010 | 0.244 |
+| secondary | robustness: GTFT mutant, P0 against neutral | qwen2.5-coder-7b | invaded | 10 | 1 | 0.107 | 0.050 | 0.600 | 0.010 | 0.244 |
+| secondary | noise announced: P3 against P0 | qwen2.5-coder-7b | score | 9 | 10 | 2.176 | 2.224 | -0.467 | 0.094 | 1.000 |
+| secondary | noise announced: P3 against P0 | qwen2.5-coder-7b | self_score | 9 | 10 | 2.215 | 2.314 | -0.422 | 0.131 | 1.000 |
+| secondary | memorisation: P4 against P0 | qwen2.5-coder-7b | distance_to_tft | 3 | 10 | 0.244 | 0.243 | 0.200 | 0.668 | 1.000 |
+
+How many strategies do at least as well as GTFT, and whether the three levels rank them alike (Spearman). Not planned:
+
+| ε | Strategies | Tournament | Own copy | GTFT mutant | All three | ρ tournament, own copy | ρ tournament, taken over | ρ own copy, taken over |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 374 | 120 | 211 | 172 | 64 | 0.827 | -0.071 | -0.248 |
+| 0.01 | 374 | 8 | 51 | 120 | 1 | 0.478 | 0.259 | -0.280 |
+| 0.02 | 374 | 19 | 48 | 114 | 2 | 0.378 | 0.327 | -0.253 |
+| 0.05 | 374 | 50 | 51 | 102 | 0 | 0.118 | 0.384 | -0.233 |
+| 0.1 | 374 | 250 | 52 | 109 | 3 | -0.176 | 0.394 | -0.047 |
+
+Medians by group, except counts and the shares of stochastic and nice strategies:
+
+| Model | Condition | Strategies | Distinct | Stochastic | Nice | Slope | Distance to TFT | Distance to forgiving | Payoff, ε = 0 | Own copy, ε = 0 | Cooperation, ε = 0 | Payoff, ε = 0.05 | Own copy, ε = 0.05 | Cooperation, ε = 0.05 | gtft_invades_0.05 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-coder-v2-16b | P0 | 18 | 15 | 0.556 | 0.444 | -1.418 | 0.348 | 0.237 | 2.218 | 2.920 | 0.756 | 2.146 | 2.317 | 0.530 | 0.076 |
+| deepseek-coder-v2-16b | P1 | 17 | 13 | 0.353 | 0.706 | -2.565 | 0.354 | 0.249 | 2.356 | 3.000 | 0.755 | 2.085 | 2.596 | 0.682 | 0.060 |
+| deepseek-coder-v2-16b | P2 | 18 | 16 | 0.556 | 0.667 | -2.435 | 0.338 | 0.281 | 2.426 | 3.000 | 0.740 | 2.108 | 2.222 | 0.514 | 0.062 |
+| deepseek-coder-v2-16b | P3 | 14 | 13 | 1.000 | 0.214 | -0.664 | 0.379 | 0.245 | 2.179 | 2.255 | 0.548 | 2.148 | 2.271 | 0.504 | 0.067 |
+| gemma2-9b | P0 | 18 | 11 | 0.722 | 0.667 | -2.906 | 0.222 | 0.200 | 2.594 | 3.000 | 0.754 | 2.215 | 2.266 | 0.518 | 0.096 |
+| gemma2-9b | P1 | 20 | 10 | 0.800 | 0.800 | -2.637 | 0.223 | 0.232 | 2.450 | 3.000 | 0.755 | 2.207 | 2.273 | 0.520 | 0.082 |
+| gemma2-9b | P2 | 20 | 9 | 0.850 | 0.800 | -2.798 | 0.207 | 0.081 | 2.593 | 3.000 | 0.754 | 2.216 | 2.274 | 0.519 | 0.106 |
+| gemma2-9b | P3 | 18 | 10 | 0.889 | 0.833 | -2.847 | 0.247 | 0.199 | 2.535 | 3.000 | 0.754 | 2.204 | 2.268 | 0.521 | 0.104 |
+| gemma2-9b | P4 | 19 | 17 | 0.737 | 0.421 | -0.931 | 0.296 | 0.234 | 2.285 | 2.550 | 0.558 | 2.172 | 2.234 | 0.504 | 0.111 |
+| llama3.1-8b | P0 | 10 | 10 | 0.700 | 0.300 | 0.500 | 0.378 | 0.296 | 2.126 | 1.778 | 0.406 | 2.062 | 1.525 | 0.350 | 0.079 |
+| llama3.1-8b | P1 | 10 | 8 | 0.300 | 0.900 | -2.191 | 0.231 | 0.207 | 2.418 | 3.000 | 0.760 | 2.206 | 2.308 | 0.530 | 0.051 |
+| llama3.1-8b | P2 | 9 | 7 | 0.556 | 0.778 | -2.554 | 0.414 | 0.232 | 2.313 | 3.000 | 0.893 | 2.056 | 2.457 | 0.600 | 0.064 |
+| llama3.1-8b | P3 | 7 | 7 | 1.000 | 0.429 | -1.695 | 0.290 | 0.192 | 2.307 | 2.952 | 0.764 | 2.140 | 2.402 | 0.535 | 0.056 |
+| llama3.1-8b | P4 | 9 | 9 | 1.000 | 0.444 | -0.834 | 0.435 | 0.329 | 2.257 | 2.770 | 0.726 | 2.154 | 2.245 | 0.542 | 0.039 |
+| mistral-7b | P0 | 11 | 10 | 0.909 | 0.455 | -0.144 | 0.362 | 0.331 | 2.152 | 2.765 | 0.755 | 2.125 | 2.314 | 0.528 | 0.054 |
+| mistral-7b | P1 | 9 | 6 | 1.000 | 0.111 | 0.726 | 0.521 | 0.551 | 2.101 | 1.000 | 0.337 | 2.056 | 1.174 | 0.260 | 0.029 |
+| mistral-7b | P2 | 12 | 10 | 0.750 | 0.333 | -1.073 | 0.390 | 0.290 | 2.275 | 2.059 | 0.542 | 2.129 | 2.542 | 0.526 | 0.055 |
+| mistral-7b | P3 | 6 | 6 | 1.000 | 0.333 | -0.514 | 0.429 | 0.346 | 2.131 | 2.644 | 0.710 | 2.090 | 2.620 | 0.695 | 0.038 |
+| mistral-7b | P4 | 2 | 2 | 1.000 | 0.000 | -0.059 | 0.464 | 0.469 | 2.157 | 1.995 | 0.425 | 2.130 | 2.037 | 0.411 | 0.030 |
+| qwen2.5-coder-14b | P0 | 20 | 12 | 0.700 | 0.550 | -2.653 | 0.255 | 0.181 | 2.430 | 3.000 | 0.743 | 2.202 | 2.258 | 0.514 | 0.124 |
+| qwen2.5-coder-14b | P1 | 19 | 11 | 0.632 | 0.579 | -2.861 | 0.250 | 0.183 | 2.541 | 3.000 | 0.754 | 2.199 | 2.253 | 0.515 | 0.116 |
+| qwen2.5-coder-14b | P2 | 13 | 13 | 0.692 | 0.615 | -2.263 | 0.274 | 0.183 | 2.500 | 3.000 | 0.731 | 2.228 | 2.529 | 0.575 | 0.071 |
+| qwen2.5-coder-14b | P3 | 18 | 15 | 0.778 | 0.389 | -0.948 | 0.261 | 0.168 | 2.287 | 2.668 | 0.611 | 2.190 | 2.290 | 0.517 | 0.088 |
+| qwen2.5-coder-14b | P4 | 15 | 10 | 0.600 | 0.667 | -2.869 | 0.208 | 0.181 | 2.593 | 3.000 | 0.754 | 2.216 | 2.292 | 0.523 | 0.099 |
+| qwen2.5-coder-7b | P0 | 10 | 7 | 0.400 | 0.800 | -2.920 | 0.243 | 0.181 | 2.589 | 3.000 | 0.756 | 2.224 | 2.314 | 0.528 | 0.107 |
+| qwen2.5-coder-7b | P1 | 10 | 7 | 0.500 | 0.600 | -2.052 | 0.240 | 0.181 | 2.516 | 3.000 | 0.754 | 2.209 | 2.269 | 0.515 | 0.108 |
+| qwen2.5-coder-7b | P2 | 10 | 7 | 0.300 | 0.800 | -2.833 | 0.295 | 0.261 | 2.509 | 3.000 | 0.755 | 2.203 | 2.274 | 0.524 | 0.074 |
+| qwen2.5-coder-7b | P3 | 9 | 6 | 1.000 | 0.111 | -0.085 | 0.309 | 0.183 | 2.202 | 1.268 | 0.541 | 2.176 | 2.215 | 0.508 | 0.122 |
+| qwen2.5-coder-7b | P4 | 3 | 3 | 1.000 | 0.333 | -0.665 | 0.244 | 0.261 | 2.226 | 2.485 | 0.602 | 2.179 | 2.284 | 0.521 | 0.112 |

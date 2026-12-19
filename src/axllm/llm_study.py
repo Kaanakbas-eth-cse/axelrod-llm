@@ -281,6 +281,42 @@ def confirmatory_tests(
     return pd.concat(parts, ignore_index=True)
 
 
+def compare_levels(panel: pd.DataFrame, behaviour: pd.DataFrame, duels: pd.DataFrame) -> dict:
+    """Do the three levels agree on the generated strategies? Not planned, added after the
+    tests above were read. Expects the rows of one sample, references included."""
+    mutant = duels[duels["opponent"] == "GTFT"][["strategy", "noise", "invaded"]]
+    table = panel[panel["model"] != "classical"].merge(mutant, on=["strategy", "noise"])
+    table = table.merge(behaviour[["strategy", "behaviour_id"]], on="strategy")
+    gtft = panel[panel["strategy"] == "GTFT"].set_index("noise")
+    measures = {"score": 1, "self_score": 1, "invaded": -1}  # sign: higher or lower is better
+    out: dict = {}
+    for noise, group in table.groupby("noise"):
+        bar = {"score": gtft.loc[noise, "score"], "self_score": gtft.loc[noise, "self_score"],
+               "invaded": 1 / 20}  # fmt: skip
+        good = pd.DataFrame({m: sign * (group[m] - bar[m]) >= 0 for m, sign in measures.items()})
+        ranks = group[list(measures)].corr("spearman")
+        once = group[group["condition"] == "P0"].drop_duplicates("behaviour_id")
+        out[f"{noise:g}"] = {
+            "strategies": len(group),
+            "at_least_gtft": good.sum().to_dict() | {"all": int(good.all(axis=1).sum())},
+            "rank_correlation": {
+                "score/self_score": ranks.loc["score", "self_score"],
+                "score/invaded": ranks.loc["score", "invaded"],
+                "self_score/invaded": ranks.loc["self_score", "invaded"],
+            },
+            "p0_worse": (~good[group["condition"] == "P0"]).mean().to_dict(),
+            "p0_median": group.loc[group["condition"] == "P0", list(measures)].median().to_dict(),
+            # Same tests with each distinct behaviour counted once.
+            "p0_distinct": {
+                "n": len(once),
+                "median": once[list(measures)].median().to_dict(),
+                "p_value": {m: _one_sample("", m, once[m].to_numpy(), bar[m], "")[-1]
+                            for m in measures},
+            },
+        }  # fmt: skip
+    return out
+
+
 def median_strategies(panel: pd.DataFrame) -> pd.DataFrame:
     """The strategy of median payoff without noise, for each model and condition."""
     quiet = panel[(panel["noise"] == 0) & (panel["model"] != "classical")]

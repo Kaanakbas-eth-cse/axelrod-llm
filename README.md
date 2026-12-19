@@ -4,9 +4,9 @@ Language models write strategies for the iterated prisoner's dilemma as Python c
 repository measures how those strategies cope with noise and whether they survive on
 networks, using classical strategies as a baseline.
 
-**Status.** The baseline on fourteen classical strategies is complete. A first sample of 100
-strategies from two small open models (Qwen2.5-Coder 7B and Llama 3.1 8B) has been evaluated.
-The analysis plan was committed before the sample was read. This is a working paper, not
+**Status.** The baseline on fourteen classical strategies is complete. An exploratory
+study of 600 answers from six small open models has been evaluated: a pilot, then a second
+sample whose analysis plan was committed before it was generated. This is a working paper, not
 peer reviewed. Author: Kaan Akbas, student in Computational Science and Engineering, ETH Zürich.
 
 - [article/article.pdf](article/article.pdf): working paper
@@ -23,18 +23,23 @@ for Tat is second in the round robin and its generous variant tenth. Yet Tit for
 far less against its own copies, and selection favours generous mutants against it, not the
 reverse. The order of the two in a tournament depends on who else takes part.
 
-## First sample from two small models
+## Strategies written by six small models
 
-![Payoff, slope against noise and distance to Tit for Tat of the generated strategies](figures/llm_overview.png)
+![The three levels at 5% noise for the generated strategies](figures/llm_levels.png)
 
-- 93 of 100 programs pass the checks. One more crashes during the study, which leaves 92.
-- 18 of the 92 behave exactly like Tit for Tat, and 24 earn less than Random without noise.
-- The hypothesis that they lose more to noise than generous Tit for Tat is contradicted.
-  The planned measure turned out to be poor: strategies that start low have little to lose.
-- Announcing the noise in the prompt has no detectable effect. With ten strategies per
-  group, only large effects could have been seen.
+Second sample, 374 strategies from Qwen2.5-Coder 7B and 14B, Llama 3.1 8B, Mistral 7B, Gemma 2 9B
+and DeepSeek-Coder-V2 16B. Robustness is judged at three levels: payoff in the tournament, payoff
+against a copy, and resistance to a generous mutant.
 
-Nothing here says how larger models would behave.
+- With the neutral prompt, strategies fall below generous Tit for Tat at all three levels.
+- At 5% noise, 50 of the 374 match it in the tournament, 51 against a copy, 102 against the
+  mutant, and none at all three. The levels do not rank strategies alike.
+- Announcing the noise, disguising the game and doubling the size of the model have no
+  detectable effect.
+
+A pilot of 100 answers from two of these models came first. It showed that the measure planned at
+the start, the loss of payoff under noise, was a poor one. Nothing here says how larger models
+would behave.
 
 ## Install
 
@@ -57,8 +62,8 @@ python -m axllm all             # every experiment, then figures and SUMMARY.md
 python article/build.py         # the PDF, whose numbers come from article/numbers.json
 ```
 
-On a 22-thread laptop the four baseline experiments take about two minutes and the study of
-generated strategies, from the cached answers, about twelve. The controls take 5 to 15
+On a 22-thread laptop the four baseline experiments take about seven minutes and the study of
+generated strategies, from the cached answers, about fifty. The controls take 5 to 15
 minutes, most of it spent in axelrod's own Moran process. Single steps:
 
 ```
@@ -72,12 +77,16 @@ versions and git commit. Seeds derive from the experiment name and its parameter
 
 ## Generate strategies with a model
 
-The default configuration uses two open models served locally by
+The default configuration uses six open models served locally by
 [Ollama](https://ollama.com), at no cost:
 
 ```
 ollama pull qwen2.5-coder:7b
 ollama pull llama3.1:8b
+ollama pull qwen2.5-coder:14b
+ollama pull mistral:7b
+ollama pull gemma2:9b
+ollama pull deepseek-coder-v2:16b
 python -m axllm generate --dry-run      # number of calls, nothing is sent
 python -m axllm generate
 ```
@@ -108,5 +117,5 @@ boundary: use a container or a virtual machine for models you do not trust.
 
 ## License
 
-[MIT](LICENSE), © 2026 Kaan Akbas. The programs in `strategies/` were written by Qwen2.5-Coder
-and Llama 3.1; the terms of those models may also apply to them.
+[MIT](LICENSE), © 2026 Kaan Akbas. The programs in `strategies/` were written by Qwen2.5-Coder,
+Llama 3.1, Mistral, Gemma 2 and DeepSeek-Coder-V2; the terms of those models may also apply to them.
