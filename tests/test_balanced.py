@@ -1,8 +1,18 @@
+import json
+
 import numpy as np
 import pandas as pd
+import yaml
 
-from axllm.balanced import balanced_sample, fresh_sample, primary_tests, stratified_test
+from axllm.balanced import (
+    balanced_sample,
+    fresh_sample,
+    primary_tests,
+    sensitivity,
+    stratified_test,
+)
 from axllm.config import BalancedConfig
+from axllm.summary import _balanced, read_metas
 
 CONFIG = BalancedConfig(
     name="balanced", networks={"name": "x", "graphs": []}, pilot={"small": 10},
@@ -54,3 +64,39 @@ def test_stratified_test_ignores_differences_between_strata():
     effect, p, strata = stratified_test(shifted, y, "v", "s")
     assert (effect, strata) == (1, 2)
     assert p < 0.001
+
+
+def _write_meta(root, model, sample, status, recheck=None):
+    folder = root / model / "P0" / sample
+    folder.mkdir(parents=True)
+    meta = {"model": model, "condition": "P0", "sample_id": sample, "status": status,
+            "reason": "", "attempts": 1, "corrected": False,
+            "attempt_log": [{"reason": ""}]}  # fmt: skip
+    if recheck:
+        meta["recheck"] = {"status": recheck}
+    (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+
+def test_the_summary_separates_the_second_sample_from_the_new_answers(tmp_path):
+    _write_meta(tmp_path / "llm", "small", "s05", "valid")  # pilot
+    _write_meta(tmp_path / "llm", "small", "s10", "valid")
+    _write_meta(tmp_path / "llm", "small", "s11", "rejected", recheck="valid")
+    _write_meta(tmp_path / "llm", "small", "s20", "valid")
+    _write_meta(tmp_path / "llm", "small", "s21", "rejected")
+    assert len(read_metas(tmp_path / "llm")) == 3
+    run = tmp_path / "run"
+    run.mkdir()
+    config = CONFIG.model_dump(mode="json") | {"llm_root": str(tmp_path / "llm")}
+    (run / "config.yaml").write_text(yaml.safe_dump(config), encoding="utf-8")
+    table = _table()
+    tables = {"tests": primary_tests(table, BAR, CONFIG), "strategies": table,
+              "sensitivity": sensitivity(table, BAR, CONFIG),
+              "failures": pd.DataFrame(columns=["strategy", "error"])}  # fmt: skip
+    for name, content in tables.items():
+        content.to_csv(run / f"{name}.csv", index=False)
+    text, data = _balanced(run)
+    assert data["rates"]["small"] == {
+        "answers": 2, "before": 1, "after": 2, "new_answers": 2, "new_usable": 1,
+    }  # fmt: skip
+    assert data["group_sizes"] == {"smallest": 4, "largest": 4, "groups": 6}
+    assert "Planned tests" in text

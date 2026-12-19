@@ -11,6 +11,7 @@ import pandas as pd
 import yaml
 
 from axllm.analysis import compare_groups
+from axllm.generate import is_usable
 from axllm.llm_study import slopes
 from axllm.plots import GRAPHS, RULES, decimal, short
 from axllm.runinfo import latest_run
@@ -18,12 +19,20 @@ from axllm.runinfo import latest_run
 NUMBERS = Path("article/numbers.json")
 
 
-def read_metas(root: str | Path) -> pd.DataFrame:
+SECOND_PLAN_END = 20  # later samples belong to the third plan
+
+
+def read_metas(root: str | Path, max_index: int | None = SECOND_PLAN_END) -> pd.DataFrame:
+    """Verdicts of the checks. ``status`` is the original one; ``usable`` adds the recheck."""
     rows = []
     for path in sorted(Path(root).glob("*/*/*/meta.json")):
         meta = json.loads(path.read_text(encoding="utf-8"))
         keep = ("model", "condition", "sample_id", "status", "reason", "attempts", "corrected")
-        rows.append({k: meta[k] for k in keep} | {"first_reason": meta["attempt_log"][0]["reason"]})
+        index = int(meta["sample_id"][1:])
+        if max_index is not None and index >= max_index:
+            continue
+        extra = {"first_reason": meta["attempt_log"][0]["reason"], "index": index}
+        rows.append({k: meta[k] for k in keep} | extra | {"usable": is_usable(meta)})
     return pd.DataFrame(rows)
 
 
@@ -45,6 +54,8 @@ HEADERS = {
     "score_0.05": "Payoff, ε = 0.05", "self_score_0.05": "Own copy, ε = 0.05",
     "coop_0.05": "Cooperation, ε = 0.05",
 }  # fmt: skip
+HEADERS |= {"question": "Question", "effect": "Effect", "share_worse": "Share worse than GTFT",
+            "group": "Group", "median": "Median", "n": "n"}  # fmt: skip
 VALUES = {True: "yes", False: "no"}
 
 
@@ -448,6 +459,64 @@ def _llm_sample(read: dict[str, pd.DataFrame], main: bool = False) -> tuple[str,
     return text, data
 
 
+def _balanced(run: Path) -> tuple[str, dict]:
+    """Third plan: rate of usable programs, seven planned tests, secondary results."""
+    config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
+    files = ("tests", "sensitivity", "failures", "strategies")
+    tests, sensitivity, failures, strategies = (pd.read_csv(run / f"{f}.csv") for f in files)
+    metas = read_metas(config["llm_root"], max_index=None)
+    metas = metas[metas["index"] >= metas["model"].map(config["pilot"]).fillna(0)]
+    metas["new"] = metas["index"] >= config["first_index"]
+    metas["accepted_before"] = metas["status"] == "valid"
+    second, new = metas[~metas["new"]], metas[metas["new"]]
+    rates = pd.DataFrame({
+        "answers": second.groupby("model").size(),
+        "before": second.groupby("model")["accepted_before"].sum(),
+        "after": second.groupby("model")["usable"].sum(),
+        "new_answers": new.groupby("model").size(),
+        "new_usable": new.groupby("model")["usable"].sum(),
+    }).fillna(0).astype(int)  # fmt: skip
+    cells = metas.groupby(["model", "condition"])["usable"].agg(["size", "sum"]).reset_index()
+    first = strategies["model"].map(config["pilot"]).fillna(0)
+    equal = strategies[strategies["index"] >= first].groupby(["model", "condition"])
+    sizes = equal.size().clip(upper=config["group_size"])
+    medians = equal.head(config["group_size"]).groupby(["model", "condition"])[
+        ["score", "self_score", "invaded", "distance_to_tft"]
+    ].median()  # fmt: skip
+    data = {
+        "tests": tests.to_dict("records"),
+        "sensitivity": sensitivity.to_dict("records"),
+        "rates": rates.to_dict("index"),
+        "totals": {k: int(v) for k, v in rates.sum().items()},
+        "lowest_cells": cells.assign(rate=cells["sum"] / cells["size"])
+        .nsmallest(3, "rate").to_dict("records"),
+        "group_sizes": {"smallest": int(sizes.min()), "largest": int(sizes.max()),
+                        "groups": len(sizes)},
+        "crashed_later": len(failures),
+        "last_index": int(metas["index"].max()),
+    }  # fmt: skip
+    usable = rates.rename(columns={
+        "answers": "Answers", "before": "Usable, first checks", "after": "Usable, corrected",
+        "new_answers": "New answers", "new_usable": "Usable, new",
+    })  # fmt: skip
+    text = "\n\n".join([
+        "Third plan of NOTES.md, 5% noise. Usable programs by model, pilot left out:",
+        markdown(usable.reset_index()),
+        "By condition, corrected checks, all answers:",
+        markdown(cells.rename(columns={"size": "Answers", "sum": "Usable"})),
+        "Planned tests, Holm correction over the seven rows:",
+        markdown(tests),
+        "Secondary results:",
+        markdown(sensitivity),
+        "Medians of the equal groups (group sizes "
+        f"{data['group_sizes']['smallest']} to {data['group_sizes']['largest']}):",
+        markdown(medians.reset_index()),
+        "Programs that crashed during the study:",
+        markdown(failures),
+    ])  # fmt: skip
+    return text, data
+
+
 SECTIONS = {
     "controls": ("Controls", _controls),
     "e1": ("E1: tournament without noise", _e1),
@@ -455,6 +524,7 @@ SECTIONS = {
     "e3": ("E3: Moran process", _e3),
     "e4": ("E4: networks", _e4),
     "llm": ("Generated strategies", _llm),
+    "balanced": ("Generated strategies: equal groups and replication", _balanced),
 }
 
 
