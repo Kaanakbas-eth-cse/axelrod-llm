@@ -64,6 +64,8 @@ In Axelrod's tournaments @axelrod1980, programs met in pairs to play the iterate
 
 Two questions remain little explored. The first is the effect of noise. Willis et al. test a single level, 10%. Yet a strategy may cope well with 1% errors and collapse at 5%. The second is the structure of interactions. Since Nowak and May @nowak1992spatial, it has been known that cooperation can survive in clusters on a grid. Han et al. @han2024 placed language models on networks, but there they play move by move. We found no study that combines strategies written as code with networks, though our search was not systematic.
 
+Throughout, a strategy is judged at three levels, which need not agree: its payoff in a tournament against a fixed set of opponents; its payoff against copies of itself, which is what it earns once it has spread; and its success as a mutant, or against mutants, when the population evolves. The first level is the usual one. The other two decide whether a strategy lasts.
+
 This paper describes the protocol and validates it on known strategies. This step is more than a formality. It sets the values against which the models' strategies are compared, and it shows that a common choice, judging a strategy by its rank in a tournament, gives a misleading answer under noise. A first sample of strategies, written by two small models that run on a laptop, then puts the protocol to use.
 
 = Methods
@@ -80,7 +82,11 @@ Each model receives a description of the game and a programming contract, in Eng
 
 Two open models are used, Qwen2.5-Coder 7B and Llama 3.1 8B, in the default quantised versions distributed by Ollama, at temperature 1. Each writes ten strategies per condition. A rejected answer is returned to the model with the reason, at most twice.
 
-The code received is treated as untrusted. A static analysis rejects imports outside a short list, any access to the opponent other than its history, and dynamic constructs. A separate process then checks that the strategy returns valid actions, stays under 5 ms per move, resets correctly and shares no state between instances. Rejections and their reasons are part of the results.
+The code received is treated as untrusted, in two stages. The first is a static analysis of the syntax tree. Only `axelrod`, `math` and `random` may be imported, and from `axelrod` only the classes `Action` and `Player` and the library's honest strategies. Names that give access to the interpreter (`open`, `exec`, `eval`, `globals` and the like) are rejected, as are double-underscore names and attributes, `getattr` with a computed name, global variables, assignments to library objects and changes to a history. The opponent may only be read through its history and its counts of cooperations and defections, and may be passed only to the program's own functions. The generator of random numbers must be the one provided, so that the engine controls the seed. The code then runs with a short list of built-in functions, and an import returns only these modules.
+
+The second stage runs the strategy in a child process against five opponents. It must return valid actions, stay under 5 ms per move, play the same moves after a reset, and keep two instances independent. A candidate that does not answer within 60 seconds is stopped. Rejections and their reasons are part of the results.
+
+These checks catch mistakes and the known ways of cheating in this library, such as reading the opponent's internal state or rewriting a history. They are not a security boundary. Restricting Python from the inside is known to be fallible, and the child process has the same rights as the user: no container, no limit on memory or network. Once validated, a strategy runs in the processes of the experiments, with the same restrictions but without a time limit per move. The models studied here were not asked to attack the harness. Code from a model that might be should run in a container or a virtual machine without network access.
 
 == Experiments
 
@@ -159,6 +165,10 @@ When the six strategies of @shares are mixed at random, noise sets off a series 
 
 Structure does not always favour cooperation. At 5% noise and $beta = 10$, the final cooperation rate is #coop("0.05/complete/fermi_10/mean/GTFT") on the complete graph, against #coop("0.05/moore/fermi_10/mean/GTFT") on the torus with 8 neighbours and #coop("0.05/small_world_0.1/fermi_10/mean/GTFT") on the small world with $p = 0.1$. On these last two graphs, Grudger ends up in the majority. It is never the first to defect, but the first error condemns it to defect until the end of the match: under noise, a population of Grudger behaves almost like a population of Defector.
 
+Why does structure help TFT against Defector, yet lead here to Grudger? An additional check, added after the main analysis and therefore exploratory, runs each pair of the four reciprocal strategies as an invasion, in the same setting (5% noise, $beta = 10$, 30 runs; script and output in the repository). On the torus with 8 neighbours and on the small world, the outcomes form a cycle. GTFT invades Grudger, WSLS invades GTFT, and Grudger invades WSLS, each time with a mean final share of 1.00 after rounding. On the complete graph, WSLS fails against GTFT, so the cycle is broken and GTFT holds.
+
+Payoffs per round explain both halves. A cluster gains from what its members earn among themselves. This is why GTFT, which earns 2.87 against itself, displaces Grudger, which earns 1.25 against itself, and why TFT displaces Defector. But at the edge of a cluster, a node is compared with neighbours of the other type, and the payoff against that type decides. WSLS earns 2.78 against GTFT, which earns only 2.38 in return; this local advantage is enough on a sparse network, whereas on the complete graph a rare WSLS mostly meets GTFT and loses to the population's 2.87. Grudger in turn exploits WSLS (2.91 against 0.78). Structure therefore does not favour cooperation as such. It favours whichever strategy wins its local contests, and these contests can be cyclic. Without mutation, the cycle stops when one of its members disappears. In the mixed populations, Grudger is in the majority where GTFT has become rare, as on the small world with $p = 0.1$, while on the torus with 4 neighbours GTFT keeps the majority. Which link breaks first depends on the network and on chance.
+
 #figure(
   image("../figures/e4_snapshots.pdf", width: 96%),
   caption: [Two simulations on the torus with 8 neighbours ($epsilon = 0.01$, $beta = 1$). Top: TFT invades Defector. Bottom: a mixture of six strategies; this is a single repetition, whose outcome is not representative of the means in @shares.],
@@ -229,7 +239,7 @@ The network dynamics stop at 500 generations. In the baseline, populations under
 
 Axelrod's payoffs place several comparisons at exact equality, including that of WSLS and Defector. The outcome then depends on details such as the tie-breaking rule, and other payoffs would give other boundaries.
 
-The code filter removes errors and known ways of cheating, but it is not a security boundary.
+The code checks are not a security boundary (@protocol). They also play few situations: one validated program divided by zero in some matches and had to be excluded later.
 
 = Conclusion
 
