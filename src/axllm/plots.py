@@ -379,11 +379,24 @@ def e4_snapshots(run: Path, output: Path, noise: float = 0.01) -> list[Path]:
     return _save(figure, output, "e4_snapshots")
 
 
+def _sample(run: Path, table: pd.DataFrame, pilot_wanted: bool) -> pd.DataFrame:
+    """Generated rows of the pilot, or of the second sample; references are kept."""
+    from axllm.llm_study import is_pilot
+
+    pilot = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8")).get("pilot") or {}
+    if not pilot:
+        return table if pilot_wanted else table.iloc[0:0]
+    keep = [m == "classical" or is_pilot(s, pilot) == pilot_wanted
+            for m, s in zip(table["model"], table["strategy"], strict=True)]  # fmt: skip
+    return table[keep]
+
+
 def llm_overview(run: Path, output: Path) -> list[Path]:
-    """Every generated strategy as a point, by model (rows) and condition."""
+    """Every pilot strategy as a point, by model (rows) and condition."""
     from axllm.llm_study import slopes
 
     panel, behaviour = _read(run, "panel.csv"), _read(run, "behaviour.csv")
+    panel = _sample(run, panel, True)
     table = slopes(panel).merge(panel[panel["noise"] == 0][["strategy", "score"]], on="strategy")
     references = table[table["model"] == "classical"].set_index("strategy")
     table = table.merge(behaviour[["strategy", "distance_to_tft"]], on="strategy")
@@ -392,6 +405,31 @@ def llm_overview(run: Path, output: Path) -> list[Path]:
         ("slope", "b. Slope against ε"),
         ("distance_to_tft", "c. Distance to TFT"),
     ]
+    return _strategy_points(table, references, measures, output, "llm_overview")
+
+
+def llm_levels(run: Path, output: Path) -> list[Path]:
+    """Second sample: the three levels of robustness at 5% noise."""
+    panel = _sample(run, _read(run, "panel.csv"), False)
+    if not (panel["model"] != "classical").any():
+        return []
+    at = panel[panel["noise"] == 0.05]
+    duels = _read(run, "duels.csv")
+    mutant = duels[(duels["noise"] == 0.05) & (duels["opponent"] == "GTFT")]
+    table = at.merge(mutant[["strategy", "invaded"]], on="strategy", how="left")
+    references = at[at["model"] == "classical"].set_index("strategy")[["score", "self_score"]]
+    references["invaded"] = np.nan
+    references.loc["GTFT", "invaded"] = 1 / 20  # a neutral mutant
+    measures = [
+        ("score", "a. Against the references"),
+        ("self_score", "b. Against its own copy"),
+        ("invaded", "c. Taken over by GTFT"),
+    ]
+    return _strategy_points(table[table["model"] != "classical"], references, measures, output,
+                            "llm_levels")  # fmt: skip
+
+
+def _strategy_points(table, references, measures, output: Path, name: str) -> list[Path]:
     models = sorted(table["model"].unique())
     conditions = sorted(table["condition"].unique())
     figure, axes = plt.subplots(
@@ -408,9 +446,10 @@ def llm_overview(run: Path, output: Path) -> list[Path]:
                 if len(part):
                     axis.plot([part[column].median()] * 2, [k - 0.36, k + 0.36], color=INK, lw=1.5)
             if column in references:
-                for name in ("TitForTat", "GTFT"):
-                    axis.axvline(references.loc[name, column], lw=1.5, label=short(name),
-                                 color=STRATEGY_COLOURS[name], ls=(0, (4, 2)))  # fmt: skip
+                for ref in ("TitForTat", "GTFT"):
+                    if pd.notna(references.loc[ref, column]):
+                        axis.axvline(references.loc[ref, column], lw=1.5, label=short(ref),
+                                     color=STRATEGY_COLOURS[ref], ls=(0, (4, 2)))  # fmt: skip
             axis.set_yticks(range(len(conditions)), conditions if j == 0 else [])
             axis.set_ylim(len(conditions) - 0.5, -0.5)
             axis.tick_params(axis="y", length=0)
@@ -425,7 +464,7 @@ def llm_overview(run: Path, output: Path) -> list[Path]:
     figure.legend(handles, [*labels, "median of the group"], ncols=3, loc="lower center",
                   bbox_to_anchor=(0.5, -0.06))  # fmt: skip
     figure.tight_layout()
-    return _save(figure, output, "llm_overview")
+    return _save(figure, output, name)
 
 
 def rejection_rates(strategies: Path, output: Path) -> list[Path]:
@@ -468,6 +507,7 @@ def draw_all(results: Path, output: Path) -> list[Path]:
     run = latest_run("llm", results)
     if run:
         drawn += llm_overview(run, output)
+        drawn += llm_levels(run, output)
         config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
         drawn += rejection_rates(Path(config["llm_root"]), output)
     return drawn

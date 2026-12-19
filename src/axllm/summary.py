@@ -274,8 +274,47 @@ def _generation(root: str) -> str:
 
 
 def _llm(run: Path) -> tuple[str, dict]:
+    """The pilot keeps its own section and numbers; the second sample adds its own."""
+    from axllm.llm_study import is_pilot
+
     files = ("panel", "behaviour", "duels", "invasions", "tests", "medians", "failures")
     read = {name: pd.read_csv(run / f"{name}.csv") for name in files}
+    optional = run / "confirmatory.csv"
+    confirmatory = pd.read_csv(optional) if optional.exists() else pd.DataFrame()
+    config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
+    pilot = config.get("pilot") or {}
+    if not pilot:
+        return _llm_sample(read)
+
+    def part(keep_pilot: bool) -> dict:
+        out = {}
+        for name, table in read.items():
+            if "strategy" in table and name != "medians":
+                ids = table["strategy"]
+                generated = ids.str.count("/") == 2
+                mask = ~generated | (ids.where(generated, "a/P0/s00").map(
+                    lambda s: is_pilot(s, pilot)) == keep_pilot)  # fmt: skip
+                table = table[mask].reset_index(drop=True)
+            out[name] = table
+        return out
+
+    text, data = _llm_sample(part(True))
+    main_text, main = _llm_sample(part(False), main=True)
+    main["confirmatory"] = confirmatory.to_dict("records")
+    data["main"] = main
+    text = (
+        "### Pilot (first ten samples of the first two models)\n\n"
+        + text
+        + "\n\n### Second sample\n\n"
+        + "Tests fixed in NOTES.md before generation, pilot left out, Holm within each rank:\n\n"
+        + markdown(confirmatory)
+        + "\n\n"
+        + main_text
+    )
+    return text, data
+
+
+def _llm_sample(read: dict[str, pd.DataFrame], main: bool = False) -> tuple[str, dict]:
     panel, behaviour = read["panel"], read["behaviour"]
     keys = ["model", "condition"]
     slope = slopes(panel)
@@ -295,6 +334,9 @@ def _llm(run: Path) -> tuple[str, dict]:
     for noise in (0.0, 0.05):
         at = llm[llm["noise"] == noise].groupby(keys)[["score", "self_score", "coop"]].median()
         table = table.join(at.add_suffix(f"_{noise:g}"))
+    mutant = read["duels"]
+    mutant = mutant[(mutant["noise"] == 0.05) & (mutant["opponent"] == "GTFT")]
+    table = table.join(mutant.groupby(keys)["invaded"].median().rename("gtft_invades_0.05"))
     nearest = behaviour.groupby([*keys, "nearest"]).size().unstack(fill_value=0)
     duels = read["duels"].groupby([*keys, "opponent", "noise"])[["invades", "invaded"]].median()
     invasions = read["invasions"]
@@ -339,10 +381,31 @@ def _llm(run: Path) -> tuple[str, dict]:
         "failures": read["failures"].to_dict("records"),
         "distinct": int(behaviour["behaviour_id"].nunique()),
     }  # fmt: skip
+    p0 = behaviour[behaviour["condition"] == "P0"]["strategy"]
+    data["levels"] = {
+        f"{r.model}/{r.condition}": {
+            "score": r.score, "self_score": r.self_score, "invaded": r.invaded,
+        }
+        for r in panel[panel["noise"] == 0.05]
+        .merge(read["duels"].query("noise == 0.05 and opponent == 'GTFT'")[["strategy", "invaded"]],
+               on="strategy")
+        .groupby(keys)[["score", "self_score", "invaded"]].median().reset_index().itertuples()
+    }  # fmt: skip
+    data["p0_majority"] = {
+        f"{m}/{e:g}/{g}/{r}": v
+        for (m, e, g, r), v in invasions[invasions["strategy"].isin(p0)]
+        .assign(majority=lambda t: t["share"] > 0.5)
+        .groupby(["model", "noise", "graph", "rule"])["majority"].mean().items()
+    }  # fmt: skip
+    data["models"] = sorted(behaviour["model"].unique())
     text = (
         "Medians by group, except counts and the shares of stochastic and nice strategies:\n\n"
         + markdown(table.reset_index())
-        + "\n\nPlanned tests, Holm correction over all rows:\n\n"
+    )
+    if main:
+        return text, data
+    text += (
+        "\n\nPlanned tests, Holm correction over all rows:\n\n"
         + markdown(read["tests"])
         + "\n\nValidated programs that crashed during the study, left out of every table:\n\n"
         + markdown(read["failures"])
