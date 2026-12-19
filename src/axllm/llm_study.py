@@ -155,8 +155,13 @@ def slopes(panel: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["strategy", "model", "condition", "slope"])
 
 
-def planned_tests(panel: pd.DataFrame, behaviour: pd.DataFrame) -> pd.DataFrame:
-    """The tests announced in the article, one strategy per observation, Holm over all."""
+def planned_tests(
+    panel: pd.DataFrame, behaviour: pd.DataFrame, pilot: dict[str, int] | None = None
+) -> pd.DataFrame:
+    """First plan, run on the pilot only, one strategy per observation, Holm over all."""
+    if pilot:
+        keep = [is_pilot(s, pilot) for s in behaviour["strategy"]]
+        behaviour = behaviour[keep]
     slope = slopes(panel)
     reference = float(slope.loc[slope["strategy"] == "GTFT", "slope"].iloc[0])
     table = behaviour.merge(slope[["strategy", "slope"]], on="strategy")
@@ -184,6 +189,96 @@ def planned_tests(panel: pd.DataFrame, behaviour: pd.DataFrame) -> pd.DataFrame:
     tests = pd.DataFrame(rows, columns=columns)
     tests["p_holm"] = holm(tests["p_value"].to_numpy())
     return tests
+
+
+def is_pilot(strategy: str, pilot: dict[str, int]) -> bool:
+    model, _, sample = strategy.split("/")
+    return int(sample[1:]) < pilot.get(model, 0)
+
+
+def _one_sample(name: str, measure: str, values: np.ndarray, reference: float, label: str) -> list:
+    gap = values - reference
+    p = float(wilcoxon(gap).pvalue) if (gap != 0).any() else 1.0
+    return [name, label, measure, len(values), 1, np.median(values), reference,
+            float(np.sign(gap).mean()), p]  # fmt: skip
+
+
+def _two_samples(name: str, measure: str, x: np.ndarray, y: np.ndarray, label: str) -> list:
+    return [name, label, measure, len(x), len(y), np.median(x), np.median(y),
+            cliffs_delta(x, y), float(mannwhitneyu(x, y).pvalue)]  # fmt: skip
+
+
+def confirmatory_tests(
+    panel: pd.DataFrame, behaviour: pd.DataFrame, duels: pd.DataFrame, pilot: dict[str, int],
+    noise: float = 0.05, larger: str = "qwen2.5-coder-14b", smaller: str = "qwen2.5-coder-7b",
+) -> pd.DataFrame:  # fmt: skip
+    """Second plan, fixed after the pilot and before the new sample was generated.
+
+    Robustness is judged by levels at a fixed noise, not by a slope, on three levels: the
+    payoff against the references, the payoff against one's own copy, and the probability
+    that a GTFT mutant takes over. Pilot strategies are left out. The primary tests pool the
+    models; the same tests per model are secondary, with their own Holm correction.
+    """
+    at = panel[panel["noise"] == noise].set_index("strategy")
+    mutant = duels[(duels["noise"] == noise) & (duels["opponent"] == "GTFT")]
+    table = (
+        behaviour.set_index("strategy")[["model", "condition", "distance_to_tft"]]
+        .join(at[["score", "self_score"]])
+        .join(mutant.set_index("strategy")["invaded"])
+    )
+    table = table[[not is_pilot(s, pilot) for s in table.index]]
+    reference = {"score": at.loc["GTFT", "score"], "self_score": at.loc["GTFT", "self_score"]}
+    neutral = 1 / 20
+
+    def block(group: pd.DataFrame, label: str) -> list:
+        by = {c: g for c, g in group.groupby("condition")}
+        rows = []
+        if "P0" in by:
+            p0 = by["P0"]
+            rows.append(
+                _one_sample(
+                    "robustness: tournament, P0 against GTFT",
+                    "score",
+                    p0["score"].to_numpy(),
+                    reference["score"],
+                    label,
+                )
+            )
+            rows.append(
+                _one_sample(
+                    "robustness: own copy, P0 against GTFT",
+                    "self_score",
+                    p0["self_score"].to_numpy(),
+                    reference["self_score"],
+                    label,
+                )
+            )
+            rows.append(_one_sample("robustness: GTFT mutant, P0 against neutral", "invaded",
+                                    p0["invaded"].to_numpy(), neutral, label))  # fmt: skip
+            for name, condition, column in (
+                ("noise announced: P3 against P0", "P3", "score"),
+                ("noise announced: P3 against P0", "P3", "self_score"),
+                ("memorisation: P4 against P0", "P4", "distance_to_tft"),
+            ):
+                if condition in by:
+                    rows.append(_two_samples(name, column, by[condition][column].to_numpy(),
+                                             p0[column].to_numpy(), label))  # fmt: skip
+        return rows
+
+    columns = ["hypothesis", "model", "measure", "n_first", "n_second", "median_first",
+               "median_second", "cliffs_delta", "p_value"]  # fmt: skip
+    primary = block(table, "all models")
+    sizes = [table.loc[table["model"] == m, "score"].to_numpy() for m in (larger, smaller)]
+    if all(len(s) for s in sizes):
+        primary.append(_two_samples("size: 14B against 7B", "score", *sizes, "Qwen2.5-Coder"))
+    secondary = [row for model, group in table.groupby("model") for row in block(group, model)]
+    parts = []
+    for rank, rows in (("primary", primary), ("secondary", secondary)):
+        part = pd.DataFrame(rows, columns=columns)
+        part.insert(0, "rank", rank)
+        part["p_holm"] = holm(part["p_value"].to_numpy()) if len(part) else []
+        parts.append(part)
+    return pd.concat(parts, ignore_index=True)
 
 
 def median_strategies(panel: pd.DataFrame) -> pd.DataFrame:

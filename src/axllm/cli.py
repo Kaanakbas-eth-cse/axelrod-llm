@@ -108,7 +108,13 @@ def _run_networks(path: Path) -> Path:
 
 def _run_study(path: Path) -> Path:
     from axllm.config import LLMStudyConfig
-    from axllm.llm_study import median_strategies, planned_tests, run_study
+    from axllm.llm_study import (
+        confirmatory_tests,
+        is_pilot,
+        median_strategies,
+        planned_tests,
+        run_study,
+    )
     from axllm.runinfo import finish, new_run
 
     config = load(path, LLMStudyConfig)
@@ -120,8 +126,17 @@ def _run_study(path: Path) -> Path:
         "duels": study.duels,
         "invasions": study.invasions,
         "failures": study.failures,
-        "tests": planned_tests(study.panel, study.behaviour),
-        "medians": median_strategies(study.panel),
+        "tests": planned_tests(study.panel, study.behaviour, config.pilot),
+        "confirmatory": confirmatory_tests(study.panel, study.behaviour, study.duels, config.pilot),
+        # The median strategies belong to the first plan, so they come from the pilot.
+        "medians": median_strategies(
+            study.panel[
+                [
+                    m == "classical" or not config.pilot or is_pilot(s, config.pilot)
+                    for m, s in zip(study.panel["model"], study.panel["strategy"], strict=True)
+                ]
+            ]
+        ),  # fmt: skip
     }
     for name, table in tables.items():
         table.to_csv(folder / f"{name}.csv", index=False)

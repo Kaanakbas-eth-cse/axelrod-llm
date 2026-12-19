@@ -26,6 +26,7 @@ class ModelConfig(Strict):
     api_key_env: str = "OPENAI_API_KEY"
     usd_per_mtok_input: float | None = None
     usd_per_mtok_output: float | None = None
+    samples_per_condition: int | None = None  # overrides the value in generation
 
 
 class GenerationConfig(Strict):
@@ -86,6 +87,8 @@ class LLMStudyConfig(Experiment):
     moran_repetitions: int = 1000
     payoff_repetitions: int = 50
     networks: NetworkConfig
+    # Samples below this index were read before the second analysis plan: pilot data.
+    pilot: dict[str, int] = {}
 
 
 def load(path: str | Path, model: type[BaseModel]) -> BaseModel:

@@ -55,7 +55,7 @@ def pending_jobs(config: ModelsFile) -> list[Job]:
         Job(model, condition, index)
         for model in config.models
         for condition in config.generation.conditions
-        for index in range(config.generation.samples_per_condition)
+        for index in range(model.samples_per_condition or config.generation.samples_per_condition)
     ]
     return [j for j in jobs if not (j.folder(config.output_root) / "meta.json").exists()]
 

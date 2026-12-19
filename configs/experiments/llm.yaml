@@ -16,3 +16,7 @@ networks:
   repetitions: 30
   generations: 500
   invaders: 25
+# The first ten samples of these two models were read before the second plan (NOTES.md).
+pilot:
+  qwen2.5-coder-7b: 10
+  llama3.1-8b: 10

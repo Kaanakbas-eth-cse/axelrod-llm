@@ -9,9 +9,39 @@ models:
     send_temperature: true
     usd_per_mtok_input: 0
     usd_per_mtok_output: 0
+    samples_per_condition: 20 # samples 0-9 are the pilot
   - name: llama3.1-8b
     provider: openai
     model_id: llama3.1:8b
+    base_url: http://localhost:11434/v1
+    send_temperature: true
+    usd_per_mtok_input: 0
+    usd_per_mtok_output: 0
+    samples_per_condition: 20
+  - name: qwen2.5-coder-14b
+    provider: openai
+    model_id: qwen2.5-coder:14b
+    base_url: http://localhost:11434/v1
+    send_temperature: true
+    usd_per_mtok_input: 0
+    usd_per_mtok_output: 0
+  - name: mistral-7b
+    provider: openai
+    model_id: mistral:7b
+    base_url: http://localhost:11434/v1
+    send_temperature: true
+    usd_per_mtok_input: 0
+    usd_per_mtok_output: 0
+  - name: gemma2-9b
+    provider: openai
+    model_id: gemma2:9b
+    base_url: http://localhost:11434/v1
+    send_temperature: true
+    usd_per_mtok_input: 0
+    usd_per_mtok_output: 0
+  - name: deepseek-coder-v2-16b
+    provider: openai
+    model_id: deepseek-coder-v2:16b
     base_url: http://localhost:11434/v1
     send_temperature: true
     usd_per_mtok_input: 0

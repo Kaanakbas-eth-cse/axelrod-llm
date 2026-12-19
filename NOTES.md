@@ -32,6 +32,54 @@ mismatch became a result of the article.
   run, before any score was computed.
 - A random strategy differs from Tit for Tat by construction, so its distance is inflated.
 
+## Second analysis plan (fixed before the second sample)
+
+Written on 19 December 2026, after the pilot was analysed and before any strategy of the second
+sample was generated. The commit that adds this section comes before the first new answer.
+
+**Why a second sample.** The first sample (10 strategies per model and condition, Qwen2.5-Coder
+7B and Llama 3.1 8B) showed that the planned robustness measure, the slope of payoff against
+noise, mostly reflects the payoff without noise. It also had little power. It becomes a pilot:
+its planned tests are still reported as announced, but it enters none of the tests below.
+
+**Sample.** Ten more strategies per condition from the two pilot models (samples 10 to 19, seeds
+never used), and ten per condition from four more open models served by Ollama:
+Qwen2.5-Coder 14B, Mistral 7B, Gemma 2 9B and DeepSeek-Coder-V2 16B (default quantised
+versions). Same prompts, temperature 1, same checks, at most two corrections. 300 answers.
+Programs that crash during the study are left out, as in the pilot.
+
+**Robustness to noise, measured by levels.** At ε = 0.05, three levels, each compared with GTFT:
+
+1. tournament: mean payoff against the fourteen references;
+2. own copy: mean payoff against a copy of oneself;
+3. mutant: probability that a single GTFT mutant takes over a population of 20 (Moran process),
+   compared with the neutral value 1/20.
+
+**Primary tests,** models pooled, Holm correction over the seven:
+
+| # | Question | Groups | Measure | Test |
+|---|---|---|---|---|
+| 1 | Less robust than GTFT, tournament | P0 | payoff, ε = 0.05 | Wilcoxon against the GTFT value |
+| 2 | Less robust than GTFT, own copy | P0 | own-copy payoff, ε = 0.05 | Wilcoxon against the GTFT value |
+| 3 | Invaded by GTFT | P0 | GTFT fixation, ε = 0.05 | Wilcoxon against 1/20 |
+| 4 | Announcing noise helps, tournament | P3 against P0 | payoff, ε = 0.05 | Mann-Whitney |
+| 5 | Announcing noise helps, own copy | P3 against P0 | own-copy payoff, ε = 0.05 | Mann-Whitney |
+| 6 | Memorisation | P4 against P0 | distance to TFT | Mann-Whitney |
+| 7 | Size | Qwen 14B against Qwen 7B, all conditions | payoff, ε = 0.05 | Mann-Whitney |
+
+Expected directions: 1 and 2 below GTFT, 3 above 1/20, 4 and 5 higher in P3, 6 higher in P4,
+7 higher for 14B. Tests are two-sided; Cliff's delta (or the share of strategies above the
+reference) is the effect size.
+
+**Secondary tests:** tests 1 to 6 for each model separately, with their own Holm correction.
+They describe differences between models and confirm nothing.
+
+**Descriptive only:** validity and correction rates, distinct behaviours, copies of TFT, the
+share of P0 strategies that take more than half of a Defector population on each network.
+
+The code of these tests (`confirmatory_tests` in `src/axllm/llm_study.py`) was run once on the
+pilot to check that it works; its output on the pilot is not a result.
+
 ## Positioning
 
 - Noise was already tested by Willis et al. (arXiv 2501.16173), at 10% only.
