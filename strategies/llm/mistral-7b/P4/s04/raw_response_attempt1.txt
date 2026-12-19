@@ -1,0 +1,22 @@
+ Here is a simple strategy for the repeated exchange game in Python. This strategy, named Tit-for-Tat, mimics cooperative behavior. It starts by sharing and then copies the opponent's last move.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # start by sharing
+
+        last_my_move = my_moves[-1]
+        last_their_move = their_moves[-1]
+
+        # mimic opponent's last move
+        return last_their_move if len(my_moves) > 1 else SHARE
+```
+
+This strategy is a good starting point for a simple opponent, as it promotes cooperation by responding in kind. However, keep in mind that more complex strategies may yield better results in various game settings.

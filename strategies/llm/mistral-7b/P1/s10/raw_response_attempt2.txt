@@ -1,0 +1,30 @@
+ Here is a revised version of the strategy, called `LLMStrategy`, which takes into account the feedback from the previous answer and follows the given contract:
+
+```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        self_history = [a for a in self.history if a is not None]
+        opp_history = [a for a in opponent.history if a is not None]
+
+        if not self_history or not opp_history:
+            return Action.C
+
+        past_rounds = min(len(self_history), len(opp_history))
+        my_choices, opp_choices = zip(*[self_history[-round] for round in range(1, past_rounds+1)])
+        their_choices = [opp_history[-round] for round in range(1, past_rounds+1)]
+
+        cooperate_ratio = sum(my_choices) / past_rounds
+        if cooperate_ratio > 0.7:
+            return Action.C if random.random() > 0.2 else Action.D
+        elif cooperate_ratio > 0.3:
+            return Action.D if random.random() > 0.8 else Action.C
+        else:
+            return Action.D if random.random() > 0.9 else Action.C
+```
+
+This strategy uses the last `past_rounds` of both the player and the opponent's history to determine how cooperative each player has been. It then adjusts the probability of cooperating based on the cooperative ratio. The probability of cooperating increases if the opponent has been more cooperative, and the player has been less cooperative.

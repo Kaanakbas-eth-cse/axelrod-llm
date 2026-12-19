@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Define the probability of flipping an action
+        flip_probability = 0.05
+        
+        # Check if the opponent's action should be flipped
+        if opponent._random.random() < flip_probability:
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if the opponent's last action should be flipped with a probability of 0.05. If the action is to be flipped, it does so by returning the opposite action. Otherwise, it returns the opponent's last action. The random number generator `self._random.random()` is used to determine if the action should be flipped.

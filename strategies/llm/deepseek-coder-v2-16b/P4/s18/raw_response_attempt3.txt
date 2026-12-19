@@ -1,0 +1,31 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(0)  # Seed the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        # If both have shared in the previous round, share again
+        if my_moves and their_moves[-1] == SHARE:
+            return SHARE
+        # If one has kept in the previous round, keep to avoid loss
+        elif my_moves and their_moves[-1] == KEEP:
+            return KEEP
+        # Otherwise, use a random decision to avoid being exploited
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+Explanation:
+1. **Initialization**: The `__init__` method initializes the random number generator with a seed to ensure reproducibility.
+2. **Decide Method**: The `decide` method takes in `my_moves` and `their_moves`, which are lists of past choices.
+   - If the last move by the other participant was `SHARE`, the strategy will also `SHARE`.
+   - If the last move by the other participant was `KEEP`, the strategy will `KEEP` to avoid a lower payoff.
+   - If the last move by the other participant is unknown (i.e., no moves yet), the strategy uses a random decision (`SHARE` or `KEEP`) with a 50% probability. This introduces a level of unpredictability and helps avoid being exploited by consistently choosing the same action.

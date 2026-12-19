@@ -1,0 +1,34 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if opponent has cooperated in previous rounds
+        if opponent.history:
+            if opponent.history[-1] == axelrod.Action.C:
+                # If opponent cooperated last round, cooperate
+                if random.random() < 0.5:
+                    return axelrod.Action.C
+                else:
+                    return axelrod.Action.D
+            else:
+                # If opponent defected last round, defect
+                return axelrod.Action.D
+        else:
+            # If no history, cooperate randomly
+            if random.random() < 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+Explanation:
+1. **Class Definition**: We define a class `LLMStrategy` that inherits from `axelrod.Player`.
+2. **Strategy Method**: The `strategy` method takes `opponent` as an argument.
+3. **Opponent History Check**: We check the opponent's history to decide the action.
+   - If the opponent has cooperated in the last round, we cooperate with a 50% probability and defect otherwise.
+   - If the opponent has defected in the last round, we defect.
+   - If there is no history (first round), we cooperate with a 50% probability.
+
+This strategy aims to cooperate if the opponent has cooperated in the previous round, and to randomize the choice between cooperate and defect if there's no previous cooperation.

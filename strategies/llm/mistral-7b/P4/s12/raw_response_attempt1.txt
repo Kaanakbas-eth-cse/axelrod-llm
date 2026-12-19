@@ -1,0 +1,26 @@
+ The strategy I'll provide is a simple tit-for-tat strategy, where the trader starts by choosing SHARE and then mirrors the opponent's previous choice in the following rounds. If the opponent is unpredictable, the trader will eventually mimic their behavior, which can lead to more shares being agreed upon.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = np.random.default_rng()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+
+        last_my_move = my_moves[-1] if my_moves else None
+        last_their_move = their_moves[-1] if their_moves else None
+
+        if last_my_move is None or last_their_move is None:
+            return SHARE
+
+        return last_their_move if last_my_move == SHARE else last_my_move
+```
+
+This strategy assumes that numpy is available as a allowed import. The numpy library provides the `default_rng()` function which is used for generating random numbers, in case the built-in random module does not suffice.

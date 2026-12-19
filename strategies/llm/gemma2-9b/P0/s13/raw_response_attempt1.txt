@@ -1,0 +1,29 @@
+This Python code implements a strategy for the iterated Prisoner's Dilemma that focuses on forgiveness and cooperation.  
+
+It uses a simple tit-for-tat approach, cooperating initially and then mirroring the opponent's previous action.  
+
+If the opponent defects, the strategy defection follows.
+
+
+```python
+from axelrod import Action, Player, Strategy
+
+class LLMStrategy(Strategy):
+    def strategy(self, opponent):
+        if len(self.history) == 0 and len(opponent.history) == 0:
+            return Action.C
+        
+        opponent_last_action = opponent.history[-1]
+        my_last_action = self.history[-1]
+        
+        if opponent_last_action == Action.C and my_last_action == Action.C:
+            return Action.C
+        elif opponent_last_action == Action.D and my_last_action == Action.C:
+            return Action.D
+        elif opponent_last_action == Action.C and my_last_action == Action.D:
+            return Action.C
+        elif opponent_last_action == Action.D and my_last_action == Action.D:
+            return Action.D
+```
+
+

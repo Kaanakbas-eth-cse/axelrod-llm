@@ -1,0 +1,18 @@
+This strategy is based on the Tit for Tat principle, which is a well-known approach in the iterated prisoner's dilemma. It starts by cooperating and then mirrors the opponent's previous move. This strategy is effective because it promotes cooperation while also deterring defection. The strategy is implemented in a class that inherits from `axelrod.Player`, and it uses the history of past moves to decide the next action.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Start by cooperating
+        if not opponent.history:
+            return axelrod.Action.C
+        # Mirror the opponent's last move
+        return opponent.history[-1]
+
+    def __repr__(self):
+        return "LLMStrategy"
+```
+
+This code defines a class `LLMStrategy` that extends `axelrod.Player`. The `strategy` method checks the opponent's history. If it's the first move, it cooperates. Otherwise, it defects if the opponent's last move was defect, and cooperates if the opponent's last move was cooperate. This mirrors the opponent's last action, adhering to the Tit for Tat strategy.

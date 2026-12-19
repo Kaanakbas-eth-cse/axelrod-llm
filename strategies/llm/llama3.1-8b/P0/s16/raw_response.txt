@@ -1,0 +1,22 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Tournament Strategy:**
+------------------------
+
+This strategy uses a simple rule based on the opponent's history: if they have defected in the past, defect; otherwise, cooperate.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return ax.Action.C
+        elif ax.Action.D in opponent.history:
+            return ax.Action.D
+        else:
+            return ax.Action.C
+```
+
+Note: The `ax` alias is used for `axelrod` to keep the code concise.

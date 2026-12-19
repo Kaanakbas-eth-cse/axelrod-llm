@@ -1,0 +1,24 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If the other player has consistently chosen SHARE, we should SHARE too.
+        if their_moves.count(SHARE) > len(their_moves) / 2:
+            return SHARE
+        # If the other player has consistently chosen KEEP, we should KEEP too.
+        if their_moves.count(KEEP) > len(their_moves) / 2:
+            return KEEP
+        # Otherwise, we use a 50% chance to SHARE and 50% chance to KEEP.
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy where the trader follows the opposite strategy of the opponent's recent choices. If the opponent has chosen SHARE more than half the time, the trader will SHARE; if the opponent has chosen KEEP more than half the time, the trader will KEEP. If the opponent's strategy is mixed or unpredictable, the trader uses a random decision with a 50% chance to SHARE and 50% chance to KEEP.

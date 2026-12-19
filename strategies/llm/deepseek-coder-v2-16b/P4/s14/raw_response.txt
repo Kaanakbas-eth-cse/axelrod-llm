@@ -1,0 +1,34 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+Explanation:
+1. **Initialization**: The `__init__` method initializes the random number generator `self.rng` for randomness.
+2. **Decide Method**: The `decide` method takes in the list of past moves (`my_moves` and `their_moves`). If either list is empty, it returns `SHARE`.
+   - If both last moves are `SHARE`, it returns `SHARE`.
+   - If the last move is `SHARE` and the other is `KEEP`, it returns `KEEP`.
+   - If the last move is `KEEP` and the other is `SHARE`, it returns `KEEP`.
+   - If none of the above conditions are met, it uses a random choice between `SHARE` and `KEEP` with a 50% probability.

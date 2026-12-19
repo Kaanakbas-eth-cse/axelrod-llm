@@ -1,0 +1,18 @@
+This Python code implements a simple strategy for the repeated exchange game. It focuses on exploiting the opponent's past choices by favoring "KEEP" when they have repeatedly chosen "SHARE". If the opponent shows a history of "KEEP", the strategy will favor "SHARE". Otherwise, it chooses randomly. 
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) < 2:
+            return self.rng.random() < 0.5 * SHARE, 0.5 * KEEP
+        
+        share_count = their_moves.count(SHARE)
+        if share_count > len(their_moves) * 0.7:
+            return KEEP
+        else:
+            return SHARE 
+```
+
+
+

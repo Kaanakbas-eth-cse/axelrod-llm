@@ -1,0 +1,20 @@
+In the iterated prisoner's dilemma, the goal is to maximize one's payoff while balancing the desire for mutual cooperation. This strategy aims to encourage cooperation by initially cooperating and then adjusting based on the opponent's behavior. It will start by cooperating and will continue to cooperate as long as the opponent has cooperated more than a certain threshold. If the opponent defects too much, the strategy will defect in response, maintaining a balance between cooperation and defense.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:  # First move, always cooperate
+            return axelrod.Action.C
+        # Count the number of times each action has been played
+        cooperations = opponent.history.count(axelrod.Action.C)
+        defections = opponent.history.count(axelrod.Action.D)
+        # If the opponent has cooperated more than defected, cooperate; otherwise, defect
+        if cooperations > defections:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy ensures that cooperation is prioritized when it is reciprocated by the opponent, while also providing a mechanism to respond to defection by defecting in return, thus maintaining a strategic balance in the game.

@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_cooperative_moves = sum(self.history[-200:] == Action.C)
+        opponent_cooperative_moves = sum(opponent.history[-200:] == Action.C)
+
+        if my_cooperative_moves > opponent_cooperative_moves:
+            return Action.D
+
+        if my_cooperative_moves < opponent_cooperative_moves:
+            return Action.C
+
+        return Action.C if self._random.random() > 0.5 else Action.D
+```
+
+This code defines a simple LLM strategy for the Iterated Prisoner's Dilemma game. The strategy calculates the number of cooperative moves made by both the player and the opponent in the last 200 rounds and decides whether to cooperate or defect based on who has made more cooperative moves. If the player has made more cooperative moves, they will defect in the current round. If the opponent has made more cooperative moves, the player will cooperate. If the number of cooperative moves is equal, the player randomly decides between cooperation and defection. The strategy uses the given _random generator to introduce randomness.

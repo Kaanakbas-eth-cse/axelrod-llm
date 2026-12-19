@@ -1,0 +1,34 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if not self.history or len(self.history) <= 1:
+ return Action.C
+
+ def probability_defect(self, n=200):
+ return 1 - math.exp(-self._random.random() * n)
+
+ def probability_cooperate(self, n=200):
+ return 1 - self.probability_defect(n)
+
+ opponent_actions = opponent.history[-100:]
+ self_actions = self.history[-100:]
+
+ if self_actions and opponent_actions:
+ if sum(self_actions) > sum(opponent_actions):
+ return Action.D if self.probability_defect() < 0.05 else Action.C
+ elif sum(self_actions) < sum(opponent_actions):
+ return Action.C if self.probability_cooperate() < 0.05 else Action.D
+
+ return Action.C
+```
+
+The strategy named LLM, an imitation of the human psychology behavior in the iterated Prisoner's Dilemma.
+- If there's no history, it starts cooperating.
+- If there's history, it checks the number of cooperation actions for both the self and the opponent in the last 100 moves.
+- If the self has cooperated more than the opponent, it will defect with a small probability, otherwise it will cooperate with a small probability.
+- If the number of self's cooperation actions is less than the opponent, it will cooperate with a small probability, otherwise it will defect with a small probability.
+- The probabilities are calculated based on the number of rounds (200) and a random number generator provided by Axelrod.

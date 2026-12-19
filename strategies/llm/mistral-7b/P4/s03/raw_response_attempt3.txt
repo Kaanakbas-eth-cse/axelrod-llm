@@ -1,0 +1,19 @@
+ Here's a corrected version of the code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+
+    def __init__(self, id, rng):
+        super().__init__(id, rng)
+
+    def decide(self, my_moves, their_moves):
+        if sum(my_moves + their_moves) >= 100:  # if more than half of past choices were SHARE
+            return SHARE
+        else:
+            return KEEP
+```
+
+This strategy decides to SHARE if more than half of the past moves by the participant and their opponent were SHARE. Otherwise, it decides to KEEP. The constructor takes in the id and rng as required by the contract.

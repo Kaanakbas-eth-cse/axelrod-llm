@@ -1,0 +1,36 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate on the first move, then adjust cooperation probability based on opponent's behavior
+        if self._round == 1:
+            return Action.C
+
+        cooperate_threshold = 0.8
+        my_cooperate_count = sum(1 for move in self.history if self.history[-1] == Action.C)
+        opponent_defect_count = sum(1 for move in opponent.history if opponent.history[-1] == Action.D)
+
+        my_score = sum(3 if action == Action.C and opponent_action == Action.C else 0
+                        for action, opponent_action in zip(self.history, opponent.history))
+        opponent_score = sum(3 if action == Action.C and opponent_action == Action.C else 0
+                             for action, opponent_action in zip(opponent.history, self.history))
+
+        # Update cooperation probability based on the difference in scores and the ratio of cooperation moves
+        probability = cooperate_threshold + (my_score - opponent_score) * (my_cooperate_count / (my_cooperate_count + opponent_defect_count))
+        probability = min(max(probability, 0), 1)
+
+        # Decide whether to cooperate based on the updated probability
+        if random.uniform(0, 1) < probability:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a strategy called "LLM" that cooperates on the first move and adjusts its cooperation probability based on the opponent's behavior and the difference in scores. The cooperation probability is updated after each round using a weighted average of the past cooperation moves and the difference in scores between the player and the opponent. The probability is clamped between 0 and 1 to ensure it remains within valid bounds.

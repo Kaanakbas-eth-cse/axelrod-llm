@@ -1,0 +1,27 @@
+ Here's the Python code for a strategy named LLMStrategy that values mutual cooperation:
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ cooperate_threshold = 0.7
+
+ cooperative_moves = sum([1 for round in self.history if self.action == Action.C])
+ opponent_cooperative_moves = sum([1 for round in opponent.history if opponent.action == Action.C])
+
+ if cooperative_moves / len(self.history) > cooperate_threshold and opponent_cooperative_moves / len(opponent.history) > cooperate_threshold:
+ return Action.C
+
+ if len(self.history) > 10:
+ # After observing more than 10 rounds, we have a better idea about our opponent's strategy
+ # We choose to cooperate more often when both players have cooperated more frequently in the past
+ if cooperative_moves / len(self.history) > opponent_cooperative_moves / len(opponent.history):
+ return Action.C
+
+ return Action.D
+```
+
+This LLMStrategy will cooperate more often if it and the opponent have cooperated more frequently in the past. If the opponent's cooperation rate is significantly higher, the strategy will switch to defecting. Additionally, after observing more than 10 rounds, the strategy will cooperate more often if it has cooperated more frequently.

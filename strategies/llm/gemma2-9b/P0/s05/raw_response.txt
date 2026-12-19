@@ -1,0 +1,23 @@
+This Python code defines a strategy for the Iterated Prisoner's Dilemma tournament. It utilizes a simple approach based on reciprocation. 
+
+The strategy starts by cooperating in the first round. 
+Subsequently, it cooperates if the opponent has cooperated in the previous round and defects otherwise. 
+
+This "Tit for Tat" strategy aims to foster cooperation while punishing defection.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D 
+``` 
+
+

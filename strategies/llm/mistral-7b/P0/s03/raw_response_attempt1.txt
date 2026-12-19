@@ -1,0 +1,31 @@
+ Here's a simple LLMStrategy that uses a Tit-for-Tat approach with a slight modification to handle copies of the same strategy. The strategy cooperates initially, then mimics the opponent's previous move after a certain number of rounds.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def __init__(self, strategy_id, strategy_version):
+        super().__init__(strategy_id, strategy_version)
+        self.rounds_before_response = math.ceil(200 / 10)  # 20% of the match length
+        self.opponent_history = []
+
+    def strategy(self, opponent):
+        if not self.opponent_history:
+            self.opponent_history.append(opponent.latest_action())
+            return Action.C
+
+        if self.opponent_history[-1] == self.latest_action():
+            self.opponent_history.append(opponent.latest_action())
+            return self.opponent_history[-1]
+
+        self.opponent_history.append(opponent.latest_action())
+        if len(self.opponent_history) > self.rounds_before_response:
+            self.opponent_history.pop(0)
+        return self.opponent_history[-1]
+```
+
+This strategy starts by cooperating and then begins to mirror the opponent's previous move after a certain percentage (20%) of the match. It keeps track of the opponent's previous moves in the `opponent_history` list. If the opponent switches strategies, the strategy will respond with the most recent move from the opponent's new strategy. If the opponent sticks to the same move, the strategy will continue to cooperate or defect accordingly.

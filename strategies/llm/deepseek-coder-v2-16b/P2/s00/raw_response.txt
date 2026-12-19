@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate in the first round
+        if opponent.history[-1] == axelrod.Action.C:
+            if self._random.random() < 0.8:  # 80% chance to cooperate
+                return axelrod.Action.C
+        return axelrod.Action.D  # Default to defect if not cooperating
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The `strategy` method is defined to decide between cooperation (C) and defection (D).
+3. If the history is empty (first round), the player cooperates (C).
+4. If the opponent's last action was cooperation (C), there is an 80% chance the player cooperates; otherwise, it defects (D).
+
+This strategy aims to cooperate in the first round and follow a 80% cooperation rate when the opponent cooperates, otherwise defects.

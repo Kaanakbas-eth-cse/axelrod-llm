@@ -1,0 +1,17 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Strategy that alternates between SHARE and KEEP randomly
+        if len(my_moves) % 2 == 0:  # Even number of my moves
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:
+            return SHARE
+```
+
+This Python code defines a strategy that alternates between SHARE and KEEP every two moves. The strategy uses a random number generator to make the decision on which move to make, ensuring a 50/50 chance of choosing SHARE or KEEP. The strategy is designed to follow the contract provided by keeping the required imports, class, and method structure.

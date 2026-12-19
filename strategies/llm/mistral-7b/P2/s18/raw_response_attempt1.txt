@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the majority of past actions by both players is cooperation
+        if self.history_length > 5:
+            my_coop = len([a for a in self.history if a == Action.C])
+            opp_coop = len([a for a in opponent.history if a == Action.C])
+            total_coop = my_coop + opp_coop
+            if total_coop > len(self.history) // 2:
+                return Action.C
+        # Otherwise, defect or cooperate randomly
+        else:
+            return Action(math.floor(self._random.random()))
+```
+
+This code defines an Axelrod player named "LLM Strategy" that cooperates with opponents when the majority of past actions by both players is cooperation. If the history length is less than 5 rounds, the player will defect or cooperate randomly. The player uses the provided `random` generator for randomness and follows the given contract.

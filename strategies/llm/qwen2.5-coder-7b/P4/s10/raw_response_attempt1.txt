@@ -1,0 +1,27 @@
+To develop a strategy for the repeated exchange game, we can use the concept of the Tit-for-Tat algorithm. This algorithm is known for its simplicity and effectiveness in the Prisoner's Dilemma and similar repeated games. It works by starting with a cooperative choice (SHARE) and then mirroring the opponent's previous move in subsequent rounds. If the opponent defects (KEEP), the player defects in the next round, and if the opponent cooperates (SHARE), the player cooperates again in the next round.
+
+Here's the implementation of the `MyTrader` class using the Tit-for-Tat strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.last_opponent_move = SHARE  # Start with a cooperative move
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # First move, always cooperate
+            self.last_opponent_move = SHARE
+            return SHARE
+        else:
+            # Mirror the opponent's last move
+            self.last_opponent_move = their_moves[-1]
+            return their_moves[-1]
+```
+
+Explanation:
+1. We import necessary modules and define the `MyTrader` class that inherits from `Trader`.
+2. The `__init__` method initializes a random number generator and sets the initial opponent move to `SHARE`.
+3. The `decide` method takes the lists of past choices `my_moves` and `their_moves`. If it's the first round, it cooperates by returning `SHARE`. Otherwise, it mirrors the opponent's last move and returns that choice.

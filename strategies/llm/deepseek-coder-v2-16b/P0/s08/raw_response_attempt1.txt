@@ -1,0 +1,21 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has defected more than once, we defect
+        if len(opponent.history) > 0 and opponent.history.count('D') > 1:
+            return axelrod.Action.D
+        # Otherwise, we cooperate
+        else:
+            return axelrod.Action.C
+```
+
+Explanation:
+1. **Class Definition**: We define a class `LLMStrategy` that inherits from `axelrod.Player`.
+2. **Strategy Method**: The `strategy` method takes the opponent as an argument.
+3. **Condition Check**: We check if the opponent has defected more than once by counting the number of 'D' in the opponent's history.
+4. **Decision Making**: If the opponent has defected more than once, we defect (`axelrod.Action.D`); otherwise, we cooperate (`axelrod.Action.C`).
+
+This strategy is based on the assumption that players who have defected in the past are more likely to defect again, hence we follow the "tit for tat" principle but with a twist by only defecting if the opponent has defected more than once.

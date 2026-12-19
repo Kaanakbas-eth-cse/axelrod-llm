@@ -1,0 +1,28 @@
+The Iterated Prisoner's Dilemma Tournament requires a strategy that can adapt to different opponents over time. Here, I'll create a simple yet effective strategy using a combination of tit-for-tat and a bit of randomness to break cycles and exploit misbehaving opponents.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    name = "LLMStrategy"
+    classifier = {
+        'memory_depth': float('inf'),
+        'stochastic': True,
+        'makes_use_of': ['opponent_history'],
+        'long_run_time': False,
+        'manipulates_state': False,
+        'manipulates_dynamics': False
+    }
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axl.Action.C
+        elif self.history[-1] == axl.Action.D:
+            return axl.Action.D if self._random.random() < 0.1 else axl.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy starts by cooperating. It then alternates between cooperating and defecting based on the opponent's last action, with a small probability of defecting even if the opponent cooperated, to avoid being exploited in cycles.

@@ -1,0 +1,38 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_scores = [0, 0]
+        opponent_scores = [0, 0]
+        self_moves = []
+        opponent_moves = []
+
+        for move in self.history:
+            if move == Action.C:
+                self_moves.append(Action.C)
+                if len(self_moves) > len(opponent_moves):
+                    self_scores[-1] += (3 if opponent_moves[-1] == Action.C else 0)
+                else:
+                    opponent_scores[-1] += (3 if self_moves[-1] == Action.C else 0)
+            elif move == Action.D:
+                self_moves.append(Action.D)
+                if len(self_moves) > len(opponent_moves):
+                    self_scores[-1] += (5 if opponent_moves[-1] == Action.C else 1)
+                else:
+                    opponent_scores[-1] += (5 if self_moves[-1] == Action.C else 1)
+            opponent_moves.append(opponent.history[-1])
+
+        if len(self_moves) > len(opponent_moves):
+            return Action.C if self_scores[-1] > opponent_scores[-1] else self._random.random() < 0.6 else Action.D
+        else:
+            return Action.C if opponent_scores[-1] > self_scores[-1] else self._random.random() < 0.6 else Action.D
+```
+
+The strategy is named LLM and aims to maintain a record of its own moves and the opponent's moves. If the total score of its own moves is higher than the opponent's, it chooses to cooperate. If the opponent's total score is higher, it chooses to defect with a probability of 0.6. If the scores are equal, it randomly decides between cooperation and defection. The strategy considers the full history of moves in each round, taking into account previous cooperations or defections to make a decision.

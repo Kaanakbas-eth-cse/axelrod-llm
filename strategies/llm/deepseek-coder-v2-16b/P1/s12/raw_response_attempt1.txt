@@ -1,0 +1,18 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If this is the first round, cooperate
+        if not self.history:
+            return axelrod.Action.C
+        
+        # If the opponent has a history of cooperating, cooperate
+        if opponent.defections == 0:
+            return axelrod.Action.C
+        
+        # If the opponent has defected in the past, defect
+        return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if it's the first round or if the opponent has a history of cooperating. If either condition is true, it cooperates; otherwise, it defects. This strategy is quite simple and focuses on exploiting cooperators while avoiding immediate retaliation against defectors.

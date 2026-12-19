@@ -1,0 +1,36 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        self.history.append(self.random.choice([axelrod.Action.C, axelrod.Action.D]))
+        opponent.history.append(opponent.random.choice([axelrod.Action.C, axelrod.Action.D]))
+        
+        if len(self.history) == 1:
+            return axelrod.Action.C
+        
+        if len(self.history) == 2:
+            if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        
+        last_self = self.history[-1]
+        last_opponent = opponent.history[-1]
+        if last_self == axelrod.Action.C and last_opponent == axelrod.Action.C:
+            return axelrod.Action.C
+        elif last_self == axelrod.Action.C and last_opponent == axelrod.Action.D:
+            return axelrod.Action.D
+        elif last_self == axelrod.Action.D and last_opponent == axelrod.Action.C:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method follows the contract by making decisions based on the history of actions of both the player and the opponent. The strategy is simple: if it's the first round, cooperate; if it's the second round and the opponent cooperates, cooperate; otherwise, defect. This strategy is based on a very basic understanding of the iterated prisoner's dilemma, assuming that cooperation in the first round and a reciprocal strategy will lead to a better outcome than always defecting.

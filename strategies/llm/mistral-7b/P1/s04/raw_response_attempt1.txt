@@ -1,0 +1,33 @@
+ Here is a Python code for a simple iterated Prisoner's Dilemma strategy called "Tit for Tat". This strategy starts cooperative but retaliates if the opponent defects, and resumes cooperation once the opponent returns to cooperating.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+ def __init__(self, index):
+ super().__init__(index)
+ self.history = []
+ self.opponent_history = []
+
+ def strategy(self, opponent):
+ if not self.history:
+ return Action.C
+
+ if len(self.history) < len(opponent.history) - 1:
+ self.opponent_history = opponent.history[-len(self.history):]
+
+ if self.opponent_history[-1] == Action.D:
+ if self.history[-1] == Action.D:
+ return Action.D
+ else:
+ return Action.D
+
+ if self.history[-1] == Action.D and self.opponent_history[-1] == Action.C:
+ return Action.C
+
+ return self.history[-1]
+```
+
+In this code, the Tit for Tat strategy is implemented by starting with cooperation and only defecting if the opponent has defected on the most recent move. If the opponent previously defected and then cooperates, the strategy will cooperate as well to forgive them. If the opponent has defected on multiple consecutive moves, the strategy will also defect to show that it is not being taken advantage of. The strategy will return its previous move if it cannot determine a new move based on the available history.

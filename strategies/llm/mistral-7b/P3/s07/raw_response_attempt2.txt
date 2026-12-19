@@ -1,0 +1,18 @@
+ ```python
+from axelrod import Action, Player, History
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        choices = [(len(h), a) for h, a in zip(history, [Action.C, Action.D]*len(history))]
+        choice_counts = {c: 0 for c in choices}
+        for h, a in history:
+            choice_counts[(len(h), a)] += 1
+        best_choice = max(choice_counts, key=lambda x: x[0] // x[1])
+        return best_choice[1]
+```
+
+In this version, I corrected the error by using the zip function to combine the player's and opponent's history lists and then zip them with the corresponding actions. This way, I can access the history without encountering the TypeError. The rest of the code remains the same.

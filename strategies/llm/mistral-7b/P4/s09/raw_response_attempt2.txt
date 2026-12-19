@@ -1,0 +1,27 @@
+ In this Python code, I've created a strategy named "MyTrader" that uses a simple tit-for-tat approach in the repeated exchange game. The strategy alternates between SHARE and KEEP based on the opponent's previous move. If the opponent has shared more than the participant, the participant will keep more in the future to encourage the opponent to share more. Conversely, if the participant has kept more, the participant will share more to encourage the opponent to keep more.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        # If we have shared more, keep more in the future
+        if len(my_moves) > len(their_moves):
+            return KEEP
+        # If we have kept more, share more in the future
+        elif len(my_moves) < len(their_moves):
+            return SHARE
+        # Otherwise, randomly choose between SHARE and KEEP
+        else:
+            return SHARE if self.rng.random() > 0.5 else KEEP
+```
+
+In this version, the random seed is set during the constructor call, which makes the code follow the contract's requirements for unseeded_random.

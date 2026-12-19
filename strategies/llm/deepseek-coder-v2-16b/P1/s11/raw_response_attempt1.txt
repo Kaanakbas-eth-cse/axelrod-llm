@@ -1,0 +1,28 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        self.history.append((self.last_action, opponent.last_action))
+        
+        if len(self.history) < 2:
+            return axelrod.Action.C  # Cooperate on the first move
+        
+        # Check the history to decide the action
+        if len(self.history) == 2:
+            if self.history[0][0] == axelrod.Action.C and self.history[0][1] == axelrod.Action.C:
+                return axelrod.Action.C  # Cooperate if the opponent cooperated in the first round
+            else:
+                return axelrod.Action.D  # Defect if the opponent did not cooperate in the first round
+        
+        # For subsequent rounds, use a simple tit-for-tat strategy
+        if len(self.history) > 2:
+            last_round = self.history[-1]
+            if last_round[0] == axelrod.Action.C:
+                return axelrod.Action.C  # Cooperate if the opponent cooperated in the last round
+            else:
+                return axelrod.Action.D  # Defect if the opponent defected in the last round
+```
+This strategy is based on tit-for-tat but with a twist. On the first move, it cooperates unless the opponent cooperated, in which case it continues to cooperate. For subsequent rounds, it mimics the opponent's last move. This approach aims to balance between cooperation and defection, aiming for a cooperative start but adapting based on the opponent's behavior.

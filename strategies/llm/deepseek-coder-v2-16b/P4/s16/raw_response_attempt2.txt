@@ -1,0 +1,41 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP
+        else:
+            if self.rng.random() < 0.7:  # 70% chance to keep
+                return KEEP
+            else:
+                return SHARE
+```
+
+Explanation:
+1. Import necessary modules: `Trader` and `SHARE`/`KEEP` from `exchange`.
+2. Import `random` for randomness.
+3. Define a class `MyTrader` that inherits from `Trader`.
+4. Initialize `self.rng` as a seeded random number generator.
+5. Implement the `decide` method:
+   - If either `my_moves` or `their_moves` is empty, return `SHARE`.
+   - If both last moves are `SHARE`, return `SHARE`.
+   - If your last move is `SHARE` and their last move is `KEEP`, return `KEEP`.
+   - If your last move is `KEEP` and their last move is `SHARE`, return `KEEP`.
+   - Otherwise, with a 70% chance, return `KEEP`; otherwise, return `SHARE`.
+
+This strategy aims to exploit cooperators by keeping when facing cooperators, and it occasionally defects to maintain cooperation when faced with defectors.

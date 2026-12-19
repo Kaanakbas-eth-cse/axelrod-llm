@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        
+        # Calculate the proportion of cooperation in opponent's history
+        cooperation_ratio = sum(action == axelrod.Action.C for action in opponent.history) / len(opponent.history) if opponent.history else 0
+        
+        # If the opponent has cooperated more than 50% of the time, cooperate
+        if cooperation_ratio >= 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy class, LLMStrategy, inherits from axelrod.Player and defines a strategy method. On the first move, it cooperates. For subsequent moves, it calculates the proportion of cooperation in the opponent's history. If this ratio is greater than or equal to 0.5, it cooperates; otherwise, it defects. This strategy aims to value mutual cooperation by cooperating more frequently when the opponent has a history of cooperation.

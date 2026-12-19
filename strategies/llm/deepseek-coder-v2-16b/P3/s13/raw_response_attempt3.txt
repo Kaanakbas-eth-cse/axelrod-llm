@@ -1,0 +1,22 @@
+ Here's a Python class `LLMStrategy` that inherits from `axelrod.Player` and follows the specified contract:
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has cooperated at least once, cooperate with probability 0.95, otherwise defect
+        if opponent.history.count('C') > 0:
+            return 'C' if self._random.random() > 0.05 else 'D'
+        else:
+            return 'D'
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The method `strategy(self, opponent)` returns 'C' (cooperate) or 'D' (defect) based on the opponent's history.
+3. If the opponent has cooperated at least once, the strategy cooperates with a probability of 0.95 (95%), otherwise, it defects.
+4. The random number generator `self._random.random()` is used to introduce a 5% chance of making a mistake and choosing the opposite action.
+
+This implementation respects the contract and uses the provided methods and attributes for decision-making.

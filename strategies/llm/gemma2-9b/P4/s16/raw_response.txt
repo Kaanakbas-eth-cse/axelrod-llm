@@ -1,0 +1,27 @@
+This code implements a simple strategy that mimics the behavior of a player who occasionally deviates from a pure "tit-for-tat" strategy.
+
+```python
+from exchange import Trader, SHARE, KEEP;
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0 or len(their_moves) == 0:
+            return SHARE
+        if their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            return KEEP if self.rng.random() < 0.1 else SHARE 
+```
+
+**Explanation:**
+
+1.  **Initialization:** The code starts by importing the necessary modules (`exchange`, `math`, and `random`) and defines a class `MyTrader` that inherits from the `Trader` class.
+
+2.  **Decision Logic:** The `decide` method takes two lists as input: `my_moves` and `their_moves`, representing the player's and the opponent's past moves, respectively.
+
+3.  **Strategy:** The strategy implemented in this code is a modified tit-for-tat. In the first few rounds, it shares. Then, it mirrors the opponent's previous move unless a random number between 0 and 1 is less than 0.1. If this condition is met, it chooses to keep, introducing a small element of randomness.
+
+This strategy aims to be cooperative initially and learn from the opponent's behavior. The random element helps to prevent exploitation by overly clever opponents who might try to predict the player's moves.
+
+
+

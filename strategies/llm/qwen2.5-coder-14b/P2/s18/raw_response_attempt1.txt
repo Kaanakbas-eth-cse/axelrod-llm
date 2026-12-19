@@ -1,0 +1,21 @@
+The strategy implemented is based on the Tit-for-Tat approach with a twist to encourage mutual cooperation. The player will start by cooperating. If the opponent cooperates in the previous round, the player will continue to cooperate. However, if the opponent defects, the player will defect in the next round. Additionally, there is a 10% chance of randomly defecting to avoid falling into a mutual defect cycle. This strategy aims to promote cooperation while maintaining a guard against exploitation.
+
+```python
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Start by cooperating
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # If opponent cooperates, we cooperate; if they defect, we defect
+        if opponent.history[-1] == axelrod.Action.C:
+            # Introduce a 10% chance to defect randomly to avoid mutual defect cycles
+            if self._random.random() < 0.1:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```

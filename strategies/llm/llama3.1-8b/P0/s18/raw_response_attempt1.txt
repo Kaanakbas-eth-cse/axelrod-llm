@@ -1,0 +1,25 @@
+**Iterated Prisoner's Dilemma Tournament Strategy**
+==============================================
+
+**Strategy Description**
+-----------------------
+
+This strategy, named "NiceTitForTat", cooperates on the first move, and then mirrors the opponent's previous move. If the opponent defects, it will retaliate by defecting in the next move.
+
+**Code**
+```python
+import axelrod
+
+class NiceTitForTat(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) < 1:
+            # Cooperate on the first move
+            return axelrod.Action.C
+        else:
+            # Mirror the opponent's previous move
+            if len(opponent.history) > 0 and opponent.history[-1] == axelrod.Action.D:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+```
+Note: This code follows the contract exactly, using only the `history` attribute of `self` and `opponent`, and no other attributes or methods.

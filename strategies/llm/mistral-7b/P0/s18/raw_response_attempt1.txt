@@ -1,0 +1,19 @@
+ Here is a Python code for a simple tit-for-tat strategy, which is a common strategy in iterated prisoner's dilemma games. The strategy cooperates in the first move, and then responds to the opponent's previous move in the subsequent rounds.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1"
+
+    def strategy(self, opponent):
+        self.history.append(Action.C)
+        if not self.history or not opponent.history:
+            return Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy starts by cooperating, represented by `Action.C`. In subsequent rounds, it checks its own and the opponent's history to determine its action. If there is no history (i.e., it's the first round), it cooperates. Otherwise, it responds to the opponent's last action (i.e., defecting if the opponent has defected in the previous round, and cooperating otherwise).

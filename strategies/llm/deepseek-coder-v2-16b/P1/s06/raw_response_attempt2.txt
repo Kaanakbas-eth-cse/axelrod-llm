@@ -1,0 +1,23 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if len(self.history) < 5:
+            return axelrod.Action.C
+        if len(self.history) == 5:
+            if sum(opponent.history) / len(opponent.history) >= 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        opponent_coop_ratio = sum(opponent.history) / len(opponent.history)
+        if opponent_coop_ratio >= 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy checks if the opponent has cooperated more than 50% of the time in the first 5 rounds. If the opponent has cooperated more than 50% of the time, it cooperates; otherwise, it defects. This is based on the opponent's history of cooperating or defecting up to the fifth round.

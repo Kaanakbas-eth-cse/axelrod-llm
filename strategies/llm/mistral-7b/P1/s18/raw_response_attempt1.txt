@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Cooperate for the first 40 rounds, then switch to defecting if opponent hasn't defected yet
+        if sum(self.history + opponent.history) < 40:
+            return Action.C
+        else:
+            if 40 <= sum(self.history) < 80:
+                return Action.D if all(action == Action.C for action in opponent.history[-10:]) else Action.C
+            else:
+                # Defect after 80 rounds if opponent has defected more than cooperated in the last 40 rounds
+                if sum(action == Action.D for action in opponent.history[-40:]) > sum(action == Action.C for action in opponent.history[-40:]):
+                    return Action.D
+                else:
+                    return Action.C
+```
+
+This code defines a strategy named "LLM" that cooperates for the first 40 rounds and then switches to defecting if the opponent hasn't defected yet. After 80 rounds, it defects if the opponent has defected more than cooperated in the last 40 rounds. This strategy is deterministic and doesn't use randomness, but the _random module is imported to follow the contract.

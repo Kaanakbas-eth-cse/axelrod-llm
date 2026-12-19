@@ -1,0 +1,20 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_length = min(200, len(self.history) + len(opponent.history))
+
+ cooperate_ratio = sum(self.history[-history_length:] == Action.C) / history_length
+ flip_prob = 0.05
+
+ if cooperate_ratio > 0.7 and random.random() > flip_prob:
+ return Action.C
+
+ return Action.D
+```
+
+This code defines a class called LLMStrategy that inherits from the axelrod.Player class. The strategy method calculates the ratio of cooperative actions in the most recent history and returns Action.C (cooperate) if this ratio is greater than 0.7 and the random value is greater than the specified flip probability (0.05). Otherwise, it returns Action.D (defect). The strategy takes into account the opponent's past actions through the opponent.history list.

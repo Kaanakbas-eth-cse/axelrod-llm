@@ -1,0 +1,32 @@
+ ```python
+import axelrod
+import random
+import math
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize the probability of cooperation
+        prob_coop = 0.5
+        
+        # If the history is not empty, update the probability based on the opponent's history
+        if self.history:
+            # Calculate the number of cooperations and defections in the opponent's history
+            cooperations = opponent.history.count('C')
+            defections = opponent.history.count('D')
+            
+            # Update the probability of cooperation based on the ratio of cooperations to total actions
+            if cooperations + defections > 0:
+                prob_coop = cooperations / (cooperations + defections)
+        
+        # Introduce a small probability of flipping the action due to a mistake
+        if self._random.random() < 0.05:
+            prob_coop = 1 - prob_coop
+        
+        # Make a decision based on the updated probability
+        if self._random.random() < prob_coop:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy uses a simple probabilistic model based on the opponent's history. It starts with a neutral probability of 0.5 for cooperation and updates this probability based on the ratio of cooperations to total actions seen in the opponent's history. A 5% chance of flipping the action due to a mistake is considered, which influences the final decision.

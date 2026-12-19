@@ -1,0 +1,23 @@
+ Here's the corrected version of the code that adheres to the given contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Calculate the probability of choosing SHARE based on the moving averages of SHARE and KEEP
+        average_share = sum(my_moves)/len(my_moves) if my_moves else 0
+        average_keep = sum(their_moves)/len(their_moves) if their_moves else 0
+
+        # Choose SHARE with a higher probability if the average number of SHARE moves is greater
+        probability = 0.5 + 0.5 * math.copysign(1, average_share - average_keep) * min(abs(average_share - average_keep), 0.2)
+        return SHARE if self.rng.random() < probability else KEEP
+```
+
+This code defines a class `MyTrader` that inherits from `Trader` and has a method `decide` that determines whether to choose SHARE or KEEP based on the moving averages of the past choices made by the agent and its opponent. The moving averages are calculated as the sum of the choices divided by their number of occurrences. The probability of choosing SHARE is then determined based on the difference between the moving averages, with a maximum deviation of 0.2. Finally, the agent chooses SHARE if the random number generated is less than the calculated probability and KEEP otherwise. The only allowed imports are `exchange`, `math`, and `random`.

@@ -1,0 +1,17 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+
+This code defines a simple tit-for-tat strategy that mirrors the opponent's previous action.
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If we haven't interacted before, cooperate
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            # Otherwise, mirror the opponent's last action
+            return opponent.history[-1]
+```
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect) based on the opponent's history. If the opponent has not interacted with us before, we cooperate. Otherwise, we mirror the opponent's last action.

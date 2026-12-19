@@ -1,0 +1,27 @@
+The strategy implemented here is a combination of tit-for-tat and random exploration. It starts by sharing, assuming the other player will cooperate. If the other player defects (chooses KEEP), the strategy defects in the next move. After a certain number of rounds (20 in this case), the strategy introduces randomness to explore other possibilities, as the game is long enough to benefit from this approach. This helps in dealing with repetitive strategies and ensures a balance between cooperation and caution.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rounds = 0
+
+    def decide(self, my_moves, their_moves):
+        self.rounds += 1
+        if self.rounds <= 20:
+            # Start by sharing
+            return SHARE
+        if len(their_moves) > 0 and their_moves[-1] == KEEP:
+            # If the other player defects, defect in return
+            return KEEP
+        # Introduce randomness after 20 rounds
+        if self.rng.random() < 0.1:
+            return KEEP
+        return SHARE
+```
+
+This strategy aims to balance cooperation and competition, adapting to the behavior of the opponent while also exploring the possibility of higher payoffs through random actions.

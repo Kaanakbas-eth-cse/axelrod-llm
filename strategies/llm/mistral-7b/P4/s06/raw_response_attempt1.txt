@@ -1,0 +1,31 @@
+ This strategy is a basic Q-learning algorithm that learns to make optimal choices based on the past moves. It starts with a random strategy and adjusts its decisions based on the reward it receives.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import copy
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.q_table = {(a, b): [0.0 for b in [SHARE, KEEP]] for a in [SHARE, KEEP]}
+        self.q_table[('KEEP', 'KEEP')][1] = 2.0  # starting Q-value for (KEEP, KEEP) is 2
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) + len(their_moves) > 200:
+            my_moves = my_moves[-200:]
+            their_moves = their_moves[-200:]
+
+        state = (my_moves[-1], their_moves[-1])
+        next_state = (my_moves[-2], their_moves[-2]) if len(my_moves) > 1 else (my_moves[-1], their_moves[-1])
+        max_q = max(self.q_table[next_state])
+        self.q_table[state][self.q_table[state].index(max_q)] += self.rng.random()
+
+        if self.rng.random() < max_q:
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this code, `MyTrader` class implements the Q-learning strategy. The `q_table` stores the Q-values for all possible states. The `decide` method calculates the maximum Q-value for the next state based on the current state, and it explores the options with a probability proportional to the maximum Q-value of the next state. This strategy will gradually learn and optimize its decisions over time.

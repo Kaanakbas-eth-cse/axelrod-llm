@@ -1,0 +1,36 @@
+ This Python code represents a strategy for the repeated exchange game. The strategy is based on keeping a ratio of SHARE and KEEP choices, which favors SHARE over KEEP but also considers randomness to adapt to various opponents.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import statistics
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.ratio = 2
+        self.previous_choices = []
+
+    def decide(self, my_moves, their_moves):
+        self.previous_choices += my_moves + their_moves
+        choices = self.previous_choices[-100:]
+        shares = sum([1 for choice in choices if choice == SHARE])
+
+        if len(choices) > 0:
+            avg_choices = statistics.mean(choices)
+            if self.ratio > avg_choices:
+                return SHARE
+            elif self.ratio < avg_choices:
+                return KEEP
+            else:
+                choice = self.rng.random()
+                if choice < 0.5:
+                    return SHARE
+                else:
+                    return KEEP
+        else:
+            return self.rng.choice([SHARE, KEEP])
+```
+
+The MyTrader class defines a strategy that maintains a ratio of SHARE to KEEP choices based on past 100 moves. It returns SHARE when the average number of SHARE choices is less than the target ratio (2 by default) and returns KEEP otherwise. In the case of a tie, the strategy uses randomness to make a decision.

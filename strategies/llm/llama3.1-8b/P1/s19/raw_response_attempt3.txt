@@ -1,0 +1,22 @@
+**Strategic Iterated Prisoner's Dilemma Player**
+==============================================
+
+This code defines a strategy for the iterated prisoner's dilemma tournament.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        """Return C (cooperate) or D (defect)"""
+        if len(opponent.history) < 10:
+            return ax.Action.C
+        else:
+            opponent_history = opponent.history[-10:]
+            if opponent_history.count(ax.Action.D) > 5:
+                return ax.Action.D
+            else:
+                return ax.Action.C
+```
+
+In this code, if the opponent's history is less than 10 rounds, the player will always cooperate. If the opponent's history is 10 or more rounds and the opponent has defected more than 5 times in the last 10 rounds, the player will defect. Otherwise, the player will cooperate. This strategy balances cooperation and defection based on the opponent's past behavior.

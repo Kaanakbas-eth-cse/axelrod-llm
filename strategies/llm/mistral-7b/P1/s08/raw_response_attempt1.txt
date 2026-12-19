@@ -1,0 +1,38 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_moves_cooperative = sum([action == Action.C for action in self.history[-50:]])
+        opponent_moves_cooperative = sum([action == Action.C for action in opponent.history[-50:]])
+        my_scores_cooperative = sum([1 if self.scores[-i] == 3 else 0 for i in range(1, 51)])
+        opponent_scores_cooperative = sum([1 if opponent.scores[-i] == 3 else 0 for i in range(1, 51)])
+
+        cooperative_index = (my_moves_cooperative + opponent_moves_cooperative) / 2
+        cooperative_score_index = (my_scores_cooperative + opponent_scores_cooperative) / 2
+
+        if cooperative_index > 0.6 and cooperative_score_index > 0.6:
+            return Action.C
+        elif cooperative_score_index > 0.6 and self._random.random() < 0.2:
+            return Action.C
+        elif cooperative_index > 0.6 and self._random.random() > 0.5:
+            return Action.D
+        elif cooperative_score_index > 0.6:
+            return Action.D
+        else:
+            return Action.C
+```
+
+This code defines a strategy named LLM that uses the history of the past 50 moves to make decisions in the iterated prisoner's dilemma game. The strategy evaluates the cooperative tendency of the opponent and itself based on the number of cooperative moves and the number of cooperative scores (3,3 payoff).
+
+If both players have shown a high tendency to cooperate (> 0.6) and a high number of cooperative scores, the strategy will continue cooperating. If the opponent has a high tendency to cooperate but the strategy's cooperative score is not as high, the strategy may defect with a probability of 0.2, to take advantage of the opponent's cooperative tendency.
+
+If the opponent has a high tendency to cooperate but the strategy's cooperative score is not as high and the random number is greater than 0.5, the strategy will defect. If the opponent's cooperative score is high but the tendency to cooperate is not as high, the strategy will defect.
+
+If neither player has shown a high tendency to cooperate or has a high number of cooperative scores, the strategy will cooperate. The strategy uses the provided random generator to make decisions based on the calculated probabilities.

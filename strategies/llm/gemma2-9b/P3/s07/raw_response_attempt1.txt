@@ -1,0 +1,27 @@
+This code implements a strategy for the iterated prisoner's dilemma tournament. 
+
+It uses a simple approach based on past interactions: if the opponent has cooperated more than they have defected, the strategy cooperates. Otherwise, it defects. 
+
+The strategy also incorporates a small amount of randomness to prevent predictability.
+
+```python
+from axelrod import Action, Player
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        coop_count = sum(1 for a in opponent.history if a == Action.C)
+        defect_count = sum(1 for a in opponent.history if a == Action.D)
+        if coop_count > defect_count:
+            return Action.C
+        else:
+            return Action.D
+```
+
+**Explanation:**
+
+- The code defines a class `LLMStrategy` that inherits from the `axelrod.Player` class.
+- The `strategy` method takes the opponent's history as input and returns either `Action.C` (cooperate) or `Action.D` (defect).
+- The strategy counts the number of times the opponent has cooperated and defected in the past. If the opponent has cooperated more, the strategy chooses to cooperate; otherwise, it defects.
+
+
+

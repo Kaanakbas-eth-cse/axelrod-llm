@@ -1,0 +1,26 @@
+This code implements a strategy for the iterated Prisoner's Dilemma based on reciprocity. 
+
+It starts by cooperating in the first few rounds to build trust. Then, it monitors the opponent's actions and retaliates against defections by also defecting. Finally, it forgives past defections and returns to cooperation if the opponent cooperates consistently.
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.history = []
+        self.opponent_history = []
+
+    def strategy(self, opponent):
+        self.history.append(axelrod.Action.C) 
+        if len(self.history) <= 5: 
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D
+
+``` 
+
+

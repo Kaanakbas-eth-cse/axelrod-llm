@@ -1,0 +1,27 @@
+In this task, we're asked to implement a strategy for the iterated prisoner's dilemma game. The strategy should be a class that inherits from `axelrod.Player`, with a method `strategy(self, opponent)` that returns either `axelrod.Action.C` or `axelrod.Action.D`.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.flipped = 0
+        self.cooperations = 0
+
+    def strategy(self, opponent):
+        if self._random.random() < 0.05:
+            self.flipped += 1
+            return axelrod.Action.random()
+        else:
+            if opponent.history and opponent.history[-1] == axelrod.Action.C:
+                self.cooperations += 1
+                if self.cooperations >= len(opponent.history) and opponent.history.count(axelrod.Action.C) > len(opponent.history)/2:
+                    return axelrod.Action.C
+                else:
+                    return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+```
+This strategy is based on a simple tit-for-tat approach. If the opponent cooperates in the previous round, the strategy cooperates again. If the opponent defects, the strategy defects. If there is a random flip, the strategy takes a random action. The strategy also keeps track of the number of times the opponent cooperates, and if the opponent cooperates more than half of the time, the strategy will cooperate until the opponent defects.

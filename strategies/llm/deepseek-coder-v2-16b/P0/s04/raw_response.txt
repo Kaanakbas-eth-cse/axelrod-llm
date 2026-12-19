@@ -1,0 +1,23 @@
+ Here's a Python strategy for the iterated prisoner's dilemma tournament using the Axelrod library:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(opponent, "history"):
+            return axelrod.Action.C
+        if len(opponent.history) < 2:
+            return axelrod.Action.C
+        # Tit for Tat with a twist: defects if the opponent defected in the last round
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+Explanation:
+1. **Initialization**: The strategy starts by checking if the opponent has a history attribute. If not, it assumes cooperation since it's the first move.
+2. **History Check**: If the opponent's history is too short (<2 rounds), it defaults to cooperation.
+3. **Tit for Tat with a Twist**: If the opponent defected in the last round, this strategy defects in response, following the Tit for Tat strategy but with a slight modification.
+
+This strategy does not require any complex calculations or access to opponent's strategies and simply follows a simple Tit for Tat logic with a minor adjustment for the first round.

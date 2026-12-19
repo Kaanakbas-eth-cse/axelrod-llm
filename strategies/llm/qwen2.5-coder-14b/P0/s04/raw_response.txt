@@ -1,0 +1,25 @@
+This strategy implements a form of Tit-for-Tat with forgiveness. It starts by cooperating and then mimics the opponent's last move. Occasionally, it will randomly forgive the opponent by cooperating even after a defection, with the probability of forgiveness decreasing as the match progresses. This approach balances cooperation to build trust while maintaining a guard against exploitation.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Start by cooperating
+        last_move = opponent.history[-1]
+        if last_move == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            # Probability of forgiveness decreases with the match length
+            forgiveness_prob = 1.0 / len(self.history)
+            if self._random.random() < forgiveness_prob:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+This strategy aims to balance cooperation and defection based on the opponent's behavior and the match's progression, with a built-in mechanism to occasionally forgive defections.

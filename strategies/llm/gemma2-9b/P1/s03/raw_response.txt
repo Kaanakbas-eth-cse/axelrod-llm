@@ -1,0 +1,36 @@
+This strategy is designed to learn from the opponent's actions.  It starts by cooperating and observes the opponent's behavior.  If the opponent defects, the strategy will retaliate by defecting in the next round. If the opponent continues to cooperate, the strategy will continue to cooperate.
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+  def strategy(self, opponent):
+    if len(self.history) == 0:
+      return axelrod.Action.C
+    else:
+      if opponent.history[-1] == axelrod.Action.D:
+        return axelrod.Action.D
+      else:
+        return axelrod.Action.C 
+``` 
+
+
+
+**Explanation:**
+
+* The code defines a class `LLMStrategy` that inherits from `axelrod.Player`. This allows it to participate in the Axelrod tournament.
+* The `strategy` method takes the opponent's history as input and returns either `axelrod.Action.C` (Cooperate) or `axelrod.Action.D` (Defect).
+* The strategy starts by cooperating in the first round. Subsequently, it observes the opponent's last action. If the opponent defected, the strategy retaliates by defecting in the next round. Otherwise, it continues to cooperate.  
+
+**Key Points:**
+
+* **Inheritance:** Inheriting from `axelrod.Player` is essential for the strategy to be recognized by the tournament framework.
+* **History:** The `self.history` and `opponent.history` attributes provide access to past actions, allowing the strategy to learn from the opponent's behavior.
+* **Simple Logic:** The strategy uses a straightforward "tit-for-tat" approach with an initial cooperation. 
+
+
+
+Let me know if you'd like to explore more complex strategies!

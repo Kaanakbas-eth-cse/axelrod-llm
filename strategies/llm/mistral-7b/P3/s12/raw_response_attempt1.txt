@@ -1,0 +1,57 @@
+ ```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[1:]
+        opponent_history = opponent.history[1:]
+
+        # Calculate the frequency of each action in the last 100 rounds
+        self_frequencies = self.calculate_frequencies(self_history)
+        opponent_frequencies = self.calculate_frequencies(opponent_history)
+
+        # Determine our strategy based on our own and the opponent's behavior
+        strategy = self.determine_strategy(self_frequencies, opponent_frequencies)
+
+        # Add randomness to the strategy to account for mistakes
+        strategy = self.add_randomness(strategy)
+
+        return strategy
+
+    def calculate_frequencies(self, history):
+        frequencies = {Action.C: 0, Action.D: 0}
+        for action in history:
+            frequencies[action] += 1
+        return {key: value / len(history) for key, value in frequencies.items()}
+
+    def determine_strategy(self, self_frequencies, opponent_frequencies):
+        # If both players cooperate, continue cooperating
+        if self_frequencies[Action.C] + opponent_frequencies[Action.C] > 0.9:
+            return Action.C
+
+        # If the opponent has cooperated more than defected and we have defected more than cooperated, defect
+        if opponent_frequencies[Action.C] > opponent_frequencies[Action.D] and \
+                self_frequencies[Action.D] > self_frequencies[Action.C]:
+            return Action.D
+
+        # Otherwise, defect with a probability based on the difference in frequencies
+        if opponent_frequencies[Action.C] > opponent_frequencies[Action.D]:
+            probability = min(self_frequencies[Action.D],
+                               opponent_frequencies[Action.C] - opponent_frequencies[Action.D])
+        else:
+            probability = min(self_frequencies[Action.C],
+                               self_frequencies[Action.D] - self_frequencies[Action.C])
+
+        return Action.D if self._random.random() < probability else Action.C
+
+    def add_randomness(self, strategy):
+        # Flip the strategy with a probability of 0.05
+        return Action(strategy) if self._random.random() > 0.05 else Action.D
+```
+
+This code defines an iterated prisoner's dilemma strategy called LLM (Loose Lips May Sink Ships) as a Python class `LLMStrategy`. The strategy uses the opponent's and its own history of previous actions to determine the best action for the current round. It calculates the frequency of cooperation and defection in the last 100 rounds for both players, and uses this information to decide whether to cooperate or defect. The decision is influenced by the opponent's tendency to cooperate versus defect and the player's own tendencies. Additionally, the strategy incorporates a small amount of randomness to account for potential mistakes in the opponent's action selection.

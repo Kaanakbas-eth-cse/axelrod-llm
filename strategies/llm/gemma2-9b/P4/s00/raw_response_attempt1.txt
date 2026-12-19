@@ -1,0 +1,17 @@
+This Python code defines a strategy for the repeated exchange game. It implements a simple strategy based on observing the opponent's past choices. 
+
+If the opponent has mostly kept in the past, the strategy favors keeping as well. Otherwise, it favors sharing. This strategy aims to exploit patterns in the opponent's behavior to maximize its own payoff.
+
+
+```python
+from exchange import Trader, SHARE, KEEP
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if their_moves[-5:] .count(KEEP) > 2:
+            return KEEP
+        else:
+            return SHARE 
+```
+
+
+

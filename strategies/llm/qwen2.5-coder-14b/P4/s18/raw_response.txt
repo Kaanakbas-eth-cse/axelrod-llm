@@ -1,0 +1,17 @@
+The strategy implemented here is a form of Tit-for-Tat with a probabilistic element to encourage cooperation. It starts by sharing, then mimics the opponent's previous move. Occasionally, it will deviate randomly to share, which can help in establishing cooperation with new players or to break potential cycles of defection. This approach aims to balance cooperation and defection to maximize the overall payoff while maintaining trust.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:  # First move, always share
+            return SHARE
+        else:
+            # Mimic the opponent's last move
+            last_move = their_moves[-1]
+            # Randomly decide to share with a small probability
+            if self.rng.random() < 0.05:
+                return SHARE
+            return last_move
+```

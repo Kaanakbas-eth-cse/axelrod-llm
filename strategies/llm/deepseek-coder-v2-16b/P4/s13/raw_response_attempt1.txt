@@ -1,0 +1,31 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If the other player has always chosen KEEP, we will also choose KEEP to get a better payoff
+        if all(move == KEEP for move in their_moves):
+            return KEEP
+        # If the other player has chosen SHARE more than once, we will choose SHARE to get a better payoff
+        if their_moves.count(SHARE) > 1:
+            return SHARE
+        # Otherwise, we choose randomly between SHARE and KEEP
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. **Initialization**: The `__init__` method initializes the random number generator `self.rng` for random decision-making.
+2. **Decision Making**:
+   - If the other player has consistently chosen `KEEP` throughout the game, the strategy will choose `KEEP` to maximize the payoff.
+   - If the other player has chosen `SHARE` more than once, the strategy will choose `SHARE` to gain a better payoff.
+   - In other cases, the strategy uses a random decision, flipping a coin to decide between `SHARE` and `KEEP`.
+
+This strategy aims to exploit the other player's strategy and balance between cooperation and exploitation based on the history of moves.

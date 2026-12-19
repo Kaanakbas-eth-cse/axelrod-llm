@@ -1,0 +1,25 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        if sum(their_moves) > len(their_moves) / 2:
+            return SHARE
+        return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+Explanation:
+1. **Initialization**: The class `MyTrader` inherits from `Trader` and initializes a random number generator.
+2. **Decide Method**:
+   - If either `my_moves` or `their_moves` is empty, it returns `SHARE`.
+   - If the number of times the other participant chose `SHARE` is greater than half of the total rounds, it returns `SHARE`.
+   - Otherwise, it returns `SHARE` with a 50% probability using `self.rng.random()`.
+
+This strategy ensures that the trader will generally cooperate (choose `SHARE`) unless it is clear that the other trader prefers to compete (choose `KEEP`). The random element introduces some variability, which can be beneficial in a repeated game environment where understanding the opponent's pattern becomes crucial.

@@ -1,0 +1,36 @@
+**Iterated Prisoner's Dilemma Strategy: Mutual Cooperation with Randomised Tit-for-Tat**
+
+We implement a strategy that favours mutual cooperation while adapting to the opponent's past actions. The core idea is to mirror the opponent's past actions, defecting when the opponent defected last time, but with a probability of cooperation increasing over time.
+
+```python
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.coop_prob = 0.0  # Probability of cooperating, starts at 0
+        self.opponent_coop_count = 0  # Number of cooperative moves from the opponent
+
+    def strategy(self, opponent):
+        # Get the last move from the opponent, or use the default value (None) if the history is empty
+        opponent_last_move = opponent.history[-1] if opponent.history else None
+
+        # Update the probability of cooperating
+        self.coop_prob = min(1, self.coop_prob + 0.001)  # Increase cooperation probability over time
+
+        # Mirror the opponent's last move with a small probability of defecting
+        mirror_move = opponent_last_move == axelrod.Action.C
+        defect_prob = self.coop_prob * 0.1  # Probability of defecting
+
+        # Decide the move based on the opponent's last move and the cooperation probability
+        if opponent_last_move is None:
+            return axelrod.Action.C  # Default to cooperation for empty history
+        elif mirror_move and random.random() > defect_prob:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+
+        # Return the mirrored move with a small probability of defecting
+        # return (opponent_last_move == axelrod.Action.C) * axelrod.Action.C + (opponent_last_move == axelrod.Action.D) * (random.random() < defect_prob) * axelrod.Action.D
+```
+This strategy first mirrors the opponent's past actions, and then adapts by increasing the probability of cooperation over time. This version should meet the requirements of the contract and avoid the `IndexError` issue.

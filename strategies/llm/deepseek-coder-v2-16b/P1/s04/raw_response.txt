@@ -1,0 +1,51 @@
+ Here's a Python strategy for the iterated prisoner's dilemma tournament using a class `LLMStrategy` that inherits from `axelrod.Player`. This strategy is based on the idea of tit-for-tat but with a twist, aiming to balance cooperation and defection by considering the frequency of mutual cooperation in the history.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    """
+    A strategy that mimics tit-for-tat but defects if mutual cooperation
+    has not occurred recently. It cooperates on the first move and
+    then follows a rule based on recent history:
+    - Cooperate if the opponent has cooperated in the last few rounds.
+    - Defect if the opponent has defected in the last few rounds.
+    """
+    def __init__(self):
+        super().__init__()
+        self.name = "LLMStrategy"
+        self.classifier = {
+            'memory_depth': float('inf'),  # Memory of the player
+            'stochastic': False,           # The strategy is not stochastic
+            'long_run_average': None,       # No long-run-average implemented
+            'inspects_self': False,        # The strategy does not inspect itself
+            'manipulates_state': False,    # The strategy does not manipulate the state
+        }
+
+    def strategy(self, opponent):
+        # Cooperate on the first move
+        if not self.history:
+            return axelrod.Action.C
+        
+        # Check the last few rounds to decide cooperation or defection
+        recent_cooperations = sum(1 for i in range(1, len(self.history)+1) if self.history[-i] == axelrod.Action.C and opponent.history[-i] == axelrod.Action.C)
+        if recent_cooperations > 0:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+### Explanation:
+1. **Initialization (`__init__`)**:
+   - The strategy is initialized with a name and classifier that defines its properties.
+   - `memory_depth` is set to infinity because the strategy uses past history to decide actions.
+   - `stochastic` is set to false because the strategy is deterministic based on history.
+
+2. **Strategy Method (`strategy`)**:
+   - On the first move, it cooperates (`axelrod.Action.C`).
+   - After the first move, it checks the last few rounds of actions between itself and the opponent.
+   - If the opponent has cooperated in the last few rounds, it cooperates; otherwise, it defects.
+   - The number of recent rounds considered is determined by the length of the history lists, but specifically looks at the last few rounds for cooperation.
+
+This strategy balances cooperation and defection based on the recent history of mutual cooperation, aiming to maintain or build cooperation while not getting exploited by always defecting.

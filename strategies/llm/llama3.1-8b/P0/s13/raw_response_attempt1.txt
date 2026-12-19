@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy: Simple Tit for Tat with Random Adaptation**
+====================================
+
+This code implements a simple strategy for the iterated prisoner's dilemma, a combination of Tit for Tat and random adaptation.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 2:
+            # If there's no history, cooperate
+            return ax.Action.C
+        else:
+            # Adapt to opponent's last two actions
+            if opponent.history[-1] == ax.Action.D:
+                return ax.Action.D
+            else:
+                # Randomly decide between cooperation and defection
+                if self._random.random() < 0.2:
+                    return ax.Action.D
+                else:
+                    return ax.Action.C
+```
+
+This strategy is based on Tit for Tat, which means that it cooperates on the first move and then mirrors the opponent's last action. However, it has a small probability of defecting, even if the opponent cooperated, to account for the possibility of random adaptation.

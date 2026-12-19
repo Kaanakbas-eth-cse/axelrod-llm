@@ -1,0 +1,23 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        opponent_defects = sum(1 for action in opponent.history if action == axelrod.Action.D)
+        opponent_cooperates = len(opponent.history) - opponent_defects
+        if opponent_defects > opponent_cooperates:
+            return axelrod.Action.D  # Defect if opponent has defected more often
+        else:
+            return axelrod.Action.C  # Cooperate otherwise
+```
+
+Explanation:
+1. **Class Definition**: We define a class `LLMStrategy` that inherits from `axelrod.Player`.
+2. **Strategy Method**: The `strategy` method is where the decision to cooperate or defect is made.
+3. **First Move**: If the history is empty (i.e., it's the first move), the player cooperates.
+4. **Opponent Analysis**: We count the number of defections and cooperations by the opponent from the history.
+5. **Decision Making**: If the opponent has defected more often than cooperated, the player defects; otherwise, it cooperates.
+
+This strategy is a simple version of a tit-for-tat strategy, but with a twist: it defects only if the opponent has defected more often than cooperated in the past.

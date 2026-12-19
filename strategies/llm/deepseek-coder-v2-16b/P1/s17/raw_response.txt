@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has defected in the last 10 rounds, cooperate
+        if len(opponent.history) >= 10 and opponent.history[-10:].count('D') > 0:
+            return axelrod.Action.C
+        # Otherwise, defect
+        return axelrod.Action.D
+```
+
+Explanation:
+1. Import the axelrod module.
+2. Define a class LLMStrategy that inherits from axelrod.Player.
+3. Implement the strategy method where:
+   - If the opponent has defected in the last 10 rounds, cooperate.
+   - Otherwise, defect.
+
+This strategy is based on the assumption that if an opponent has defected in the last 10 rounds, it might be a good idea to cooperate to avoid a large payoff penalty, and if it hasn't, it might be more beneficial to defect to maximize the immediate payoff.

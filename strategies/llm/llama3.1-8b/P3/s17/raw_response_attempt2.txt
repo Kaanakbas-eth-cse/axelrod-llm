@@ -1,0 +1,40 @@
+**Previous Answer Rejected**
+Your previous answer was rejected because it incorrectly used the built-in `random` module, which is not allowed according to the contract.
+
+**Corrected Version**
+Here is the corrected Python code for the LLMStrategy class:
+
+```python
+import axelrod
+import math
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.flip_probability = 0.05
+        self.opponent_flipped_last_time = False
+        self.last_opponent_action = None
+
+    def strategy(self, opponent):
+        if self._random.random() < self.flip_probability:
+            action = self._random.choice([axelrod.Action.C, axelrod.Action.D])
+        else:
+            if self.opponent_flipped_last_time:
+                action = axelrod.Action.C
+            elif self.last_opponent_action == axelrod.Action.D:
+                action = axelrod.Action.C
+            elif self.history[-1] == axelrod.Action.D and self.opponent_flipped_last_time:
+                action = axelrod.Action.C
+            else:
+                action = axelrod.Action.C
+
+        if action == axelrod.Action.D and self._random.random() < self.flip_probability:
+            action = axelrod.Action.C
+
+        self.last_opponent_action = opponent.history[-1] if opponent.history else None
+        self.opponent_flipped_last_time = opponent.history and opponent.history[-1] == axelrod.Action.D and self._random.random() < self.flip_probability
+
+        return action
+```
+
+This version of the code follows the contract by using the `_random` generator provided by Axelrod instead of the built-in `random` module. It also adheres to the other requirements specified in the contract.

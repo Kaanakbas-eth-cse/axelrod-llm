@@ -1,0 +1,28 @@
+This code defines a strategy for the Iterated Prisoner's Dilemma tournament based on a combination of Tit-for-Tat and random deviation. The strategy starts with cooperation and then follows the opponent's previous move. However, with a small probability, it defects randomly, simulating the mutation rate of strategies in the population. This helps in breaking any potential cycle of cooperation that might occur.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If it's the first round or the opponent defects last round, defect
+        if not self.history or opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        # Otherwise, copy the opponent's last move
+        else:
+            return opponent.history[-1]
+
+    def mutate(self):
+        # Mutate the strategy with a probability of 0.05
+        return self._random.random() < 0.05
+
+    def play(self, opponent):
+        # Choose the strategy based on the history and mutate if needed
+        action = self.strategy(opponent)
+        if self.mutate():
+            action = axelrod.Action.C if action == axelrod.Action.D else axelrod.Action.D
+        self._record_move(action)
+        return action
+```
+
+This strategy effectively balances cooperation and defection, responding to the opponent's behavior while occasionally breaking the cycle through mutation, which is essential for long-term success in the iterated dilemma.

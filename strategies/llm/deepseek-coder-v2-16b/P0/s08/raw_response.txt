@@ -1,0 +1,18 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has not made any moves, cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # If the opponent has defected in the last 10 rounds, defect
+        if opponent.history[-10:].count(axelrod.Action.D) > 5:
+            return axelrod.Action.D
+        
+        # Otherwise, cooperate
+        return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if the opponent has defected in the last 10 rounds. If so, it defects; otherwise, it cooperates. The use of `opponent.history[-10:]` and `.count()` is valid because `opponent` is an instance of `axelrod.Player` which provides `history` as a list of actions. The strategy is based on a simple heuristic: if the opponent defects more than half of the time in the last 10 rounds, it defects; otherwise, it cooperates.

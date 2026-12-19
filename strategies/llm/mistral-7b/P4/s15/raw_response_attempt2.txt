@@ -1,0 +1,21 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if my_moves and their_moves:
+            last_my = my_moves[-1]
+            last_their = their_moves[-1]
+            if last_my == SHARE and last_their == KEEP:
+                return SHARE
+            elif last_my == KEEP and last_their == SHARE:
+                return KEEP
+
+        # If there are no past moves, or the opponent is a copy of my own strategy, make a random decision
+        return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This code defines a new class called `MyTrader` that inherits from `Trader`. The `decide` method is used to determine the strategy's next move based on past moves by both the agent and its opponent. If the opponent has switched between SHARE and KEEP, the agent will mimic the opponent's most recent move. If the opponent has consistently chosen either SHARE or KEEP, the agent will make a random decision. If there are no past moves or the opponent is a copy of the agent's own strategy, the agent will make a random decision as well.

@@ -1,0 +1,20 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Cooperate if the majority of the past actions by self and opponent were cooperative
+        # Consider a mistake if the opponent's action is different from the calculated action
+        actions = self.history + opponent.history
+        cooperative_actions = sum(1 for action in actions if action == Action.C)
+        mistakes = sum(1 for action in opponent.history if action != (Action.C if action >= len(actions)//2 else Action.D))
+
+        # If there's a mistake or the majority is not clear, defect
+        return Action.D if mistakes or cooperative_actions < len(actions)//2 else Action.C
+```
+
+This code defines a Python class named `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method calculates the majority action (cooperate or defect) based on past actions by both the player and the opponent. If there's a mistake or the majority is not clear, the strategy defects. The `LLMStrategy` will cooperate if more than half of the past actions were cooperative and will defect otherwise.

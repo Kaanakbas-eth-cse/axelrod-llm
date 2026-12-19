@@ -1,0 +1,21 @@
+The strategy I'll implement is a modified version of the Tit for Tat strategy, which is a well-known strategy in the Iterated Prisoner's Dilemma. This strategy starts with cooperation and then mirrors the opponent's previous move. The modification involves a random choice to introduce some unpredictability, which can be beneficial in avoiding exploitative strategies.
+
+Here is the Python code implementing this strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # If this is the first move, start by sharing
+        if not their_moves:
+            return SHARE
+        
+        # Otherwise, follow Tit for Tat with a small probability of random choice
+        if self.rng.random() < 0.05:  # 5% chance to randomize
+            return self.rng.choice([SHARE, KEEP])
+        else:
+            return their_moves[-1]  # Mirror the last move of the opponent
+```
+
+This code defines a class `MyTrader` that inherits from `Trader`. The `decide` method implements the modified Tit for Tat strategy. If it's the first move, the trader shares. For subsequent moves, the trader mirrors the opponent's last move with a 95% chance, and with a 5% chance, it makes a random choice between sharing or keeping. This randomness helps in avoiding predictable patterns that could be exploited by other strategies.

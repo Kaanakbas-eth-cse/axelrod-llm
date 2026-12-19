@@ -1,0 +1,23 @@
+This code defines a strategy for a repeated exchange game using the Grim Trigger strategy. It's designed to initially share and then switch to keep if the opponent ever keeps.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.cooperate = True
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:
+            return SHARE
+        elif any(m == KEEP for m in their_moves):
+            self.cooperate = False
+        return KEEP if not self.cooperate else SHARE
+```
+
+Explanation:
+- The `MyTrader` class inherits from `Trader`.
+- The `__init__` method initializes a random number generator and a flag to track whether to cooperate.
+- The `decide` method checks the history of moves. If the opponent has ever kept, it sets the cooperation flag to False. It always shares on the first move and keeps if the flag is False.

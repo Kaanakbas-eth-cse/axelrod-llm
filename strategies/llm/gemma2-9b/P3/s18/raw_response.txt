@@ -1,0 +1,30 @@
+This code implements a strategy for the iterated Prisoner's Dilemma that focuses on cooperation while cautiously responding to defections. It keeps track of the opponent's past actions and, based on the observed pattern, adjusts its own behavior.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        last_action = opponent.history[-1]
+        if last_action == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+
+**Explanation:**
+
+1. **Inheritance:** The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, which provides the necessary framework for interacting with the tournament environment.
+2. **`strategy` Method:**  This method takes the `opponent` object as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect). It implements the core logic of the strategy.
+3. **Initial Cooperation:** If the opponent has no history (first round), the strategy always chooses to cooperate (`axelrod.Action.C`).
+
+4. **Reciprocal Behavior:** For subsequent rounds, the strategy examines the opponent's last action. If the opponent cooperated, the strategy also cooperates. If the opponent defected, the strategy defects.
+
+
+
+Let me know if you have any more questions.

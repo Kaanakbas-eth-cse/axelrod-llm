@@ -1,0 +1,40 @@
+ Here is a simple strategy named "RandomCooperator" that randomly cooperates or defects with a probability of 0.7 and 0.3 respectively, accounting for the potential mistake in actions.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+    name = "RandomCooperator"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Randomly cooperate or defect with a probability of 0.7 and 0.3 respectively
+        action_probability = 0.7
+        potential_mistake = 0.05
+        action = Action.C
+
+        # If the action is flipped by mistake, the mistake occurs before the probability is applied
+        if random.uniform(0, 1) < potential_mistake:
+            action = Action.D if random.uniform(0, 1) < 0.5 else Action.C
+        elif random.uniform(0, 1) < action_probability:
+            action = Action.C
+        else:
+            action = Action.D
+
+        # To prevent overfitting to opponent's strategy, make a copy of the opponent's history before using it
+        self_history = copy.deepcopy(self.history)
+        opponent_history = copy.deepcopy(opponent.history)
+
+        # Check if the opponent has only cooperated or only defected to adapt slightly
+        if len(opponent_history) > 10 and opponent_history.count(Action.C) == len(opponent_history) or opponent_history.count(Action.D) == len(opponent_history):
+            if opponent.history[-1] == Action.C:
+                action = Action.D if random.uniform(0, 1) < 0.3 else Action.C
+            elif opponent.history[-1] == Action.D:
+                action = Action.C if random.uniform(0, 1) < 0.3 else Action.D
+
+        return action
+```
+
+This strategy combines random cooperation and defection with a slight adaptation to opponents who consistently cooperate or defect. The slight adaptation is to punish opponents who have been either consistently cooperating or defecting for over 10 rounds in a row.

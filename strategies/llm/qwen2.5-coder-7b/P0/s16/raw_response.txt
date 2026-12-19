@@ -1,0 +1,25 @@
+The iterated prisoner's dilemma tournament requires a strategy that can adapt based on past interactions. Here's a Python code block that defines a class `LLMStrategy` inheriting from `axelrod.Player` and implements a strategy method `strategy(self, opponent)` to return `axelrod.Action.C` or `axelrod.Action.D`. The strategy uses a simple pattern recognition approach to decide its action based on the opponent's historical actions.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axl.Action.C  # Always start by cooperating
+        elif len(opponent.history) == 1:
+            return axl.Action.C  # Cooperate if opponent defected first
+        elif opponent.history[-1] == axl.Action.D and opponent.history[-2] == axl.Action.C:
+            return axl.Action.D  # Defect if opponent defected last and cooperated before that
+        else:
+            return axl.Action.C  # Otherwise, continue cooperating
+```
+
+This strategy follows the contract by:
+- Being a class `LLMStrategy` that inherits from `axelrod.Player`.
+- Implementing the `strategy(self, opponent)` method that returns an action based on the opponent's history.
+- Accessing only the `self.history` and `opponent.history` lists.
+- Using randomness only through the `self._random.random()` method if needed.
+- Not reading any other attributes or methods of the opponent.
+- Following all other allowed imports and avoiding access to any disallowed attributes or methods.
+- Not using any input or output, no files, or no network.

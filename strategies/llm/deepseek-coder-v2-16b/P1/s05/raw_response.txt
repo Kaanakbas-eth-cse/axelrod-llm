@@ -1,0 +1,41 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        if len(self.history) < 2:
+            if self._random.random() < 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        
+        last_round_self = self.history[-1]
+        last_round_opponent = opponent.history[-1]
+        
+        if last_round_self == axelrod.Action.C and last_round_opponent == axelrod.Action.C:
+            return axelrod.Action.C
+        elif last_round_self == axelrod.Action.C and last_round_opponent == axelrod.Action.D:
+            return axelrod.Action.D
+        elif last_round_self == axelrod.Action.D and last_round_opponent == axelrod.Action.C:
+            return axelrod.Action.D
+        elif last_round_self == axelrod.Action.D and last_round_opponent == axelrod.Action.D:
+            if self._random.random() < 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The method `strategy(self, opponent)` decides the action based on the history of actions.
+3. If the history is too short (<2 rounds), the strategy decides randomly (50% chance to cooperate).
+4. For subsequent rounds, the strategy considers the last actions of both players:
+   - If both players cooperated, it cooperates.
+   - If the opponent defected after cooperation, it defects.
+   - If it defected and the opponent cooperated, it continues to defect.
+   - If both players defected, it decides randomly again.

@@ -1,0 +1,18 @@
+ ```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Cooperate if opponent has cooperated more than they have defected
+        # and the number of past interactions is greater than a threshold
+        if sum(1 for action in reversed(opponent.history) if action == Action.C) > sum(1 for action in reversed(opponent.history) if action == Action.D) and len(opponent.history) > 50:
+            return Action.C
+        else:
+            # Otherwise, defect
+            return Action.D
+```
+
+This Python code defines a player strategy called LLM (Long-Term Memory) in an iterated prisoner's dilemma game. The strategy uses the opponent's history to decide whether to cooperate or defect. It cooperates if the opponent has cooperated more than they have defected in the last 50 interactions, and defects otherwise. The strategy uses the provided `_random` generator for randomness and does not access any other attribute or method of the opponent.

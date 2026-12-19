@@ -1,0 +1,25 @@
+ Here is a corrected version of the strategy that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        total_rounds = len(my_moves) + len(their_moves)
+        my_average = sum(my_moves) / total_rounds if total_rounds > 0 else 0
+        their_average = sum(their_moves) / total_rounds if total_rounds > 0 else 0
+
+        if my_average > their_average:
+            return SHARE if self.rng.random() > 0.5 else KEEP
+        elif my_average < their_average:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:
+            return SHARE
+```
+
+This strategy calculates the average of the past choices for both the player and their opponent, and makes a random decision to SHARE or KEEP based on who has made more of the preferred choice. The random decision ensures that the strategy is not deterministic and does not favor any specific opponent. The randomness is generated using the provided `self.rng.random()`.

@@ -1,0 +1,31 @@
+The strategy implemented in the `LLMStrategy` class aims to encourage mutual cooperation while also being resilient against defection. It does this by initially trusting the opponent and cooperating, but it keeps track of the opponent's defection rate. If the defection rate exceeds a certain threshold, the player defects to protect their own interests. This approach balances the value of cooperation with the need for self-protection in an environment where opponents may not always be trustworthy.
+
+```python
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.defection_threshold = 0.2  # Threshold for defecting based on opponent's defection rate
+        self.opponent_defections = 0    # Count of opponent's defections
+        self.total_rounds = 0           # Total rounds played so far
+
+    def strategy(self, opponent):
+        self.total_rounds += 1
+        if self.total_rounds == 1:
+            return axelrod.Action.C  # Cooperate in the first round
+
+        # Count the opponent's defections
+        self.opponent_defections += opponent.history[-1] == axelrod.Action.D
+
+        # Calculate defection rate
+        defection_rate = self.opponent_defections / self.total_rounds
+
+        # Cooperate if defection rate is below the threshold, otherwise defect
+        if defection_rate < self.defection_threshold:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy starts by cooperating to build trust and then adapts based on the opponent's behavior. By maintaining a defection threshold and updating it as the game progresses, it tries to balance cooperation and protection effectively.

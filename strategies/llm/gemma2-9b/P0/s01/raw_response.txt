@@ -1,0 +1,25 @@
+This strategy implements a simple tit-for-tat approach with a random deviation. 
+
+In each round, it checks the opponent's previous action. If the opponent cooperated in the last round, it cooperates as well. Otherwise, it defects.
+
+There's a small chance (10%) of randomly deviating from this pattern, regardless of the opponent's previous action.
+
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            if self._random.random() < 0.1:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D 
+```

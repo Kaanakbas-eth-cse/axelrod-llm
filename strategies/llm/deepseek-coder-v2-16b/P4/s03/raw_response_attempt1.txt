@@ -1,0 +1,19 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Cooperate in the first round
+        if sum(their_moves[-5:]) / 5 >= 0.5:  # If the other player has cooperated more than 50% in the last 5 rounds
+            return SHARE  # Cooperate
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP  # Randomly decide between SHARE and KEEP
+```
+
+This code defines a strategy where the trader cooperates if the other player has cooperated more than 50% of the last 5 rounds. If the other player has cooperated less than 50% in the last 5 rounds, the trader cooperates with a 50% probability. The strategy is based on the assumption that players tend to cooperate if the other player has cooperated in the past.

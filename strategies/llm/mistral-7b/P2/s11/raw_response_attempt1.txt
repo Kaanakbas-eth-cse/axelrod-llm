@@ -1,0 +1,41 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def weighted_average(weights, values):
+            return sum([w * v for w, v in zip(weights, values)])
+
+        cooperation_weight = 3
+        betrayal_weight = 1
+        cooperation_rewards = [3, 5, 0, 0]
+        betrayal_rewards = [0, 0, 5, 1]
+
+        history = self.history + opponent.history
+        cooperative_moves = sum([1 for move in history if move == Action.C])
+        betrayal_moves = len(history) - cooperative_moves
+
+        cooperation_scores = [cooperation_rewards[i] for i in range(4) if history[i] == Action.C]
+        betrayal_scores = [betrayal_rewards[i] for i in range(4) if history[i] == Action.D]
+
+        if len(cooperation_scores) == 0:
+            return Action.D
+
+        if len(betrayal_scores) == 0:
+            return Action.C
+
+        cooperation_score = weighted_average([cooperation_weight] * len(cooperation_scores), cooperation_scores)
+        betrayal_score = weighted_average([betrayal_weight] * len(betrayal_scores), betrayal_scores)
+
+        if cooperation_score > betrayal_score:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This Python code defines a class `LLMStrategy` which is a player for the iterated prisoner's dilemma tournament. The `strategy` method calculates a weighted average of past cooperation and betrayal rewards to decide whether to cooperate or defect in the current round, with a higher emphasis on cooperation due to the larger cooperation weight (3) compared to betrayal weight (1). If there are no previous cooperation or betrayal moves, the strategy will defect or cooperate, respectively. The `LLMStrategy` strategy prioritizes mutual cooperation as per the requirements.

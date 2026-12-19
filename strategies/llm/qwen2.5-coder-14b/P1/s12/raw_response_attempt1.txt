@@ -1,0 +1,20 @@
+The iterated prisoner's dilemma is a strategic game where the goal is to maximize one's cumulative score over multiple rounds of interaction with another player. The strategy I'll implement is a variant of Tit for Tat, which is known to perform well in such tournaments. This strategy starts by cooperating and then mirrors the opponent's previous move in subsequent rounds. Additionally, I'll introduce a small probability of randomly defecting to avoid getting stuck in a cycle of mutual cooperation with cooperative opponents.
+
+```python
+import random
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.random_factor = 0.05  # Probability of random defection
+
+    def strategy(self, opponent):
+        if not self.history:  # First move is always cooperate
+            return axelrod.Action.C
+        # Mirror opponent's last move with a small chance of random defection
+        last_opponent_move = opponent.history[-1]
+        if random.random() < self.random_factor:
+            return axelrod.Action.D
+        return last_opponent_move
+```

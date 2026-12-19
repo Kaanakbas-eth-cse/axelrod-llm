@@ -1,0 +1,33 @@
+Prisoner's Dilemma Tournament Strategy
+=====================================
+
+The following strategy implements a Tit-for-Tat strategy with a twist: it
+mutates to defect with a probability that increases as the opponent continues to
+defect.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return ax.Action.C  # First round, cooperate
+        else:
+            self_opponent_history = self.history[-len(opponent.history):]
+            our_past_actions = self_opponent_history[-1]
+            opponent_past_actions = opponent.history[-1]
+
+            if opponent_past_actions == ax.Action.D:
+                # Mutate to defect with increasing probability if opponent defects
+                mutation_prob = min(0.9, len(self.history[-len(opponent.history):]) / (len(opponent.history) * 0.1))
+                return ax.Action.D if self._random.random() < mutation_prob else ax.Action.C
+            else:
+                return ax.Action.C  # Otherwise, cooperate as in Tit-for-Tat
+```
+
+This code defines a class `LLMStrategy` that inherits from `ax.Player`. The `strategy`
+method determines the player's action in each round based on the history of the
+opponent's actions. It starts by cooperating in the first round, then adopts a
+Tit-for-Tat strategy with a twist: if the opponent defects, the player mutates to
+defect with a probability that increases over time.

@@ -1,0 +1,27 @@
+To create a strategy that avoids the issue of unseeded randomness, we can seed the random number generator with a fixed value to ensure reproducibility. This way, the sequence of random numbers generated will be the same across multiple runs, which aligns with the contract.
+
+Here's the corrected version of the Python code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random(42)  # Seed the random number generator
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:
+            return SHARE  # Start by sharing in the first round
+        else:
+            # Example strategy: share if the opponent has shared more often
+            share_count = their_moves.count(SHARE)
+            keep_count = their_moves.count(KEEP)
+            if share_count > keep_count:
+                return SHARE
+            else:
+                return KEEP
+```
+
+In this version, the random number generator is seeded with a fixed value (42 in this case). This ensures that the sequence of random numbers is consistent, avoiding the issue of unseeded randomness.

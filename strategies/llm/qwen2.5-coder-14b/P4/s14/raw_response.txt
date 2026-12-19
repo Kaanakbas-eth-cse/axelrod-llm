@@ -1,0 +1,22 @@
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return SHARE
+        
+        # Use Tit for Tat strategy with a small probability of random choice to avoid getting trapped
+        if their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            # 1% chance to randomly choose to share, otherwise keep
+            if self.rng.random() < 0.01:
+                return SHARE
+            else:
+                return KEEP
+```
+
+Explanation:
+This strategy is a variation of the classic Tit for Tat strategy commonly used in the iterated Prisoner's Dilemma. The basic idea is to start by sharing and then mirror the opponent's previous move. This encourages cooperation while also deterring defection. To avoid getting stuck in a pattern where both players keep, there is a small (1%) probability of randomly choosing to share. This adds an element of unpredictability and can help break cycles of defection.

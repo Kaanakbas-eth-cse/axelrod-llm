@@ -1,0 +1,34 @@
+This strategy is based on tit-for-tat with a slight random variation. It starts by cooperating and then mirrors the opponent's previous action. However, with a small probability, it randomly defects instead of mirroring. This introduces unpredictability and potentially helps against strategies that exploit pure tit-for-tat.
+
+
+```python
+from axelrod import Player, Action, C, D
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return C
+        
+        last_opponent_action = opponent.history[-1]
+        
+        if self._random.random() < 0.05:  
+            return D  
+        else:  
+            return C if last_opponent_action == C else D 
+```
+
+
+
+
+**Explanation:**
+
+- The code defines a class `LLMStrategy` that inherits from `axelrod.Player`.
+- The `strategy` method takes the opponent's history as input and returns either `C` (cooperate) or `D` (defect).
+- It starts by cooperating in the first round and then mirrors the opponent's previous action unless a random condition is met, in which case it defects.
+
+
+
+

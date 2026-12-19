@@ -1,0 +1,27 @@
+```python
+# Import necessary libraries
+import axelrod
+import random
+
+# Define the strategy class inheriting from axelrod.Player
+class LLMStrategy(axelrod.Player):
+    name = 'LLMStrategy'
+
+    def strategy(self, opponent):
+        # If the opponent's history is empty, choose to cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Calculate the probability of the opponent cooperating
+        opponent_coop_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        
+        # Use a threshold to decide cooperation or defection
+        threshold = 0.5
+        if opponent_coop_rate > threshold or self._random.random() > 0.1:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+Explanation:
+In this strategy, we aim to promote mutual cooperation by observing the opponent's behavior. If the opponent has cooperated more than half of the time, we choose to cooperate. Otherwise, there is a 10% chance of defecting to maintain a balance and avoid being exploited. This approach leverages the opponent's past actions to make a decision, aligning with the principle of valuing mutual cooperation.

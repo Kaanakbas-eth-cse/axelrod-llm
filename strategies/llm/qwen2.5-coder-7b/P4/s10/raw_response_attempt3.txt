@@ -1,0 +1,23 @@
+To ensure reproducibility and avoid the issue with unseeded randomness, we need to seed the random number generator using a fixed seed in the constructor of the `MyTrader` class. This will make the sequence of random numbers generated deterministic.
+
+Here is the corrected code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()  # Create a random number generator
+        self.rng.seed(42)  # Seed the random number generator with a fixed seed
+
+    def decide(self, my_moves, their_moves):
+        # Simple strategy: share 70% of the time and keep 30% of the time
+        if self.rng.random() < 0.7:
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this code, the random number generator is seeded with `42`, ensuring that the sequence of random numbers is the same every time the code is run, thus making the strategy deterministic. The `decide` method now uses this seeded random number generator to decide whether to share or keep.

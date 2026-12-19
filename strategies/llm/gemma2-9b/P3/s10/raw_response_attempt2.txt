@@ -1,0 +1,28 @@
+This strategy uses a Tit for Tat approach with a slight twist. It starts by cooperating and then mirrors the opponent's previous action. It includes a small probability of randomizing its action to avoid getting stuck in a disadvantageous loop.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        
+        if self._random.random() < 0.05:
+            return axelrod.Action.random_choice(axelrod.Action.C, axelrod.Action.D)
+        
+        return axelrod.Action(opponent.history[-1]) 
+``` 
+
+
+
+**Explanation:**
+
+1. **Initialization:** The strategy starts by cooperating (C) in the first round. 
+2. **Tit for Tat with Randomization:** In subsequent rounds, it mirrors the opponent's previous action (Tit for Tat). However, there's a 5% chance it randomly chooses either cooperate (C) or defect (D) to introduce some unpredictability and prevent getting stuck in a repetitive pattern.
+
+
+
+Let me know if you'd like to explore other strategies or have any more questions!

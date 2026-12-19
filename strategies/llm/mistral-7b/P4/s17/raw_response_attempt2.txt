@@ -1,0 +1,26 @@
+ I apologize for the oversight in my previous response. Here's a revised version of the strategy using the provided contract:
+
+```python
+from exchange import Trader, SHARE, KEEP, Random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__(Random())
+
+    def decide(self, my_moves, their_moves):
+        # Keep a history of 50 previous moves
+        my_moves = my_moves[-50:]
+        their_moves = their_moves[-50:]
+
+        # Calculate the number of SHARE choices made by both players in the last 50 moves
+        my_shares = sum(1 for move in my_moves if move == SHARE)
+        their_shares = sum(1 for move in their_moves if move == SHARE)
+
+        # If the difference in number of SHARE choices is greater than 30, choose the opposite action
+        if abs(my_shares - their_shares) > 30:
+            return not my_moves[-1]
+        # Otherwise, choose SHARE if the most recent move was SHARE, otherwise choose KEEP
+        return my_moves[-1] == SHARE
+```
+
+In this strategy, the decision is based on the recent history of moves. If the difference in the number of SHARE choices is greater than 30 in the last 50 moves, the strategy will choose the opposite action. Otherwise, it will choose SHARE if the most recent move was SHARE, otherwise KEEP. The strategy uses the Random object provided to initialize the random number generator.

@@ -1,0 +1,18 @@
+ Here is a corrected version that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # Choose SHARE more often when my_moves contain more SHARE than KEEP
+        if sum(1 for move in my_moves if move == SHARE) > sum(1 for move in my_moves if move == KEEP):
+            return SHARE
+        elif random.random() < 0.5:  # With 50% probability, choose KEEP regardless of past moves
+            return KEEP
+        else:  # Otherwise, mirror the opponent's last move (to encourage mutual sharing)
+            return their_moves[-1]
+```
+
+This strategy will tend to share more if it has been sharing more in the past, but will also randomly keep some moves to avoid always being the one who shares. It also mirrors the opponent's last move to encourage mutual sharing, which is beneficial in the long run.

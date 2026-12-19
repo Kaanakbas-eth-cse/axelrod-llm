@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history), 200)
+
+        my_cooperative_games = sum(1 for move in self.history[-history_length:] if move == Action.C)
+        opponent_cooperative_games = sum(1 for move in opponent.history[-history_length:] if move == Action.C)
+
+        # Cooperate if opponent has cooperated more than 60% of the time, otherwise defect
+        if opponent_cooperative_games > math.floor(history_length * 0.6):
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a Player named LLM (which stands for Live and Let Mine, a common strategy in iterated prisoner's dilemma). The strategy class has a method `strategy` which takes an opponent as an argument and returns an Action of either C or D. The strategy decides to cooperate if the opponent has cooperated more than 60% of the time, otherwise it defects. It takes into account the past actions of both the player and the opponent within the past 200 moves or until the history length, whichever is shorter. The strategy uses the provided random generator for randomness.

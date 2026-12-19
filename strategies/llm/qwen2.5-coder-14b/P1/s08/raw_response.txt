@@ -1,0 +1,19 @@
+The strategy implemented is a form of Tit-for-Tat with a twist. It starts by cooperating and then mirrors the opponent's previous action. However, it also includes a probabilistic element where it defects with a small probability (0.05) to avoid being trapped in a cycle of mutual cooperation with defectors. This strategy aims to balance cooperation for mutual benefits while maintaining a safeguard against exploitation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Start by cooperating
+        if not self.history:
+            return axelrod.Action.C
+        
+        # Mirror the opponent's last action with a small probability of defecting
+        if self._random.random() < 0.05:
+            return axelrod.Action.D
+        else:
+            return opponent.history[-1]
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if there is any history of moves; if not, it cooperates. Otherwise, it defects with a 5% probability or mirrors the opponent's last action.

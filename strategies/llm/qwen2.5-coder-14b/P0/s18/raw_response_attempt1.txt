@@ -1,0 +1,21 @@
+In the iterated prisoner's dilemma, a key strategy is to balance cooperation and defection based on past interactions with the opponent. A common approach is to use Tit for Tat, where a player cooperates on the first move and then mirrors the opponent's previous move. This strategy is effective because it promotes cooperation while also being a strong deterrent against defection. Here, we implement a modified version that incorporates randomization to avoid predictable patterns, which could be exploited by more sophisticated opponents.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.random_factor = 0.1  # Probability of random choice
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        # Randomize the decision with a small probability
+        if self._random.random() < self.random_factor:
+            return self._random.choice([axelrod.Action.C, axelrod.Action.D])
+        # Otherwise, mirror the opponent's last move
+        return opponent.history[-1]
+```
+
+This strategy starts with cooperation and then follows the opponent's last move, with a small chance of randomizing the decision to add unpredictability. This approach aims to encourage cooperation while maintaining a strong defense against defection.

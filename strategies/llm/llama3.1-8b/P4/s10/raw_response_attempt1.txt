@@ -1,0 +1,36 @@
+**Reinforcement Learning Strategy for Repeated Exchange Game**
+
+**Objective:** Develop a simple reinforcement learning strategy for the repeated exchange game.
+
+**Strategy Description:** The strategy, `MyTrader`, uses a simple Q-learning algorithm to decide between sharing and keeping in each round.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.q_values = {SHARE: {SHARE: 0, KEEP: 0},
+                         KEEP: {SHARE: 0, KEEP: 0}}
+        self.actions = [SHARE, KEEP]
+        self.learning_rate = 0.1
+        self.discount_factor = 0.9
+
+    def decide(self, my_moves, their_moves):
+        current_state = (my_moves[-1], their_moves[-1])
+        best_action = max(self.q_values[current_state], key=self.q_values[current_state].get)
+        if random.random() < 0.1:
+            # Explore new actions with 10% probability
+            return random.choice(self.actions)
+        else:
+            return best_action
+
+    def learn(self, my_move, their_move, reward):
+        current_state = (my_moves[-1], their_moves[-1])
+        next_state = (my_move, their_move)
+        self.q_values[current_state][my_move] = (1 - self.learning_rate) * self.q_values[current_state][my_move] + \
+                                               self.learning_rate * (reward + self.discount_factor * self.q_values[next_state][max(self.q_values[next_state], key=self.q_values[next_state].get)])
+```
+
+Note that the strategy uses a simple Q-learning algorithm, which may not be the optimal strategy for this game. The exploration rate is set to 10% to encourage exploration of new actions.

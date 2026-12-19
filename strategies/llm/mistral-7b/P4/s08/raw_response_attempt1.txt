@@ -1,0 +1,31 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        self.history.extend(my_moves + their_moves)
+
+        if len(self.history) > 100:  # After 100 rounds, analyze past choices
+            self.history = self.history[-100:]
+            if self.frequency(SHARE) > self.frequency(KEEP):  # Prefer SHARE if chosen more frequently
+                response = SHARE
+            elif self.frequency(SHARE) < self.frequency(KEEP):
+                response = KEEP
+            else:  # If frequencies are equal, choose randomly
+                response = SHARE if self.rng.random() > 0.5 else KEEP
+        else:  # In the first 100 rounds, choose randomly
+            response = SHARE if self.rng.random() > 0.5 else KEEP
+
+        return response
+
+    def frequency(self, choice):
+        return len([ch for ch in self.history if ch == choice]) / len(self.history)
+```
+
+The strategy maintains a history of past choices and starts analyzing the frequencies of SHARE and KEEP after 100 rounds. It then makes decisions based on the more frequently chosen move. In the first 100 rounds, it chooses randomly. The code uses Python's built-in list comprehensions, functions, and the random module to make decisions.

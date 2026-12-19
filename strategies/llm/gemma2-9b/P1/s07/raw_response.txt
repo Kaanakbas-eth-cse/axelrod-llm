@@ -1,0 +1,20 @@
+This code implements a strategy for the iterated prisoner's dilemma that focuses on cooperation while maintaining a degree of defection as a deterrent. It starts by cooperating in the first few rounds to build trust and then transitions to a tit-for-tat approach, mirroring the opponent's previous action. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        elif opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+``` 
+
+This strategy aims to achieve a balance between cooperation and defection to maximize the score in the long run. 
+
+

@@ -1,0 +1,31 @@
+In this iterated prisoner's dilemma tournament, we need to create a strategy that maximizes our total score over multiple rounds against various opponents. The strategy should be implemented in a class inheriting from `axelrod.Player` and should make decisions based on past actions of the opponent without accessing any other attributes or methods of the opponent. The strategy uses a seeded random number generator provided by the `axelrod` library to ensure reproducibility.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self._random = random.Random()
+        self._random.seed(42)  # Seed the random number generator
+
+    def strategy(self, opponent):
+        if not self.history:
+            # Cooperate on the first move
+            return axelrod.Action.C
+
+        # Calculate the opponent's cooperation rate
+        opponent_cooperation_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+
+        # Decide based on a threshold
+        if opponent_cooperation_rate > 0.5:
+            # If opponent cooperates more than half the time, cooperate
+            return axelrod.Action.C
+        else:
+            # Otherwise, defect
+            return axelrod.Action.D
+```
+
+This strategy starts by cooperating on the first move. It then calculates the opponent's cooperation rate based on past actions. If the opponent cooperates more than half the time, the strategy cooperates; otherwise, it defects. This approach aims to balance cooperation and defection based on the opponent's behavior.

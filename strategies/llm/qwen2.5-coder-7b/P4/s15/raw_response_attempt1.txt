@@ -1,0 +1,13 @@
+From the given payoff matrix, it is clear that the best strategy for this game is to always choose to SHARE. However, since the game is repeated and we don't know the exact number of rounds, we can use a random strategy to avoid being detected as always choosing SHARE. Here is a Python code block that implements this strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        return SHARE if self.rng.random() < 0.5 else KEEP
+```

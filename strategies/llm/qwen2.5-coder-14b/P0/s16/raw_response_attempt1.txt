@@ -1,0 +1,18 @@
+The strategy implemented below is a form of "Tit for Tat" with a probabilistic element to add some randomness and unpredictability. This approach tends to perform well in iterated prisoner's dilemma tournaments because it starts by cooperating, which is a good way to build trust, and then mirrors the opponent's previous move. The inclusion of a small probability to defect adds a layer of unpredictability, which can be beneficial against certain types of opponents, including some who might try to exploit a purely deterministic strategy.
+
+```python
+import random
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        # Start by cooperating
+        if not opponent.history:
+            return Action.C
+        
+        # Mirror the opponent's last move with a small probability to defect
+        if self._random.random() < 0.05:
+            return Action.D
+        else:
+            return opponent.history[-1]
+```

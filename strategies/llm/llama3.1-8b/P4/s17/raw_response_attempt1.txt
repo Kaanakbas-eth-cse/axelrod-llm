@@ -1,0 +1,41 @@
+**Strategy Implementation: Tit-for-Tat with Randomized Forgiveness**
+===========================================================
+
+**Overview**
+------------
+
+This strategy is a variant of the Tit-for-Tat algorithm, with a randomized element of forgiveness. When the other player defects, we defect as well, but with a 20% chance of forgiving and switching to cooperation on the next round.
+
+**Code**
+------
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            # If no previous moves, cooperate
+            return SHARE
+        last_my_move = my_moves[-1]
+        last_their_move = their_moves[-1]
+        
+        # If we defected last round and they defected, punish them
+        if last_my_move == KEEP and last_their_move == KEEP:
+            return SHARE
+        # If we defected last round and they cooperated, forgive them
+        elif last_my_move == KEEP and last_their_move == SHARE:
+            if self.rng.random() < 0.2:
+                return SHARE
+            else:
+                return KEEP
+        # If we cooperated last round, mimic their previous move
+        else:
+            if last_their_move == SHARE:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This strategy will play cooperatively for a few rounds, then mimic the other player's move. If the other player defects after a round of cooperation, there is a 20% chance that we will forgive them and cooperate again. If the other player defects after a round of mutual defection, we will punish them by defecting as well.

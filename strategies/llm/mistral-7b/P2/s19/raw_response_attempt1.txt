@@ -1,0 +1,21 @@
+ ```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        my_cooperation = sum(self.history[-100:] == [Action.C] for _ in range(100))
+        opp_cooperation = sum(opponent.history[-100:] == [Action.C] for _ in range(100))
+
+        # Cooperate if my and opponent's cooperation rate is above 60% and if there's no opponent's strategy known
+        if my_cooperation / 100 > 0.6 and opp_cooperation / 100 > 0.6 and len(opponent.strategies_played) < 2:
+            return Action.C
+
+        # Randomly choose between cooperate and defect if the conditions above are not met
+        return Action(int(math.floor(self._random.random() * 2)))
+```
+
+This Python code block defines a class named LLMStrategy that inherits from the Player class provided by the Axelrod library. The LLM strategy calculates the cooperation rate for both itself and the opponent over the last 100 moves and cooperates if the cooperation rate exceeds 60%. If the cooperation rate is below 60% or the opponent's strategy has already been encountered more than once, the strategy randomly chooses between cooperate and defect using the provided random generator. The strategy is defined in the strategy method, and the name of the strategy is set in the name attribute.

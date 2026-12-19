@@ -1,0 +1,23 @@
+Here's a corrected version of the strategy that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()  # Seed the random number generator
+        self.rng.seed()  # Seed with the current system time to ensure randomness
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return self.rng.choice([SHARE, KEEP])  # Randomly choose in the first round
+        else:
+            # Example strategy: copy the opponent's previous move
+            return their_moves[-1]
+```
+
+Explanation:
+1. The `__init__` method initializes a `Random` object and seeds it with the current system time to ensure that the random number generator is different each time the strategy is run.
+2. The `decide` method implements a simple copying strategy: it returns the opponent's previous move in subsequent rounds, and chooses randomly in the first round.

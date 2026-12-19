@@ -1,0 +1,29 @@
+To create a strategy that values mutual cooperation in an iterated Prisoner's Dilemma tournament, we can implement a cooperative strategy that starts with cooperation and continues to cooperate unless the opponent defects more than a certain threshold. This approach balances cooperation with a degree of skepticism towards the opponent's behavior.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def __init__(self):
+        super().__init__()
+        self.threshold = 0.3  # Threshold for considering opponent as uncooperative
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # Start by cooperating
+
+        # Count the number of defections from the opponent
+        opponent_defections = opponent.history.count(axl.Action.D)
+
+        # Calculate the proportion of defections
+        if opponent.history:
+            proportion_defections = opponent_defections / len(opponent.history)
+        else:
+            proportion_defections = 0
+
+        # Decide whether to cooperate or defect based on the proportion of defections
+        if proportion_defections > self.threshold:
+            return axl.Action.D  # Defect if opponent is considered uncooperative
+        else:
+            return axl.Action.C  # Continue cooperating
+```

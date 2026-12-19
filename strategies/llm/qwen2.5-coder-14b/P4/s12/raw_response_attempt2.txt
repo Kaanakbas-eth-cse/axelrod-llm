@@ -1,0 +1,26 @@
+Here's a corrected version of the strategy that follows the contract and ensures reproducibility by seeding the random number generator:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random(self.id)  # Seed the random number generator with the trader's ID
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:  # First move, use a random strategy
+            return self.rng.choice([SHARE, KEEP])
+        
+        # Tit for Tat strategy: start with SHARE, then do what the other player did last round
+        if their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+- The strategy now includes seeding the random number generator (`self.rng = random.Random(self.id)`) with the trader's ID to ensure reproducibility and avoid the "unseeded_random" error.
+- The `decide` method implements a basic Tit for Tat strategy, which is a well-known strategy in iterated games. It starts by randomly choosing between SHARE and KEEP on the first move.
+- For subsequent moves, it plays whatever the opponent played on the previous move, with the goal of encouraging cooperation.

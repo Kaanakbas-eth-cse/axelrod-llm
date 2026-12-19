@@ -1,0 +1,28 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, rng=random.Random()):
+        self.rng = rng
+
+    def decide(self, my_moves, their_moves):
+        # Track the frequencies of the opponent's choices
+        freq_opponent_share = sum(1 for move in their_moves if move == SHARE)
+        freq_opponent_keep = len(their_moves) - freq_opponent_share
+
+        # If the opponent mostly keeps, we share to encourage cooperation
+        if freq_opponent_keep > freq_opponent_share:
+            return SHARE
+
+        # If the opponent mostly shares, we keep to get a better payoff
+        elif freq_opponent_share > freq_opponent_keep:
+            return KEEP
+
+        # If the opponent's choices are evenly split, we randomly decide between share and keep
+        else:
+            return SHARE if self.rng.random() > 0.5 else KEEP
+```
+
+The strategy maintains a record of the opponent's choices in the past, and adjusts its own decision based on the observed frequency of sharing or keeping. If the opponent mostly keeps, it chooses to share to encourage cooperation. If the opponent mostly shares, it chooses to keep to maximize its own payoff. If the opponent's choices are evenly split, it makes a random decision between share and keep.

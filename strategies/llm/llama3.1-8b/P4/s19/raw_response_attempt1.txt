@@ -1,0 +1,43 @@
+**Reinforcement Learning Strategy for Repeated Exchange Game**
+===========================================================
+
+This strategy uses a simple Q-learning algorithm to adapt to the changing environment and learn the optimal choice between SHARE and KEEP.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.q_values = {SHARE: {SHARE: 0, KEEP: 0}, KEEP: {SHARE: 0, KEEP: 0}}
+        self.last_choice = None
+
+    def decide(self, my_moves, their_moves):
+        # Update Q-values based on last choice and outcome
+        last_my_move, last_their_move = my_moves[-1]
+        if last_my_move is not None and last_their_move is not None:
+            outcome = self.q_values[last_my_move][last_their_move]
+            if last_their_move == SHARE and last_my_move == SHARE:
+                outcome = 6
+            elif last_their_move == SHARE and last_my_move == KEEP:
+                outcome = 0
+            elif last_their_move == KEEP and last_my_move == SHARE:
+                outcome = 10
+            elif last_their_move == KEEP and last_my_move == KEEP:
+                outcome = 2
+            self.q_values[last_my_move][last_their_move] += self.rng.random() * 0.1
+
+        # Choose next action based on Q-values and random exploration
+        if len(my_moves) == 1 or random.random() < 0.1:
+            # Random exploration
+            self.last_choice = random.choice([SHARE, KEEP])
+        else:
+            # Greedy choice based on Q-values
+            max_q_value = max(self.q_values[SHARE][last_their_move], self.q_values[KEEP][last_their_move])
+            self.last_choice = SHARE if self.q_values[SHARE][last_their_move] >= max_q_value else KEEP
+
+        return self.last_choice
+```
+This code defines a `MyTrader` class that inherits from the `Trader` class. The `decide` method implements the Q-learning strategy, which updates the Q-values based on the outcome of the last choice and chooses the next action based on the Q-values and random exploration. The Q-values are stored in a dictionary where the keys are the moves (SHARE or KEEP) and the values are dictionaries with the outcomes (SHARE or KEEP) as keys and the Q-values as values.

@@ -1,0 +1,25 @@
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If this is the first round, choose SHARE
+        if not my_moves:
+            return SHARE
+        
+        # Calculate the ratio of KEEPs in their past moves
+        keep_ratio = their_moves.count(KEEP) / len(their_moves)
+        
+        # If they have kept more than 60% of the time, keep as well
+        if keep_ratio > 0.6:
+            return KEEP
+        else:
+            return SHARE
+```
+
+This strategy starts by sharing in the first round. Then, it calculates the ratio of KEEPs in the opponent's past moves. If the opponent has kept more than 60% of the time, the strategy switches to keeping. Otherwise, it continues to share. This approach attempts to balance cooperation and defection based on observed behavior.

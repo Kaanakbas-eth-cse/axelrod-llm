@@ -1,0 +1,31 @@
+ Here's a corrected version of the LLMStrategy in Python that follows the contract:
+
+```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if not self.history or not opponent.history:
+ return Action.C
+
+ flips = sum(1 for action in self.history[-100:] + opponent.history[-100:]
+ if action != getattr(action, self.__class__.__name__))
+
+ avg_history_length = sum(len(game) for game in self.history + opponent.history) / 2
+
+ probability_to_cooperate = (
+ 1 - (
+ (flips / avg_history_length) ** 2 +
+ (len(self.history) + len(opponent.history) - 200) / 200
+ )
+ )
+
+ if random.random() < probability_to_cooperate:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This strategy calculates the number of mistakes in the last 100 actions from both the player's history and the opponent's history, averages the length of both histories, and calculates a probability to cooperate based on the flips and average history length. If the random number generated is less than the calculated probability, it cooperates; otherwise, it defects.

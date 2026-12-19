@@ -1,0 +1,22 @@
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize memory for cooperation ratio and random factor
+        if not hasattr(self, 'cooperation_ratio'):
+            self.cooperation_ratio = 0
+        if not hasattr(self, 'random_factor'):
+            self.random_factor = self._random.random()
+        
+        # Calculate the cooperation ratio with the opponent
+        if opponent.history:
+            self.cooperation_ratio = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        
+        # Decide the strategy based on the cooperation ratio and random factor
+        if self.cooperation_ratio > 0.5 and self.random_factor > 0.1:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```

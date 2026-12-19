@@ -1,0 +1,26 @@
+ I apologize for the error in my previous response. Here is a corrected version of the code:
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if not self.history or not opponent.history:
+ return Action.C
+
+ cooperation_score = sum(1 for r, o in zip(self.history[-100:], opponent.history[-100:]) if r == o == Action.C)
+ defection_score = sum(3 for r, o in zip(self.history[-100:], opponent.history[-100:]) if r == o == Action.D)
+
+ random_chance = self._random.random()
+
+ if cooperation_score / (cooperation_score + defection_score) > 0.6 and random_chance > 0.95:
+ return Action.C
+ elif defection_score / (cooperation_score + defection_score) > 0.6 and random_chance > 0.05:
+ return Action.D
+ else:
+ return Action(random.choice([Action.C, Action.D]))
+```
+
+This strategy named LLM (Long-term Memory) will base its decisions on the past 100 actions of itself and its opponent. It will mostly cooperate if more than 60% of the past actions were cooperative, and mostly defect if more than 60% were defections. If the proportion is close to 50%, it will randomly choose either cooperation or defection. This strategy aims to balance between cooperation and defection to maximize payoffs in the long run.

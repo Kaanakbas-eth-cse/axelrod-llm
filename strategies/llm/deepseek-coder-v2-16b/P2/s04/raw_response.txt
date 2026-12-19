@@ -1,0 +1,19 @@
+ Here's a Python strategy for the iterated prisoner's dilemma tournament. This strategy, named `LLMStrategy`, inherits from `axelrod.Player` and cooperates unless the opponent has defected more than once in the last two rounds, in which case it defects.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) >= 2 and opponent.history[-1] == axelrod.Action.D and opponent.history[-2] == axelrod.Action.D:
+            return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+Explanation:
+1. **Inheritance**: The class `LLMStrategy` inherits from `axelrod.Player`.
+2. **Method Definition**: The `strategy` method takes `opponent` as an argument.
+3. **Condition Check**: It checks if the opponent has defected in the last two rounds (`opponent.history[-1] == axelrod.Action.D` and `opponent.history[-2] == axelrod.Action.D`).
+4. **Decision Making**: If the condition is true, it returns `axelrod.Action.D` (defect); otherwise, it returns `axelrod.Action.C` (cooperate).
+
+This strategy prioritizes mutual cooperation but reacts to aggressive behavior by defecting.

@@ -1,0 +1,35 @@
+To develop a strategy for the repeated exchange game, we can use a combination of punishment and reward mechanisms to incentivize the other player to keep sharing. Here's a simple strategy that uses a probabilistic approach based on the history of moves.
+
+Explanation:
+1. We start by importing the necessary modules and inheriting from the `Trader` class.
+2. We define the `MyTrader` class with a method `decide` that takes the history of moves and decides the current move based on the observed patterns.
+3. We use a probabilistic approach where the probability of sharing is influenced by the opponent's past actions. If the opponent has shared more frequently, we have a higher probability of sharing, and vice versa.
+
+Python code:
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            # If this is the first round, share with a high probability
+            return SHARE if random.random() < 0.7 else KEEP
+        
+        # Count the number of times the opponent shared and kept
+        share_count = their_moves.count(SHARE)
+        keep_count = their_moves.count(KEEP)
+        
+        # Calculate the probability of sharing based on the opponent's history
+        if share_count > keep_count:
+            prob_share = 0.8
+        elif keep_count > share_count:
+            prob_share = 0.3
+        else:
+            prob_share = 0.5
+        
+        # Make the decision based on the probability
+        return SHARE if random.random() < prob_share else KEEP
+```
+
+This strategy uses a basic probabilistic model to predict the opponent's next move based on their past behavior and adjusts the probability of sharing accordingly.

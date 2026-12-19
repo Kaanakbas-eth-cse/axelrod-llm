@@ -1,0 +1,30 @@
+ Here's a Python strategy for the iterated prisoner's dilemma tournament, where the strategy is based on the opponent's history. This strategy inherits from `axelrod.Player` and uses a simple rule to decide between cooperating or defecting.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        
+        # If opponent has not played yet, cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Count the number of times the opponent defected
+        opponent_defects = sum(1 for action in opponent.history if action == axelrod.Action.D)
+        
+        # Calculate the probability of defecting based on the ratio of defected rounds by the opponent
+        defect_probability = opponent_defects / len(opponent.history)
+        
+        # Flip a coin with a probability that the opponent will defect
+        if self._random.random() < defect_probability:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+This strategy uses the history of the opponent to estimate the probability that the opponent will defect. If the probability of the opponent defecting is high based on its history, the strategy tends to defect more frequently. This is a basic form of machine learning through reinforcement, where the strategy learns from the past actions of the opponent.

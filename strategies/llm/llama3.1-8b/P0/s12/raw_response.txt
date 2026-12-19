@@ -1,0 +1,25 @@
+**Iterated Prisoner's Dilemma Strategy: Conditional Cooperation**
+
+This strategy combines tit-for-tat ( retaliation against previous defection) with a probability of cooperation based on the opponent's past behavior.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # If the opponent has defected more times than cooperated recently,
+        # defect to punish them.
+        if len(opponent.history[-10:]) > 5:
+            return ax.Action.D
+
+        # If the opponent has cooperated more times than defected recently,
+        # cooperate to encourage them.
+        if len(opponent.history[-10:]) < 5:
+            return ax.Action.C
+
+        # Otherwise, cooperate with a probability based on the number of
+        # cooperations in the opponent's recent history.
+        return ax.Action.C if self._random.random() < (len(opponent.history[-10:]) / 10) else ax.Action.D
+```
+
+This strategy is a simple example and may not perform well against optimal opponents. However, it meets the specified contract and is a good starting point for further development.

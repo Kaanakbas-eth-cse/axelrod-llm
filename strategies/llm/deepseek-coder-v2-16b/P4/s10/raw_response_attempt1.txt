@@ -1,0 +1,20 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Cooperate in the first round
+        if sum(their_moves) * 2 < len(their_moves):
+            return SHARE  # If the opponent has cooperated less than half the time, cooperate
+        if sum(my_moves) * 2 < len(my_moves):
+            return KEEP   # If I have cooperated less than half the time, defect
+        return SHARE      # Otherwise, cooperate
+```
+
+This code defines a strategy where the trader cooperates in the first round and continues to cooperate if the opponent has cooperated less than half the time in the past. If the trader has cooperated less than half the time, it defects (chooses KEEP). Otherwise, it cooperates. This strategy aims to balance cooperation and defection based on the history of cooperation from both parties.

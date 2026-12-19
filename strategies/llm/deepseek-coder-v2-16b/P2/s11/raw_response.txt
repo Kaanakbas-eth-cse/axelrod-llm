@@ -1,0 +1,22 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        elif self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.D
+        else:
+            if self._random.random() < 0.9:  # 90% chance to defect if not cooperated in the last round
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+```
+
+This strategy class, `LLMStrategy`, inherits from `axelrod.Player`. It starts by cooperating in the first round. If the last action of both players was cooperation (`C/C`), it also cooperates. If the last action was defection against cooperation (`C/D` or `D/C`), it defects. If the last action was defection (`D/D`), it defects with a 90% probability; otherwise, it cooperates. This strategy prioritizes mutual cooperation and defects only if the opponent defects or if it decides to defect randomly with a low probability.

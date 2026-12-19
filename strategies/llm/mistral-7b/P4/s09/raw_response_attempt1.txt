@@ -1,0 +1,24 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 100 and len(their_moves) > 100:
+            # If we've played more than 100 rounds, we mimic the behavior of our opponents
+            # by favoring the strategy they've used more often
+            their_strategy = max(set(their_moves), key=their_moves.count)
+            if their_strategy == SHARE:
+                return SHARE if self.rng.random() < 0.9 else KEEP
+            else:
+                return KEEP if self.rng.random() < 0.9 else SHARE
+        else:
+            # In the initial stages, play randomly to avoid favoring one strategy over another
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This code defines a class `MyTrader` that mimics the behavior of opponents who have played more than 100 rounds, while playing randomly in the initial stages. The strategy consists of checking if we've played more than 100 rounds. If so, it returns SHARE if the opponent has chosen SHARE more often, and KEEP otherwise. If we haven't played more than 100 rounds, it returns SHARE or KEEP randomly. The strategy uses the `self.rng.random()` method to generate a random number between 0 and 1.

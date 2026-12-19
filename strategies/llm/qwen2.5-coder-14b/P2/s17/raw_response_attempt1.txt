@@ -1,0 +1,29 @@
+The strategy aims to promote mutual cooperation by rewarding cooperation and punishing defection. It uses a combination of history analysis and probabilistic decisions to decide actions. The strategy also includes a mechanism to detect and counteract cycles of defection.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        
+        # Calculate the ratio of cooperation to defection
+        coop_ratio = self.history.count(axelrod.Action.C) / len(self.history)
+        opponent_coop_ratio = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        
+        # Detect cycles of defection
+        if len(self.history) >= 3 and all(self.history[-3:] == [axelrod.Action.D, axelrod.Action.D, axelrod.Action.D]):
+            return axelrod.Action.C
+        
+        # Decide based on the cooperation ratio
+        if coop_ratio > 0.5 and opponent_coop_ratio > 0.5:
+            return axelrod.Action.C
+        elif coop_ratio > 0.5 and opponent_coop_ratio <= 0.5:
+            return random.choice([axelrod.Action.C, axelrod.Action.D])
+        else:
+            return axelrod.Action.D
+```
+
+This strategy starts by cooperating to establish a cooperative baseline. It then monitors the ratio of cooperation to defection in both its and the opponent's history. If both have a high cooperation ratio, it continues to cooperate. If only one side has a high cooperation ratio, it randomly decides to either continue cooperating or defect. If both have a low cooperation ratio, it defects. The strategy also includes a specific mechanism to detect cycles of three consecutive defections by the player and respond with cooperation to break the cycle.

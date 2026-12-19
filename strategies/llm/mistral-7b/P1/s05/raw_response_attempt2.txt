@@ -1,0 +1,33 @@
+ I apologize for the previous mistake. Here's a corrected version of the strategy that should avoid the IndexError. The strategy, named "LLM", is a mix of two famous strategies: "Tit for Tat" and "Nice".
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history
+
+        if len(self.history) < 2 or len(opponent_history) < 2:
+            return Action.C
+
+        last_2_moves_self = self.history[-2:]
+        last_2_moves_opponent = opponent_history[-2:]
+
+        # If the opponent defected last time, defect
+        if last_2_moves_opponent[-1] == Action.D:
+            return Action.D
+        # If you defected last time and opponent cooperated before, defect
+        elif last_2_moves_self[-1] == Action.D and last_2_moves_opponent[-2] == Action.C:
+            return Action.D
+        # Else, cooperate
+        else:
+            return Action.C
+```
+
+This strategy will cooperate in the first two moves and then mimic the opponent's last move. If the opponent defected last time, the strategy will defect as well. If the strategy defected last time and the opponent cooperated before, it will defect again. Otherwise, it will cooperate.

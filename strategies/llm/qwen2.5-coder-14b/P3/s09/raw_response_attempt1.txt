@@ -1,0 +1,27 @@
+In this iterated prisoner's dilemma tournament, the strategy implemented aims to balance cooperation and defection to maximize the overall score while being resilient to noise and exploitation by different opponents. The strategy uses a combination of historical analysis to identify cooperative patterns and a probability-based decision-making process to occasionally defect, which helps in maintaining a stable yet adaptive behavior. This approach seeks to build trust where possible while maintaining a safeguard against potential exploitation.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.coop_threshold = 0.6
+        self.defect_probability = 0.02
+        self.round_count = 0
+
+    def strategy(self, opponent):
+        self.round_count += 1
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Calculate cooperation rate of the opponent
+        coop_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        
+        # Decide action based on cooperation rate and random defect probability
+        if coop_rate > self.coop_threshold and random.random() > self.defect_probability:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```

@@ -1,0 +1,18 @@
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.rng = random.Random()
+        self.rng.seed(self.rng.random())  # Seed the random number generator
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return KEEP  # Start by KEEPing
+        elif my_moves[-1] == KEEP and their_moves[-1] == KEEP:
+            return KEEP  # Continue KEEPing if both players chose KEEP last
+        else:
+            return SHARE  # SHARE with the opponent
+```

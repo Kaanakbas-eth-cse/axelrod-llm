@@ -1,0 +1,29 @@
+This strategy calculates the average history of the opponent's moves and chooses KEEP if the average is high, otherwise SHARE. It avoids division by zero by using a default value for the average if there are no previous moves.
+
+```python
+from exchange import Trader, SHARE, KEEP;
+import math
+class MyTrader(Trader):
+  def decide(self, my_moves, their_moves):
+    if len(their_moves) == 0:
+      return SHARE
+    average_their_moves = sum(their_moves) / len(their_moves)
+    if average_their_moves > 0.5:
+      return KEEP
+    else:
+      return SHARE 
+``` 
+
+
+**Explanation:**
+
+- We initialize the `MyTrader` class inheriting from `Trader`.
+- The `decide` method takes `my_moves` and `their_moves` as input.
+- If there are no previous moves from the opponent (`len(their_moves) == 0`), it defaults to `SHARE`.
+- It calculates the average of the opponent's past moves using `sum(their_moves) / len(their_moves)`.
+- If the average is greater than 0.5, it chooses `KEEP`; otherwise, it chooses `SHARE`. 
+
+
+
+
+Let me know if you have any other questions.

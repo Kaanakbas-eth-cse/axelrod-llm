@@ -1,0 +1,19 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent is a copy of this strategy
+        if len(opponent.history) > 0 and isinstance(opponent, LLMStrategy):
+            # If the opponent has a history of cooperating, cooperate
+            if 'C' in [action for action in opponent.history]:
+                return axelrod.Action.C
+        # Otherwise, defect with a 10% chance to cooperate to explore
+        if self._random.random() < 0.1:
+            return axelrod.Action.C
+        # Otherwise, defect
+        return axelrod.Action.D
+```
+
+This strategy checks if the opponent is a copy of itself. If so, it cooperates if the opponent has cooperated in the past. Otherwise, it defects with a 10% probability to explore cooperation.

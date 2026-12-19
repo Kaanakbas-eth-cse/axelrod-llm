@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the majority of past actions were cooperative, otherwise defect
+        cooperative_actions = sum([action == Action.C for action in self.history[-100:]])
+        opponent_cooperative_actions = sum([action == Action.C for action in opponent.history[-100:]])
+
+        if cooperative_actions > opponent_cooperative_actions:
+            return Action.C
+        elif opponent_cooperative_actions > cooperative_actions:
+            return Action.D
+        else:
+            # If both players have an equal number of cooperative actions, defect to promote cooperation in future rounds
+            return Action.D
+```
+
+This code defines a Python class for the LLM (Learning, Limited Memory) strategy that inherits from the Axelrod Player class. The strategy method determines the action to take (cooperate or defect) based on the majority of past actions (the last 100 actions) between the player and the opponent. If the player has more cooperative actions than the opponent, it will cooperate; if the opponent has more, it will defect. In the case of a tie, it will defect to promote cooperation in future rounds. The strategy uses the provided random generator self._random.random() for any required randomness.

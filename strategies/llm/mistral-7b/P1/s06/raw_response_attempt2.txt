@@ -1,0 +1,27 @@
+ Here is a corrected version of the LLMStrategy, which follows the provided contract:
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategyCorrected"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[-100:] if len(self.history) >= 100 else self.history
+        opp_history = opponent.history[-100:] if len(opponent.history) >= 100 else opponent.history
+
+        cooperation_count_self = sum(1 for action in self_history if action == Action.C)
+        cooperation_count_opp = sum(1 for action in opp_history if action == Action.C)
+
+        if cooperation_count_self > cooperation_count_opp:
+            return Action.D
+        elif cooperation_count_self < cooperation_count_opp:
+            return Action.C
+        else:
+            return self._random.random() < 0.5 and Action.C or Action.D
+```
+
+This LLMStrategy follows the contract provided and uses the `axelrod` library to access the history of past actions. The strategy calculates the number of cooperative actions by the player and the opponent during the last 100 rounds. If the player has cooperated more than the opponent, the player will defect in the current round, and if the opponent has cooperated more, the player will cooperate. In case of equal cooperation, the strategy randomly chooses to cooperate or defect.

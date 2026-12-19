@@ -1,0 +1,24 @@
+To ensure that my strategy is reproducible and follows the contract provided, I will use a seeded random number generator. This will help in maintaining consistency across different runs of the game, which is important for debugging and evaluating the strategy. By using `self.rng.seed(42)`, I initialize the random number generator with a fixed seed, ensuring that the sequence of random numbers generated is the same each time the strategy is run.
+
+Here is the corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(42)  # Ensure reproducibility
+
+    def decide(self, my_moves, their_moves):
+        # Simple strategy: Tit for Tat with a random initial choice
+        if len(my_moves) == 0:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:
+            return their_moves[-1]  # Mirror the last move of the opponent
+
+```
+
+This strategy starts with a random choice (either SHARE or KEEP) and then mirrors the opponent's last move in subsequent rounds. This approach is a classic example of the Tit for Tat strategy, which is known for its effectiveness in repeated games like this one. The use of a seeded random number generator ensures that the initial random choice is consistent across different runs.

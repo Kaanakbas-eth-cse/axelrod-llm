@@ -1,0 +1,20 @@
+ Here's a simple Python strategy for the iterated prisoner's dilemma tournament:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        if sum(opponent.history) / len(opponent.history) > 0.5:
+            return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+Explanation:
+1. **Initialization**: The strategy starts by cooperating in the first round since the history is empty.
+2. **Decision Making**: In subsequent rounds, it checks the average of the opponent's history. If the average is above 0.5 (which means the opponent has cooperated more than defected at least once), it defects. Otherwise, it cooperates.
+3. This strategy values mutual cooperation and responds to the opponent's cooperation history to decide between cooperating or defecting.
+
+This strategy does not explicitly try to maximize payoff but aims to cooperate if the opponent has a history of cooperating, reflecting a basic cooperation preference.

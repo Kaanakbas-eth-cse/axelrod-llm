@@ -1,0 +1,23 @@
+**Strategy: Tit-for-Tat with occasional exploration**
+The strategy "Tit-for-Tat with occasional exploration" combines the stability of Tit-for-Tat with the ability to occasionally explore other actions.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # initial move
+        if my_moves[-1] == KEEP and their_moves[-1] == KEEP:
+            return SHARE  # Tit-for-Tat
+        elif my_moves[-1] != their_moves[-1]:
+            return SHARE  # return to cooperation
+        else:
+            if self.rng.random() < 0.1:
+                return SHARE if their_moves[-1] == SHARE else KEEP  # occasional exploration
+            return KEEP  # keep punishing
+```
+
+This strategy starts with a cooperative move, then imitates the opponent's last move (Tit-for-Tat). If the opponent defects and the current trader has also defected, it returns to cooperation. If the last moves were identical, it occasionally explores a different action with a 10% chance, and otherwise punishes the opponent by keeping its last move.

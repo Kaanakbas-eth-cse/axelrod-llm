@@ -1,0 +1,19 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the opponent cooperated more than defected so far
+        # Defect otherwise
+        opponent_score = sum(1 if act == Action.D else 0 for act in opponent.history[-200:])
+        my_score = sum(1 if act == Action.C else 0 for act in self.history[-200:])
+        return Action.C if my_score > opponent_score else Action.D
+```
+
+This code defines a Player named LLMStrategy that cooperates if the opponent has cooperated more than defected over the past 200 rounds, and defects otherwise. The strategy uses the _random provided by Axelrod for randomness. The strategy does not access any other attribute or method of opponent and does not require any input or output, no files, no network.

@@ -1,0 +1,24 @@
+ I'm sorry for the confusion in my previous response. Here is a corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+ def decide(self, my_moves, their_moves):
+ if not my_moves or not their_moves:
+ return KEEP  # If there are no past moves, default to KEEP
+
+ recent_moves = my_moves[-10:] + their_moves[-10:]  # Take the last 10 moves from both
+ share_count = sum([1 for move in recent_moves if move == SHARE])
+
+ if share_count >= 8:  # If the majority of recent moves were SHARE
+ return SHARE
+ elif math.isclose(sum([1 - self.rng.random() for move in recent_moves]) / len(recent_moves), 0.5, abs_tol=0.05):
+ return SHARE  # If the average choice is roughly equal to random, default to SHARE
+ else:
+ return KEEP
+```
+
+In this strategy, the Trader looks back at the last 10 moves (from both the Trader and its opponent) and counts the number of SHARE moves. If more than 8 out of the last 10 moves were SHARE, the Trader chooses to SHARE as well. If the average choice of the last 10 moves is roughly equal to random (0.5), the Trader also chooses to SHARE. Otherwise, the Trader chooses KEEP. This strategy encourages SHARE when the opponent seems to do the same, and defaults to KEEP when unsure.

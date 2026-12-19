@@ -1,0 +1,33 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Overview**
+------------
+
+This strategy, `LLMStrategy`, values mutual cooperation and uses a combination of memory-based and random elements to determine its actions in the iterated prisoner's dilemma.
+
+**Code**
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(self.history) < 5:
+            # If there's not enough history, cooperate randomly
+            return ax.Action.C if self._random.random() < 0.5 else ax.Action.D
+        elif opponent.history[-1] == ax.Action.C:
+            # If opponent cooperated last turn, cooperate as well
+            return ax.Action.C
+        elif self.history.count(ax.Action.C) > 3:
+            # If self has cooperated more than 3 times in the last 5 turns,
+            # defect to encourage cooperation
+            return ax.Action.D
+        elif len([a for a in opponent.history[-5:] if a == ax.Action.D]) > 1:
+            # If opponent has defected more than once in the last 5 turns,
+            # defect as well
+            return ax.Action.D
+        else:
+            # Otherwise, cooperate to maintain mutual cooperation
+            return ax.Action.C
+```
+This strategy uses a combination of memory-based and random elements to determine its actions. It cooperates randomly at the beginning, then tries to mirror the opponent's last action, defects if it has cooperated too much, and defects if the opponent has defected too much. The goal is to maintain mutual cooperation while adapting to different opponents.

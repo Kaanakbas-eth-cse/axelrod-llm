@@ -1,0 +1,23 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Summary:** This strategy, called "Tit for Tat with Memory", is an extension of the classic Tit for Tat strategy. It remembers the opponent's last move and mirrors it, unless the opponent defected in the last round, in which case it defects as well.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If there is no history, cooperate randomly
+        if len(opponent.history) == 0:
+            return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+        # Mirror the opponent's last move unless they defected in the last round
+        else:
+            if opponent.history[-1] == axelrod.Action.D:
+                return axelrod.Action.D
+            else:
+                return opponent.history[-1]
+```
+
+This strategy has a simple memory of just the last move of the opponent, but still allows for a reasonable balance between cooperation and defection.

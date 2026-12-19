@@ -1,0 +1,23 @@
+This Python code implements a strategy for the iterated Prisoner's Dilemma based on the concept of reciprocity. It starts by cooperating and then mirrors the opponent's previous action. 
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+  def strategy(self, opponent):
+    if len(self.history) == 0 or len(opponent.history) == 0:
+      return Action.C
+    return Action(opponent.history[-1])
+```
+
+
+Let's break down the code:
+
+1. **Inheritance:** The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, allowing it to participate in the Prisoner's Dilemma tournament.
+
+2. **Strategy Function:** The `strategy(self, opponent)` method is where the core logic resides. It takes the history of the opponent's actions as input.
+
+3. **Reciprocal Behavior:** The code implements a simple tit-for-tat strategy. If it's the first move or the opponent has no history, the strategy always chooses cooperation (`Action.C`). Otherwise, it mirrors the opponent's last action.
+
+
+

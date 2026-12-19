@@ -1,0 +1,18 @@
+The strategy implemented below is a modified version of the Tit for Tat strategy commonly used in iterated games like the Prisoner's Dilemma. This strategy starts by cooperating (sharing) and then mirrors the opponent's previous move in subsequent rounds. The reasoning is that cooperation encourages reciprocal behavior, fostering a cooperative environment. The strategy also includes a slight randomness factor to avoid predictable patterns that could be exploited by certain opponents.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not their_moves or self.rng.random() < 0.05:  # Start with sharing and occasionally defect
+            return SHARE
+        return their_moves[-1]  # Mirror the opponent's last move
+```
+
+This strategy begins by sharing, hoping to encourage cooperation. It then mimics the opponent's last move, promoting a tit-for-tat dynamic. The 5% chance of defecting initially (when `their_moves` is empty or with a small random probability) helps in breaking potential cycles of cooperation that might lead to exploitation.

@@ -1,0 +1,28 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import copy
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return KEEP
+
+        avg_reward = {}
+        for move in [(my_moves[-1], their_moves[-1]), (my_moves[-2], their_moves[-2])]:
+            payoffs = {SHARE/SHARE: 6, SHARE/KEEP: 0, KEEP/SHARE: 10, KEEP/KEEP: 2}
+            avg_reward[move] = avg_reward.get((move), 0) + payoffs[move]
+
+        for move, count in zip(my_moves[-2:], range(2)):
+            avg_reward[(my_moves[move], their_moves[move])] += math.log(count + 1)
+
+        best_move = max(avg_reward, key=avg_reward.get)
+        return best_move[0] if avg_reward[best_move] > self.rng.random() else SHARE
+```
+
+The strategy uses a simple Q-Learning approach to choose the best action based on the average reward of the last two actions and their frequencies. Additionally, it incorporates an element of randomness to explore new options. The Q-Learning table is implicitly represented as a dictionary, where the keys are the past moves and the values are the average rewards. The logarithm function is used to give more weight to recent observations.

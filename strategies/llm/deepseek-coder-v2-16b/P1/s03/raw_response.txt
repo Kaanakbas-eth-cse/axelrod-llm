@@ -1,0 +1,19 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        # If the opponent has a history of cooperating, cooperate
+        if any(opponent_action == axelrod.Action.C for opponent_action in opponent.history):
+            return axelrod.Action.C
+        
+        # Otherwise, defect
+        return axelrod.Action.D
+```
+
+This strategy class, `LLMStrategy`, inherits from `axelrod.Player`. The `strategy` method checks if the opponent has ever cooperated. If the opponent has cooperated at any point in the past, the player cooperates. Otherwise, it defects. This strategy does not access any other attributes of the opponent or make any changes to the history. It uses the built-in methods and attributes provided by the Axelrod library.

@@ -1,0 +1,30 @@
+This code implements a strategy for the iterated prisoner's dilemma tournament. It considers past actions of both itself and the opponent to make a decision on whether to cooperate (C) or defect (D). The strategy focuses on reciprocation: cooperating with cooperators and defecting against defectors. It also incorporates a small amount of randomness to avoid being predictable.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        my_history = self.history
+        their_history = opponent.history
+
+        cooperation_count_self = my_history.count(axelrod.Action.C)
+        cooperation_count_opponent = their_history.count(axelrod.Action.C)
+
+        if cooperation_count_self > len(my_history) * 0.7 and cooperation_count_opponent > len(their_history) * 0.7:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+**Explanation:**
+
+- The code defines a class `LLMStrategy` that inherits from `axelrod.Player`.
+- The `strategy` method takes the opponent's history as input.
+- It calculates the proportion of cooperative actions in both the player's and the opponent's history.
+- If both players have cooperated significantly, the strategy chooses to cooperate. Otherwise, it defects.
+
+
+

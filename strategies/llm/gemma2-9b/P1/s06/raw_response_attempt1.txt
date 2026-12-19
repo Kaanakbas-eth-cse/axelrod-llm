@@ -1,0 +1,27 @@
+This code implements a simple strategy for the iterated Prisoner's Dilemma based on tit-for-tat with a forgiveness mechanism. It starts by cooperating and then mirrors the opponent's previous action. However, if the opponent defects, it will defect for the next 3 rounds before returning to cooperation.
+
+```python
+from axelrod import Action, Player, Strategy
+
+class LLMStrategy(Strategy):
+    def __init__(self):
+        super().__init__()
+        self.history = []
+        self.opponent_history = []
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        
+        self.history.append(self.last_action)
+        self.opponent_history.append(opponent.last_action)
+
+        if opponent.last_action == Action.C:
+            return Action.C
+        elif opponent.last_action == Action.D:
+            return Action.D
+```
+
+
+
+

@@ -1,0 +1,27 @@
+ Here is a Python code for a strategy called `LLMStrategy` that cooperates more when the opponent also cooperates more in the past and defects less when the opponent defects more in the past. This strategy aims to promote mutual cooperation.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        cooperations_ratio = sum(1 for action in self.history if action == Action.C) / len(self.history)
+        opponent_cooperations_ratio = sum(1 for action in opponent.history if action == Action.C) / len(opponent.history)
+
+        cooperation_threshold = 0.7
+
+        if cooperations_ratio > cooperation_threshold and opponent_cooperations_ratio > cooperation_threshold:
+            return Action.C
+        elif cooperations_ratio < cooperation_threshold and opponent_cooperations_ratio < cooperation_threshold:
+            return Action.D
+        else:
+            return Action.random(self._random)  # use self._random for randomness
+```
+
+This strategy checks the ratio of cooperation actions in both its and the opponent's past moves, and if both have cooperated more than 70% of the time, it chooses to cooperate. Otherwise, it uses self._random for randomness to make a decision.

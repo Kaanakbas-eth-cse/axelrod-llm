@@ -1,0 +1,22 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=====================================================
+
+**Strategy Overview**
+--------------------
+
+This strategy, named "Llama", plays the iterated prisoner's dilemma by randomly cooperating or defecting in the early rounds, then switching to a more cooperative strategy as the game progresses.
+
+**Code**
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        my_rounds = len(self.history)
+        if my_rounds < 10:  # randomize in early rounds
+            return ax.Action.C if self._random.random() < 0.7 else ax.Action.D
+        else:  # cooperate in late rounds
+            opponent_rounds = len(opponent.history)
+            return ax.Action.C if opponent_rounds < 50 else ax.Action.D
+```
+This strategy first checks if it is in the early rounds of the game (less than 10 rounds). If so, it randomly chooses to cooperate or defect with a 70% chance of cooperating. Once the game has progressed beyond the early rounds, it switches to a more cooperative strategy, cooperating if the opponent has played less than 50 rounds.

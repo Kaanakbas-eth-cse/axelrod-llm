@@ -1,0 +1,23 @@
+This Python code defines a strategy for the iterated Prisoner's Dilemma tournament. It creates a class `LLMStrategy` that inherits from `axelrod.Player` and implements a simple strategy based on reciprocity. 
+
+The strategy starts by cooperating and observes the opponent's actions. If the opponent cooperates, the strategy continues to cooperate. If the opponent defects, the strategy defects in retaliation. This encourages cooperation while also defending against exploitation.
+
+
+
+```python
+from axelrod import Action, Player, DEFAULT_ENV
+from axelrod import copy
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        last_opponent_action = opponent.history[-1]
+        if last_opponent_action == Action.C:
+            return Action.C
+        else:
+            return Action.D
+```

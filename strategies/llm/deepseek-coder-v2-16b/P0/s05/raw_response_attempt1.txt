@@ -1,0 +1,27 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent is a copy of this strategy, use TitForTat
+        if isinstance(opponent, LLMStrategy):
+            if len(opponent.history) == 0:
+                return axelrod.Action.C
+            else:
+                if opponent.history[-1] == axelrod.Action.C:
+                    return axelrod.Action.C
+                else:
+                    return axelrod.Action.D
+        # Otherwise, use a probabilistic decision based on the opponent's history
+        else:
+            if len(opponent.history) == 0:
+                return axelrod.Action.C
+            else:
+                # Calculate the probability of cooperating based on the opponent's last action
+                cooperate_prob = 0.9 if opponent.history[-1] == axelrod.Action.C else 0.1
+                # Random decision based on the calculated probability
+                return axelrod.Action.C if self._random.random() < cooperate_prob else axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. It uses a combination of TitForTat and probabilistic cooperation based on the opponent's last action. If the opponent is a copy of this strategy, it uses TitForTat. Otherwise, it uses a probability based on the opponent's last action to decide between cooperate and defect.

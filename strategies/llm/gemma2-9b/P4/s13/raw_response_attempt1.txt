@@ -1,0 +1,20 @@
+This Python code implements a strategy for the repeated exchange game that aims to exploit patterns in opponents' behavior.
+
+It uses a simple mechanism:
+
+- If the opponent has consistently kept in the recent past, it assumes they are likely to keep again and chooses KEEP.
+
+- Otherwise, it chooses SHARE with a probability based on a weighted average of past actions.
+
+```python
+from exchange import Trader, SHARE, KEEP
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if their_moves[-5:] == [KEEP] * 5:
+            return KEEP
+        share_count = sum(my_moves[-10:])
+        keep_count = len(my_moves[-10:]) - share_count
+        return SHARE if self.rng.random() < share_count / keep_count else KEEP 
+```
+
+

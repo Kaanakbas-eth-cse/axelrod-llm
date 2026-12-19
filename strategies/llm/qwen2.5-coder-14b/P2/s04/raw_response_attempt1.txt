@@ -1,0 +1,30 @@
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperation_threshold = 0.5
+        self.randomness_factor = 0.1
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+
+        # Calculate the cooperation ratio of the opponent
+        cooperation_ratio = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+
+        # Introduce randomness to avoid predictable behavior
+        if self._random.random() < self.randomness_factor:
+            return self._random.choice([axelrod.Action.C, axelrod.Action.D])
+
+        # Cooperate if the opponent's cooperation ratio is above the threshold
+        if cooperation_ratio > self.cooperation_threshold:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+### Explanation:
+The strategy implemented in the `LLMStrategy` class is designed to promote mutual cooperation while being resilient to defectors. It starts by cooperating in the first round. In subsequent rounds, it calculates the opponent's cooperation ratio based on past actions. If the opponent's cooperation ratio exceeds a predefined threshold, it continues to cooperate. Otherwise, it defects. To prevent predictability, a small randomness factor is introduced, allowing the player to randomly choose actions with a small probability. This strategy aims to foster a cooperative environment while maintaining a defense against defectors.

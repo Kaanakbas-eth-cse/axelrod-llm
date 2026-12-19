@@ -1,0 +1,22 @@
+```python
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperation_rate = 0.8
+        self.history = []
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+
+        # Calculate the opponent's cooperation rate
+        opponent_cooperation_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+
+        # Decide to cooperate or defect based on the cooperation rates
+        if random.random() < self.cooperation_rate * opponent_cooperation_rate:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```

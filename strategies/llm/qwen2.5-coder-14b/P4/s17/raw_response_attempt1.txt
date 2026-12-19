@@ -1,0 +1,12 @@
+The strategy implemented here is a variant of Tit for Tat, a well-known strategy in game theory for the Iterated Prisoner's Dilemma. It starts by sharing, and then mimics the opponent's last move. This approach encourages cooperation while also retaliating to defection, aiming for a balance between trust and caution.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:  # If this is the first move, share
+            return SHARE
+        else:
+            return their_moves[-1]  # Otherwise, mirror the opponent's last move
+```

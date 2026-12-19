@@ -1,0 +1,26 @@
+ Here's a corrected version of the code that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # To reduce repetition in choices, add a random factor to the score of each action
+        scores = {SHARE: 5.5 + self.rng.random(), KEEP: 4.5 + self.rng.random()}
+
+        # Choose the action with the highest score
+        best_move = max(scores, key=scores.get)
+
+        # In case of a tie, favor SHARE to cooperate more
+        if scores[best_move] == scores[SHARE ^ best_move]:
+            best_move = SHARE
+
+        return best_move
+```
+
+In this corrected version, I used a random factor to make the decision-making less predictable and less likely to lead to a tie. In case of a tie, the strategy favors SHARE to promote cooperation. The `seed` for randomness is not explicitly set, which makes it unseeded as per the contract. Also, I have removed the forbidden imports.

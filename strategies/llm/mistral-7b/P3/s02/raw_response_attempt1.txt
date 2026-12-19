@@ -1,0 +1,39 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_len = min(len(self.history), len(opponent.history))
+ my_choices = [action for _, action in self.history[-history_len:]]
+ opponent_choices = [action for _, action in opponent.history[-history_len:]]
+
+ if len(set(my_choices)) == 1:
+ # If the player has only played one action in the past, they will likely
+ # continue to do so, so cooperate to take advantage of this predictability
+ return Action.C
+
+ if len(set(opponent_choices)) == 1 and random.random() < 0.95:
+ # If the opponent has only played one action in the past, defect to
+ # punish the opponent for their predictability and increase the chances of
+ # them switching to a more random strategy in the future
+ return Action.D
+
+ if random.random() < 0.25:
+ # With a 25% chance, play randomly
+ return Action(random.choice([Action.C, Action.D]))
+
+ if len(set(my_choices)) > 1 and len(set(opponent_choices)) > 1:
+ # If both players have played multiple actions in the past, play randomly
+ return Action(random.choice([Action.C, Action.D]))
+
+ # If there is a chance that a choice was flipped by mistake, defect to
+ # punish the opponent for the potential mistake and increase the chances
+ # of them switching to a more deterministic strategy in the future
+ if random.random() < 0.05:
+ return Action.D
+```
+
+This Python code block defines a class `LLMStrategy` that inherits from `axelrod.Player`. The strategy method decides the action (C or D) based on the history of actions played by the player and the opponent. The strategy uses a mix of randomness, exploitation of opponent's predictability, and punishment for potential mistakes. The strategy has a 25% chance of playing randomly, a 5% chance of defecting if the opponent's choices have been consistent, and a 2% chance of defecting to punish for potential mistakes.

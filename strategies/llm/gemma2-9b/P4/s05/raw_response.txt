@@ -1,0 +1,30 @@
+This Python code implements a strategy for the repeated exchange game that avoids the ZeroDivisionError by using a safe averaging approach. 
+
+- It calculates the opponent's average past behavior to infer their strategy.
+- It considers both their past SHARE choices and their past KEEP choices when making its decision.
+- It avoids division by zero by checking for a valid number of past interactions before calculating averages.
+
+
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        share_count = sum(1 for move in their_moves if move == SHARE)
+        keep_count = sum(1 for move in their_moves if move == KEEP)
+        
+        if len(their_moves) > 0: 
+            avg_share = share_count / len(their_moves)
+            avg_keep = keep_count / len(their_moves)
+            if self.rng.random() < avg_share:
+                return SHARE
+            else:
+                return KEEP
+        else: 
+            return KEEP
+``` 
+
+

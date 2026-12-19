@@ -1,0 +1,25 @@
+This code implements a strategy for the iterated prisoner's dilemma tournament. It is a simple tit-for-tat strategy with a slight modification for the first move.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 and len(opponent.history) == 0:
+            return axelrod.Action.C
+        return axelrod.Action(self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C)  
+```
+
+
+
+**Explanation:**
+
+1. **Inheritance:** The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, adhering to the contract.
+2. **Strategy Method:** The `strategy` method takes the opponent's history as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+3. **Tit-for-Tat with a First Move:** The strategy starts by cooperating on the first move if the opponent also cooperates. Subsequently, it implements a standard tit-for-tat approach, mirroring the opponent's last action.
+
+
+
+Let me know if you have any further questions or want to explore other strategies!

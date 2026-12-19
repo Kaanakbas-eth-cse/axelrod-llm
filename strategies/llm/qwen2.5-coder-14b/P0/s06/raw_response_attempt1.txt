@@ -1,0 +1,28 @@
+This strategy is based on the concept of "Tit for Tat" with added elements of forgiveness and retaliation. It starts by cooperating and then mirrors the opponent's previous move. However, if the opponent defects three times in a row, the strategy defects for the next three rounds as retaliation. If the opponent defects after cooperating, there's a chance of forgiveness, where the strategy might cooperate again based on a random probability.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self._random = axelrod.RandomGenerator()
+        self.retaliate_count = 0
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        
+        if self.retaliate_count > 0:
+            self.retaliate_count -= 1
+            return axelrod.Action.D
+        
+        if opponent.history[-1] == axelrod.Action.D:
+            if self._random.random() < 0.3:  # 30% chance to forgive
+                return axelrod.Action.C
+            if len(opponent.history) >= 3 and opponent.history[-3:] == [axelrod.Action.D, axelrod.Action.D, axelrod.Action.D]:
+                self.retaliate_count = 3  # Retaliate for 3 rounds
+                return axelrod.Action.D
+        
+        return opponent.history[-1]  # Mirror opponent's last move
+```

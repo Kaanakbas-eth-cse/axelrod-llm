@@ -1,0 +1,16 @@
+ I apologize for the previous error. Here's a corrected version of the strategy, named "TitForTat," that follows the contract. This strategy cooperates in the first round and thereafter adopts the opponent's last action.
+
+```python
+from axelrod import Player, Action, OPPONENT, history
+
+class TitForTat(Player):
+
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history[1:]
+        return Action.C if len(self.history) == 0 else opponent.latest_action()
+```
+
+This strategy will cooperate in the first round and then mimic the opponent's previous action, promoting long-term cooperation by retaliating against defection and forgiving subsequent cooperation.

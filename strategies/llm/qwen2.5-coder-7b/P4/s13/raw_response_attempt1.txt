@@ -1,0 +1,25 @@
+The following strategy, `MyTrader`, implements a probabilistic approach based on the opponent's previous moves to decide whether to share or keep. It starts by being generous and gradually becomes more aggressive as the opponent keeps more often. This strategy aims to balance cooperation and exploitation while adapting to the opponent's behavior.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.cooperation_threshold = 0.5
+        self.last_opponent_share = False
+
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        else:
+            opponent_share_ratio = their_moves.count(SHARE) / len(their_moves)
+            if self.last_opponent_share:
+                self.cooperation_threshold *= 0.9
+            else:
+                self.cooperation_threshold *= 1.1
+            self.cooperation_threshold = max(0.2, min(0.8, self.cooperation_threshold))
+            self.last_opponent_share = their_moves[-1] == SHARE
+            return SHARE if self.rng.random() < opponent_share_ratio * self.cooperation_threshold else KEEP
+```

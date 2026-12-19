@@ -1,0 +1,27 @@
+The previous strategy might have failed the automatic check due to using an unseeded random number generator, which could lead to non-deterministic behavior and inconsistent results across different runs. To ensure reproducibility and compliance with the contract, we should seed the random number generator using the trader's ID. This way, the random choices made by the trader will be consistent and predictable for the same trader ID.
+
+Here's the corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        random.seed(self.id)  # Seed the random number generator with the trader's ID
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # If it's the first move, randomly choose
+            return random.choice([SHARE, KEEP])
+        else:
+            # Check if the other player has been keeping most of the time
+            keep_count = their_moves.count(KEEP)
+            total_moves = len(their_moves)
+            if keep_count > total_moves / 2:
+                return KEEP  # If so, keep the resource
+            else:
+                return SHARE  # Otherwise, share the resource
+```
+
+This strategy starts by randomly choosing between SHARE and KEEP on the first move. For subsequent moves, it checks if the other player has been keeping the resource more than half the time. If so, it keeps the resource; otherwise, it shares. This approach aims to balance between cooperation and self-interest based on the observed behavior of the other player.

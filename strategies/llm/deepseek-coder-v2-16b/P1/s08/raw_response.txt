@@ -1,0 +1,21 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C  # Cooperate on the first move
+        if len(opponent.history) >= 10:  # Consider opponent's last 10 moves
+            opponent_last_10 = opponent.history[-10:]
+            if opponent_last_10.count(axelrod.Action.D) / len(opponent_last_10) > 0.7:
+                return axelrod.Action.D  # Defect if opponent defects 70% of the time in last 10 moves
+        return axelrod.Action.C  # Cooperate otherwise
+```
+
+Explanation:
+1. **Initialization**: The strategy starts by cooperating on the first move, as there is no history to base decisions on.
+2. **Opponent Analysis**: From the 11th move onwards, the strategy considers the last 10 moves of the opponent.
+3. **Defection Threshold**: If the opponent defects in more than 70% of the last 10 moves, the strategy defects. This is based on the assumption that the opponent might be using a defect-focused strategy.
+4. **Default Cooperation**: If the conditions for defecting are not met, the strategy cooperates, aiming to build cooperative relations unless there is evidence of opponent's defection strategy.
+
+This strategy is designed to balance cooperation and defection based on the observed behavior of the opponent, using a simple heuristic based on the proportion of defections in the opponent's last actions.

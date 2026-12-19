@@ -1,0 +1,13 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate in the first round
+        if sum(opponent.history) > len(opponent.history) / 2:
+            return axelrod.Action.D  # Defect if opponent has cooperated more than half the time
+        return axelrod.Action.C  # Otherwise, cooperate
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. In the `strategy` method, it cooperates in the first round. If the opponent has cooperated more than half the time based on the opponent's history, it defects; otherwise, it continues to cooperate. This strategy aims to value mutual cooperation but adapts to the opponent's cooperative倾向.

@@ -1,0 +1,13 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Tit for Tat with a twist: defect if the opponent defected in the last round
+        if len(opponent.history) > 0 and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+This strategy is a modified Tit for Tat, where it cooperates in the first round and then copies the opponent's last move. If the opponent defects in the previous round, LLMStrategy will also defect in the next round. This strategy aims to balance cooperation and defection based on the opponent's behavior.

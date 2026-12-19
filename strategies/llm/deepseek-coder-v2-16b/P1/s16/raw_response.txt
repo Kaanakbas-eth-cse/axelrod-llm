@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent's history is empty, cooperate (initial cooperation)
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Check if the opponent has defected in the previous round
+        if axelrod.Action.D in opponent.history:
+            # If the opponent has defected before, consider defecting with a probability
+            if self._random.random() < 0.3:  # 30% chance to defect
+                return axelrod.Action.D
+        
+        # Otherwise, cooperate
+        return axelrod.Action.C
+```
+
+This strategy starts by cooperating in the first round, as indicated by the initial check `if not opponent.history:`. If the opponent has defected at any point in the past (`if axelrod.Action.D in opponent.history`), the strategy defects with a 30% probability (`if self._random.random() < 0.3`). This probabilistic approach to defecting when the opponent has defected before is a simple form of memory-one strategy, aiming to balance immediate rewards (cooperating to avoid immediate punishment) with long-term considerations (defecting to potentially gain more in future encounters).

@@ -1,0 +1,40 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If there are no past moves, default to SHARE
+        if not my_moves or not their_moves:
+            return SHARE
+
+        # If the other player has always chosen SHARE, continue sharing
+        if all(move == SHARE for move in their_moves):
+            return SHARE
+
+        # If the other player has chosen SHARE in the past, continue sharing
+        if SHARE in their_moves:
+            return SHARE
+
+        # Otherwise, choose SHARE with a 50% probability to explore
+        if self.rng.random() < 0.5:
+            return SHARE
+
+        # Otherwise, choose KEEP
+        return KEEP
+```
+
+Explanation:
+1. Import necessary modules from the `exchange` package and `random` for randomness.
+2. Define a class `MyTrader` that inherits from `Trader`.
+3. Initialize a random number generator `self.rng` using `random.Random()`.
+4. In the `decide` method:
+   - If there are no past moves, default to SHARE.
+   - If the other player has always chosen SHARE, continue sharing.
+   - If the other player has chosen SHARE in the past, continue sharing.
+   - Otherwise, choose SHARE with a 50% probability to explore other strategies.
+   - If the above conditions are not met, choose KEEP.

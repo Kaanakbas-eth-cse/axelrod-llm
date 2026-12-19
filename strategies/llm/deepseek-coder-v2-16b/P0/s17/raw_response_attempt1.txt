@@ -1,0 +1,18 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        self.history.append(opponent.history[-1] if opponent.history else None)
+        if len(self.history) < 2:
+            return axelrod.Action.C
+        if self.history[-1] == axelrod.Action.C and self.history[-2] == axelrod.Action.C:
+            if self._random.random() < 0.9:  # 90% chance to cooperate
+                return axelrod.Action.C
+        return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. It maintains a history of the opponent's actions and uses a simple rule to decide between cooperation and defection. If the last two actions were both cooperation, there is a 90% chance the player will cooperate again. Otherwise, it defects. This strategy is based on the assumption that cooperation is preferred in cooperative situations, but with a slight bias towards defection to avoid immediate exploitation.

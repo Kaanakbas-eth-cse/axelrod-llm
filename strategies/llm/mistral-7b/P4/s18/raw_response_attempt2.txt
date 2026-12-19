@@ -1,0 +1,36 @@
+ Here's a corrected version of the strategy that adheres to the provided contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            recent_my_move = my_moves[-1]
+            recent_their_move = their_moves[-1]
+
+            # if both have recently SHAREd, keep consistency
+            if recent_my_move == SHARE and recent_their_move == SHARE:
+                return SHARE
+
+            # if both have recently KEEPed, there's a small chance to SHARE
+            if recent_my_move == KEEP and recent_their_move == KEEP:
+                if self.rng.random() < 0.2:
+                    return SHARE
+                else:
+                    return KEEP
+
+        # if no moves have been made, start randomly
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This strategy starts with consistency: if both participants have recently chosen SHARE, they will continue to SHARE. If both have recently chosen KEEP, there's a 20% chance that one of them will switch to SHARE. If no moves have been made, the strategy starts randomly with a 50/50 chance of either SHARE or KEEP. The randomness is provided by `random.Random().random()`.

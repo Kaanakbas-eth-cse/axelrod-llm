@@ -1,0 +1,18 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament. 
+
+It uses a "Tit for Tat" approach, where the strategy initially cooperates and then mirrors the opponent's previous action in subsequent rounds. 
+
+This strategy is known to perform well in repeated games due to its simplicity and ability to punish defection. 
+
+```python
+from axelrod import Action, Player, run
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        return Action(opponent.history[-1]) 
+```
+
+

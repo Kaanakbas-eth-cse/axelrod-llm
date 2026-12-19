@@ -1,0 +1,25 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.D:
+            if random.random() < 0.1:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        elif self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.C:
+            if random.random() < 0.1:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy simply cooperates on the first move. If the last move was a cooperation, it cooperates again. If it defected last round, there's a 10% chance it will cooperate and a 90% chance it will defect, and vice versa if it defected last round. This randomness introduces some variability in response to opponent's actions, while still favoring mutual cooperation.

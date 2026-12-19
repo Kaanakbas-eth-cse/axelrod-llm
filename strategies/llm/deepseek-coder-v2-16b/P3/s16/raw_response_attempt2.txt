@@ -1,0 +1,32 @@
+ ```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize the probability of cooperation
+        p_coop = 0.5
+        
+        # Update the probability based on the opponent's history
+        if opponent.history:
+            # Count the number of cooperations and defections
+            cooperations = opponent.history.count('C')
+            defections = opponent.history.count('D')
+            
+            # Calculate the probability of cooperation
+            if defections > 0:
+                p_coop = cooperations / (cooperations + defections)
+            
+            # Add a small amount of noise to the probability
+            noise = 0.05
+            p_coop += self._random.random() * noise * 2 - noise
+        
+        # Make a decision based on the updated probability
+        if self._random.random() < p_coop:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method calculates the probability of cooperating based on the opponent's history, adds a small amount of noise, and uses this probability to decide whether to cooperate or defect. The probability is updated based on the opponent's cooperation and defection history, and a random noise is added to prevent over-reliance on the history.

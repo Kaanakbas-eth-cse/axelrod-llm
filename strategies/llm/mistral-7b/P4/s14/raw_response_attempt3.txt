@@ -1,0 +1,26 @@
+ In this Python code, I've created a class `MyTrader` that inherits from the `Trader` class. The `decide` method is used to determine whether to share or keep the resources in each round, based on the past moves of the player and their opponent. I've replaced the unseeded random with a seeded random generator `self.rng` as per the contract requirements.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, seed=None):
+        self.rng = random.Random(seed) if seed else random.Random()
+
+    def decide(self, my_moves, their_moves):
+        scores = [0, 0]
+        for i in range(len(my_moves) if len(my_moves) > 50 else 50):
+            m_last = my_moves[i] if len(my_moves) > i else SHARE
+            t_last = their_moves[i] if len(their_moves) > i else KEEP
+            scores[m_last] += {SHARE: 6, KEEP: 2}[m_last]
+            scores[t_last] += {SHARE: 0, KEEP: 10}[t_last]
+
+        if self.rng.random() < scores[KEEP] / (scores[KEEP] + scores[SHARE]):
+            return KEEP
+        else:
+            return SHARE
+```
+
+This strategy keeps track of the past 50 moves (or up to the length of `my_moves`) and calculates scores based on the payoff matrix provided. In each round, it decides whether to keep or share based on the ratio of the sum of payoffs for keeping versus sharing from the past moves.

@@ -1,0 +1,16 @@
+In the iterated prisoner's dilemma, the goal is to maximize your cumulative payoff over the rounds by strategically choosing to cooperate or defect based on your opponent's past behavior. A successful strategy must balance exploration (trying different approaches) and exploitation (playing against your opponent's weaknesses). The Tit for Tat strategy is a well-known approach that starts with cooperation and mirrors the opponent's last move, effectively encouraging mutual cooperation while also being ready to punish defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        return opponent.history[-1]
+
+# The strategy class is named LLMStrategy, inheriting from axelrod.Player.
+# The strategy method checks the opponent's history. If the opponent has not moved yet, it cooperates.
+# Otherwise, it mimics the opponent's last move (Tit for Tat).
+```
+This simple yet effective strategy promotes cooperation and is resilient against many types of opponents, including those that defect frequently.

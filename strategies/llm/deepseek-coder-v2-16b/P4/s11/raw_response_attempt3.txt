@@ -1,0 +1,19 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # First move is always SHARE
+        if self.rng.random() < 0.5:  # 50% chance to share
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy where the trader shares 50% of the time and keeps the other 50%. The `decide` method checks if it's the first move or not by checking the lengths of `my_moves` and `their_moves`. If it's the first move, it always chooses SHARE. For subsequent moves, it uses a random number generator to decide whether to SHARE or KEEP, with a 50% probability for each choice. The random number generator is seeded in the `__init__` method for reproducibility.

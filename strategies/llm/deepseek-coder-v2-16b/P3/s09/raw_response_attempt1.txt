@@ -1,0 +1,31 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize the probability of cooperation
+        cooperation_prob = 0.5
+        
+        # Update the probability based on the opponent's history
+        if opponent.history:
+            # Count the number of cooperations and defections by the opponent
+            cooperations = opponent.history.count('C')
+            defections = opponent.history.count('D')
+            
+            # Calculate the proportion of cooperations
+            cooperation_ratio = cooperations / (cooperations + defections)
+            
+            # Update the probability of cooperation based on the ratio
+            cooperation_prob += 0.1 * (cooperation_ratio - 0.5)
+            
+            # Clamp the probability to be within [0, 1]
+            cooperation_prob = max(0, min(1, cooperation_prob))
+        
+        # Randomly decide between cooperate and defect with a probability based on the updated ratio
+        if self._random.random() < cooperation_prob:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+This strategy class, LLMStrategy, inherits from axelrod.Player and implements a simple probabilistic strategy based on the opponent's history. It starts with a base probability of cooperation (0.5) and adjusts this probability based on the ratio of cooperations to total actions by the opponent. The probability is then used to decide whether to cooperate (C) or defect (D) in each round. The adjustment is capped between 0 and 1, and the decision is made randomly based on this adjusted probability.

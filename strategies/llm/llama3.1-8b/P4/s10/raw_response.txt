@@ -1,0 +1,15 @@
+**Revised Code with Improved Random Strategy**
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return SHARE
+        else:
+            return SHARE if random.random() < 0.3 else KEEP
+```
+This revised version of the `MyTrader` class includes a simple random strategy that returns `SHARE` with a 30% probability and `KEEP` otherwise. This is a basic form of a Tit-for-Tat strategy, adapted to the requirements of the problem. 
+
+The code first checks if `my_moves` is an empty list; if it is, the trader starts with `SHARE`. Otherwise, the trader randomly chooses between `SHARE` and `KEEP` based on the specified probability. This ensures that the strategy does not attempt to index an empty list, preventing the `IndexError` that was previously encountered.

@@ -1,0 +1,38 @@
+This Python code defines a strategy for the Iterated Prisoner's Dilemma tournament. It inherits from the `axelrod.Player` class and implements the `strategy` method, which takes the opponent's history as input and returns either 'C' (cooperate) or 'D' (defect). The strategy aims to be forgiving and cooperative, initially, but switches to a more punitive strategy if the opponent consistently defects. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        
+        opponent_defects = sum([1 for action in opponent.history if action == axelrod.Action.D])
+        my_defects = sum([1 for action in self.history if action == axelrod.Action.D])
+
+        if opponent_defects > len(opponent.history) / 2:  
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C   
+``` 
+
+
+
+**Explanation of the Code:**
+
+1. **Initialization:** The code starts by importing the necessary libraries (`axelrod`, `math`, and `random`). It then defines a class `LLMStrategy` that inherits from `axelrod.Player`, which provides the framework for implementing a strategy in the Prisoner's Dilemma tournament.
+
+2. **Strategy Function:** The core of the strategy is encapsulated in the `strategy` method. This method takes the opponent's history (`opponent.history`) as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+
+3. **Conditional Cooperation:**  The strategy first checks if it's the first round. If so, it always chooses to cooperate (`axelrod.Action.C`). Otherwise, it calculates the proportion of times the opponent has defected (`opponent_defects`) and the proportion of times the player has defected (`my_defects`).  
+
+4. **Switching to Defection:** If the opponent has defected more than 50% of the time, the player switches to a defection strategy (`axelrod.Action.D`). Otherwise, it continues to cooperate (`axelrod.Action.C`).
+
+5. **Repeatability:** This strategy can be used repeatedly in different rounds of the Prisoner's Dilemma tournament.
+
+
+
+Let me know if you'd like me to elaborate on any aspect of the strategy or the code.

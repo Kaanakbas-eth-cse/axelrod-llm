@@ -1,0 +1,23 @@
+ Here is a simple LLMStrategy that implements the Tit-for-Tat strategy in the iterated Prisoner's Dilemma game. The strategy starts by cooperating, then mimics the opponent's last move. If the opponent is consistent, the score will be maximized.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1"
+
+    def strategy(self, opponent):
+        self.history.append(self.action)
+
+        if not self.history or len(self.history) < 2:
+            return Action.C
+
+        last_opponent_move = opponent.history[-1] if opponent.history else Action.C
+        last_my_move = self.history[-1]
+
+        return last_my_move if last_opponent_move == last_my_move else Action.C
+```
+
+The Tit-for-Tat strategy assumes that the opponent will also stick to their last move, and it responds in the same way. This strategy encourages cooperation, but it will punish an opponent who defects by defecting in response. This helps maintain a high score when the opponent is also following the Tit-for-Tat strategy.

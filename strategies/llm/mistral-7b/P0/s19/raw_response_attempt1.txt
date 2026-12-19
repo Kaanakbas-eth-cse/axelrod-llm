@@ -1,0 +1,32 @@
+ Here is a simple LLMStrategy for the Iterated Prisoner's Dilemma game in Python, following the given contract:
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+
+ # Keep a history of the opponent's last 5 moves
+ last_5_moves = opponent.history[-5:]
+
+ # Initialize a counter for cooperative moves by the opponent
+ cooperative_moves = 0
+
+ # If the opponent has cooperated more than 3 out of the last 5 rounds, cooperate
+ if sum(1 for move in last_5_moves if move == Action.C) > 3:
+ cooperative_moves += 1
+
+ # If the opponent has defected more than 2 out of the last 5 rounds, defect
+ if sum(1 for move in last_5_moves if move == Action.D) > 2:
+ return Action.D
+
+ # Cooperate unless the opponent's cooperative moves are less than half of the total rounds so far
+ if cooperative_moves < len(self.history) // 2:
+ return Action.D
+ else:
+ return Action.C
+```
+
+This strategy uses a simple tit-for-tat approach. It keeps track of the opponent's last 5 moves and adjusts its strategy based on the ratio of cooperative and defective moves by the opponent. If the opponent has cooperated more than 3 out of the last 5 rounds, the strategy cooperates. If the opponent has defected more than 2 out of the last 5 rounds, the strategy defects. The strategy cooperates unless the opponent's cooperative moves are less than half of the total rounds so far, which means the opponent has been too aggressive.

@@ -1,0 +1,23 @@
+Here is the Python code for the iterated prisoner's dilemma tournament strategy:
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # if opponent has mostly defected, defect to punish
+        if sum(1 for a in opponent.history[-10:] if a == ax.Action.D) > 5:
+            return ax.Action.D
+
+        # if opponent has mostly cooperated, cooperate to reciprocate
+        elif sum(1 for a in opponent.history[-10:] if a == ax.Action.C) > 5:
+            return ax.Action.C
+
+        # if random, choose C with probability 0.55 and D otherwise
+        else:
+            return ax.Action.C if self._random.random() < 0.55 else ax.Action.D
+```
+Note that this strategy is based on the following heuristics:
+
+* If the opponent has mostly defected in the past, defect to punish them.
+* If the opponent has mostly cooperated in the past, cooperate to reciprocate their kindness.
+* Otherwise, randomly choose to cooperate or defect with a 55% chance of cooperating.

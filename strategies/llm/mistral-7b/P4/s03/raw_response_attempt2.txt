@@ -1,0 +1,27 @@
+ Here's the corrected version of the Python code that follows the provided contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, id, rng):
+        super().__init__(id)
+        self.rng = rng
+
+    def decide(self, my_moves, their_moves):
+        total_rounds = len(my_moves) + len(their_moves)
+        average_shares = sum([1 for move in my_moves if move == SHARE] + [1 for move in their_moves if move == SHARE]) / total_rounds
+
+        if average_shares > 0.6:
+            return SHARE
+        else:
+            random_number = self.rng.random()
+            if random_number > 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This strategy keeps track of the average number of SHARE choices made by both players in the past and decides to share if the average exceeds 60%. It also uses the provided random number generator, self.rng.random(), to randomly break ties.

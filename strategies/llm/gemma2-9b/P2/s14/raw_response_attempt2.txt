@@ -1,0 +1,31 @@
+This strategy is based on the idea of tit-for-tat.  It starts by cooperating and then mirrors the opponent's previous action.
+
+```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1])
+```
+
+
+
+
+**Explanation:**
+
+
+
+* **Inheritance:**  We create a class `LLMStrategy` that inherits from `axelrod.Player`.
+* **Strategy Method:**  The `strategy(self, opponent)` method is called in each round. It returns either `Action.C` (Cooperate) or `Action.D` (Defect) based on the history of the interaction.
+* **Tit-for-Tat:** The code implements a basic tit-for-tat strategy. 
+    * If it's the first round (empty history), the strategy cooperates (`Action.C`).
+    * In subsequent rounds, it mirrors the opponent's last action (`opponent.history[-1]`). This means if the opponent cooperated, the strategy cooperates; if the opponent defects, the strategy defects.
+
+
+
+Let me know if you'd like to explore variations of this strategy or other game theory approaches!

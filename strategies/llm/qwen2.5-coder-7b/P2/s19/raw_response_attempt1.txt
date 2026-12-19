@@ -1,0 +1,19 @@
+The Iterated Prisoner's Dilemma tournament is a classic game theory scenario where two players repeatedly choose to either cooperate (C) or defect (D). The chosen strategy must balance the immediate benefits of defecting against the potential long-term benefits of maintaining mutual cooperation. Here, we propose a strategy called "Tit for Tat," which is a simple yet effective approach in such tournaments. This strategy cooperates on the first move and then mirrors the opponent's previous move in subsequent rounds.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = 'Tit for Tat'
+    classifier = {
+        'memory_depth': 1,
+        'stochastic': False,
+        'inspects_opponent_history': True,
+        'manipulates_opponent': False,
+    }
+
+    def strategy(self, opponent: axl.Player) -> axl.Action:
+        if not self.history:
+            return axl.Action.C
+        return opponent.history[-1]
+```

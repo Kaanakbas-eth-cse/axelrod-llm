@@ -1,0 +1,13 @@
+ Here's the implementation of the strategy class `LLMStrategy` which cooperates if the opponent has cooperated in the previous round, otherwise defects:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history or opponent.history[-1] == 'C':
+            return axelrod.Action.C
+        return axelrod.Action.D
+```
+
+This strategy cooperates in the first round and in all subsequent rounds if the opponent cooperated in the previous round. Otherwise, it defects. This is a simple tit-for-tat strategy, adapted from Axelrod's original tournament strategies.

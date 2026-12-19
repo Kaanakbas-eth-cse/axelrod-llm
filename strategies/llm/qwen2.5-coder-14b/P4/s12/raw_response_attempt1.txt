@@ -1,0 +1,29 @@
+To ensure a competitive strategy in the repeated exchange game, the `MyTrader` class implements a Tit-for-Tat approach with a twist. This strategy starts with sharing and mirrors the opponent's previous move, unless the opponent defects consecutively, in which case it defects for a number of rounds proportional to the defect count to punish the opponent. This approach balances cooperation and fairness while maintaining a robust response to defection.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.last_move = SHARE
+        self.defect_count = 0
+
+    def decide(self, my_moves, their_moves):
+        if their_moves:
+            their_last_move = their_moves[-1]
+            if their_last_move == KEEP:
+                self.defect_count = 0
+                self.last_move = SHARE
+            else:
+                self.defect_count += 1
+                if self.defect_count < 3:
+                    self.last_move = KEEP
+                else:
+                    self.last_move = SHARE  # Forgiveness after a series of defections
+        return self.last_move
+```
+
+This strategy promotes cooperation initially and responds to defection by defecting for a limited number of rounds before forgiving and resuming cooperation, aiming to build trust and minimize conflict in the long run.

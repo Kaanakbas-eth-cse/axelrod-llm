@@ -1,0 +1,23 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=====================================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Calculate the opponent's payoff from our last action, or a random action
+        my_last_action = self.history[-1] if self.history else ax.Action.C
+        opponent_payoff = (1 if my_last_action == ax.Action.D else 0) + \
+            (0 if opponent.history[-1] == ax.Action.D else 5)
+
+        # Use the opponent's payoff to determine our next action
+        # If their payoff is 5, defect to maximize our own payoff
+        if opponent_payoff == 5:
+            return ax.Action.D
+        # If their payoff is not 5, cooperate to maximize the overall payoff
+        else:
+            return ax.Action.C
+```
+
+This strategy works by analyzing the opponent's payoff from our last action, or a random action. If the opponent's payoff is 5 (i.e., we cooperated and they defected), we defect to maximize our own payoff. Otherwise, we cooperate to maximize the overall payoff.

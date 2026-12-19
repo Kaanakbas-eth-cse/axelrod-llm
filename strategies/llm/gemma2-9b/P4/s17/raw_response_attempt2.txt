@@ -1,0 +1,30 @@
+This Python code implements a simple repeated game strategy that focuses on reciprocity and a slight bias towards cooperation. 
+
+- It tracks past moves to learn the other player's tendencies.
+- If the other player has mostly cooperated, it reciprocates.
+- If the other player has mostly defected, it defects as well.
+- It introduces a small element of randomness to avoid predictability.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        cooperation_ratio = sum(1 for m in their_moves if m == SHARE) / len(their_moves)
+        return SHARE if cooperation_ratio > 0.75 or self.rng.random() < 0.2 else KEEP 
+``` 
+
+
+Let me explain the code:
+
+1. **`cooperation_ratio`**: This line calculates the proportion of times the other player has chosen "SHARE" in the past.
+
+2. **`return SHARE if cooperation_ratio > 0.75 or self.rng.random() < 0.2 else KEEP`**: This line determines the current move. 
+   - If the `cooperation_ratio` is above 0.75 (meaning the other player has cooperated frequently), the strategy chooses "SHARE" to reciprocate.
+   - Otherwise, there's a 20% chance (determined by `self.rng.random() < 0.2`) of choosing "SHARE" to encourage cooperation, otherwise it chooses "KEEP".
+
+
+
+
+This strategy balances the benefits of cooperation with the risk of exploitation. The 0.75 threshold for reciprocation is a common parameter in repeated game scenarios, and the random element introduces unpredictability.

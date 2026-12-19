@@ -1,0 +1,14 @@
+In this iterated Prisoner's Dilemma tournament, the strategy should prioritize mutual cooperation while also being able to defect when necessary to avoid being exploited. A good strategy is to start with cooperation, then mimic the opponent's previous move in subsequent rounds. This is known as the "Tit for Tat" strategy. If the opponent defects, the strategy will defect in the next round; if the opponent cooperates, the strategy will cooperate in the next round. This strategy has been shown to perform well in many iterated Prisoner's Dilemma tournaments.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axl.Action.C  # Start by cooperating
+        else:
+            return opponent.history[-1]  # Copy the opponent's previous move
+```
+
+This strategy meets all the requirements specified in the contract. It inherits from `axelrod.Player`, has a method `strategy(self, opponent)` that returns `axl.Action.C` or `axl.Action.D`, reads the opponent's history, uses the player's random number generator if needed, and does not access any other attributes or methods of the opponent. The strategy also does not require any input or output, no files, or network access.

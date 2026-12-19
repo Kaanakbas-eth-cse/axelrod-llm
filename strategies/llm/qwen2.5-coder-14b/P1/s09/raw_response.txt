@@ -1,0 +1,16 @@
+To maximize the total score in the iterated prisoner's dilemma, our strategy should balance between cooperation to earn high mutual rewards and defection to exploit opponents who are more likely to defect. We'll implement a Tit for Tat (TFT) strategy, which is known for its effectiveness in such tournaments. This strategy starts by cooperating and then mimics the opponent's previous move. This approach encourages cooperation while also deterring defection through immediate retaliation.
+
+Here's the implementation of the strategy in Python:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method implements the Tit for Tat approach. It checks if there is a history of previous moves. If there isn't, it starts by cooperating (`axelrod.Action.C`). Otherwise, it mimics the opponent's last move, ensuring that the strategy responds appropriately to the opponent's behavior.

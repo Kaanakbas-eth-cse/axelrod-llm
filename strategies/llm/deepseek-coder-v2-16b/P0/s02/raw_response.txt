@@ -1,0 +1,13 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent is a copy of this strategy
+        if len(opponent.history) > 0 and opponent.history[-1] == opponent.history[0]:
+            return axelrod.Action.D if self._random.random() < 0.9 else axelrod.Action.C
+        # Default to cooperating
+        return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if the opponent is a copy of the same strategy by comparing the last action of the opponent to the first action in its history. If they are the same, it defects with a 90% probability, otherwise, it cooperates. This strategy uses a 90% probability for defecting when facing a copy of itself to try and exploit cooperators but still maintain cooperation with others.

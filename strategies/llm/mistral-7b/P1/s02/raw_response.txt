@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        self_wins, opp_wins = 0, 0
+
+        for action in self.history[-200:]:
+            if action == Action.C and opponent.history[-1] == Action.C:
+                self_wins += 3
+            elif action == Action.C and opponent.history[-1] == Action.D:
+                opp_wins += 5
+            elif action == Action.D and opponent.history[-1] == Action.C:
+                opp_wins += 5
+            elif action == Action.D and opponent.history[-1] == Action.D:
+                self_wins += 1
+
+        if self_wins > opp_wins:
+            return Action.C
+        elif self_wins < opp_wins:
+            return Action.D
+        else:
+            return Action.C if self._random.random() > 0.5 else Action.D
+```
+
+This code defines a strategy named LLM (Limited Look-Back Memory) that looks back at the last 200 moves of the game and calculates the scores based on the payoffs of the prisoner's dilemma. The strategy then decides to cooperate or defect based on whether it has won more matches or lost more matches to the opponent. In case of a tie, the strategy chooses to cooperate with a 50% probability. The strategy uses the `self._random` generator provided by Axelrod to add randomness to its decision-making process.

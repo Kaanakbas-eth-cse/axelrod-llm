@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Cooperation if both players have cooperated more than defected
+        if sum(self.history[-200:] == [Action.C]) > sum(self.history[-200:] == [Action.D]):
+            if sum(opponent.history[-200:] == [Action.C]) > sum(opponent.history[-200:] == [Action.D]):
+                return Action.C
+
+        # Defect if either player has defected more than cooperated
+        if sum(self.history[-200:] == [Action.D]) > sum(self.history[-200:] == [Action.C]) or \
+                sum(opponent.history[-200:] == [Action.D]) > sum(opponent.history[-200:] == [Action.C]):
+            return Action.D
+
+        # Randomly choose between cooperation and defection if neither player's history favors cooperation
+        if math.isclose(sum(self.history[-200:] == [Action.C]) / 200, sum(opponent.history[-200:] == [Action.C]) / 200):
+            return Action.C if self._random.random() < 0.5 else Action.D
+```
+
+This code defines a Player named "LLM" (Long-term Memory) that cooperates if both players have cooperated more than defected in the past 200 rounds, defects if either player has defected more than cooperated, and chooses randomly between cooperation and defection if neither player's history favors cooperation. The strategy uses the information from the self.history and opponent.history lists to make decisions, while adhering to the given constraints.

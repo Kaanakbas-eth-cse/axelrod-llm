@@ -1,0 +1,21 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_score = sum(self.history[-100:] == Action.C)
+        opp_score = sum(opponent.history[-100:] == Action.C)
+
+        def prob_cooperate(score_diff):
+            return math.exp(-score_diff/10) if score_diff > 0 else 0
+
+        cooperation_probability = prob_cooperate(self_score - opp_score)
+        return Action.C if self._random.random() < cooperation_probability else Action.D
+```
+
+This code defines a class `LLMStrategy` that is a player in the iterated prisoner's dilemma game. The strategy calculates the number of cooperative actions each player has made in the last 100 rounds, and then calculates a probability for cooperating based on the difference between the scores. If the player's score minus the opponent's score is positive, a higher probability of cooperating is calculated using the exponential function with a decay rate of 10. The `self._random.random()` function generates a random number between 0 and 1, and the strategy chooses to cooperate if the random number is less than the calculated probability. If the score difference is negative or equal to 0, the probability of cooperating is 0. The strategy chooses to defect in all other cases. The strategy does not access any other attributes or methods of the opponent, as required.

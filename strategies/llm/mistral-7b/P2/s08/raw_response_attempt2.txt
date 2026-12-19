@@ -1,0 +1,35 @@
+ Here is a corrected version of the LLMStrategy that follows the contract:
+
+```python
+from axelrod import Player, Action, split
+
+class LLMStrategy(Player):
+    name = "LLMStrategyCorrected"
+
+    def strategy(self, opponent):
+        my_history = self.history[0]
+        opp_history = opponent.history[0]
+
+        def find_last_action(history):
+            return history[-1] if history else Action.D
+
+        my_last_action = find_last_action(my_history)
+        opp_last_action = find_last_action(opp_history)
+
+        def similar_cooperative_rate(history, threshold=0.6):
+            count_c = history.count(Action.C)
+            return count_c / (len(history) if history else 1) > threshold
+
+        if my_last_action == Action.C and similar_cooperative_rate(opp_history):
+            # Cooperate if the opponent has a cooperative rate greater than the threshold
+            return Action.C
+
+        if opp_last_action == Action.C:
+            # Defect when the opponent has cooperated in the last round
+            return Action.D
+
+        # Randomly decide between cooperating and defecting when neither strategy applies
+        return Action(int(self._random.random() < 0.5))
+```
+
+This strategy cooperates if the opponent has a cooperative rate greater than a certain threshold (0.6) and defects if the opponent has cooperated in the last round. In all other cases, it randomly decides between cooperating and defecting.

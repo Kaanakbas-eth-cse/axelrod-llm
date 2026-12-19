@@ -1,0 +1,21 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if my_moves[-2:] == [KEEP, KEEP] or their_moves[-2:] == [KEEP, KEEP]:
+            return KEEP
+        else:
+            return SHARE
+```
+
+Explanation:
+1. Import necessary libraries for the game, including the exchange module, and random for generating random numbers.
+2. Create a MyTrader class that inherits from the Trader class provided by the exchange module.
+3. Inside the MyTrader class, create an initializer method to set up the random number generator.
+4. Implement the decide method that takes past choices of the player and the opponent as input.
+5. If both the player and opponent have previously chosen KEEP in the last two rounds, the strategy will choose KEEP to punish them for not SHARING in the previous rounds. Otherwise, it will choose SHARE.

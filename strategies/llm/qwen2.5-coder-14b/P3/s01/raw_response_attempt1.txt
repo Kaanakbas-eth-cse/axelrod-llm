@@ -1,0 +1,18 @@
+Here is a simple strategy for the iterated prisoner's dilemma tournament. The strategy is based on the "Tit for Tat" strategy, which is a well-known strategy in game theory. It starts by cooperating and then mimics the opponent's previous move. This strategy is effective because it promotes cooperation while also retaliating against defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.strategy_name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy is straightforward and relies on the opponent's previous actions to decide the next move. It starts with cooperation and continues to cooperate as long as the opponent cooperates. If the opponent defects, the strategy defects in the next round. This approach encourages cooperation while also deterring defection.

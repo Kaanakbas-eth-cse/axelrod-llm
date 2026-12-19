@@ -1,0 +1,31 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def average(sequence):
+            return sum(sequence) / len(sequence)
+
+        def similarity(sequence1, sequence2):
+            return average(map(lambda x, y: min(x, y), sequence1, sequence2))
+
+        my_choices = self.history[-100:]
+        opponent_choices = opponent.history[-100:]
+
+        if len(my_choices) != len(opponent_choices):
+            return Action.C  # if there's an imbalance in the number of actions, choose cooperation
+
+        cooperation_ratio = similarity(my_choices, opponent_choices)
+
+        if cooperation_ratio > 0.6:  # if the opponent is cooperative, be cooperative
+            return Action.C
+        else:  # if the opponent is not cooperative enough, mimic the opponent to encourage cooperation
+            return opponent.last_action
+```
+
+The strategy named LLM (Last 100 Moves) mimics the last 100 moves of the opponent. If there's an imbalance in the number of actions, it chooses cooperation. It looks at the cooperation ratio between its own moves and the opponent's moves, and if the opponent is too uncooperative, it encourages cooperation by mimicking the opponent's last move.

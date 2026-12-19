@@ -1,0 +1,14 @@
+In this game, we will use a strategy known as Tit for Tat, which is commonly used in repeated prisoner's dilemma games. This strategy involves cooperating (sharing) on the first move and then mirroring the opponent's previous move in subsequent rounds. This approach encourages cooperation while also providing a mechanism for punishment if the opponent defects (keeps). The simplicity and effectiveness of Tit for Tat make it a strong choice for this type of repeated interaction.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:  # If there are no previous moves, start by sharing
+            return SHARE
+        else:  # Otherwise, mirror the opponent's last move
+            return their_moves[-1]
+```
+
+This strategy will likely result in a high payoff, as it encourages cooperation while providing a deterrent to defection. The initial share increases the likelihood of cooperation, and the mirroring behavior ensures that any defection is promptly responded to, discouraging further defections.

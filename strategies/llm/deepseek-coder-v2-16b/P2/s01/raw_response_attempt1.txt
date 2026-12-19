@@ -1,0 +1,20 @@
+ Here's the Python code for the strategy:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if sum(opponent.history) > len(opponent.history) / 2:  # If opponent has cooperated more than 50% of the time
+            return axelrod.Action.C  # Cooperate
+        else:
+            return axelrod.Action.D  # Otherwise, defect
+```
+
+### Explanation:
+1. **Import axelrod**: We import the axelrod module, which contains the basic structure for a player in the iterated prisoner's dilemma.
+2. **Class LLMStrategy**: We define a new class `LLMStrategy` that inherits from `axelrod.Player`.
+3. **Method strategy(self, opponent)**: This method defines the strategy. It first checks if the player's history is empty (which is true for the first move). If it is, the player cooperates.
+4. **Decision based on opponent's history**: If the opponent has cooperated more than 50% of the time based on their history, the player cooperates. Otherwise, it defects. This is a simple strategy to value mutual cooperation but also to respond to unfair or exploitative strategies from opponents.

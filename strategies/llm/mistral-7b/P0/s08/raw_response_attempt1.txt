@@ -1,0 +1,28 @@
+ Here is a Python code for a simple tit-for-tat strategy in the iterated Prisoner's Dilemma, which is a common strategy in game theory. This strategy starts by cooperating and then does whatever the opponent did in the previous round.
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    name = "LLM_TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        # Cooperate on the first move
+        if not self.history:
+            return Action.C
+
+        # Tit for tat - do as the opponent did in the previous round
+        my_last_action = self.history[-1] if self.history else None
+        opponent_last_action = opponent_history[-1] if opponent_history else None
+
+        if my_last_action == opponent_last_action:
+            return my_last_action
+        else:
+            return Action.D
+```
+
+This strategy encourages cooperation as long as the opponent also cooperates, and it retaliates with defection if the opponent defects. It's a simple yet effective strategy for repeated interactions, assuming the opponent follows a similar reciprocal strategy.

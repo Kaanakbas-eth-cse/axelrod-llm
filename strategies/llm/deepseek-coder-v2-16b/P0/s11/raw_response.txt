@@ -1,0 +1,21 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has a history, use a simple tit-for-tat strategy
+        if opponent.history:
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        # If no history, default to cooperating
+        else:
+            return axelrod.Action.C
+```
+
+Explanation:
+1. This strategy class, `LLMStrategy`, inherits from `axelrod.Player`.
+2. The `strategy` method defines the player's behavior in each round.
+3. If the opponent has a history (i.e., has made previous moves), the player will cooperate if the opponent last cooperated, otherwise, the player will defect.
+4. If the opponent has no history, the player defaults to cooperating.

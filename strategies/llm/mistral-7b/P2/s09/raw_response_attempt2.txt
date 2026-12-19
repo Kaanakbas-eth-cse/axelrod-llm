@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        if not self.history or len(self.history) < 3:
+            return Action.C
+
+        cooperative_ratio = sum(1 for round_action in self.history[-3:] if round_action == Action.C) / 3
+
+        if cooperative_ratio > 0.6:
+            return Action.C
+        elif cooperative_ratio > 0.3:
+            if opponent.history and len(opponent.history) > 0 and opponent.history[-1] == Action.C:
+                return Action.C
+        else:
+            return Action.D
+```
+
+This strategy called LLMStrategy, inherits from the Axelrod's Player class. The strategy method is used to decide the action (C for Cooperate or D for Defect) based on the last 3 actions of the player (self.history). If the ratio of cooperative actions in the last 3 rounds is greater than 0.6, the strategy will cooperate. If the ratio is between 0.3 and 0.6, the strategy will cooperate if the last action of the opponent was also cooperative. If the ratio is below 0.3, the strategy will defect. The strategy does not access any other attribute or method of the opponent and only uses the given _random generator for randomness.

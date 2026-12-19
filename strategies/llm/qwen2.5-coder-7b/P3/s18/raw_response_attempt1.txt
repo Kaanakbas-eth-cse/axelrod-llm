@@ -1,0 +1,16 @@
+This strategy implements the Tit-for-Tat algorithm, which is a well-known and effective strategy in the iterated Prisoner's Dilemma. It starts by cooperating and then mimics the opponent's previous move. To account for the possibility of the opponent defecting by mistake, the strategy occasionally defects with a small probability to test the opponent's response.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:  # If opponent has not moved yet, cooperate
+            return axl.Action.C
+        # Otherwise, copy the opponent's last move
+        last_opponent_move = opponent.history[-1]
+        # There's a 5% chance of defecting randomly
+        if self._random.random() < 0.05:
+            return axl.Action.D
+        return last_opponent_move
+```

@@ -1,0 +1,38 @@
+This Python code defines a strategy for the Iterated Prisoner's Dilemma that uses a simple tit-for-tat approach with a small probability of random defection.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            past_opponent_action = opponent.history[-1]
+            if past_opponent_action == axelrod.Action.C:
+                return axelrod.Action.C
+            elif past_opponent_action == axelrod.Action.D:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action(self._random.random() < 0.1) * axelrod.Action.D + (1 - self._random.random() < 0.1) * axelrod.Action.C   
+
+```
+
+
+
+
+**Explanation:**
+
+- **`LLMStrategy` class:** Inherits from `axelrod.Player` to define the player strategy.
+- **`strategy(self, opponent)` method:**  This method takes the `opponent` object as input and returns either `axelrod.Action.C` (Cooperate) or `axelrod.Action.D` (Defect).
+
+- **Logic:**
+    - **Initialization:** If the history is empty (first round), it always cooperates.
+    - **Tit-for-tat:**  If the opponent's last action was `C`, the player also cooperates. If the opponent's last action was `D`, the player defects.
+    - **Random Defection:**  With a small probability (determined by `self._random.random() < 0.1`), the player might defect even if the opponent cooperated in the previous round, introducing some randomness.
+
+
+
+Let me know if you'd like to explore different strategies or variations!

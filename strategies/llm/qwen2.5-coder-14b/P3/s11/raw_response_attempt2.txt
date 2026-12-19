@@ -1,0 +1,15 @@
+The strategy implemented below is based on a combination of Tit-for-Tat and a probabilistic component to make it more robust against noise. The strategy will cooperate initially and then mirror the opponent's last action. However, to introduce some randomness, there's a small probability that the action will be flipped, which helps in dealing with deterministic opponents and also adds to the unpredictability of the strategy. This approach helps in maintaining a good balance between cooperation and defection, aiming to maximize the payoff while being resilient to noise.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        last_opponent_action = opponent.history[-1]
+        # Introduce a small probability of action flipping due to noise
+        if self._random.random() < 0.05:
+            return axelrod.Action.D if last_opponent_action == axelrod.Action.C else axelrod.Action.C
+        return last_opponent_action
+```

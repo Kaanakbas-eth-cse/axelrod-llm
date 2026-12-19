@@ -1,0 +1,16 @@
+The strategy implemented here is a combination of Tit for Tat and a random element to promote cooperation while maintaining a safeguard against exploitation. It starts by sharing to encourage cooperation. After that, it mirrors the opponent's last move (Tit for Tat), which works well in environments where players tend to reciprocate. To prevent getting stuck in a cycle of sharing with exploiters, it occasionally introduces a random choice, which helps in breaking patterns and can be interpreted as a threat, potentially deterring exploitation. This approach aims to maximize the average payoff while maintaining flexibility to adapt to different opponents.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return SHARE
+        if self.rng.random() < 0.05:
+            return random.choice([SHARE, KEEP])
+        return their_moves[-1]
+```
+
+This code block defines a strategy that combines elements of Tit for Tat with a small probability of random choice to maintain a balance between cooperation and caution.

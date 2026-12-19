@@ -1,0 +1,9 @@
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.D:
+            return Action.D
+        return Action.C

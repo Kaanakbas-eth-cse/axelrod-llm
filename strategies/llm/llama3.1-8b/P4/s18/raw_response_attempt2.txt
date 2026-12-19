@@ -1,0 +1,18 @@
+**Strategy: Tit for Tat with Randomness**
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # Randomize the probability of defecting
+        defect_probability = 0.1
+        if self.rng.random() < defect_probability:
+            return KEEP
+        # Mimic the last move of the opponent, except if they defected
+        if their_moves and their_moves[-1] == KEEP:
+            return SHARE
+        return their_moves[-1]
+```
+In this strategy, we implement a variation of Tit for Tat, where we imitate the opponent's last move, unless they defected in the previous round, in which case we defect as well. We also introduce a small probability of defecting randomly, to avoid infinite cooperation and encourage adaptation to new opponents.

@@ -1,0 +1,17 @@
+In the iterated prisoner's dilemma, a strategy that prioritizes mutual cooperation while maintaining robustness against defection can be effective. This strategy will initially cooperate to encourage cooperation from the opponent, but it will also keep track of past actions to detect and respond to defections appropriately. By doing so, it aims to maximize mutual benefits while ensuring stability against exploitation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        if len(opponent.history) >= 10 and opponent.history.count(axelrod.Action.D) > opponent.history.count(axelrod.Action.C):
+            return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method first checks if the opponent has made any moves; if not, it cooperates. If the opponent's last move was defection, it defects in return. If the opponent has defected more than cooperated in the first 10 moves, it defects to discourage further defections. Otherwise, it continues to cooperate. This approach balances the desire for cooperation with the need to protect against exploitation.

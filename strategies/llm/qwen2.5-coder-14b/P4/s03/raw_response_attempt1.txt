@@ -1,0 +1,18 @@
+The strategy implemented below is a variant of the Tit-for-Tat strategy, commonly used in iterated prisoner's dilemma games. This strategy starts by sharing and then mirrors the opponent's previous move. If the opponent defects (chooses KEEP), the strategy will also defect in the next round. If the opponent cooperates (chooses SHARE), the strategy will cooperate in return. This approach encourages cooperation while also providing a deterrent against defection.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+    
+    def decide(self, my_moves, their_moves):
+        if not their_moves:  # If there are no previous moves, start by sharing
+            return SHARE
+        else:
+            return their_moves[-1]  # Mirror the opponent's last move
+```
+
+This strategy aims to build trust by initially sharing and then maintaining a cooperative stance based on the opponent's behavior. It is designed to encourage repeated cooperation while also responding appropriately to defection.

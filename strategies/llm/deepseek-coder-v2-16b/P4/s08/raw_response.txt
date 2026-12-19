@@ -1,0 +1,24 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(0)  # Seeding the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        # If the other player has always chosen KEEP, always choose SHARE
+        if all(move == KEEP for move in their_moves):
+            return SHARE
+        # If the other player has chosen SHARE at least once, and the history is not all SHARE,
+        # choose SHARE with a probability based on the history of their moves
+        elif SHARE in their_moves:
+            if self.rng.random() < len(their_moves) / (len(their_moves) + 1):
+                return SHARE
+        # Otherwise, choose KEEP
+        return KEEP
+```
+
+This code defines a strategy `MyTrader` that inherits from `Trader`. It initializes a random number generator with a seed for reproducibility. The `decide` method checks if the other player has always chosen `KEEP` and adjusts its strategy accordingly. If the other player has chosen `SHARE` at least once, it decides to `SHARE` with a probability that increases with the length of the history of their moves. If none of these conditions are met, it chooses `KEEP`.

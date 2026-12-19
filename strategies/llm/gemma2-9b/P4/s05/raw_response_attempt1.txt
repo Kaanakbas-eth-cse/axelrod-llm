@@ -1,0 +1,21 @@
+This Python code defines a strategy for the repeated exchange game. It implements a simple strategy based on the history of moves. 
+
+It analyzes the frequency of the other player's "SHARE" choices and makes its decision based on that. If the other player shares frequently, it's more likely to share as well; otherwise, it's more likely to keep.
+
+The randomness ensures the strategy isn't perfectly predictable.
+
+
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        share_count = their_moves.count(SHARE)
+        their_share_prob = share_count / len(their_moves)
+        if self.rng.random() < 0.8 * their_share_prob + 0.2:
+            return SHARE
+        else:
+            return KEEP 
+```

@@ -1,0 +1,31 @@
+The strategy outlined below is designed to promote mutual cooperation in the iterated prisoner's dilemma tournament. It uses a combination of tit-for-tat logic and probabilistic forgiveness to maintain cooperation, while also deterring defection. The strategy keeps track of the opponent's history and adjusts its behavior based on the frequency of cooperation and defection. This approach aims to balance the need for cooperation with the necessity of punishing defection to avoid exploitation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperation_rate_threshold = 0.7
+        self.randomness_factor = 0.1
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+
+        cooperation_rate = opponent.cooperations / len(opponent.history)
+        if cooperation_rate > self.cooperation_rate_threshold:
+            if self._random.random() < self.randomness_factor:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+
+    def reset(self):
+        super().reset()
+        self.cooperation_rate_threshold = 0.7
+        self.randomness_factor = 0.1
+```
+
+This strategy starts by cooperating on the first move. It then calculates the opponent's cooperation rate based on their past actions. If the cooperation rate is above a certain threshold (0.7), the strategy will cooperate with a small probability of defecting to maintain tension and avoid over-reliance on cooperation. If the cooperation rate falls below the threshold, the strategy defects to punish the opponent. The `reset` method ensures that the strategy's parameters are reset at the beginning of each match.

@@ -1,0 +1,39 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+Explanation:
+1. Import necessary modules: `Trader` and constants `SHARE` and `KEEP` from `exchange`.
+2. Import `random` for generating random numbers.
+3. Define a class `MyTrader` that inherits from `Trader`.
+4. Initialize the random number generator `self.rng` in the constructor.
+5. Implement the `decide` method:
+   - If either `my_moves` or `their_moves` is empty, return `SHARE`.
+   - Otherwise, use the last moves in the lists to decide:
+     - If both last moves are `SHARE`, return `SHARE`.
+     - If the last move is `SHARE` and the other is `KEEP`, return `KEEP`.
+     - If the last move is `KEEP` and the other is `SHARE`, return `KEEP`.
+     - If all else fails, use a random decision (50% chance to return `SHARE` and 50% chance to return `KEEP`).

@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_length = min(len(self.history), len(opponent.history))
+ my_cooperative_moves = sum(1 for move in self.history[-history_length:] if move == Action.C)
+ opp_cooperative_moves = sum(1 for move in opponent.history[-history_length:] if move == Action.C)
+
+ if history_length == 0 or (my_cooperative_moves >= opp_cooperative_moves + 2):
+ return Action.D
+
+ if self._random.random() < 0.1 + (my_cooperative_moves - opp_cooperative_moves) / history_length:
+ return Action.C
+
+ return Action.D
+```
+
+This code defines a new player strategy called LLM, which inherits from the axelrod.Player class. The strategy method takes an opponent as input and returns an axelrod.Action object, either Action.C for cooperate or Action.D for defect.
+
+In this strategy, the player counts the number of cooperative moves it has made in the last 'history_length' moves, where history_length is the minimum length of both players' history. It does the same for the opponent.
+
+If the player has made at least 2 more cooperative moves than the opponent in the last history_length moves or if the game has just started (history_length == 0), the player defects.
+
+If the player has made more cooperative moves than the opponent but not enough to defect, it checks a random number against a threshold that depends on the number of cooperative moves and the length of history. If the random number is less than the threshold, the player cooperates. Otherwise, it defects.
+
+The random number generation is done using the random number generator provided by axelrod, self._random.random(), which returns a real number in the range [0, 1).

@@ -1,0 +1,25 @@
+In this iterated prisoner's dilemma tournament, the goal is to achieve the highest total score by deciding whether to cooperate (C) or defect (D) in each round. The strategy should adapt based on the opponent's previous actions to maximize the payoff. Here's a Python strategy that implements a Tit-for-Tat approach, which is a well-known effective strategy in such tournaments. This strategy starts by cooperating and then mirrors the opponent's last action in subsequent rounds.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    """A player that starts by cooperating and then defects if the opponent defects."""
+    
+    name = 'LLMStrategy'
+    classifier = {
+        'memory_depth': 1,  # Only considers the opponent's last move.
+        'stochastic': False,
+        'long_run_time': False,
+        'inspects_source': False,
+        'manipulates_source': False,
+        'manipulates_state': False
+    }
+    
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Cooperate on the first move.
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D  # Defect if the opponent defected last round.
+        return axelrod.Action.C  # Cooperate otherwise.
+```

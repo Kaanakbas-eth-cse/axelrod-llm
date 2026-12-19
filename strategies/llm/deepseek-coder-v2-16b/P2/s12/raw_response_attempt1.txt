@@ -1,0 +1,17 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Cooperate if the opponent cooperated last round
+        else:
+            if self._random.random() < 0.1:  # 10% chance to defect
+                return axrod.Action.D
+            else:
+                return axrod.Action.C  # Otherwise, cooperate
+```
+
+This strategy, `LLMStrategy`, starts by cooperating in the first round. In subsequent rounds, it cooperates if the opponent cooperated in the previous round. With a 10% chance, it defects regardless of the opponent's last action. This approach balances cooperation with occasional defection, aiming to maintain mutual cooperation while not being overly susceptible to exploitation by always cooperating.

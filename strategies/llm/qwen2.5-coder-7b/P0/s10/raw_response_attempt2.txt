@@ -1,0 +1,24 @@
+In this iterated Prisoner's Dilemma tournament, we'll implement a strategy that incorporates elements of both cooperation and defection based on the opponent's past behavior. Specifically, we'll use a combination of Tit-For-Tat and Random strategies. Tit-For-Tat starts by cooperating and then mirrors the opponent's previous move. Random simply plays C or D randomly. Our strategy will switch between these two based on the opponent's behavior: if the opponent defects more than cooperates, we'll switch to Random, and if the opponent cooperates more than defects, we'll switch back to Tit-For-Tat.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    name = "Tit-For-Tat with Random Switch"
+    
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        elif len(opponent.history) < 2:
+            return axl.Action.TIT_FOR_TAT
+        else:
+            c_count = opponent.history.count(axl.Action.C)
+            d_count = opponent.history.count(axl.Action.D)
+            if d_count > c_count:
+                return axl.Action.RANDOM
+            else:
+                return axl.Action.TIT_FOR_TAT
+```
+This code defines a strategy class that alternates between Tit-For-Tat and Random based on the opponent's previous actions, aiming to maximize long-term cooperation.

@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        cooperations = sum(1 for _ in history if _ == Action.C)
+        defections = len(history) - cooperations
+
+        if defections >= 3 * cooperations:
+            return Action.D
+        elif defections >= cooperations:
+            return Action.C
+        else:
+            r = self._random.random()
+            return Action.C if r <= 0.2 + 0.8 * (cooperations / defections) else Action.D
+```
+
+This code defines the LLM strategy that takes the past actions from the self.history and opponent.history and computes the number of cooperations and defections. It then uses a probability function to decide whether to cooperate or defect based on the ratio of cooperations to defections. The probability of choosing C is higher when there are more cooperations compared to defections, while the probability of choosing D increases when there are more defections compared to cooperations. The probability is between 0 and 1, as required.

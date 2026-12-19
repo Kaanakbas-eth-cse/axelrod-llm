@@ -1,0 +1,29 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament. It leverages the Axelrod library for game interaction and defines a strategy named "LLMStrategy" that observes past actions and makes cooperative (C) or defection (D) decisions based on observed patterns. The strategy aims to build trust by initially cooperating and responding to defection with defection. 
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        my_last_action = self.history[-1]
+        opponent_last_action = opponent.history[-1]
+        if my_last_action == Action.C and opponent_last_action == Action.D:
+            return Action.D
+        return Action.C
+```
+
+**Explanation:**
+
+- **Imports:** Necessary libraries `axelrod` and `random` are imported for game interaction and random number generation.
+
+- **LLMStrategy Class:**  A new class `LLMStrategy` inheriting from `axelrod.Player` is defined to represent our strategy.
+
+- **strategy(self, opponent):** This method implements the core logic of our strategy.
+    - **Initial Cooperation:** If there's no history (first round), it always chooses 'C' (cooperate) to establish initial trust.
+    - **Tit for Tat Logic:**  If the opponent previously defected, this strategy defects in the current round. Otherwise, it cooperates.
+
+**Strategy Summary:**
+
+This strategy embodies a simple but powerful principle: cooperate initially to build trust, and respond to defection with defection to discourage future defection. This "Tit for Tat" approach has been shown to be successful in iterated prisoner's dilemma tournaments.

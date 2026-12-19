@@ -1,0 +1,33 @@
+This code implements a simple strategy for the iterated Prisoner's Dilemma based on tit-for-tat with a random noise element. It starts by cooperating and then mirrors the opponent's previous action. A small probability of randomizing the action is introduced to avoid getting stuck in a suboptimal pattern.
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            last_opponent_action = opponent.history[-1]
+            if self._random.random() < 0.05:
+                return axelrod.Action.random()
+            elif last_opponent_action == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+``` 
+
+**Explanation:**
+
+* The `LLMStrategy` class inherits from `axelrod.Player` to define our strategy.
+* The `strategy` method takes the `opponent` object as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+* The strategy starts by cooperating in the first round, regardless of the opponent's action.
+* Subsequently, it adopts a tit-for-tat approach, mirroring the opponent's previous action.
+* A small probability (0.05) is introduced to randomly choose either cooperation or defection, preventing the strategy from getting stuck in a suboptimal pattern. 
+
+
+
+Let me know if you have any other questions.

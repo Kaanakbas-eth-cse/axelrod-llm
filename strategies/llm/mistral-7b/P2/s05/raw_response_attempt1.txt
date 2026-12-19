@@ -1,0 +1,19 @@
+ ```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the opponent has cooperated more than 60% of the time
+        cooperation_percentage = sum(opponent.history[-100:] == Action.C) / 100
+        if cooperation_percentage > 0.6:
+            return Action.C
+        # Otherwise, defect to encourage the opponent to cooperate more
+        return Action.D
+```
+
+This Python code defines a simple LLM (Long-run Mimic) strategy for the iterated prisoner's dilemma game. The strategy cooperates if the opponent has cooperated more than 60% of the time in the past 100 moves, and defects otherwise. The goal is to encourage mutual cooperation by mimicking the opponent's behavior.

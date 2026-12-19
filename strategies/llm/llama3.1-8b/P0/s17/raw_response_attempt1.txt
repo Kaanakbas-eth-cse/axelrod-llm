@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy: Tit for Tat with Randomness**
+===========================================================
+
+**Strategy Overview**
+--------------------
+
+This strategy is a variant of Tit for Tat, where it mirrors the opponent's previous move, but with a 20% chance to defect unconditionally.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        """
+        Returns C (cooperate) or D (defect) based on the opponent's last move
+        and the player's history.
+        """
+        # Unconditional defection with 20% chance
+        if self._random.random() < 0.2:
+            return ax.Action.D
+
+        # Mirrors opponent's last move if it exists
+        if opponent.history:
+            return opponent.history[-1]
+        # Otherwise, cooperate
+        return ax.Action.C
+```
+This strategy uses the `self._random.random()` method to generate random numbers and is designed to follow the specified contract.

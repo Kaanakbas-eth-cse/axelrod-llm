@@ -1,0 +1,20 @@
+This strategy, named `LLMStrategy`, is designed for the iterated prisoner's dilemma tournament. It values mutual cooperation highly and aims to foster a cooperative environment. The strategy will initially cooperate but will defect if the opponent defects more than 10% of the time. Additionally, if the opponent defects in the last round, the strategy will defect as a retaliatory measure. This approach encourages cooperation while maintaining a safeguard against exploitative behavior.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:  # If opponent has no history, start by cooperating
+            return axelrod.Action.C
+        
+        defect_ratio = opponent.history.count(axelrod.Action.D) / len(opponent.history)
+        if defect_ratio > 0.1:  # If opponent defects more than 10% of the time, defect
+            return axelrod.Action.D
+        
+        if opponent.history[-1] == axelrod.Action.D:  # If opponent defected last round, defect
+            return axelrod.Action.D
+        
+        return axelrod.Action.C  # Otherwise, cooperate
+```

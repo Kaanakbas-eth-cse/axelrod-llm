@@ -1,0 +1,37 @@
+This Python code implements a strategy for the iterated prisoner's dilemma that uses a probabilistic approach based on the opponent's past behavior. The strategy adapts its cooperation rate based on the likelihood of the opponent cooperating or defecting in the previous round. If the opponent cooperated in the previous round, the player has a higher probability of cooperating again. Conversely, if the opponent defected, the probability of cooperating decreases.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C  # If it's the first round, cooperate
+        
+        # Calculate the probabilities of the opponent cooperating and defecting
+        opponent_cooperated = opponent.history.count(axl.Action.C)
+        opponent_defected = opponent.history.count(axl.Action.D)
+        total_moves = len(opponent.history)
+        
+        if total_moves == 0:
+            return axl.Action.C  # Fallback to cooperate if no history
+        
+        # Calculate the probability of the opponent cooperating
+        p_opponent_c = opponent_cooperated / total_moves
+        
+        # Calculate the probability of the opponent defecting
+        p_opponent_d = opponent_defected / total_moves
+        
+        # Set the cooperation threshold based on the opponent's history
+        cooperation_threshold = 0.5 + (p_opponent_c - p_opponent_d) * 0.3
+        
+        # Choose the action based on the cooperation threshold
+        if self._random.random() < cooperation_threshold:
+            return axl.Action.C
+        else:
+            return axl.Action.D
+```
+
+This strategy dynamically adjusts its behavior based on the observed pattern of cooperation and defection from the opponent, making it more likely to cooperate when the opponent has a higher likelihood of doing so, and vice versa.

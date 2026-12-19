@@ -1,0 +1,27 @@
+To ensure a consistent and predictable behavior in the repeated exchange game, it's crucial to seed the random number generator. This prevents the strategy from being non-deterministic and ensures that the same sequence of random choices is made across different runs with the same seed. Here is the corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random(42)  # Seed the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # First move
+            return self.rng.choice([SHARE, KEEP])
+        
+        # Tit for tat strategy with a probabilistic element
+        if their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            # Keep with a 10% probability to avoid getting stuck in a KEEP cycle
+            if self.rng.random() < 0.1:
+                return KEEP
+            else:
+                return SHARE
+
+```
+
+This strategy uses a seeded random number generator to ensure deterministic behavior. It starts with a random choice on the first move and then follows a tit-for-tat strategy with a 10% chance of randomly choosing KEEP to avoid getting stuck in a KEEP-KEEP cycle.

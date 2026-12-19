@@ -1,0 +1,42 @@
+This Python code defines a strategy for the iterated Prisoner's Dilemma tournament.  
+
+It incorporates a tit-for-tat approach, mirroring the opponent's previous action while occasionally defecting randomly.
+
+The code uses the `axelrod` library to interact with the tournament environment.
+
+
+```python
+from axelrod import Action, Player, Strategy
+import random
+
+class LLMStrategy(Strategy):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        else:
+            if opponent.history[-1] == Action.C:
+                return Action.C
+            else:
+                return Action.D if self._random.random() < 0.1 else Action.C
+``` 
+
+ **Explanation:**
+
+
+
+*   **Class Definition:** The code defines a class named `LLMStrategy` that inherits from the `axelrod.Strategy` class. This inheritance allows the strategy to interact with the Prisoner's Dilemma tournament environment provided by the `axelrod` library.
+
+*   **`strategy` Method:** The core logic resides in the `strategy` method. It takes the opponent's history as input.
+
+*   **Initialization:** If either player's history is empty, the strategy defaults to cooperation (`Action.C`).
+
+*   **Tit-for-Tat:** For subsequent rounds, the strategy mirrors the opponent's previous action. If the opponent cooperated, the strategy cooperates; if the opponent defected, the strategy defects.
+
+*   **Random Defect:** There is a 10% probability that the strategy will defect randomly, even if the opponent cooperated. This introduces a small element of unpredictability.
+
+
+
+Let me know if you'd like to explore variations of this strategy or have any other questions about the Prisoner's Dilemma!

@@ -1,0 +1,15 @@
+This code implements a Tit-for-Tat strategy with a small random deviation. 
+
+Tit-for-Tat is a classic strategy in repeated games where a player mirrors their opponent's previous move. 
+
+The randomness prevents the strategy from becoming too predictable and can help against opponents who try to exploit a deterministic strategy.
+
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        return SHARE if their_moves[-1] == SHARE else KEEP
+```

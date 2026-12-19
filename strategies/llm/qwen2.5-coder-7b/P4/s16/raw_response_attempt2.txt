@@ -1,0 +1,19 @@
+Explanation: To ensure reproducibility and to follow the contract, we need to seed the random number generator. This way, the sequence of random numbers generated will be the same each time the code is run, given the same seed. Here's a corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, seed=42):  # Seeding the random number generator
+        self.rng = random.Random(seed)
+    
+    def decide(self, my_moves, their_moves):
+        # Your strategy logic here
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This version includes seeding the random number generator in the `__init__` method, ensuring that the sequence of random choices is consistent across multiple runs of the game.

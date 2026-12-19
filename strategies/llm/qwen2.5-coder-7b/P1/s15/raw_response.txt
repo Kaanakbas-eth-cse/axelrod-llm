@@ -1,0 +1,20 @@
+**Explanation:** The strategy I'm proposing is based on a combination of Tit-For-Tat and random cooperation. The idea is to start by cooperating, then imitate the opponent's last move after the first round. However, there's a 10% chance to randomly choose a different action each round to break any patterns the opponent might be using. This should help me adapt to various strategies, including those that copy my moves.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # Start by cooperating
+        if len(self.history) == 1:
+            return opponent.history[0]  # Mimic the opponent's first move
+        if self._random.random() < 0.1:  # 10% chance to be random
+            return axl.Action.C if self._random.random() < 0.5 else axl.Action.D
+        else:
+            return opponent.history[-1]  # Otherwise, mimic the opponent's last move
+```
+
+**Explanation of the strategy:** The strategy is to start by cooperating. After that, the player will mimic the opponent's last move. However, there is a 10% chance that the player will choose to cooperate or defect randomly, regardless of the opponent's last move. This should help the player avoid being exploited by strategies that copy the player's moves, and it may also help the player score higher against strategies that exploit predictability.

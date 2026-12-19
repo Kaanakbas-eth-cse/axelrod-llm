@@ -1,0 +1,25 @@
+**Prisoner's Dilemma Strategy: Tit for Tat with Adaptation**
+=====================================
+
+This code defines a strategy for the iterated prisoner's dilemma that values mutual cooperation. It uses a combination of Tit for Tat and adaptive behavior.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if self.history and self.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        elif self.history and opponent.history and self.history[-1] == opponent.history[-1]:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.C
+```
+
+This strategy works as follows:
+
+1. If the player has defected in the previous round, it will continue to defect in this round.
+2. If the player and its opponent have cooperated in the previous round, it will cooperate again in this round.
+3. If neither of the above conditions is met, the player will cooperate.
+
+This strategy is a combination of Tit for Tat and adaptation to mutual cooperation. It starts by cooperating and only defects if its opponent defects. If both players cooperate, it adapts by continuing to cooperate.

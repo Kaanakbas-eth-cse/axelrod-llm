@@ -1,0 +1,17 @@
+The Iterated Prisoner's Dilemma is a classic game in game theory, where two players repeatedly choose to either cooperate (C) or defect (D). The goal is to maximize the total score over the rounds. A good strategy should balance the need to exploit the opponent's tendencies while also maintaining cooperation to avoid exploitation.
+
+Here's a Python code block implementing a strategy called "Tit for Tat," which is known to perform well in the Iterated Prisoner's Dilemma:
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        # Tit for Tat strategy: cooperate first, then mirror the opponent's previous move
+        if len(self.history) == 0:
+            return axl.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy starts by cooperating (C) in the first round and then mirrors the opponent's previous move in subsequent rounds. This approach tends to lead to mutual cooperation, which results in the highest possible score in the Iterated Prisoner's Dilemma.

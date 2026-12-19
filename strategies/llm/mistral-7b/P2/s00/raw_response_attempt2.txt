@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        if len(self.history) < 20:  # only start cooperating after some initial rounds
+            return Action.C
+
+        # calculate average past actions of opponent
+        opponent_avg = sum(opponent.history[-20:]) / 20
+
+        # calculate average past actions of self
+        self_avg = sum(self.history[-20:]) / 20
+
+        # cooperate if opponent cooperated more often in the past
+        if opponent_avg > self_avg:
+            return Action.C
+        else:
+            return Action.D
+```
+
+In this version, I have corrected the indentation issue in the previous answer to adhere to the contract's requirements. The LLM strategy calculates the average past actions of the opponent and itself over the last 20 rounds and decides to cooperate if the opponent cooperated more often. It starts cooperating only after some initial rounds (less than 20).

@@ -1,0 +1,24 @@
+Here is a corrected version of your strategy that follows the contract and uses a seeded random number generator to ensure consistency across runs:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(42)  # Seed the random number generator for consistency
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:
+            return SHARE  # Initial choice can be arbitrary
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. The `__init__` method initializes the `MyTrader` class and seeds the random number generator with a fixed value (42) to ensure that the sequence of random numbers is the same across different runs.
+2. The `decide` method makes a decision based on a random threshold (0.5). If the random number is less than 0.5, it shares; otherwise, it keeps. This introduces some randomness into the strategy while ensuring that the strategy is consistent across different runs.

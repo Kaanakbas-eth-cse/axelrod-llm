@@ -1,0 +1,16 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has a history, check if it contains 'D' (defect)
+        if 'D' in opponent.history:
+            # If opponent has defected at least once, defect with a probability based on opponent's history length
+            if self._random.random() < len(opponent.history) / 200:
+                return axelrod.Action.D
+        # Otherwise, cooperate
+        return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if the opponent has ever defected (`'D' in opponent.history`). If so, it defects with a probability based on the length of the opponent's history. If the opponent has never defected, it cooperates (`axelrod.Action.C`). The probability is determined by the ratio of the opponent's history length to 200. This is a simple strategy that tries to defect if the opponent has ever defected, otherwise cooperates.

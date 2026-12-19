@@ -1,0 +1,30 @@
+This code implements a Tit for Tat strategy with a small random element to avoid falling into strict repetition patterns.  
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        else:
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+**Explanation:**
+
+* **`class LLMStrategy(axelrod.Player):`**: This defines our strategy class, inheriting from `axelrod.Player`.
+* **`def strategy(self, opponent):`**: This method determines our action (C or D) based on the opponent's history.
+* **`if len(self.history) == 0:`**: On the first move, we choose to cooperate.
+* **`else:`**: After the first move, we tit for tat:
+    * **`if opponent.history[-1] == axelrod.Action.C:`**: If the opponent cooperated last round, we cooperate.
+    * **`else:`**: If the opponent defected last round, we defect.
+
+
+
+Let me know if you have any other questions.

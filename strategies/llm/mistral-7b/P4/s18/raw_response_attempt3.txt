@@ -1,0 +1,22 @@
+ I'm sorry for the confusion in my previous response. Here's a corrected version of the strategy in Python that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+from random import randint, Random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = Random()
+        self.rng.seed(hash((self.__class__.__name__, id(self))))
+
+    def decide(self, my_moves, their_moves):
+        average_score = (sum(my_moves) + sum(their_moves)) / len(my_moves)
+
+        if average_score > 12 or (average_score > 10 and self.rng.random() < 0.5):
+            return KEEP
+        else:
+            return SHARE
+```
+
+In this strategy, the decision to SHARE or KEEP is based on the average score over the past moves. If the average score is greater than 12 or if it's greater than 10 and a random number between 0 and 1 is less than 0.5, the strategy chooses to KEEP. Otherwise, it chooses to SHARE. The random number generator is seeded with a hash of the strategy name and the strategy instance ID to ensure reproducibility of results.

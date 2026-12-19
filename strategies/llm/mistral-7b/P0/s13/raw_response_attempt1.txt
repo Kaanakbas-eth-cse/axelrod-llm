@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperation in the first round, then adapt based on opponent's behavior
+        if self.round < 2:
+            return Action.C
+
+        # Count the number of defections by the opponent and myself
+        opp_defects = sum(1 for action in opponent.history if action == Action.D)
+        my_defects = sum(1 for action in self.history if action == Action.D)
+
+        # Adjust the probability of cooperating based on our own defections
+        cooperate_prob = (1 - my_defects / self.round) * 0.8 + 0.2
+
+        # If the opponent has defected more than cooperated, defect with higher probability
+        if opp_defects > len(opponent.history) - opp_defects:
+            cooperate_prob *= math.exp(0.5 * (opp_defects - (len(opponent.history) - opp_defects)))
+
+        # Randomly decide to cooperate or defect based on the adjusted probability
+        return Action.C if self._random.random() < cooperate_prob else Action.D
+```
+
+This strategy cooperates in the first round, then adapts its cooperation probability based on its own and the opponent's defections throughout the game. The strategy also takes into account the number of rounds played to avoid early game bias. The probability of cooperating in each round is adjusted using an exponential function to give more weight to recent behaviors of the opponent. The strategy uses the randomness provided by `self._random.random()` to decide whether to cooperate or defect based on the adjusted probability.

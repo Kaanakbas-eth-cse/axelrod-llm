@@ -1,0 +1,27 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        self.id = id
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if sum(my_moves + their_moves) > math.inf:
+            # If the total number of SHARE or KEEP is greater than infinity, it indicates an infinite loop with the same strategy. In this case, randomly choose KEEP to avoid the loop.
+            return KEEP
+
+        if self.id in my_moves:
+            # If the current strategy (represented by the id) is previously used by self, choose the opposite of the last move of the current strategy.
+            if my_moves[-1] == self.id:
+                return my_moves[-2]
+            else:
+                return my_moves[-1]
+
+        # If the current strategy is not previously used by self, choose randomly between SHARE and KEEP.
+        return SHARE if self.rng.random() > 0.5 else KEEP
+```
+
+The code above defines a simple strategy that avoids infinite loops with the same strategy and mimics the opponent's strategy if the current strategy has been used by the agent itself. Otherwise, it chooses between SHARE and KEEP randomly.

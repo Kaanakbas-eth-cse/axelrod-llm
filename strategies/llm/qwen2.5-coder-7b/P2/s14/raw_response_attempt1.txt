@@ -1,0 +1,24 @@
+### Explanation:
+This strategy aims to promote mutual cooperation by initially cooperating and then adjusting its strategy based on the opponent's history. It will continue to cooperate as long as the opponent has cooperated at least as many times as it has, ensuring that both players end up with higher payoffs than by defecting.
+
+### Python Code:
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "LLM Cooperation Strategy"
+    
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # Initial cooperation
+        
+        # Count the number of cooperations and defections by both players
+        my_cooperations = self.history.count(axl.Action.C)
+        opponent_cooperations = opponent.history.count(axl.Action.C)
+        
+        # Continue cooperating if the opponent has cooperated at least as many times as me
+        if opponent_cooperations >= my_cooperations:
+            return axl.Action.C
+        else:
+            return axl.Action.D  # Defect if the opponent has not cooperated enough
+```

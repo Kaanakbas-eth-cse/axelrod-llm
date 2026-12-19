@@ -1,0 +1,17 @@
+ Here's a simple strategy class for the iterated prisoner's dilemma tournament, based on the Axelrod library in Python. This strategy is a tit-for-tat variation, where the player cooperates if the opponent has cooperated in the previous round, and defects otherwise.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Cooperate if opponent cooperated last round
+        return axelrod.Action.D  # Defect otherwise
+```
+
+This strategy starts by cooperating in the first move. If the opponent has cooperated in the previous round, it will also cooperate; otherwise, it will defect. This strategy does not learn from the opponent's actions, as per the requirement to not analyze opponent's history beyond the last move.
+
+This is a basic tit-for-tat strategy without any memory or learning mechanisms.

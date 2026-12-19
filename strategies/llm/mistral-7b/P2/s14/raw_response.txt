@@ -1,0 +1,46 @@
+ Here is a Python code for a strategy named `LLMStrategy` that cooperates most of the time but also defects occasionally to avoid being consistently exploited:
+
+```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+        if history_length == 0:
+            return Action.C
+
+        cooperative_moves = sum([action == Action.C for action in self.history[-history_length:]])
+        opponent_cooperative_moves = sum([action == Action.C for action in opponent.history[-history_length:]])
+
+        self_cooperation_rate = cooperative_moves / history_length if history_length > 0 else 0
+        opponent_cooperation_rate = opponent_cooperative_moves / history_length if history_length > 0 else 0
+
+        cooperation_threshold = 0.7
+
+        if self_cooperation_rate > cooperation_threshold:
+            if opponent_cooperation_rate > cooperation_threshold:
+                # Both cooperative players cooperate
+                return Action.C
+            else:
+                # Defect to punish the non-cooperative opponent
+                return Action.D
+        else:
+            # Defect to avoid being consistently exploited
+            if random.uniform(0, 1) < (1 - cooperation_threshold) ** 2:
+                return Action.D
+            else:
+                # Cooperate to maintain a chance of cooperation
+                return Action.C
+```
+
+This strategy works by first checking the length of each player's history. If the history is empty, both players will start by cooperating. Otherwise, it calculates the cooperation rate for both players over the past rounds.
+
+The cooperation threshold is set to 0.7. If both players have a cooperation rate above the threshold, they will cooperate. If the player's cooperation rate is above the threshold but the opponent's rate is below, the player will defect to punish the opponent.
+
+If the player's cooperation rate is below the threshold, it will defect with a probability that increases as the cooperation rate decreases and the opponent's cooperation rate increases, to prevent being consistently exploited. This allows the strategy to cooperate more frequently when facing cooperative opponents while still protecting itself from being exploited.

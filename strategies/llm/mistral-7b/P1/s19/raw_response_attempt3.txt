@@ -1,0 +1,31 @@
+ Here's a corrected version of the strategy, using the correct attribute names for the opponent's history:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLMCorrected"
+
+    def strategy(self, opponent):
+        opponent_history = opponent.history[0] if len(opponent.history) > 0 else []
+        own_history = self.history[0] if len(self.history) > 0 else []
+
+        num_matches = len(own_history) if len(own_history) > len(opponent_history) else len(opponent_history)
+        same_strategy = all(own[0] == opponent[0] for own, opponent in zip(own_history[-num_matches:], opponent_history[-num_matches:]))
+
+        if same_strategy:
+            if num_matches >= 10:
+                return Action.C
+            elif random.random() < 0.3:
+                return Action.C
+            else:
+                return Action.D
+        elif random.random() < 0.3:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy uses the LLM strategy from the previous response but corrects the attribute names for the opponent's history, as suggested. The strategy keeps track of the last 10 moves against the same opponent and cooperates if it has been playing with the same strategy for at least 10 moves. Otherwise, it uses randomness to decide whether to cooperate or defect.

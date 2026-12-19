@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy: Tit-for-Tat with Defector**
+==============================================================
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        history = self.history[-2:]  # last two actions
+
+        if history == [(axelrod.Action.C, axelrod.Action.C), (axelrod.Action.C, axelrod.Action.C)]:
+            # opponent cooperated in the last two rounds, I'll cooperate too
+            return axelrod.Action.C
+        elif history == [(axelrod.Action.C, axelrod.Action.C), (axelrod.Action.C, axelrod.Action.D)]:
+            # opponent defected in the last round, I'll defect too
+            return axelrod.Action.D
+        elif history == [(axelrod.Action.C, axelrod.Action.D), (axelrod.Action.C, axelrod.Action.C)]:
+            # opponent defected in the last round, I'll cooperate this time
+            return axelrod.Action.C
+        elif history == [(axelrod.Action.C, axelrod.Action.D), (axelrod.Action.C, axelrod.Action.D)]:
+            # opponent defected in the last two rounds, I'll defect this time
+            return axelrod.Action.D
+        else:
+            # I'll start with cooperation
+            return axelrod.Action.C
+```
+
+This strategy is a variation of the well-known Tit-for-Tat strategy, which starts by cooperating and then mirrors the opponent's previous action. In this case, I've added a twist to make it more aggressive: if the opponent defects twice in a row, I'll defect this time. This is to account for the possibility that some opponents may try to exploit the Tit-for-Tat strategy by defecting once in a while.

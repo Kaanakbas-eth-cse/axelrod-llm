@@ -1,0 +1,18 @@
+This Python code defines a strategy for the iterated prisoner's dilemma tournament that emphasizes mutual cooperation.  It uses a simple tit-for-tat approach, starting with cooperation and then mirroring the opponent's previous action. 
+
+```python
+from axelrod import Action, Player
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1])
+```
+
+This strategy begins by cooperating in the first round. Subsequently, it replicates the opponent's previous action.  This fosters cooperation by rewarding reciprocation while punishing defection.
+
+
+

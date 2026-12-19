@@ -1,0 +1,31 @@
+ Here's a corrected version of the strategy, using `random.seed()` to make the random number generation deterministic:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+
+ def __init__(self, name):
+ super().__init__(name)
+ random.seed(hash(self.name))  # Seed the random number generator
+
+ def decide(self, my_moves, their_moves):
+
+ # Compute the average choices of each option for yourself and the other player
+ avg_self = sum(my_moves)/len(my_moves) if my_moves else 0
+ avg_other = sum(their_moves)/len(their_moves) if their_moves else 0
+
+ # Calculate the expected payoff for SHARE and KEEP, based on average choices
+ payoff_share = (6 * avg_self + 0 * (1 - avg_self)) * (6 * avg_other + 2 * (1 - avg_other))
+ payoff_keep = (0 * avg_self + 10 * (1 - avg_self)) * (2 * avg_other + 10 * (1 - avg_other))
+
+ # Choose the option with higher expected payoff
+ if payoff_share > payoff_keep:
+ return SHARE
+ else:
+ return KEEP
+```
+
+In this strategy, the `MyTrader` class is defined with an initializer to seed the random number generator, and a `decide` method that calculates the average choices of SHARE and KEEP for the player and the other player, then computes the expected payoff for each option based on those averages. The player will choose SHARE if the expected payoff is higher, and KEEP otherwise.

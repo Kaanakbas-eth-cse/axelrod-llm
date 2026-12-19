@@ -1,0 +1,28 @@
+This code implements a Tit-for-Tat strategy with a random initialization phase. Tit-for-Tat is a well-known strategy in the iterated Prisoner's Dilemma that starts by cooperating and then mirrors the opponent's previous move. The random initialization helps to break symmetry and prevent opponents from easily predicting the strategy.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    def __init__(self):
+        self.history = []
+        self._random = random.Random(seed=random.randint(1, 1000)) 
+        
+    def strategy(self, opponent):
+        if len(self.history) == 0: 
+            return Action.C if self._random.random() < 0.5 else Action.D
+        return Action.C if opponent.history[-1] == Action.C else Action.D 
+``` 
+
+
+
+**Explanation:**
+
+* **Initialization:** The `__init__` method initializes the player's history list and sets up a random number generator. 
+* **Strategy Function:** The `strategy` function takes the opponent's history as input. It first checks if this is the first round. If it is, it randomly chooses to cooperate or defect with a 50/50 probability.  Otherwise, it follows the Tit-for-Tat rule: cooperating if the opponent cooperated in the previous round and defecting otherwise. 
+
+
+
+Let me know if you'd like to explore other strategies or variations on this one!

@@ -1,0 +1,25 @@
+ Here's a Python code block that defines a strategy class `LLMStrategy` inheriting from `axelrod.Player` and implementing the `strategy` method. The strategy is a tit-for-tat approach with a slight modification to favor mutual cooperation by cooperating slightly more often than defecting when the opponent has cooperated in the past.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if random.random() < 0.55:  # 55% chance to cooperate, 45% chance to defect
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+Explanation:
+1. **Importing Required Modules**: The code imports `axelrod` for the prisoner's dilemma framework, and `random` for generating random numbers.
+2. **Class Definition**: `LLMStrategy` inherits from `axelrod.Player`.
+3. **Strategy Method**: The `strategy` method is defined to choose actions based on the opponent's history.
+   - On the first move, it always cooperates (`axelrod.Action.C`).
+   - For subsequent moves, it uses a 55% probability to cooperate and a 45% probability to defect, aiming to balance cooperation and defection based on the opponent's past actions.
+   - The random probability is set to 0.55, which leans slightly towards cooperation.
+
+This strategy aims to balance mutual cooperation with occasional defection, adapting to the opponent's behavior without being overly predictable.

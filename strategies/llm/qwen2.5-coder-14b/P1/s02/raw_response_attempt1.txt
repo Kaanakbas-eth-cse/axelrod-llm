@@ -1,0 +1,17 @@
+The following Python code implements a strategy for the Iterated Prisoner's Dilemma tournament. This strategy is based on the concept of Tit for Tat, which is a simple and well-known strategy in game theory. The strategy involves cooperating on the first move and then mirroring the opponent's previous move in subsequent rounds. This approach is effective because it promotes cooperation while also punishing defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        # On the first move, always cooperate
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        # Otherwise, mirror the opponent's last move
+        return opponent.history[-1]
+```
+
+This strategy is straightforward and relies on the assumption that the opponent will reciprocate cooperation and punish defection. It is designed to foster a cooperative environment while being resilient to exploitation by defectors.

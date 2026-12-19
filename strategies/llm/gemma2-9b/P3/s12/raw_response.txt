@@ -1,0 +1,21 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament.  
+
+The strategy is designed to be forgiving of mistakes and to cooperate initially, hoping to find a cooperative partner. 
+
+If an opponent defects repeatedly, the strategy switches to a tit-for-tat approach, mirroring the opponent's actions.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 and len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```

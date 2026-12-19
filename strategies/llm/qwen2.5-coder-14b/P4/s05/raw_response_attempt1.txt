@@ -1,0 +1,11 @@
+The strategy implemented here is a variant of Tit-for-Tat, which is a well-known strategy in repeated games like the Iterated Prisoner's Dilemma. This strategy starts by sharing, and then mirrors the opponent's previous move. If the opponent shares, the player shares; if the opponent keeps, the player keeps. This approach encourages cooperation while maintaining a retaliatory mechanism against defection, promoting a generally cooperative outcome.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return SHARE
+        return their_moves[-1]
+```

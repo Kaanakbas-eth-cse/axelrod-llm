@@ -1,0 +1,28 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return SHARE if self.rng.random() < 0.6 else KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP if self.rng.random() < 0.6 else SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy where:
+1. If it's the first round or the opponent's last move is KEEP, it SHARE.
+2. If both participants last moves are SHARE, it SHARE.
+3. Otherwise, it SHARE with a 60% chance and KEEP with a 40% chance, using a random number generator for randomness.

@@ -1,0 +1,29 @@
+**Revised Strategy for Repeated Exchange Game**
+==============================================
+
+Here is a revised strategy in Python, based on a Tit-for-Tat approach:
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0:  # check if there's at least one move
+            last_my_move = my_moves[-1]
+            last_their_move = their_moves[-1]
+            if last_their_move == SHARE and last_my_move == SHARE:
+                return SHARE  # Tit-for-Tat: mirror their previous move
+            elif last_their_move == KEEP and last_my_move == SHARE:
+                return SHARE  # Defect when they kept, but still cooperate
+            elif last_their_move == SHARE and last_my_move == KEEP:
+                return KEEP  # Cooperate when they shared, and they defected
+            else:
+                return SHARE if self.rng.random() < 0.7 else KEEP  # Random choice with 70% prob.
+        else:
+            return SHARE  # Initialize with a cooperative move
+```
+This revised strategy addresses the `IndexError` by checking if the lists `my_moves` and `their_moves` have at least one element before trying to access their last elements. It also incorporates a Tit-for-Tat approach, with a slight randomization in the last branch to avoid being too predictable.

@@ -1,0 +1,15 @@
+ Here's a Python class `LLMStrategy` that implements a basic strategy for the iterated prisoner's dilemma tournament. The strategy is based on a simple rule: cooperate unless the opponent has defected at least once, in which case the player will defect. This strategy is inspired by the idea of tit-for-tat but with a slight modification to avoid the initial disadvantage of cooperating.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history or 'D' not in opponent.history:
+            return axelrod.Action.C  # Cooperate if opponent has not yet defected
+        if 'D' in opponent.history:
+            return axelrod.Action.D  # Defect if opponent has defected at least once
+```
+
+This strategy class inherits from `axelrod.Player` and implements the `strategy` method, which returns `C` (cooperate) if the opponent has not defected in any previous round, and `D` (defect) otherwise. The method uses the history of actions from both the player and the opponent to decide its next move.

@@ -1,0 +1,39 @@
+This code implements a Tit for Tat strategy, a classic strategy in the Prisoner's Dilemma. It starts by cooperating and then mirrors the opponent's previous action in subsequent rounds.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action(self.history[-1] == axelrod.Action.C) 
+``` 
+
+
+
+Let's break down the code:
+
+- **Import Statements:** 
+    -  `axelrod`: Provides the necessary classes and functions for interacting with the Prisoner's Dilemma tournament.
+    -  `math`:  While not explicitly used in this basic Tit for Tat, it might be needed for more complex strategies.
+    -  `random`:  Used to introduce randomness if your strategy requires it.
+
+- **Class Definition:**
+   -  `class LLMStrategy(axelrod.Player):`: This defines a class called `LLMStrategy` that inherits from `axelrod.Player`. This means it automatically has all the functionalities of a standard player in the Axelrod framework.
+
+- **Strategy Method:**
+    - `def strategy(self, opponent):`: This is the core method where you define your strategy. It takes the `opponent` as input (an instance of `axelrod.Player`), and you need to return either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+
+- **Logic:**
+   - `if len(self.history) == 0:`: This checks if it's the first round. If so, the strategy always cooperates (`return axelrod.Action.C`).
+   - `else:`: For all subsequent rounds, the strategy mirrors the opponent's previous action.
+      - `return axelrod.Action(self.history[-1] == axelrod.Action.C)`: This checks the last action in `self.history` (the opponent's previous action). If it was 'C', it returns 'C', otherwise it returns 'D'.
+
+
+
+
+Let me know if you have any more questions or would like to explore more sophisticated strategies!

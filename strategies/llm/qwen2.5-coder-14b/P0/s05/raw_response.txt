@@ -1,0 +1,19 @@
+In this iterated prisoner's dilemma tournament, we will implement a strategy that balances cooperation and defection based on the history of the opponent's actions. The strategy will use Tit for Tat as its base, which is known for its effectiveness in promoting cooperation while also defending against defection. We'll enhance this by incorporating random noise to avoid strict predictability and by occasionally cooperating even after the opponent defects to encourage long-term cooperation.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has never played before, cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Randomly introduce a small probability of defecting to avoid predictability
+        if self._random.random() < 0.05:
+            return axelrod.Action.D
+        
+        # Otherwise, play Tit for Tat: cooperate if the opponent's last move was cooperate, defect otherwise
+        return opponent.history[-1]
+```

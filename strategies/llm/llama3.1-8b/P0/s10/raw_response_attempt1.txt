@@ -1,0 +1,21 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=====================================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history[-1] == ax.Action.C and opponent.history[-1] == ax.Action.C:
+            return ax.Action.C
+        elif self.history[-1] == ax.Action.C and opponent.history[-1] == ax.Action.D:
+            return ax.Action.C
+        elif self.history[-1] == ax.Action.D and opponent.history[-1] == ax.Action.C:
+            return ax.Action.C
+        elif len(self.history) >= 100 and self.history[-100:] == [ax.Action.D]*100:
+            return ax.Action.D
+        else:
+            return ax.Action.C if self._random.random() < 0.5 else ax.Action.D
+```
+
+This strategy starts by cooperating if the opponent cooperated in the previous round. If the opponent defected, the player cooperates as well. If the player has been defecting for the last 100 rounds, it switches to defecting. Otherwise, it chooses to cooperate or defect randomly.

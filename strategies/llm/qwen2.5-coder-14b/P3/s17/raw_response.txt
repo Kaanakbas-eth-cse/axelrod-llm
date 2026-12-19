@@ -1,0 +1,30 @@
+The following Python code implements a strategy for the iterated prisoner's dilemma tournament. The strategy is based on the Tit for Tat approach, which is a well-known strategy in game theory. It cooperates on the first move and then mirrors the opponent's previous move. To handle the probability of action flips, the strategy keeps track of the intended actions and compares them with the actual actions observed in the previous round.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.intended_actions = []
+
+    def strategy(self, opponent):
+        if not self.history:
+            self.intended_actions.append(axelrod.Action.C)
+            return axelrod.Action.C
+        
+        last_round_intended = self.intended_actions[-1]
+        last_round_actual = opponent.history[-1]
+        
+        # Determine the actual action that was intended
+        if last_round_actual != last_round_intended and self._random.random() < 0.05:
+            # If the action was flipped, correct the intended action
+            self.intended_actions[-1] = axelrod.Action.D if last_round_intended == axelrod.Action.C else axelrod.Action.C
+        
+        # Mirror the opponent's last actual action
+        intended_action = last_round_actual
+        self.intended_actions.append(intended_action)
+        return intended_action
+```
+
+This strategy ensures that it correctly adapts to any action flips with a probability of 0.05 and continues to mirror the opponent's actions, aiming to maintain cooperation while being resilient to mistakes.

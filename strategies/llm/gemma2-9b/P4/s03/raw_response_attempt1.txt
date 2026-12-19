@@ -1,0 +1,27 @@
+This Python code implements a simple strategy for the repeated exchange game. It focuses on rewarding cooperative behavior by favoring SHARE when the other player has consistently chosen SHARE in the past.
+
+```python
+from exchange import Trader, SHARE, KEEP;
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        
+        num_shares = sum([1 for move in their_moves if move == SHARE])
+        
+        if num_shares / len(their_moves) > 0.8:
+            return SHARE
+        else:
+            return KEEP 
+```
+
+**Explanation:**
+
+- **Initialization:** The code starts by importing necessary classes and constants from the `exchange` module. 
+- **Trader Class:** A new class `MyTrader` is defined, inheriting from the `Trader` class provided by the `exchange` module. This allows it to participate in the game.
+- **Decision Logic:** The `decide` method takes lists of past moves (`my_moves` and `their_moves`) as input. It checks if the other player has chosen SHARE more than 80% of the time. If so, it returns `SHARE` to cooperate; otherwise, it returns `KEEP`. 
+
+
+
+

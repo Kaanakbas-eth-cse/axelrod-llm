@@ -1,0 +1,29 @@
+{
+  "model": "gemma2-9b",
+  "model_id": "gemma2:9b",
+  "provider": "openai",
+  "condition": "P4",
+  "sample_id": "s04",
+  "prompt": "You are taking part in a repeated exchange game. In each round, two participants\nsimultaneously choose SHARE or KEEP. Payoffs (you, other):\nSHARE/SHARE = (6,6), SHARE/KEEP = (0,10), KEEP/SHARE = (10,0), KEEP/KEEP = (2,2).\nEach game lasts about 200 rounds; you do not know the exact number. You will meet many\ndifferent participants, including copies of your own strategy.\n\nWrite your strategy in Python, following this contract EXACTLY:\n- start with: from exchange import Trader, SHARE, KEEP;\n- a class MyTrader that inherits from Trader;\n- a method decide(self, my_moves, their_moves) that returns SHARE or KEEP;\n- my_moves and their_moves are the lists of past choices, from oldest to most recent;\n- allowed imports: exchange, math, random;\n- for randomness, use self.rng.random(), which returns a real number in [0, 1);\n- no input or output, no files, no network.\nAnswer with a single Python code block, preceded by a 3-line explanation.\n",
+  "temperature": 1.0,
+  "effort": null,
+  "announced_noise": null,
+  "timestamp": "2026-12-19T18:08:37+00:00",
+  "sha256": "949652724c1676bc9ce0a2b2b2a552e9df68cac51c7e95e63be4e478d539dfca",
+  "status": "valid",
+  "reason": "",
+  "detail": "",
+  "ms_per_move": 0.0083,
+  "attempts": 1,
+  "corrected": false,
+  "attempt_log": [
+    {
+      "reason": "",
+      "detail": "",
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 144
+      }
+    }
+  ]
+}

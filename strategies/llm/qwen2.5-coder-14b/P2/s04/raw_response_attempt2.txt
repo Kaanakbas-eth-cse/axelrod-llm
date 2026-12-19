@@ -1,0 +1,18 @@
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Start with cooperation
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        
+        # Calculate the proportion of times the opponent has cooperated
+        opponent_cooperation_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        
+        # Cooperate if the opponent has cooperated more than 50% of the time, otherwise defect
+        if opponent_cooperation_rate > 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```

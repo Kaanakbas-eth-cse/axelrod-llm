@@ -1,0 +1,13 @@
+Here's a strategy based on Tit-for-Tat, a well-known strategy in the iterated prisoner's dilemma. This strategy cooperates on the first move and then mirrors the opponent's previous move. This approach tends to perform well because it is nice (starts by cooperating), retaliates (punishes defection), and forgives (recooperates after a round of mutual cooperation).
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        return opponent.history[-1]
+```
+
+This strategy should adhere to the contract specified, using only allowed imports and methods, and without accessing any unauthorized attributes or methods of the opponent.

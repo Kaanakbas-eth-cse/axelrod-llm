@@ -1,0 +1,24 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(opponent, 'history'):
+            return axelrod.Action.C
+        if len(opponent.history) < 2:
+            return axelrod.Action.C
+        if len(self.history) < 2:
+            return axelrod.Action.C
+
+        # Calculate the history ratio of cooperations
+        coop_ratio_opponent = sum(opponent.history[-2:]) / 2
+        coop_ratio_self = sum(self.history[-2:]) / 2
+
+        # Decide based on the ratio of cooperations
+        if coop_ratio_opponent > 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy, LLMStrategy, inherits from `axelrod.Player` and implements a simple strategy based on the recent history of cooperations by both the player and the opponent. It checks the last two actions of both the player and the opponent to calculate the ratio of cooperations. If the opponent's ratio of cooperations over the last two actions is greater than 0.5, it cooperates; otherwise, it defects.

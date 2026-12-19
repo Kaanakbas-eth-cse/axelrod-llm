@@ -1,0 +1,24 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        self.history.append(opponent.history)
+        
+        if len(self.history) < 2:
+            return axelrod.Action.C
+        
+        # Check if the opponent's history contains repeated actions
+        if len(set(opponent.history)) == 1:
+            return axelrod.Action.D if opponent.history[0] == axelrod.Action.C else axelrod.Action.C
+        
+        # If the opponent has cooperated more often than defected in the past
+        if sum(opponent.history) > len(opponent.history) / 2:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy is a simple implementation of a player that checks the opponent's history for repeated actions and cooperates if the opponent has cooperated more often than defected in the past. If the opponent's history does not contain repeated actions, it defects, aiming to exploit any pattern or memorization in the opponent's strategy.

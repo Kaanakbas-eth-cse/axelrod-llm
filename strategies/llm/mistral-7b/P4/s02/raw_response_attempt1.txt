@@ -1,0 +1,19 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if sum(my_moves) > sum(their_moves):
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        elif sum(my_moves) < sum(their_moves):
+            return KEEP if self.rng.random() < 0.5 else SHARE
+        else:
+            return SHARE if self.rng.random() > 0.5 else KEEP
+```
+
+This code defines a strategy named MyTrader that inherits from the Trader class provided by the exchange. The strategy decides whether to SHARE or KEEP based on the sum of past choices by the strategy and its opponent. The strategy attempts to mirror the opponent's choices, but with a slight randomness to avoid being too predictable. The randomness is ensured by using the self.rng.random() function within the decide method.

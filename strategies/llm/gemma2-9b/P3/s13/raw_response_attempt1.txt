@@ -1,0 +1,30 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament. 
+
+It defines a class `LLMStrategy` that inherits from `axelrod.Player` and implements the `strategy` method. 
+
+The strategy uses a simple tit-for-tat approach with a small probability of randomizing its actions.
+
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if self._random.random() < 0.05:
+            return axelrod.Action.random()
+        return axelrod.Action(opponent.history[-1])  
+``` 
+
+**Explanation:**
+
+1.  **Initialization:** If it's the first round, the strategy chooses to cooperate (C).
+2.  **Tit-for-Tat:** Otherwise, it mirrors the opponent's last action.
+3.  **Randomization:** With a 5% probability, it randomly chooses either C or D. This introduces a small element of unpredictability. 
+
+
+

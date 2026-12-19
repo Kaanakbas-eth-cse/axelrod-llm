@@ -1,0 +1,26 @@
+ Here is a Python code for a simple LLMStrategy that mimics the tit-for-tat strategy in the Iterated Prisoner's Dilemma game. This strategy starts by cooperating, then responds to the opponent's previous move.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        if len(self.history) < 2 or len(opponent_history) < 2:
+            # Start by cooperating
+            return Action.C
+
+        # Tit-for-tat response
+        my_last_move = self.history[-1]
+        opponent_last_move = opponent_history[-1]
+
+        # Cooperate if opponent cooperated last round, defect otherwise
+        return Action(my_last_move == Action.C and opponent_last_move == Action.C)
+```
+
+This strategy will start by cooperating in the first round, and then it will cooperate if the opponent cooperated on the last round, and defect otherwise, creating a "tit-for-tat" response to the opponent's moves.

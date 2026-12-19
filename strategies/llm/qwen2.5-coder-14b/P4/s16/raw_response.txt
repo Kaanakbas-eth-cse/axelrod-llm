@@ -1,0 +1,16 @@
+To succeed in this repeated exchange game, I will implement a strategy based on the Tit for Tat approach, which is known to perform well in prisoner's dilemma-like games. This strategy will start with sharing and then mirror the opponent's previous move. This approach encourages cooperation while also providing a deterrent to exploitation.
+
+Here is the Python code for the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:  # If there are no previous moves, start by sharing
+            return SHARE
+        else:  # Otherwise, mirror the opponent's last move
+            return their_moves[-1]
+```
+
+This strategy ensures that the trader will cooperate initially and then match the opponent's previous action, which can lead to a high payoff if the opponent is cooperative and will deter them from defecting if they attempt to take advantage.

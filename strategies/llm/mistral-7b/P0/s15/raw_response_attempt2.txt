@@ -1,0 +1,30 @@
+ Here is the corrected version of the LLMStrategy, which is a cooperative strategy that adapts to the opponent's behavior by keeping track of the average past actions:
+
+```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    def __init__(self, _):
+        super().__init__()
+        self.own_avg = 0
+        self.opponent_avg = 0
+        self.own_count = 0
+        self.opponent_count = 0
+
+    def strategy(self, opponent):
+        self.own_count += 1
+        self.own_avg = self.own_avg * (self.own_count - 1) / self.own_count + self.action['C']
+        self.opponent_count += 1
+        self.opponent_avg = self.opponent_avg * (self.opponent_count - 1) / self.opponent_count + opponent.action['C']
+
+        if self.own_avg > 0.6 and self.opponent_avg < 0.4:
+            return Action.D
+        elif self.own_avg < 0.4 and self.opponent_avg > 0.6:
+            return Action.C
+        else:
+            return Action.C if self.random() > 0.5 else Action.D
+```
+
+In this version, the strategy keeps track of the average past actions for both itself and its opponent. It cooperates by default and defects only when it has cooperated more than 60% of the time and the opponent has cooperated less than 40% of the time. The strategy uses a random number generator provided by Axelrod, self._random.random(), to make decisions when the averages are close.

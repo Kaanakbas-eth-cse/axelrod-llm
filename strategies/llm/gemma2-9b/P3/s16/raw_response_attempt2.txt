@@ -1,0 +1,23 @@
+This strategy aims to cooperate initially to build trust and then switch to defecting if the opponent starts defecting. 
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.D:
+            return Action.D
+        return Action.C 
+```
+
+**Explanation:**
+
+1.  **Inheritance:** The code defines a class `LLMStrategy` that inherits from the `axelrod.Player` class, providing access to the necessary methods and attributes for participating in the tournament.
+2.  **Strategy Method:** The core logic resides in the `strategy` method, which takes the opponent's history as input and returns either `Action.C` (Cooperate) or `Action.D` (Defect).
+3.  **Logic:**  The strategy first checks if it's the first move in the game (empty history). If so, it cooperates. Otherwise, it looks at the opponent's last action: if the opponent defected, it defects in return; otherwise, it continues cooperating.
+
+
+
+

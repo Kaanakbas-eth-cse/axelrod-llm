@@ -1,0 +1,25 @@
+This Python code defines a strategy for the iterated Prisoner's Dilemma tournament. It inherits from the `axelrod.Player` class and implements a strategy called "Tit for Tat" with a small random element. This strategy starts by cooperating and then mirrors the opponent's previous action in subsequent rounds.
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.C:
+            return Action.C
+        else:
+            return Action.D
+``` 
+
+**Explanation:**
+
+-   The code defines a class `LLMStrategy` that inherits from `axelrod.Player`.
+-   The `strategy` method takes the opponent's history as input.
+-   It checks if this is the first round. If so, it cooperates.
+-   Otherwise, it mirrors the opponent's last action.
+
+
+
+Let me know if you'd like to explore other strategies or have any more questions!

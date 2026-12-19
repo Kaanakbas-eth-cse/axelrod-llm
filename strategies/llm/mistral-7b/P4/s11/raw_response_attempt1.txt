@@ -1,0 +1,17 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Keep a 70% chance of sharing and a 30% chance of keeping, regardless of previous moves
+        if self.rng.random() < 0.7:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This Python code defines a strategy named MyTrader that inherits from the provided Trader class. The decide method is used to determine the action (SHARE or KEEP) based on the lists of past moves provided. In this case, the strategy has a 70% chance of choosing SHARE and a 30% chance of choosing KEEP, regardless of the previous moves. The strategy uses the self.rng.random() function for generating randomness within the allowed range.

@@ -1,0 +1,26 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(0)  # Seed the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Share on the first move if no history
+        if sum(their_moves) > len(their_moves) / 2:  # If the other player has shared more than half the time
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP  # Share or keep with 50% probability
+```
+
+Explanation:
+1. Import necessary modules.
+2. Define a class `MyTrader` that inherits from `Trader`.
+3. Initialize a random number generator with a fixed seed for reproducibility.
+4. In the `decide` method, share if the other player has shared more than half the time. If not, or if it's the first round, share with a 50% probability using `self.rng.random()`.
+
+This strategy ensures a balance between cooperation and selfishness based on the opponent's history.

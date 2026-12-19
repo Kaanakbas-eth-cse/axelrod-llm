@@ -1,0 +1,25 @@
+**Iterated Prisoner's Dilemma Strategy: Tit-for-Tat with Defector Counter**
+==============================================
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Tit-for-Tat behavior for a few rounds
+        if len(self.history) < 5:
+            return axelrod.Action.C
+
+        # Defect if opponent has defected at least once
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+
+        # Cooperate if opponent has cooperated in last three rounds
+        if all(opponent.history[-3:] == [axelrod.Action.C, axelrod.Action.C, axelrod.Action.C]):
+            return axelrod.Action.C
+
+        # Default to cooperation
+        return axelrod.Action.C
+```
+
+This strategy combines Tit-for-Tat behavior with a defector counter mechanism. It starts by cooperating and mirroring the opponent's last action. If the opponent defects at any point, the player defects in response. If the opponent cooperates in the last three rounds, the player cooperates as well. Otherwise, the player defaults to cooperation. This strategy balances the need to retaliate against defectors with the need to build trust with cooperators.

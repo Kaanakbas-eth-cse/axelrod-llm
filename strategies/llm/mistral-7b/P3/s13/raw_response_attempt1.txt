@@ -1,0 +1,25 @@
+ Here's a simple strategy called "RandomCooperator" that cooperates with a probability of 0.7 and defects otherwise. This strategy aims to cooperate more often to build a reputation of trust, but also defects occasionally to avoid being exploited.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "RandomCooperator"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        cooperation_threshold = 0.7
+        past_cooperation = len([action for action in self.history if action == Action.C])
+        past_opponent_cooperation = len([action for action in opponent.history if action == Action.C])
+
+        self_cooperates_probability = cooperation_threshold + (1 - cooperation_threshold) * (past_opponent_cooperation / past_cooperation)
+        self._random.seed()
+        if self._random.random() < self_cooperates_probability:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy calculates the probability of cooperating based on the ratio of past cooperations between itself and the opponent. The higher the ratio, the higher the probability of cooperating. It uses the random number generator provided by the Axelrod library to make random decisions.

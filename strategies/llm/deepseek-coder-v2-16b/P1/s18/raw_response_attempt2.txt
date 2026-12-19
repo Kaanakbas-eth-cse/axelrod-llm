@@ -1,0 +1,18 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent is the same as the previous opponent
+        if opponent.name == 'LLMStrategy':
+            # If it's a match against a copy of the same strategy, defect
+            return axelrod.Action.D
+        else:
+            # For other opponents, randomly choose between cooperate and defect
+            if self._random.random() < 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+This strategy, `LLMStrategy`, inherits from `axelrod.Player` and defines a `strategy` method that decides whether to cooperate (`C`) or defect (`D`). If the opponent is another instance of `LLMStrategy`, it defects. For other opponents, it randomly cooperates or defects with a 50% probability. The strategy uses the `self._random.random()` method for randomness, which is provided by the Axelrod library.

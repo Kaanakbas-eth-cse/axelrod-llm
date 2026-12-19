@@ -1,0 +1,26 @@
+This code defines a strategy for the iterated Prisoner's Dilemma game. It implements a strategy based on the opponent's past actions. The strategy is forgiving of past defections and cooperates if the opponent has cooperated in the recent past.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+  def strategy(self, opponent):
+    if len(opponent.history) < 5:
+      return axelrod.Action.C
+    recent_cooperations = sum(1 for a in opponent.history[-5:] if a == axelrod.Action.C)
+    return axelrod.Action.C if recent_cooperations >= 3 else axelrod.Action.D 
+``` 
+
+**Explanation:**
+
+- **`LLMStrategy(axelrod.Player)`:** Defines a class named `LLMStrategy` that inherits from `axelrod.Player`, providing the necessary structure for an Axelrod tournament strategy.
+- **`strategy(self, opponent)`:** This method is called in each round of the game. It takes the `opponent` object as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect). 
+- **`if len(opponent.history) < 5:`:**  This condition checks if there have been at least 5 previous rounds. If not, the strategy defaults to cooperating as it needs more information about the opponent's behavior.
+- **`recent_cooperations = sum(1 for a in opponent.history[-5:] if a == axelrod.Action.C)`:** This line calculates how many times the opponent has cooperated in the last 5 rounds.
+- **`return axelrod.Action.C if recent_cooperations >= 3 else axelrod.Action.D`:**  The strategy chooses to cooperate if the opponent has cooperated at least 3 times in the last 5 rounds. Otherwise, it defects.
+
+
+
+Let me know if you'd like to explore other strategies or have any more questions about the iterated Prisoner's Dilemma!

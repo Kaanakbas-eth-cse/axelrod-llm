@@ -1,0 +1,14 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has cooperated in the last 5 rounds, cooperate with probability 0.9
+        # Otherwise, defect with probability 0.7
+        if len(opponent.history) >= 5 and all(round[-1] == 'C' for round in opponent.history[-5:]):
+            return 'C' if self._random.random() < 0.9 else 'D'
+        else:
+            return 'D' if self._random.random() < 0.7 else 'C'
+```
+
+This strategy uses a conditional approach based on the opponent's history. If the opponent has cooperated in the last 5 rounds, the player cooperates with a 0.9 probability. If not, it defects with a 0.7 probability. This balance between cooperation and defection is adjusted based on the opponent's recent behavior, aiming to exploit cooperation when possible and to respond to cooperation with a balance of cooperation and defection.

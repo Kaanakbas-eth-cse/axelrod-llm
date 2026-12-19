@@ -1,0 +1,23 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent is the same as self (for testing purposes)
+        if opponent.__class__ == self.__class__:
+            # If the opponent is a copy of self, use the same strategy
+            if len(opponent.history) > 0:
+                return opponent.history[-1]
+        
+        # Use a basic tit-for-tat strategy if opponent is not a copy of self
+        if len(opponent.history) > 0:
+            last_move = opponent.history[-1]
+            if last_move == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+This strategy class, LLMStrategy, inherits from axelrod.Player and implements the `strategy` method. It uses a tit-for-tat approach if the opponent is not a copy of itself. If the opponent is a copy of itself, it mimics the last action of the opponent.

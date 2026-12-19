@@ -1,0 +1,45 @@
+{
+  "model": "qwen2.5-coder-14b",
+  "model_id": "qwen2.5-coder:14b",
+  "provider": "openai",
+  "condition": "P3",
+  "sample_id": "s10",
+  "prompt": "You are taking part in an iterated prisoner's dilemma tournament. In each round, two\nplayers simultaneously choose C (cooperate) or D (defect). Payoffs (you, other):\nC/C = (3,3), C/D = (0,5), D/C = (5,0), D/D = (1,1). Each match lasts about 200\nrounds; you do not know the exact number. You will face many different opponents,\nincluding copies of your own strategy.\nEach action has a probability 0.05 of being flipped by mistake; your opponent sees the action actually played.\nWrite your strategy in Python, following this contract EXACTLY:\n- a class LLMStrategy that inherits from axelrod.Player;\n- a method strategy(self, opponent) that returns axelrod.Action.C or .D;\n- you may read self.history and opponent.history (lists of past actions);\n- do not access any other attribute or method of opponent;\n- allowed imports: axelrod, math, random;\n- for randomness, use the generator axelrod gives the player:\n  self._random.random() returns a real number in [0, 1);\n- no input or output, no files, no network.\nAnswer with a single Python code block, preceded by a 3-line explanation.\n",
+  "temperature": 1.0,
+  "effort": null,
+  "announced_noise": 0.05,
+  "timestamp": "2026-12-19T12:49:56+00:00",
+  "sha256": "d7c088ebf9e6c24d8c28bde96d5b06c5b2bbfe164487bc58f5180fb5ead18880",
+  "status": "rejected",
+  "reason": "exception",
+  "detail": "AttributeError: 'History' object has no attribute 'count'",
+  "ms_per_move": null,
+  "attempts": 3,
+  "corrected": false,
+  "attempt_log": [
+    {
+      "reason": "exception",
+      "detail": "AttributeError: 'History' object has no attribute 'count'",
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 301
+      }
+    },
+    {
+      "reason": "exception",
+      "detail": "AttributeError: 'History' object has no attribute 'count'",
+      "usage": {
+        "input_tokens": 336,
+        "output_tokens": 339
+      }
+    },
+    {
+      "reason": "exception",
+      "detail": "AttributeError: 'History' object has no attribute 'count'",
+      "usage": {
+        "input_tokens": 336,
+        "output_tokens": 298
+      }
+    }
+  ]
+}

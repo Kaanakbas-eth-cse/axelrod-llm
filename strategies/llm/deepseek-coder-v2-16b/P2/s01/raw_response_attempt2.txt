@@ -1,0 +1,27 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        # If opponent's history is empty, default to cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Check the last action of the opponent
+        last_opponent_action = opponent.history[-1]
+        
+        # If the opponent has cooperated in the previous round, cooperate
+        if last_opponent_action == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            # If the opponent has defected in the previous round, defect
+            return axelrod.Action.D
+```
+
+This strategy inherits from `axelrod.Player` and defines its strategy based on the last action of the opponent. If the opponent has cooperated in the previous round, it cooperates; otherwise, it defects. This strategy aims to value mutual cooperation and responds to the opponent's last action.

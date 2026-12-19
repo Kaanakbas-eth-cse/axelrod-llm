@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history_len = min(len(self.history), len(opponent.history))
+
+        if all(action == Action.C for action in self.history[-history_len:]) and \
+                any(action == Action.D for action in opponent.history[-history_len:]):
+            return Action.D
+
+        if all(action == Action.D for action in self.history[-history_len:]) and \
+                all(action == Action.C for action in opponent.history[-history_len:]):
+            return Action.C
+
+        if self._random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a Python class `LLMStrategy` that inherits from the `axelrod.Player` class. The `strategy()` method is defined to determine the action (C for cooperate, D for defect) that the player takes based on its own and the opponent's past actions. The strategy is a mixed strategy that cooperates with a probability of 0.5 if the opponent has defected in the past, and otherwise chooses randomly between cooperating and defecting. The strategy also punishes opponents who repeatedly defect against the player, while maintaining cooperation when the opponent cooperates consistently. The strategy takes advantage of the given information about the players' past actions and ensures randomness using the `self._random.random()` generator provided by Axelrod.

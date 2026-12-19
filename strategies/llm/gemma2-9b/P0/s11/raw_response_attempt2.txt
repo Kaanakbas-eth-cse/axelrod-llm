@@ -1,0 +1,47 @@
+This code implements a strategy that starts by cooperating and then defects if the opponent has defected at least twice in the last five rounds.
+
+```python
+from axelrod import Action, Player
+import random
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+        self.history = []
+
+    def strategy(self, opponent):
+        my_history = self.history 
+        opponent_history = opponent.history 
+        
+        if len(my_history) == 0 or len(opponent_history) == 0:
+            return Action.C
+
+        # Defect if opponent has defected at least twice in the last five rounds
+        defection_count = sum(1 for action in opponent_history[-5:] if action == Action.D)
+        if defection_count >= 2:
+            return Action.D
+        else:
+            return Action.C 
+
+```
+
+
+
+
+**Explanation:**
+
+
+* **LLMStrategy class:** Inherits from `axelrod.Player` to define our strategy.
+* **__init__ method:** Initializes the `self.history` list to store past actions.
+* **strategy method:** Takes the `opponent` object as input and returns either `Action.C` (Cooperate) or `Action.D` (Defect).
+
+
+
+* **Logic:**
+
+   - The strategy begins by cooperating (`Action.C`) on the first few rounds, regardless of the opponent's action.
+
+   - Then, it checks the opponent's recent history (the last five rounds). If the opponent has defected at least twice in the last five rounds, the strategy defects (`Action.D`). Otherwise, it continues to cooperate.
+* **Randomness:** Not implemented in this example, as we are focusing on a deterministic strategy. 
+
+Let me know if you have any more questions or want to explore other strategies!

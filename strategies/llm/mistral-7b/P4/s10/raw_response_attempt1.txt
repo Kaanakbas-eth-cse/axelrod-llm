@@ -1,0 +1,32 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.scores = {SHARE: 0, KEEP: 0}
+        self.n_games = 0
+
+    def decide(self, my_moves, their_moves):
+        self.n_games += 1
+
+        # Track the score for each action, averaging over past games
+        for move, score in self.scores.items():
+            self.scores[move] += (8 - self.n_games) * score / self.n_games
+
+        # Choose action based on the average score for SHARE and KEEP
+        if self.scores[SHARE] > self.scores[KEEP]:
+            return SHARE
+        elif self.scores[SHARE] < self.scores[KEEP]:
+            return KEEP
+        else:
+            # Break ties randomly in favor of SHARE to encourage cooperation
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This Python code defines a strategy named `MyTrader` that inherits from `Trader`. The strategy uses an adaptation of the average-score approach, which keeps track of the score for each action (SHARE or KEEP) over past games. It then chooses the action with the higher average score. In case of a tie, it breaks the tie randomly in favor of SHARE to encourage cooperation. The strategy uses self.rng.random() for randomness, as specified in the contract.

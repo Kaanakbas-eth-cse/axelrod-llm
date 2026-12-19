@@ -1,0 +1,27 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:  # my_last_move == KEEP and their_last_move == KEEP
+            return KEEP if self.rng.random() < 0.5 else SHARE
+```
+
+Explanation:
+1. The `__init__` method initializes the random number generator.
+2. The `decide` method implements a simple random strategy when both parties choose to share, otherwise, it returns SHARE if it is the last move and the other player chose to keep. If the last move was to keep, it returns SHARE with a 50% chance and keep with a 50% chance. This approach introduces a small degree of randomness to avoid mirroring the opponent's strategy.

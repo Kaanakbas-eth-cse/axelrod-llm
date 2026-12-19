@@ -1,0 +1,40 @@
+ This Python code defines a strategy for the repeated exchange game. The strategy is a simple variation of the Tit-for-Tat strategy, where the agent will start by sharing and then responds to the opponent's previous move.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        super().__init__(id)
+        self.rng = np.random.RandomState(id)
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+
+        last_move = len(my_moves) - 1 if my_moves else None
+        their_last_move = len(their_moves) - 1 if their_moves else None
+
+        if last_move is not None and their_last_move is not None:
+            if my_moves[last_move] == their_moves[their_last_move]:
+                return my_moves[last_move]
+            elif my_moves[last_move] == SHARE and their_moves[their_last_move] == KEEP:
+                return KEEP
+            elif my_moves[last_move] == KEEP and their_moves[their_last_move] == SHARE:
+                return SHARE
+            else:
+                probability = self.rng.random()
+                if 0 <= probability < 0.5:
+                    return my_moves[last_move]
+                else:
+                    return SHARE if my_moves[last_move] == SHARE else KEEP
+        else:
+            # If there's no enough history, default to sharing
+            return SHARE
+```
+
+This strategy follows the conditions given in the question, as it takes the opponent's past moves into account and randomly deviates from the mimicking behavior when the history is unclear or limited.

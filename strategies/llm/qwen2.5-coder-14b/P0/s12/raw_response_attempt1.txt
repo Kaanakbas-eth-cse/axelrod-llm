@@ -1,0 +1,15 @@
+The following strategy, implemented as a class `LLMStrategy` that inherits from `axelrod.Player`, employs a Tit-for-Tat approach with a probabilistic element. It starts by cooperating and then mimics the opponent's previous action. However, it occasionally defects with a small probability to avoid being exploited by unconditional cooperators. This strategy aims to balance cooperation for mutual benefits while maintaining resilience against defectors.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        if self._random.random() < 0.05:  # 5% chance to defect randomly
+            return axelrod.Action.D
+        return opponent.history[-1]  # Tit-for-Tat
+```
+
+This strategy is designed to be simple yet effective, leveraging the strengths of Tit-for-Tat while adding a layer of unpredictability to avoid being exploited. The random defection with a low probability helps in maintaining a balance between cooperation and caution.

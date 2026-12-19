@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import random
+import math
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_history = self.history[-100:]
+        opp_history = opponent.history[-100:]
+
+        if len(my_history) < 100 or len(opp_history) < 100:
+            return Action.C
+
+        # Compute the empirical frequency of cooperation and defection
+        f_C = len([action for action in my_history + opp_history if action == Action.C]) / 200
+        f_D = 1 - f_C
+
+        # Use the Learned Learning from Mutations (LLM) strategy
+        if f_C > 0.5:
+            if self._random.random() < math.exp(2 * (f_D - f_C)):
+                return Action.D
+        else:
+            if self._random.random() < math.exp(2 * (f_C - f_D)):
+                return Action.C
+```
+
+This code defines a class `LLMStrategy` that inherits from the `axelrod.Player` class. The strategy method `strategy(self, opponent)` is implemented within the class, which returns an action of `C` or `D` based on the history of actions of the current player and the opponent. The frequency of cooperation and defection is calculated and used to determine the next action based on the Learned Learning from Mutations (LLM) strategy. The strategy is randomized using the random generator provided by Axelrod.

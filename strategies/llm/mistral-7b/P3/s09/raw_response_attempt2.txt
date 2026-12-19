@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_len = min(len(self.history), len(opponent.history))
+
+        def avg_action(player_history):
+            total = sum(1 for action in player_history[-history_len:] if action == Action.C)
+            return total / history_len
+
+        avg_self = avg_action(self.history)
+        avg_opponent = avg_action(opponent.history)
+
+        if avg_self > 0.7 and avg_opponent > 0.7:
+            return Action.C
+
+        if self._random.random() < 0.1 or (avg_self < 0.5 and avg_opponent > 0.7):
+            return Action.D
+
+        return Action.C
+```
+
+This code block defines a Python class called LLMStrategy, which inherits from the axelrod.Player class. It includes a strategy method that calculates the average cooperate action of the player and the opponent based on their past actions, and returns Action.C or Action.D depending on the average cooperate rates. It also incorporates randomness using the random generator provided by axelrod.

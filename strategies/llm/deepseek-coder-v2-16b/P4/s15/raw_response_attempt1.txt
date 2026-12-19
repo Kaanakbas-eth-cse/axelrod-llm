@@ -1,0 +1,40 @@
+ Here's a Python code block for the strategy `MyTrader` following the specified contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If it's the first round or the other trader always shares, share to start
+        if not my_moves or sum(their_moves) / len(their_moves) >= 0.5:
+            return SHARE
+        # Otherwise, decide based on historical data
+        else:
+            # If the other trader has a tendency to share more than 50% of the time, share
+            if sum(their_moves) / len(their_moves) > 0.5:
+                return SHARE
+            # Otherwise, keep if the expected payoff for keeping is higher than sharing
+            else:
+                my_hist = my_moves[-10:]  # Consider last 10 moves for recent trend
+                their_hist = their_moves[-10:]  # Consider last 10 moves for recent trend
+                my_share_count = my_hist.count(SHARE)
+                their_share_count = their_hist.count(SHARE)
+                if my_share_count / len(my_hist) > 0.5:
+                    return SHARE  # More than 50% share, keep consistent
+                else:
+                    return KEEP if self.rng.random() < 0.5 else SHARE  # Randomly decide
+```
+
+### Explanation:
+1. **Initialization**: The `MyTrader` class inherits from `Trader` and initializes a random number generator.
+2. **Decide Method**:
+   - **First Round or Always Sharing Partner**: If it's the first round or if the other trader has a history of sharing, the strategy chooses to share.
+   - **Based on Historical Data**: For subsequent rounds, the strategy checks the average frequency of sharing by the other trader over the last 10 moves.
+   - **Decision Making**: If the other trader shares more than 50% of the time based on historical data, the strategy shares. Otherwise, it keeps, with a 50% chance of sharing if the recent trend is mixed or leaning towards sharing.
+
+This strategy aims to balance between cooperative sharing and protective keeping, adjusting based on recent patterns and a bit of randomness to avoid overly predictable patterns.

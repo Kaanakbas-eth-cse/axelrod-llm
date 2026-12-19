@@ -1,0 +1,37 @@
+ Here's a Python code block for the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP if self.rng.random() < 0.5 else SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. **Initialization (`__init__` method)**: This sets up the random number generator.
+2. **Decision Making (`decide` method)**:
+   - If it's the first round (`not my_moves or not their_moves`), it chooses `SHARE`.
+   - Otherwise, it considers the last moves:
+     - If both chose `SHARE`, it continues to share.
+     - If it chose `SHARE` and the other chose `KEEP`, it decides between sharing or keeping with a 50-50 chance.
+     - If it chose `KEEP` and the other chose `SHARE`, it decides between sharing or keeping with a 50-50 chance.
+     - If both chose `KEEP`, it continues to keep.
+
+This strategy aims to balance between cooperating and exploiting the other player's past actions.

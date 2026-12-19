@@ -1,0 +1,19 @@
+ Here's a simple strategy called "RandomCooperative" that cooperates with probability `cooperation_prob` and defects otherwise. This strategy will cooperate more often in the early rounds and gradually defect more towards the end to mimic learning and adaptation.
+
+```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+    name = 'RandomCooperative'
+    version = '1.0'
+
+    def __init__(self, cooperation_prob=0.7):
+        self.cooperation_prob = cooperation_prob
+
+    def strategy(self, opponent):
+        rounds = len(self.history) // 2 + 1
+        return Action.C if self._random.random() < self.cooperation_prob * (1 - rounds / 200) else Action.D
+```
+
+In this strategy, `cooperation_prob` is the initial probability of cooperating. The probability of cooperating decreases linearly as the number of rounds increases, eventually reaching a point where the strategy defects most of the time. This should help the strategy in the later rounds against more aggressive opponents while still earning more points earlier in the game against more cooperative opponents.

@@ -1,0 +1,27 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If this is the first round, choose SHARE
+        if not my_moves:
+            return SHARE
+        
+        # If this is not the first round, calculate the ratio of SHARE to KEEP
+        share_count = my_moves.count(SHARE)
+        keep_count = my_moves.count(KEEP)
+        total_count = share_count + keep_count
+        
+        # If the ratio is less than 0.5, choose SHARE, otherwise choose KEEP
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy where the trader always starts by choosing SHARE. For subsequent rounds, it calculates the ratio of SHARE to KEEP based on its own history of moves. If the ratio is less than 0.5, it chooses SHARE with a 50% probability; otherwise, it chooses KEEP. This strategy uses a random number generator to introduce some element of unpredictability into its decisions, which can be advantageous in repeated interactions with other traders.

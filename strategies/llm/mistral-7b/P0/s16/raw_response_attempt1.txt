@@ -1,0 +1,24 @@
+ Here is a simple LLMStrategy that follows the Tit-for-Tat strategy, a popular strategy in the Prisoner's Dilemma. This strategy starts cooperating and then mimics the opponent's last action.
+
+```python
+from axelrod import Player, Action
+import random, itertools
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "0.1"
+
+    def strategy(self, opponent):
+        self.history = list(itertools.islice(self.history, -100, None))
+        opponent_actions = [action for action in opponent.history if action is not None]
+
+        if not opponent_actions or len(opponent_actions) < 100:
+            return Action.C
+
+        if all([action == Action.C for action in opponent_actions[-100:-1]]):
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy considers the last 100 moves of the opponent. If the opponent has been cooperating for the last 100 moves, it will cooperate as well. Otherwise, it will defect. The strategy does not require a memory beyond the last 100 moves, making it suitable for a tournament with matches that last about 200 rounds or more.

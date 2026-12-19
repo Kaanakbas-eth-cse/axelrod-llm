@@ -1,0 +1,27 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(0)  # Seed the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Cooperate in the first round
+
+        # If the opponent has cooperated in the last few rounds, continue cooperating
+        if sum(their_moves[-5:]) >= 5:
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.9 else KEEP  # Tit-for-tat with a slight random element
+```
+
+Explanation:
+1. Import necessary modules.
+2. Define a class `MyTrader` that inherits from `Trader`.
+3. Initialize the random number generator and seed it for reproducibility.
+4. Implement the `decide` method to decide whether to SHARE or KEEP based on the last few rounds of moves.
+5. If the opponent has cooperated in the last few rounds, continue cooperating. Otherwise, use a tit-for-tat strategy with a slight random element.

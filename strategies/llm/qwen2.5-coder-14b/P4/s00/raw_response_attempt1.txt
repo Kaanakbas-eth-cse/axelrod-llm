@@ -1,0 +1,31 @@
+To design a successful strategy for this repeated exchange game, we need to consider both cooperation and competition aspects. The strategy should encourage mutual sharing to maximize the payoff, while also being cautious against exploitation by opponents who might try to keep more resources. Here, we'll use a probabilistic approach to decide whether to SHARE or KEEP based on the history of previous moves, aiming to balance cooperation with strategic defense.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # Initial strategy: start by sharing
+        if not my_moves:
+            return SHARE
+        
+        # Calculate the ratio of shares to keeps from the opponent
+        share_count = their_moves.count(SHARE)
+        keep_count = their_moves.count(KEEP)
+        if keep_count == 0:
+            share_ratio = 1.0
+        else:
+            share_ratio = share_count / keep_count
+        
+        # If the opponent shares more than they keep, share; otherwise, keep
+        if share_ratio > 1:
+            return SHARE
+        else:
+            # Introduce a small randomness to avoid predictability
+            if self.rng.random() < 0.8:
+                return KEEP
+            else:
+                return SHARE
+```
+
+This strategy begins with sharing to encourage cooperation. It then monitors the opponent's behavior, calculating the ratio of SHARES to KEEPS. If the opponent shares more than they keep, it continues to share. Otherwise, it shifts to a more cautious strategy of keeping, with a small randomness to add unpredictability and reduce the likelihood of being exploited by copycat strategies.

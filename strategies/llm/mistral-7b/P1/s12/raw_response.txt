@@ -1,0 +1,31 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = set(self.history[-200:])
+        opponent_history = set(opponent.history[-200:])
+
+        cooperation_count = len(self_history & opponent_history)
+
+        if cooperation_count >= 190:
+            return Action.D
+        elif cooperation_count >= 150:
+            return Action.C if random.random() < 0.5 else Action.D
+        else:
+            return Action.D
+```
+
+This Python code defines a strategy named `LLMStrategy` that inherits from the `axelrod.Player` class. The strategy has a single method `strategy(self, opponent)` which determines the action (C or D) to be taken against the provided opponent.
+
+The strategy analyzes the past 200 actions of the player and the opponent using sets for faster comparison. It counts the number of cooperative actions (C) taken by both the player and the opponent. If the majority of the past actions were cooperative (190 or more), the strategy defects (D) in the current round to exploit the opponent's cooperation.
+
+If the number of cooperative actions is between 150 and 189, the strategy has a 50% chance of cooperating or defecting. This allows for some randomness in the strategy to mimic human-like decision making.
+
+If there are less than 150 cooperative actions, the strategy defects (D) in the current round to avoid being taken advantage of.

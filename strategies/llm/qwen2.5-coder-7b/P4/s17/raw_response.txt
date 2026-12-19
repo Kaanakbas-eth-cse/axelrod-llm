@@ -1,0 +1,21 @@
+This problem is an example of the Iterated Prisoner's Dilemma, where players must decide whether to cooperate (SHARE) or defect (KEEP) with another player over multiple rounds. The goal is to maximize the cumulative payoff.
+
+Here is a Python strategy that takes into account past interactions to make decisions. This strategy is a form of "Tit for Tat", which is known to perform well in such games.
+
+Explanation:
+1. Start with sharing (SHARE).
+2. For each subsequent round, copy the opponent's choice from the previous round.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return SHARE
+        else:
+            return their_moves[-1]
+```
+
+This strategy starts by sharing in the first round and then mirrors the opponent's previous move in all subsequent rounds. This approach is a simple yet effective way to maintain cooperation and is one of the most successful strategies in the Iterated Prisoner's Dilemma.

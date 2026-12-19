@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM Corrected"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        actions = [action for round_actions in history for action in round_actions]
+
+        flipped_actions = [action if self._random.random() > 0.05 else (Action.C if action == Action.D else Action.D) for action in actions]
+        cooperations = flipped_actions.count(Action.C)
+
+        if len(history) < 200 or cooperations < 120:  # modify the threshold based on the actual number of rounds
+            return Action.C if self._random.random() < 0.5 else Action.D
+        else:
+            if cooperations > len(history) - cooperations:  # majority of cooperations
+                return Action.C
+            else:
+                return Action.D
+```
+
+This code defines a Python class `LLMStrategy` that implements the prisoner's dilemma strategy. The `strategy` method calculates the total actions played by both the player and the opponent, applies a randomness factor, and compares the number of cooperations. If the strategy has not been played long enough, it randomly chooses between cooperating and defecting. If the number of cooperations exceeds the number of defections, it chooses to cooperate; otherwise, it defects. The randomness factor is implemented using the provided `_random` generator, and the history of past actions is accessed through the `history` attribute of the player.

@@ -1,0 +1,7 @@
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) <= 10:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:
+            return SHARE if their_moves[-1] == SHARE else KEEP

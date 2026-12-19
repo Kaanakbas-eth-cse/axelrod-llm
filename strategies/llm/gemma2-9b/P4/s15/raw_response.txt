@@ -1,0 +1,16 @@
+This strategy implements a simple tit-for-tat approach with a probability of defection. 
+
+It starts by always sharing, then mirrors the opponent's previous move. With a small probability, it randomly chooses to defect regardless of the opponent's past actions.
+
+
+```python
+from exchange import Trader, SHARE, KEEP;
+
+class MyTrader(Trader):
+  def decide(self, my_moves, their_moves):
+    if len(their_moves) == 0:
+      return SHARE
+    if self.rng.random() < 0.1:
+      return KEEP
+    return their_moves[-1] 
+``` 

@@ -1,0 +1,34 @@
+This code implements a Tit for Tat strategy with a random element.
+
+It starts by cooperating in the first round. 
+
+After that, it mirrors the opponent's previous action. There's a 5% chance of randomly switching actions in each round.
+
+```python
+from axelrod import Action, Player, copy
+
+class LLMStrategy(Player):
+  def strategy(self, opponent):
+    if len(self.history) == 0:
+      return Action.C
+    return Action(self._random.random() < 0.05) or opponent.history[-1]
+```
+
+
+Let me explain the code:
+
+- **Class Definition:** `class LLMStrategy(Player):` defines a new class called `LLMStrategy` that inherits from the `axelrod.Player` class. This makes it compatible with the Axelrod framework.
+- **`strategy(self, opponent)` Method:** This is the core method where your strategy is implemented. It takes the `opponent` object as input and returns either `Action.C` (Cooperate) or `Action.D` (Defect).
+- **Initialization:** `if len(self.history) == 0:` checks if it's the first round. If so, it returns `Action.C` (Cooperate), starting with a cooperative action.
+- **Tit for Tat Logic:** `return Action(self._random.random() < 0.05) or opponent.history[-1]` implements the Tit for Tat logic.
+    - `opponent.history[-1]` gets the opponent's last action.
+    - `self._random.random() < 0.05` generates a random number between 0 and 1. If it's less than 0.05, it returns a randomly chosen action. Otherwise, it returns the opponent's last action.
+
+
+**Important Notes:**
+
+- This strategy combines Tit for Tat with a small amount of randomness (5%). The randomness helps prevent the "always defect" strategy from being too dominant in the long run.
+
+
+
+Let me know if you'd like to explore other strategies or modifications to this one!

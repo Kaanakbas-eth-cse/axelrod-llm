@@ -1,0 +1,25 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Start with SHARE if no history
+        if len(my_moves) == 1 and len(their_moves) == 1:
+            if my_moves[0] == SHARE and their_moves[0] == SHARE:
+                return SHARE  # Cooperate in the first round
+            else:
+                return SHARE  # Tit for Tat
+        # Tit for Tat strategy
+        if my_moves[-1] == SHARE:
+            return SHARE
+        else:
+            return SHARE if their_moves[-1] == SHARE else KEEP
+```
+
+This code defines a strategy class `MyTrader` that inherits from `Trader` from the `exchange` module. The `decide` method implements a Tit for Tat strategy, starting with SHARE if there's no history, and cooperating in the first round if both participants share. If the last move was SHARE, it will SHARE; otherwise, it will SHARE if the other participant has been SHARING and KEEP if the other participant has been KEEPING. This strategy is based on the assumption that cooperation is beneficial if the other participant has cooperated in the previous round.

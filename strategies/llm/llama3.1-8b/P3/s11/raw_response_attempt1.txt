@@ -1,0 +1,43 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=============================================
+
+A probabilistic strategy based on the opponent's past behavior and random mistakes.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def __init__(self):
+        self.history = []
+
+    def strategy(self, opponent):
+        if len(self.history) < 2:
+            # Initial moves are chosen randomly
+            if self._random.random() < 0.5:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+
+        opponent_coops = sum(1 for action in opponent.history if action == ax.Action.C)
+        opponent_defects = len(opponent.history) - opponent_coops
+
+        # Adjust for random mistakes
+        opponent_coops -= opponent.history.count(ax.Action.C) - len(opponent.history)
+        opponent_defects -= len(opponent.history) - opponent.history.count(ax.Action.D)
+
+        # Weighted random choice based on opponent's past behavior
+        if opponent_coops > opponent_defects:
+            if self._random.random() < 0.4:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+        else:
+            if self._random.random() < 0.3:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+
+        # In case of equal or non-numeric values, default to C
+        return ax.Action.C
+```

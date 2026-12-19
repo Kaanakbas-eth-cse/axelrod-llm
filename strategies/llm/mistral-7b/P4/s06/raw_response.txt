@@ -1,0 +1,26 @@
+ Here's a corrected version of the code, using the random module instead of the Random class:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+
+    def __init__(self):
+        self.rng = random.Random()
+        self.rng.seed()
+
+    def decide(self, my_moves, their_moves):
+        if sum(my_moves) > sum(their_moves):
+            return KEEP
+        elif sum(my_moves) < sum(their_moves):
+            return SHARE
+        else:
+            # In case of a tie, the strategy will randomly choose between SHARE and KEEP
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+In this corrected version, the `MyTrader` class has an instance of `random.Random` for generating random numbers. The `decide` method checks the history of moves and decides to KEEP if the player's previous moves sum to more than the opponent's, and to SHARE if the player's previous moves sum to less than the opponent's. In the case of a tie, the strategy randomly chooses between SHARE and KEEP.

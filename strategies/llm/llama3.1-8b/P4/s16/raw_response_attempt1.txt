@@ -1,0 +1,27 @@
+**Repeated Exchange Game Strategy**
+====================================
+
+This code implements a strategy for a repeated exchange game using a simple probabilistic approach.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        my_moves = my_moves[-10:]  # last 10 moves
+        their_moves = their_moves[-10:]  # last 10 moves
+        share_ratio = sum(1 for m, t in zip(my_moves, their_moves) if m == SHARE and t == SHARE) / len(my_moves)
+        keep_ratio = sum(1 for m, t in zip(my_moves, their_moves) if m == KEEP and t == KEEP) / len(my_moves)
+        
+        if self.rng.random() < 0.1:  # 10% chance of random exploration
+            return random.choice([SHARE, KEEP])
+        elif share_ratio > 0.5:  # if they share more, we share more
+            return SHARE
+        elif keep_ratio > 0.5:  # if they keep more, we keep more
+            return KEEP
+        else:  # otherwise, we keep
+            return KEEP
+```
+
+This strategy uses a simple moving average of the players' past moves to decide whether to share or keep. It also includes a 10% chance of random exploration to avoid getting stuck in an equilibrium.

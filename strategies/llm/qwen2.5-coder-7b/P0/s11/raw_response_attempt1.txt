@@ -1,0 +1,17 @@
+The strategy I'll implement is based on the "Tit for Tat" algorithm with a built-in mechanism to occasionally defect to counteract strategies that try to exploit "Tit for Tat". This approach aims to balance cooperation and defection dynamically, responding to the opponent's previous move while maintaining a general cooperative tone.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axl.Action.C
+        elif len(opponent.history) == 0:
+            return axl.Action.D
+        else:
+            if opponent.history[-1] == axl.Action.D:
+                return axl.Action.D
+            else:
+                return axl.Action.C
+```

@@ -1,0 +1,49 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=====================================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Initialize counters for C/C, C/D, D/C, D/D outcomes
+        cc_count = 0
+        cd_count = 0
+        dc_count = 0
+        dd_count = 0
+
+        # Check if the opponent has a repeated action
+        for i in range(1, min(200, len(opponent.history))):
+            if opponent.history[i] == opponent.history[i-1]:
+                # If so, use a simple tit-for-tat strategy
+                if self.history[i] == self.history[i-1]:
+                    if opponent.history[i] == ax.Action.C:
+                        return ax.Action.C
+                    else:
+                        return ax.Action.D
+                # If the opponent defected last turn, defect this turn
+                elif opponent.history[i] == ax.Action.D:
+                    return ax.Action.D
+                # If the opponent cooperated last turn, cooperate this turn
+                else:
+                    return ax.Action.C
+
+        # If the opponent has not repeated an action, use a simple probabilistic strategy
+        if self.history[-1] == ax.Action.C and opponent.history[-1] == ax.Action.C:
+            cc_count += 1
+        elif self.history[-1] == ax.Action.C and opponent.history[-1] == ax.Action.D:
+            cd_count += 1
+        elif self.history[-1] == ax.Action.D and opponent.history[-1] == ax.Action.C:
+            dc_count += 1
+        elif self.history[-1] == ax.Action.D and opponent.history[-1] == ax.Action.D:
+            dd_count += 1
+
+        # Cooperate with a probability that increases with the number of C/C outcomes
+        prob_cooperate = (cc_count + 0.1) / (cc_count + cd_count + dc_count + dd_count)
+        if self._random.random() < prob_cooperate:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `ax.Player`. The `strategy` method uses a combination of tit-for-tat and probabilistic strategies to determine the player's action. The method first checks if the opponent has repeated an action, and if so, uses a simple tit-for-tat strategy. If the opponent has not repeated an action, the method uses a probabilistic strategy that cooperates with a probability that increases with the number of C/C outcomes.

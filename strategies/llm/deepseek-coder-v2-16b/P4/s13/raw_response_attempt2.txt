@@ -1,0 +1,19 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a trader class `MyTrader` that inherits from the base `Trader` class. The `decide` method randomly chooses to either SHARE or KEEP based on a uniform random number generator seeded with the current time at initialization. The random number is compared with 0.5 to decide whether to SHARE or KEEP.

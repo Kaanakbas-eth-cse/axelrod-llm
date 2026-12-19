@@ -1,0 +1,21 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def avg_coop(history):
+            return sum(1 for _ in history if _ == Action.C) / len(history)
+
+        avg_opp_coop = avg_coop(opponent.history)
+        avg_self_coop = avg_coop(self.history)
+        if avg_opp_coop > 0.8 and avg_self_coop > 0.8:
+            return Action.C
+        return Action.D
+```
+
+The provided code defines a new Axelrod player named "LLM Strategy". The `strategy` method calculates the average cooperation rate of both the player and the opponent from their history of actions. If both the player and opponent have cooperated more than 80% of the time, the player will cooperate; otherwise, it will defect. This strategy aims to maintain mutual cooperation when both players have been cooperative most of the time.

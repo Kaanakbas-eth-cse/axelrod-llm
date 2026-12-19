@@ -1,0 +1,25 @@
+This strategy implements a probabilistic approach based on the opponent's past actions to decide whether to cooperate (C) or defect (D). It aims to exploit the opponent's tendencies while avoiding exploitation.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "Probabilistic Exploitation Strategy"
+
+    def strategy(self, opponent):
+        if not self.history or not opponent.history:
+            return axl.Action.C  # Cooperate initially
+
+        # Calculate the probabilities based on the opponent's history
+        num_cooperate = opponent.history.count(axl.Action.C)
+        num_defect = opponent.history.count(axl.Action.D)
+        total_moves = len(opponent.history)
+        prob_cooperate = num_cooperate / total_moves if total_moves > 0 else 0.5
+        prob_defect = num_defect / total_moves if total_moves > 0 else 0.5
+
+        # Decide the next move based on probabilities
+        if self._random.random() < prob_cooperate:
+            return axl.Action.C
+        else:
+            return axl.Action.D
+```

@@ -1,0 +1,25 @@
+The iterated prisoner's dilemma is a game theory scenario where two players repeatedly choose to cooperate or defect, with payoffs assigned to each combination of actions. The goal is to maximize your total score over the rounds. Here, I'll implement a strategy that balances exploration and exploitation, using a simple tit-for-tat approach with some randomness to avoid predictable patterns. This strategy will help in dealing with both cooperative and adversarial opponents.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.initiate_randomness()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        elif random.random() < 0.05:  # 5% chance to defect randomly
+            return axelrod.Action.D
+        else:
+            return opponent.history[-1]  # Tit-for-tat
+
+    def initiate_randomness(self):
+        # Seed the random number generator with a fixed value for reproducibility
+        random.seed(axelrod.constants.RANDOM_SEED)
+```
+
+This strategy starts by cooperating, as a neutral choice. It then follows a tit-for-tat approach, mirroring the opponent's last move. However, it also includes a 5% chance to defect randomly, which helps in breaking potential cycles and can be beneficial against some opponents. The random seed is set for reproducibility, ensuring consistent behavior across different runs.

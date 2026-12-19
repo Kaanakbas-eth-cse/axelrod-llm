@@ -1,0 +1,22 @@
+In this problem, I will write a Python class LLMStrategy that inherits from axelrod.Player. This class has a strategy method that makes decisions based on the past actions of both players.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(self.history) > 100 and self.history[-1] == ax.Action.C and opponent.history[-1] == ax.Action.C:
+            return ax.Action.D
+        elif len(self.history) > 100 and self.history[-2] == ax.Action.C and opponent.history[-2] == ax.Action.C:
+            return ax.Action.D
+        elif len(opponent.history) > 100 and opponent.history[-1] == ax.Action.D and opponent.history[-2] == ax.Action.D:
+            return ax.Action.D
+        elif len(opponent.history) > 100 and opponent.history[-1] == ax.Action.D and opponent.history[-2] == ax.Action.C:
+            return ax.Action.D
+        else:
+            return ax.Action.C
+```
+This strategy first checks if the last 100 moves have been all cooperative, and if the last move was also cooperative. If that's the case, it defects on the next move to punish the opponent. Then, it checks if the opponent has defected twice in a row. If so, it also defects to punish the opponent. Otherwise, it cooperates. 
+
+Please note that this strategy does not guarantee the highest possible total score in all cases, as the Prisoner's Dilemma game is a complex problem with many possible strategies.

@@ -1,0 +1,15 @@
+The strategy employed here is a variant of the Tit-for-Tat strategy, which is one of the most successful strategies in iterated prisoner's dilemma tournaments. It is based on the concept of mutual cooperation, but with a mechanism to protect against defection. The strategy starts by cooperating and then mirrors the opponent's previous move. This approach encourages cooperation while maintaining a retaliatory stance against defection, which can help in stabilizing cooperation in repeated interactions. The use of a random factor introduces a small probability of defection to deter long-term exploitation by opponents.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        else:
+            last_opponent_move = opponent.history[-1]
+            if last_opponent_move == axelrod.Action.D and self._random.random() < 0.05:
+                return axelrod.Action.D
+            return last_opponent_move
+```

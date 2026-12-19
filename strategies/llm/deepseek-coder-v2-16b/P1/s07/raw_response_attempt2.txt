@@ -1,0 +1,21 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize a variable to store the opponent's cooperation probability
+        opponent_coop_prob = 0.0
+        
+        # If opponent history is not empty, calculate the opponent's cooperation probability
+        if len(opponent.history) > 0:
+            opponent_coop_prob = sum(opponent.history) / len(opponent.history)
+        
+        # If the opponent's cooperation probability is less than a threshold, cooperate
+        if opponent_coop_prob < 0.1:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy uses the opponent's history to calculate the probability of cooperation. If the opponent has cooperated less than 10% of the time, the strategy cooperates; otherwise, it defects. This is based on the assumption that a low cooperation rate indicates a likely exploitable pattern.

@@ -1,0 +1,41 @@
+**Reinforcement Learning Strategy for the Repeated Exchange Game**
+
+This code defines a MyTrader class that uses a simple reinforcement learning approach to decide whether to SHARE or KEEP in each round of the game.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.Q_values = {'SHARE/SHARE': 0, 'SHARE/KEEP': 0, 'KEEP/SHARE': 0, 'KEEP/KEEP': 0}
+        self.N_values = {'SHARE/SHARE': 0, 'SHARE/KEEP': 0, 'KEEP/SHARE': 0, 'KEEP/KEEP': 0}
+
+    def decide(self, my_moves, their_moves):
+        # Calculate expected payoffs for each action
+        expected_payoffs = {
+            SHARE: self.Q_values['SHARE/SHARE'] + self.N_values['SHARE/SHARE'] * 6 + self.N_values['SHARE/KEEP'] * 0,
+            KEEP: self.Q_values['KEEP/SHARE'] + self.N_values['SHARE/SHARE'] * 0 + self.N_values['KEEP/SHARE'] * 10
+        }
+
+        # Epsilon-greedy action selection
+        epsilon = 0.1
+        if self.rng.random() < epsilon:
+            return self.rng.choice([SHARE, KEEP])
+        else:
+            return max(expected_payoffs, key=expected_payoffs.get)
+
+        # Update Q-values and N-values based on past moves
+        for move in my_moves + their_moves:
+            self.Q_values[move] += 0.1 * (expected_payoffs[move] - self.Q_values[move])
+            self.N_values[move] += 1
+
+        # Update Q-values and N-values based on past moves
+        for move in my_moves + their_moves:
+            self.Q_values[move] += 0.1 * (expected_payoffs[move] - self.Q_values[move])
+            self.N_values[move] += 1
+```
+
+This strategy uses a simple Q-learning approach to update its expectations for each action based on past moves. It uses epsilon-greedy action selection to balance exploration and exploitation.

@@ -1,0 +1,33 @@
+ The strategy is designed to start cooperative but gradually become less cooperative as the game progresses. The strategy will remember the previous 100 moves of both the opponent and itself.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.my_moves = []
+        self.their_moves = []
+        self.past_moves = 100
+
+    def decide(self, my_moves, their_moves):
+        self.my_moves += my_moves
+        self.their_moves += their_moves
+        self.my_moves = self.my_moves[-self.past_moves:]
+        self.their_moves = self.their_moves[-self.past_moves:]
+
+        cooperative_rate = (self.my_moves.count(SHARE) + self.their_moves.count(SHARE)) / (2 * self.past_moves)
+        if cooperative_rate > 0.7:
+            return SHARE
+
+        if math.isclose(cooperative_rate, 0.5):
+            return KEEP if self.rng.random() < 0.5 else SHARE
+
+        return KEEP
+```
+
+This strategy calculates the cooperative rate between itself and the opponent based on the past 100 moves. If the cooperative rate is above 70%, it chooses to cooperate by sharing. If the cooperative rate is close to 50%, it decides randomly between sharing and keeping. Otherwise, it chooses to keep. The strategy will maintain a high level of cooperation at the start but will become less cooperative over time.

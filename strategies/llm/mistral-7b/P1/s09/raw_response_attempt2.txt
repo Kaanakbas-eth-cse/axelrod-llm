@@ -1,0 +1,32 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        total_cooperative_games = sum(1 for _ in history if history[-1] == Action.C and history[-2] == Action.C)
+        cooperation_threshold = int(math.ceil(0.3 * len(history)))
+
+        if len(history) <= cooperation_threshold:
+            return Action.C
+        elif random.random() < 0.1:  # 10% chance to deviate
+            return Action.D
+        else:
+            return self._opponent_recent_defection(opponent)
+
+    def _opponent_recent_defection(self, opponent):
+        for i in range(len(opponent.history) - 1, -1, -1):
+            if opponent.history[i] == Action.D and opponent.history[i - 1] == Action.C:
+                return opponent.history[i]
+        return Action.C
+```
+
+This code defines a player strategy named `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method determines the action (C for cooperate, D for defect) based on the history of actions between the two players.
+
+The strategy looks at the number of cooperative games in the history and compares it to a cooperation threshold, which is set to 30% of the game's total length. If the number of cooperative games is greater than or equal to the cooperation threshold, the strategy chooses to cooperate. If the length of the history is less than the cooperation threshold, it also chooses to cooperate. There is also a 10% chance for the strategy to defect in any round.
+
+The `_opponent_recent_defection` method looks for instances where the opponent has recently defected after cooperating, in which case it chooses the same action as the opponent. If no such instances are found, it defaults to cooperating.

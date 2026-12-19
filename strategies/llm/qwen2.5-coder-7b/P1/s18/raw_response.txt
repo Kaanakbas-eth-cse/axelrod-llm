@@ -1,0 +1,13 @@
+The Iterated Prisoner's Dilemma Tournament requires a strategy that can adapt to different opponents while aiming for the highest possible score. A well-known and effective strategy for this purpose is the "Tit-for-Tat" strategy, which starts by cooperating and then mirrors the opponent's previous move. This strategy is simple yet highly successful in various tournament settings.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axl.Action.C
+        return opponent.history[-1]
+```
+
+This strategy always starts by cooperating and then follows the opponent's previous move, effectively responding to defections with defections and cooperations with cooperations. This approach leverages the trustworthiness of cooperation and the retaliation against defection, which are key components of the Iterated Prisoner's Dilemma.

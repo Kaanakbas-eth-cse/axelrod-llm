@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+==============================================
+
+**Simple Tit for Tat (TFT) Strategy**
+--------------------------------------
+
+This strategy plays C (cooperate) on the first round, then mirrors the opponent's previous action.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        my_history = self.history[len(opponent.history)]
+        opponent_history = opponent.history[len(opponent.history) - 1]
+        if len(my_history) == 0:
+            # First round, cooperate
+            return axelrod.Action.C
+        else:
+            # Mirror opponent's previous action
+            return opponent_history
+```
+
+This strategy works as follows:
+
+1.  In the first round, always cooperate.
+2.  From the second round onwards, mirror the opponent's previous action.

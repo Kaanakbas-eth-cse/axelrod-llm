@@ -1,0 +1,23 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament that favors mutual cooperation. It utilizes a simple approach: cooperating in the beginning and then mimicking the opponent's past actions.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1])
+```
+
+
+### Strategy Breakdown:
+
+1. **Initialization:** At the start of the game (when histories are empty), the strategy always chooses to cooperate (Action.C).
+2. **Imitation:**  After the initial rounds, the strategy observes the opponent's past actions. It then mimics the opponent's last action.
+
+
+Let me know if you have any other questions about this strategy or would like to explore alternative approaches!

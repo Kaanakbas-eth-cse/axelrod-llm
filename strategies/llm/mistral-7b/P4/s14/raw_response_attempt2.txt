@@ -1,0 +1,29 @@
+ Here's a corrected version of the strategy that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Compute the average of the last 10 moves for self and the other
+        avg_self = sum(my_moves[-10:]) / 10 if len(my_moves) > 10 else 0
+        avg_other = sum(their_moves[-10:]) / 10 if len(their_moves) > 10 else 0
+
+        # Choose SHARE if the average is around 6 (fair)
+        # or if both averages are around 6 and self chose KEEP on the last move
+        if abs(avg_self - 6) < 1 and abs(avg_other - 6) < 1 and my_moves[-1] == KEEP:
+            return KEEP
+        elif abs(avg_self - 6) < 1 or abs(avg_other - 6) < 1:
+            return SHARE
+        # Otherwise choose KEEP
+        else:
+            return KEEP
+```
+
+This strategy looks at the average of the last 10 moves for both itself and the other participant. It chooses SHARE if the average is around 6 (fair) or if both averages are around 6 and the participant chose KEEP on the last move. Otherwise, it chooses KEEP.

@@ -1,0 +1,29 @@
+ Here's a Python code block for the strategy `MyTrader` that inherits from `Trader` and follows the specified contract. This strategy uses a simple rule based on the history of moves. It tends to SHARE if the opponent's SHARE rate is high, and KEEP if the opponent's KEEP rate is high.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return SHARE  # Start by sharing if no history
+        their_share_rate = sum(their_moves) / len(their_moves)
+        if self.rng.random() < their_share_rate:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. **Initialization (`__init__`)**: The strategy starts by initializing a random number generator (`self.rng`) which will be used for any random decisions.
+2. **Decision Making (`decide`)**: 
+   - If there's no history (`their_moves` is empty), it starts by choosing `SHARE`.
+   - It calculates the share rate of the opponent by summing up all their moves and dividing by the number of moves.
+   - It uses a random number generator to decide whether to SHARE or KEEP based on the opponent's share rate. If the random number is less than the share rate, it chooses `SHARE`; otherwise, it chooses `KEEP`.
+
+This strategy is a basic implementation of a rule-based approach where the decision is partly based on the opponent's historical behavior and partly random, allowing exploration of potential strategies in the repeated exchange game.

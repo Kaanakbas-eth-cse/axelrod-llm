@@ -1,0 +1,21 @@
+The strategy implemented here is a version of Tit-for-Tat, a well-known strategy for the iterated prisoner's dilemma. It starts by cooperating and then mirrors the opponent's previous move. This approach is effective because it encourages cooperation while providing a safeguard against defection. The addition of random noise (with a 5% chance of flipping the action) simulates the uncertainty in real-world interactions, making the strategy more robust against errors or unpredictable opponents.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self._random = random.Random()
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        else:
+            last_move = opponent.history[-1]
+            next_move = last_move if last_move == axelrod.Action.C else axelrod.Action.D
+            if self._random.random() < 0.05:
+                next_move = axelrod.Action.D if next_move == axelrod.Action.C else axelrod.Action.C
+            return next_move
+```

@@ -1,0 +1,23 @@
+ Here is a Python code for the Tit-For-Tat strategy, a simple and well-performing strategy in iterated Prisoner's Dilemma tournaments.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.previous_action = None
+
+        def tft_move(opponent_history):
+            if opponent_history and self.previous_action:
+                return self.previous_action if self.previous_action == opponent_history[-1] else Action.C
+            return Action.C
+
+        return tft_move(opponent.history if opponent.history else [])
+```
+
+The TitForTat strategy cooperates in the first round and then copies the opponent's previous action in the subsequent rounds. It is a forgiving strategy as it will cooperate again once the opponent does so after a defection.

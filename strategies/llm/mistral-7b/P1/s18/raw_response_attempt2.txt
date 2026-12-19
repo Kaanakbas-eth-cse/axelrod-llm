@@ -1,0 +1,28 @@
+ Here is a corrected version of the LLMStrategy that addresses the TypeError issue in the previous answer. The strategy uses a combination of tit-for-tat and randomness to cooperate more often when the opponent cooperates more and defect more often when the opponent defects more.
+
+```python
+from axelrod import Player, Action
+import random
+import numpy as np
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        history = np.array(self.history + opponent.history)
+        cooperation_rate = (history == Action.C).sum() / len(history)
+        random_factor = self._random.random()
+
+        # Cooperate more often when the opponent cooperates more
+        if cooperation_rate > 0.6:
+            return Action.C
+
+        # Defect more often when the opponent defects more
+        if cooperation_rate < 0.4:
+            return Action.D
+
+        # Otherwise, decide based on random factor
+        return Action(int(random_factor < 0.5))
+```
+
+In this code, `history` is the concatenation of the current player's and the opponent's history, ensuring that we do not access any attributes or methods of the opponent. We calculate the cooperation rate by summing the number of cooperative actions and dividing it by the total number of actions. The random factor is used to decide between cooperating and defecting when the cooperation rate is between 0.4 and 0.6.

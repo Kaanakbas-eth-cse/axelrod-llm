@@ -1,0 +1,17 @@
+This code defines a strategy for the repeated exchange game using the Tit-for-Tat algorithm, which is known for its simplicity and effectiveness. The strategy starts with sharing and then mimics the opponent's previous move. If the opponent has been uncooperative (i.e., not sharing), the strategy will be uncooperative as well in the next round.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.last_opponent_move = SHARE
+
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        else:
+            self.last_opponent_move = their_moves[-1]
+            return self.last_opponent_move
+```

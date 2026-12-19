@@ -1,0 +1,17 @@
+Here is a simple strategy for the iterated prisoner's dilemma that values mutual cooperation. The strategy will start by cooperating and will then randomly decide to cooperate or defect based on the history of the opponent's actions. If the opponent has cooperated more than defected, the strategy will be more likely to cooperate.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        cooperation_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        if cooperation_rate > 0.5:
+            return axelrod.Action.C if self._random.random() > 0.1 else axelrod.Action.D
+        else:
+            return axelrod.Action.D if self._random.random() > 0.1 else axelrod.Action.C
+```
+This strategy begins by cooperating, assuming the other player will also cooperate initially. It then calculates the cooperation rate of the opponent based on their past actions. If the opponent has cooperated more than defected, the strategy will cooperate with a small probability of defecting to avoid exploitation. If the opponent has defected more than cooperated, the strategy will defect with a small probability of cooperating to encourage the opponent to change their behavior.

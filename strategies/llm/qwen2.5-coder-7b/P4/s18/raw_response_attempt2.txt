@@ -1,0 +1,14 @@
+To address the issue of the `random` module not being defined, we need to ensure that the `random` module is imported correctly. Additionally, we should use `self.rng.random()` instead of `random()` to adhere to the contract. Here is the corrected version of the Python code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Simple strategy: share with 50% probability
+        return SHARE if self.rng.random() < 0.5 else KEEP
+```

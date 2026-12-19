@@ -1,0 +1,20 @@
+To address the issue of unseeded random, we can seed the random number generator with the current time to ensure that the sequence of random numbers is different each time the code runs. Here's a corrected version of the strategy that meets all the specified requirements:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import time
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.rng.seed(int(time.time()))  # Seed the random number generator with the current time
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # If it's the first move, share
+            return SHARE
+        elif len(my_moves) < 100:  # For the first 100 moves, share
+            return SHARE
+        else:  # For the remaining moves, randomize
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```

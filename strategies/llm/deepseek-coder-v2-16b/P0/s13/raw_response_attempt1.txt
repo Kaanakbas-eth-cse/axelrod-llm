@@ -1,0 +1,23 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        
+        # Calculate the average score of the opponent
+        opponent_score = sum(opponent.history)
+        
+        # If the opponent's average score is high, defect; otherwise, cooperate
+        if opponent_score / len(opponent.history) > 0.5:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+Explanation:
+1. The strategy class `LLMStrategy` inherits from `axelrod.Player`.
+2. In the `strategy` method, if the player's history is empty (first move), it cooperates.
+3. It calculates the average score of the opponent by summing all its actions and dividing by the number of actions.
+4. If the average score is greater than 0.5, it defects; otherwise, it cooperates.

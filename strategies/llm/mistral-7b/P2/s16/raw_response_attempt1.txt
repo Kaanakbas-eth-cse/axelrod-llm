@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ previous_moves = self.history + opponent.history[-200:][::-1]  # look at last 200 moves from both players
+ cooperative_moves = sum(1 for move in previous_moves if move == Action.C)
+
+ # If the opponent has cooperated at least 60% of the time, return cooperate
+ if cooperative_moves > math.floor(len(previous_moves) * 0.6):
+ return Action.C
+
+ # If the opponent has defected at least 80% of the time, return defect
+ if len(previous_moves) - cooperative_moves > math.floor(len(previous_moves) * 0.8):
+ return Action.D
+
+ # If neither condition is met, return random action
+ return Action(random.random() < 0.5)
+```
+
+This code defines a Player class named LLMStrategy that participates in an iterated Prisoner's Dilemma tournament. The strategy method calculates the percentage of cooperative moves from both the player and the opponent in the last 200 moves, then returns cooperate if the opponent has cooperated at least 60% of the time, defect if the opponent has defected at least 80% of the time, and a random action in all other cases. The strategy values mutual cooperation and uses the given axelrod.Player attributes such as self.history and opponent.history, and the provided self._random.random() function for randomness.

@@ -1,0 +1,30 @@
+The iterated prisoner's dilemma requires a strategy that balances cooperation and defection to maximize the payoff over multiple rounds. The strategy should adapt based on the opponent's past behavior to anticipate future moves. In this implementation, the strategy will cooperate initially and then adapt its behavior based on the opponent's past actions, considering the noise factor that flips actions with a 5% probability. This adaptive approach aims to maintain a balance between maximizing immediate rewards and fostering long-term cooperation.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperation_rate = 0.85  # Probability to cooperate based on opponent's history
+        self.noise_threshold = 0.05  # Probability of action being flipped
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Cooperate initially
+
+        # Calculate the opponent's true intended action, considering noise
+        true_actions = [opponent.history[i] if random.random() > self.noise_threshold else opponent.history[i].flip() for i in range(len(opponent.history))]
+
+        # Estimate the opponent's cooperation rate
+        opponent_cooperation_rate = sum(1 for action in true_actions if action == axelrod.Action.C) / len(true_actions)
+
+        # Decide action based on estimated cooperation rate and own strategy
+        if random.random() < self.cooperation_rate * opponent_cooperation_rate:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy starts by cooperating, assuming that the opponent might also cooperate. It then estimates the opponent's cooperation rate by accounting for the noise factor that might flip actions. Based on this estimation, the strategy decides whether to cooperate or defect, aiming to maintain a balance between cooperation and defection.

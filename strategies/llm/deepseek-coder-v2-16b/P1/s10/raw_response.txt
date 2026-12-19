@@ -1,0 +1,14 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has defected in the previous round, defect.
+        if opponent.history[-1:] == [axelrod.Action.D]:
+            return axelrod.Action.D
+        # Otherwise, cooperate.
+        else:
+            return axelrod.Action.C
+```
+
+This strategy is a simple one, which mimics a behavior of defecting only if the opponent has defected in the last round, and cooperating otherwise. This strategy is based on the assumption that the opponent will generally defect if it has the opportunity, so it is better to defect immediately to avoid getting exploited in the future.

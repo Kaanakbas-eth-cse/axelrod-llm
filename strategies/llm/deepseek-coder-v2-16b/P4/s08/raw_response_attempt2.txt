@@ -1,0 +1,22 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(0)  # Seed the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        # If this is the first round or the opponent has a history of always choosing SHARE
+        if not my_moves or all(move == SHARE for move in their_moves):
+            return SHARE
+        # Otherwise, use a random decision with a 50% chance of choosing SHARE or KEEP
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy for the repeated exchange game. The `MyTrader` class inherits from the base `Trader` class provided by the exchange. In the `decide` method, it first checks if it's the first round or if the opponent has consistently chosen `SHARE` in the past. If either condition is true, it will choose `SHARE`. Otherwise, it uses a random decision to decide between `SHARE` and `KEEP`, with a 50% chance for each. The random number generator is seeded for reproducibility.

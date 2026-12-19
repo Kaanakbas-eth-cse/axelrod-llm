@@ -1,0 +1,27 @@
+**Previous answer modifications**
+
+The following Python code implements the LLMStrategy class as described. It will be corrected to avoid the IndexError issue.
+
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history:
+            last_opponent_action = opponent.history[-1]
+        else:
+            last_opponent_action = None
+        
+        if last_opponent_action == ax.D:
+            if self.history and self.history[-1] == ax.C:
+                return ax.D
+            else:
+                return ax.C
+        else:
+            return ax.D
+```
+
+**Explanation**
+
+This LLMStrategy is a simple implementation based on a previous answer. It cooperates with opponents who previously defected when the strategy did the same, and cooperates with those who previously cooperated. It defects otherwise.

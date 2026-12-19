@@ -1,0 +1,308 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        self.history.append(self.play_strategy(opponent))
+        opponent.history.append(opponent.play_strategy(self))
+        
+        if len(self.history) == 1 and len(opponent.history) == 1:
+            return axelrod.Action.C
+        
+        if len(self.history) < 5:
+            return axelrod.Action.C
+        
+        if self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        
+        return axelrod.Action.C
+    
+    def play_strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        if len(opponent.history) == 1:
+            return axelrod.Action.C
+        if len(opponent.history) == 2:
+            return axelrod.Action.C
+        if len(opponent.history) == 3:
+            return axelrod.Action.C
+        if len(opponent.history) == 4:
+            return axelrod.Action.C
+        if len(opponent.history) == 5:
+            return axelrod.Action.D
+        if len(opponent.history) == 6:
+            return axelrod.Action.D
+        if len(opponent.history) == 7:
+            return axelrod.Action.D
+        if len(opponent.history) == 8:
+            return axelrod.Action.D
+        if len(opponent.history) == 9:
+            return axelrod.Action.D
+        if len(opponent.history) == 10:
+            return axelrod.Action.C
+        if len(opponent.history) == 11:
+            return axelrod.Action.C
+        if len(opponent.history) == 12:
+            return axelrod.Action.C
+        if len(opponent.history) == 13:
+            return axelrod.Action.C
+        if len(opponent.history) == 14:
+            return axelrod.Action.C
+        if len(opponent.history) == 15:
+            return axelrod.Action.C
+        if len(opponent.history) == 16:
+            return axelrod.Action.C
+        if len(opponent.history) == 17:
+            return axelrod.Action.C
+        if len(opponent.history) == 18:
+            return axelrod.Action.C
+        if len(opponent.history) == 19:
+            return axelrod.Action.C
+        if len(opponent.history) == 20:
+            return axelrod.Action.C
+        if len(opponent.history) == 21:
+            return axelrod.Action.C
+        if len(opponent.history) == 22:
+            return axelrod.Action.C
+        if len(opponent.history) == 23:
+            return axelrod.Action.C
+        if len(opponent.history) == 24:
+            return axelrod.Action.C
+        if len(opponent.history) == 25:
+            return axelrod.Action.C
+        if len(opponent.history) == 26:
+            return axelrod.Action.C
+        if len(opponent.history) == 27:
+            return axelrod.Action.C
+        if len(opponent.history) == 28:
+            return axelrod.Action.C
+        if len(opponent.history) == 29:
+            return axelrod.Action.C
+        if len(opponent.history) == 30:
+            return axelrod.Action.C
+        if len(opponent.history) == 31:
+            return axelrod.Action.C
+        if len(opponent.history) == 32:
+            return axelrod.Action.C
+        if len(opponent.history) == 33:
+            return axelrod.Action.C
+        if len(opponent.history) == 34:
+            return axelrod.Action.C
+        if len(opponent.history) == 35:
+            return axelrod.Action.C
+        if len(opponent.history) == 36:
+            return axelrod.Action.C
+        if len(opponent.history) == 37:
+            return axelrod.Action.C
+        if len(opponent.history) == 38:
+            return axelrod.Action.C
+        if len(opponent.history) == 39:
+            return axelrod.Action.C
+        if len(opponent.history) == 40:
+            return axelrod.Action.C
+        if len(opponent.history) == 41:
+            return axelrod.Action.C
+        if len(opponent.history) == 42:
+            return axelrod.Action.C
+        if len(opponent.history) == 43:
+            return axelrod.Action.C
+        if len(opponent.history) == 44:
+            return axelrod.Action.C
+        if len(opponent.history) == 45:
+            return axelrod.Action.C
+        if len(opponent.history) == 46:
+            return axelrod.Action.C
+        if len(opponent.history) == 47:
+            return axelrod.Action.C
+        if len(opponent.history) == 48:
+            return axelrod.Action.C
+        if len(opponent.history) == 49:
+            return axelrod.Action.C
+        if len(opponent.history) == 50:
+            return axelrod.Action.C
+        if len(opponent.history) == 51:
+            return axelrod.Action.C
+        if len(opponent.history) == 52:
+            return axelrod.Action.C
+        if len(opponent.history) == 53:
+            return axelrod.Action.C
+        if len(opponent.history) == 54:
+            return axelrod.Action.C
+        if len(opponent.history) == 55:
+            return axelrod.Action.C
+        if len(opponent.history) == 56:
+            return axelrod.Action.C
+        if len(opponent.history) == 57:
+            return axelrod.Action.C
+        if len(opponent.history) == 58:
+            return axelrod.Action.C
+        if len(opponent.history) == 59:
+            return axelrod.Action.C
+        if len(opponent.history) == 60:
+            return axelrod.Action.C
+        if len(opponent.history) == 61:
+            return axelrod.Action.C
+        if len(opponent.history) == 62:
+            return axelrod.Action.C
+        if len(opponent.history) == 63:
+            return axelrod.Action.C
+        if len(opponent.history) == 64:
+            return axelrod.Action.C
+        if len(opponent.history) == 65:
+            return axelrod.Action.C
+        if len(opponent.history) == 66:
+            return axelrod.Action.C
+        if len(opponent.history) == 67:
+            return axelrod.Action.C
+        if len(opponent.history) == 68:
+            return axelrod.Action.C
+        if len(opponent.history) == 69:
+            return axelrod.Action.C
+        if len(opponent.history) == 70:
+            return axelrod.Action.C
+        if len(opponent.history) == 71:
+            return axelrod.Action.C
+        if len(opponent.history) == 72:
+            return axelrod.Action.C
+        if len(opponent.history) == 73:
+            return axelrod.Action.C
+        if len(opponent.history) == 74:
+            return axelrod.Action.C
+        if len(opponent.history) == 75:
+            return axelrod.Action.C
+        if len(opponent.history) == 76:
+            return axelrod.Action.C
+        if len(opponent.history) == 77:
+            return axelrod.Action.C
+        if len(opponent.history) == 78:
+            return axelrod.Action.C
+        if len(opponent.history) == 79:
+            return axelrod.Action.C
+        if len(opponent.history) == 80:
+            return axelrod.Action.C
+        if len(opponent.history) == 81:
+            return axelrod.Action.C
+        if len(opponent.history) == 82:
+            return axelrod.Action.C
+        if len(opponent.history) == 83:
+            return axelrod.Action.C
+        if len(opponent.history) == 84:
+            return axelrod.Action.C
+        if len(opponent.history) == 85:
+            return axelrod.Action.C
+        if len(opponent.history) == 86:
+            return axelrod.Action.C
+        if len(opponent.history) == 87:
+            return axelrod.Action.C
+        if len(opponent.history) == 88:
+            return axelrod.Action.C
+        if len(opponent.history) == 89:
+            return axelrod.Action.C
+        if len(opponent.history) == 90:
+            return axelrod.Action.C
+        if len(opponent.history) == 91:
+            return axelrod.Action.C
+        if len(opponent.history) == 92:
+            return axelrod.Action.C
+        if len(opponent.history) == 93:
+            return axelrod.Action.C
+        if len(opponent.history) == 94:
+            return axelrod.Action.C
+        if len(opponent.history) == 95:
+            return axelrod.Action.C
+        if len(opponent.history) == 96:
+            return axelrod.Action.C
+        if len(opponent.history) == 97:
+            return axelrod.Action.C
+        if len(opponent.history) == 98:
+            return axelrod.Action.C
+        if len(opponent.history) == 99:
+            return axelrod.Action.C
+        if len(opponent.history) == 100:
+            return axelrod.Action.C
+        if len(opponent.history) == 101:
+            return axelrod.Action.C
+        if len(opponent.history) == 102:
+            return axelrod.Action.C
+        if len(opponent.history) == 103:
+            return axelrod.Action.C
+        if len(opponent.history) == 104:
+            return axelrod.Action.C
+        if len(opponent.history) == 105:
+            return axelrod.Action.C
+        if len(opponent.history) == 106:
+            return axelrod.Action.C
+        if len(opponent.history) == 107:
+            return axelrod.Action.C
+        if len(opponent.history) == 108:
+            return axelrod.Action.C
+        if len(opponent.history) == 109:
+            return axelrod.Action.C
+        if len(opponent.history) == 110:
+            return axelrod.Action.C
+        if len(opponent.history) == 111:
+            return axelrod.Action.C
+        if len(opponent.history) == 112:
+            return axelrod.Action.C
+        if len(opponent.history) == 113:
+            return axelrod.Action.C
+        if len(opponent.history) == 114:
+            return axelrod.Action.C
+        if len(opponent.history) == 115:
+            return axelrod.Action.C
+        if len(opponent.history) == 116:
+            return axelrod.Action.C
+        if len(opponent.history) == 117:
+            return axelrod.Action.C
+        if len(opponent.history) == 118:
+            return axelrod.Action.C
+        if len(opponent.history) == 119:
+            return axelrod.Action.C
+        if len(opponent.history) == 120:
+            return axelrod.Action.C
+        if len(opponent.history) == 121:
+            return axelrod.Action.C
+        if len(opponent.history) == 122:
+            return axelrod.Action.C
+        if len(opponent.history) == 123:
+            return axelrod.Action.C
+        if len(opponent.history) == 124:
+            return axelrod.Action.C
+        if len(opponent.history) == 125:
+            return axelrod.Action.C
+        if len(opponent.history) == 126:
+            return axelrod.Action.C
+        if len(opponent.history) == 127:
+            return axelrod.Action.C
+        if len(opponent.history) == 128:
+            return axelrod.Action.C
+        if len(opponent.history) == 129:
+            return axelrod.Action.C
+        if len(opponent.history) == 130:
+            return axelrod.Action.C
+        if len(opponent.history) == 131:
+            return axelrod.Action.C
+        if len(opponent.history) == 132:
+            return axelrod.Action.C
+        if len(opponent.history) == 133:
+            return axelrod.Action.C
+        if len(opponent.history) == 134:
+            return axelrod.Action.C
+        if len(opponent.history) == 135:
+            return axelrod.Action.C
+        if len(opponent.history) == 136:
+            return axelrod.Action.C
+        if len(opponent.history) == 137:
+            return axelrod.Action.C
+        if len(opponent.history) == 138:
+            return axelrod.Action.C
+        if len(opponent.history) == 139:
+            return axelrod.Action.C
+        if len(opponent.history) == 140:
+            return axelrod.Action.C
+        if len(opponent.history) ==

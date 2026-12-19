@@ -1,0 +1,15 @@
+This Python code defines a strategy for the iterated prisoner's dilemma using the Axelrod framework. The strategy, named `CooperateUntilDefect`, cooperates with the opponent until it detects a defection, at which point it defects in all subsequent rounds. This strategy is designed to promote mutual cooperation by continuing to cooperate as long as the opponent does the same.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        if axelrod.Action.D in opponent.history:
+            return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+This strategy is a simple yet effective way to encourage cooperation in the iterated prisoner's dilemma, as it continues to cooperate as long as the opponent does the same, but will defect once it detects a defection, thus avoiding further losses.

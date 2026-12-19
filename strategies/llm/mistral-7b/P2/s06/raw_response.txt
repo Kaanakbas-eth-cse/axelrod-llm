@@ -1,0 +1,38 @@
+ Here's a corrected version of the strategy called "CoopEvolver" which prioritizes cooperation while also adapting to the opponent's strategy. This strategy uses Tit-for-Tat with a slight twist: if the opponent is cooperative, the strategy becomes more cooperative; if the opponent is not, the strategy becomes more competitive.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class CoopEvolver(Player):
+    name = "CoopEvolver"
+    version = [1, 0]
+
+    def strategy(self, opponent):
+        self_history = self.history[1:]  # excluding the initial action
+        opponent_history = opponent.history[1:]
+
+        def get_cooperation_rate(history):
+            count_c = history.count(Action.C)
+            return count_c / len(history)
+
+        cooperation_rate_self = get_cooperation_rate(self_history)
+        cooperation_rate_opponent = get_cooperation_rate(opponent_history)
+
+        # Prioritize cooperation
+        if cooperation_rate_opponent > cooperation_rate_self:
+            return Action.C
+
+        # Switch to competition if opponent is uncooperative
+        if cooperation_rate_opponent < 0.3:
+            return Action.D
+
+        # Otherwise, cooperate if the opponent has been cooperative more often
+        if cooperation_rate_opponent > cooperation_rate_self:
+            return Action.C
+
+        # Otherwise, mimic the opponent's last action
+        return self._random.random() > 0.3 and self._random.random() > opponent.last_action_probability(Action.D) and Action.C
+```
+
+This strategy focuses on mutual cooperation, but it will also adapt to the opponent's behavior by mimicking the opponent's last action if the opponent is not significantly more cooperative. The random factor added when mimicking the opponent's last action provides some element of unpredictability, which can help in avoiding traps set by other strategies.

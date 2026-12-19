@@ -1,0 +1,27 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Check if history is long enough
+        if len(self.history) >= 10:
+            # Calculate the number of cooperations and defections
+            coops = self.history.count(ax.Action.C)
+            defts = self.history.count(ax.Action.D)
+            # Use a simple majority rule to decide on the next action
+            if coops > defts:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+        # If history is too short, cooperate randomly
+        else:
+            if self._random.random() < 0.5:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+        # Handle the case where the opponent always defects
+        if len(opponent.history) >= 10 and all(a == ax.Action.D for a in opponent.history):
+            return ax.Action.C
+```
+This code defines a simple strategy that alternates between cooperation and defection based on the majority rule in the past 10 rounds. If the history is too short, it cooperates randomly. It also handles the case where the opponent always defects.

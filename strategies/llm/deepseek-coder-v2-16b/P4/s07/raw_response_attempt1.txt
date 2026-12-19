@@ -1,0 +1,18 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If the other player has chosen SHARE more often, I will choose KEEP
+        if their_moves.count(SHARE) > their_moves.count(KEEP):
+            return KEEP
+        else:
+            return SHARE
+```
+
+This code defines a trader strategy that adapts based on the frequency of the other player's choice. If the other player has chosen SHARE more often than KEEP in the past, the strategy will choose KEEP, and otherwise, it will choose SHARE. This is a simple reactive strategy that does not require complex calculations or extensive memory of past rounds.

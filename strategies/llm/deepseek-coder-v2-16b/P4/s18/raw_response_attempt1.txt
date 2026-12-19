@@ -1,0 +1,28 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Cooperate in the first round
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE  # Always share if the other player shared last
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP  # Always keep if the other player kept last
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP  # Always keep if the other player shared last
+        else:  # my_last_move == KEEP and their_last_move == KEEP
+            if self.rng.random() < 0.7:  # 70% chance to cooperate in the end
+                return SHARE
+            else:
+                return KEEP  # Otherwise, defect
+```
+
+This code defines a strategy class `MyTrader` that inherits from `Trader` from the `exchange` module. The `decide` method implements a simple strategy: it always shares (SHARE) if the other player shared last, and keeps (KEEP) otherwise. If both players have kept in the last round, it decides to share with a 70% probability. This strategy is based on the assumption that cooperating when the other player cooperates and defecting when the other player defects is a good strategy in this context.

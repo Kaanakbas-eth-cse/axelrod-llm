@@ -1,0 +1,48 @@
+ Here is a Python implementation of a strategy for the iterated Prisoner's Dilemma tournament, following the given requirements. The strategy, named LLMStrategy, values mutual cooperation and adjusts its behavior based on the history of actions from both the player and the opponent.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    """A player that values mutual cooperation and adjusts its strategy based on the history of actions."""
+
+    name = 'LLM'
+    description = 'A player that values mutual cooperation and adjusts its strategy based on the history of actions.'
+
+    def strategy(self, opponent):
+        """Returns Action.C (cooperate) or .D (defect) based on the history of actions."""
+        self_history = self.history[-100:]
+        opponent_history = opponent.history[-100:]
+
+        # Count the number of times each action was chosen
+        self_action_count = {Action.C: 0, Action.D: 0}
+        opponent_action_count = {Action.C: 0, Action.D: 0}
+        for action in self_history:
+            self_action_count[action] += 1
+        for action in opponent_history:
+            opponent_action_count[action] += 1
+
+        # Calculate the average action chosen by the player and the opponent
+        self_average = sum(self_action_count.values()) / len(self_history)
+        opponent_average = sum(opponent_action_count.values()) / len(opponent_history)
+
+        # Define thresholds for cooperative and defective behavior
+        cooperation_threshold = 0.6
+        defect_threshold = 0.4
+
+        # Decide whether to cooperate or defect based on the averages
+        if self_average > cooperation_threshold and opponent_average > cooperation_threshold:
+            return Action.C
+        elif self_average < defect_threshold or opponent_average < defect_threshold:
+            return Action.D
+        else:
+            # If neither player's average is significantly cooperative or defective, randomly decide
+            if self._random.random() < 0.5:
+                return Action.C
+            else:
+                return Action.D
+```
+
+This strategy looks at the last 100 actions of both the player and the opponent, calculates the average actions chosen by each, and decides whether to cooperate or defect based on those averages. If neither player's average is significantly cooperative or defective, it will randomly decide between the two actions. The cooperation_threshold and defect_threshold can be adjusted to modify the strategy's behavior.

@@ -1,0 +1,53 @@
+ Here's the Python code for a LLMStrategy that participates in the iterated Prisoner's Dilemma tournament:
+
+```python
+from axelrod import Player, Action
+import math, random, statistics
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Adaptive Cooperation based on the Tit-for-Tat strategy with a little tweak
+        # Cooperate initially and then adapt based on the opponent's behavior and the average score
+
+        def avg_score(history):
+            # Calculate the average score of the player in the given history
+            return statistics.mean([score for score, action in history if action == Action.C])
+
+        self_history = self.history
+        own_avg_score = avg_score(self_history)
+        opponent_history = opponent.history
+        opponent_avg_score = avg_score(opponent_history)
+
+        if len(self_history) == 0:
+            # Cooperate initially
+            return Action.C
+
+        # If both players have similar average scores, cooperate
+        if abs(own_avg_score - opponent_avg_score) < 1.5:
+            return Action.C
+
+        # If the opponent's average score is higher, defect
+        if opponent_avg_score > own_avg_score + 1.5:
+            return Action.D
+
+        # Cooperate if the opponent defected recently
+        recent_defects = sum(1 for _, action in opponent_history[-50:] if action == Action.D)
+        if recent_defects > 20:
+            return Action.D
+
+        # Cooperate if the opponent cooperated recently
+        recent_cooperations = sum(1 for _, action in opponent_history[-50:] if action == Action.C)
+        if recent_cooperations > 30:
+            return Action.C
+
+        # Randomly decide between cooperating and defecting
+        if self._random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy is called LLM, and it is an adaptive version of the Tit-for-Tat strategy. It cooperates initially and then adapts its behavior based on the opponent's behavior and the average score of both players. If both players have similar average scores, the strategy cooperates. If the opponent's average score is significantly higher, the strategy defects. Additionally, the strategy takes into account recent actions by the opponent and makes decisions to cooperate or defect based on whether the opponent has been cooperating or defecting recently. The strategy randomly decides between cooperating and defecting in certain situations to add some element of randomness.

@@ -1,0 +1,23 @@
+This Python code defines a strategy for the iterated prisoner's dilemma tournament. The strategy favors cooperation and responds to defection with a retaliatory approach. 
+
+It begins by cooperating with the opponent, then switches to defecting if the opponent has previously defected.  This encourages reciprocal cooperation while deterring exploitation.
+
+
+```python
+from axelrod import Action, Player, DEFAULT
+import math
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        else:
+            if opponent.history[-1] == Action.C:
+                return Action.C
+            else:
+                return Action.D 
+``` 
+
+

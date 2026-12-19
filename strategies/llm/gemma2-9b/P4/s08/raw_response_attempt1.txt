@@ -1,0 +1,29 @@
+This code implements a strategy that focuses on punishing consistently "KEEP" playing opponents while occasionally mixing in "SHARE" to avoid being exploited.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) < 2:  
+            return SHARE  
+        keep_count = their_moves.count(KEEP)
+        
+        if keep_count >= 1.5 * len(their_moves):
+            return KEEP
+        else:
+            return SHARE if self.rng.random() < 0.3 else KEEP 
+```
+
+**Explanation:**
+
+* The code imports necessary modules and defines a `MyTrader` class inheriting from `Trader`.
+* The `decide` method analyzes the opponent's past moves (`their_moves`). 
+* If the opponent has mostly chosen "KEEP" (more than 1.5 times the number of rounds played), the strategy retaliates with "KEEP". 
+* Otherwise, the strategy randomly chooses between "SHARE" and "KEEP" with a 70% probability of "SHARE".
+
+
+
+This strategy aims to find a balance between cooperation and defection, adapting to the opponent's behavior.

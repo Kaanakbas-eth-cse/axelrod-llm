@@ -1,0 +1,21 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(opponent, 'history'):
+            return axelrod.Action.C  # Cooperate on the first move if opponent has no history
+        if len(opponent.history) < 2:
+            return axelrod.Action.C  # Cooperate if opponent has less than 2 moves
+        last_round_opponent_action = opponent.history[-2]
+        if last_round_opponent_action == axelrod.Action.C:
+            return axelrod.Action.C  # Cooperate if opponent cooperated last round
+        else:
+            return axelrod.Action.D  # Defect if opponent defected last round
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The method `strategy(self, opponent)` defines the player's strategy.
+3. On the first move or if the opponent has less than 2 moves, the player cooperates (`axelrod.Action.C`).
+4. If the opponent cooperated in the last round, the player also cooperates; otherwise, the player defects (`axelrod.Action.D`).

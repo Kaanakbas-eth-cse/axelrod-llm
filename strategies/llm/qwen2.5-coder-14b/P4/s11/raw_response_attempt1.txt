@@ -1,0 +1,23 @@
+The strategy implemented here is a version of the Tit-for-Tat strategy commonly used in repeated game theory, with a twist of randomness to avoid predictability. The agent starts by sharing, assuming cooperation. If the other player defects in any of the previous rounds, the agent retaliates by defecting. However, with a small probability, the agent will randomly share even if it would defect, to encourage cooperation and to avoid getting stuck in a cycle of defection. This approach balances the need for retribution with the possibility of fostering cooperation.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(self.id)  # Seed the random number generator with the trader's ID for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        if not their_moves:  # If there are no previous moves, start by sharing
+            return SHARE
+        for move in their_moves:
+            if move == KEEP:  # If the other player has defected at any point, defect in return
+                return KEEP
+        # If no defections, share, but with a small chance of keeping to maintain uncertainty
+        if self.rng.random() < 0.05:
+            return KEEP
+        return SHARE
+```

@@ -1,0 +1,16 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+from random import randint, seed
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = randint
+        seed(hash(repr(id(self))))  # seed the random number generator for each new trader
+
+    def decide(self, my_moves, their_moves):
+        if any(my_move == SHARE and their_move == KEEP for my_move, their_move in zip(my_moves[-2:], their_moves[-2:])):
+            return KEEP
+        return SHARE
+```
+
+In this code, the strategy is defined in the `MyTrader` class. The `decide` method is used to determine the action (either SHARE or KEEP) based on the past moves of both the player and the opponent. If the opponent has recently chosen KEEP when the player chose SHARE, the strategy will choose KEEP to avoid losing points. Otherwise, it will choose SHARE. The random number generator is seeded for each new trader to ensure unique randomness across all instances. The seed is calculated based on the trader's own id, ensuring consistency within a single run.

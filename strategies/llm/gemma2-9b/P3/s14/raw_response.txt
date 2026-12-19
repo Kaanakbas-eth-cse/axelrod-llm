@@ -1,0 +1,28 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament. It's a simple strategy based on tit-for-tat with noise, meaning it mirrors the opponent's previous action while introducing occasional randomness to avoid falling into predictable patterns.
+
+```python
+from axelrod import Action, Player
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        previous_action = self.history[-1]
+        opponent_last_action = opponent.history[-1]
+        if previous_action == opponent_last_action:
+            return Action.C
+        else:
+            return Action.D if self._random.random() < 0.05 else Action.C
+```
+
+
+
+**Explanation:**
+
+* **Inheritance:** The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, allowing it to participate in the tournament.
+* **Strategy Function:** The core logic resides in the `strategy(self, opponent)` method. It takes the opponent's history as input and returns either `Action.C` (cooperate) or `Action.D` (defect).
+* **Tit-for-Tat with Noise:**  The strategy implements a "tit-for-tat" approach, where it mirrors the opponent's previous action. However, it introduces randomness (with a probability of 0.05) to break symmetry and avoid predictable patterns. This noise helps prevent opponents from exploiting the strategy's straightforward nature. 
+
+
+
+Let me know if you have any other questions!

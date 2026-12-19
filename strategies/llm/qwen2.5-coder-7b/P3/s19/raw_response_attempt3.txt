@@ -1,0 +1,30 @@
+### Strategy Explanation
+The strategy presented is a modified version of the Grim Trigger strategy. Grim Trigger is a cooperative strategy that starts by cooperating and continues to cooperate as long as the opponent does. If the opponent defects at any point, Grim Trigger defects forever after. The modified version adds a small probability (0.05) of random deviation to the decision-making process to make the strategy less predictable and thus less vulnerable to exploitation.
+
+### Python Code
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def __init__(self):
+        super().__init__()
+        self.grim_state = False  # Start by cooperating
+
+    def strategy(self, opponent):
+        if not self.grim_state:
+            # Cooperate with probability 0.95
+            if self._random.random() < 0.95:
+                return axl.Action.C
+            else:
+                return axl.Action.D
+        else:
+            # Defect
+            return axl.Action.D
+
+    def receive_match_attributes(self, match_attributes):
+        # Check if the opponent has defected before
+        if match_attributes['opponent_history'] and axl.Action.D in match_attributes['opponent_history']:
+            self.grim_state = True
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method decides whether to cooperate or defect based on whether the opponent has defected in previous rounds. If the opponent has defected, the strategy defects forever. If not, it cooperates with a probability of 0.95 to make it less predictable. The `receive_match_attributes` method is overridden to update the `grim_state` if the opponent defects at any point.

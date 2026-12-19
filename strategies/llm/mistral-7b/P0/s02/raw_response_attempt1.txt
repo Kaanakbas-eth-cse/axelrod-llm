@@ -1,0 +1,24 @@
+ Here's a simple LLMStrategy that implements the Tit-for-Tat strategy for the iterated Prisoner's Dilemma game. This strategy mimics cooperative behavior in the initial rounds and defects if the opponent has ever defected before.
+
+```python
+from axelrod import Action, Player, IteratedPrisonerDilemma, NOTHING
+import random
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        if len(self.history) < len(opponent_history):
+            return Action.C
+
+        if self.history[-1] == opponent_history[-1]:
+            return self.history[-1]
+        else:
+            return Action.D
+```
+
+This strategy follows the Tit-for-Tat rules: cooperate if it's the first move or if the opponent has cooperated in the most recent move, otherwise defect.

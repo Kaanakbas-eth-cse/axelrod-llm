@@ -1,0 +1,38 @@
+This Python code defines a class `LLMStrategy` that inherits from `axelrod.Player` and implements a strategy for the iterated prisoner's dilemma. The strategy is based on observing the opponent's past actions and choosing to cooperate if the opponent has consistently cooperated in the past.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+  def strategy(self, opponent):
+    if len(opponent.history) == 0:
+      return axelrod.Action.C
+    opponent_cooperation = sum(1 for action in opponent.history if action == axelrod.Action.C)
+    if opponent_cooperation / len(opponent.history) >= 0.8:
+      return axelrod.Action.C
+    else:
+      return axelrod.Action.D 
+```
+
+
+
+
+**Explanation:**
+
+1.  **Imports:** The code imports necessary libraries: `axelrod` for interacting with the tournament environment, `math` for mathematical operations (not used in this simple example), and `random` for introducing randomness.
+
+2.  **Class Definition:** The `LLMStrategy` class inherits from `axelrod.Player`, providing the framework for our strategy.
+
+3.  **Strategy Method:** The `strategy(self, opponent)` method is the core of our implementation. It takes the `opponent` object as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+
+**How it Works:**
+
+- **Initial Cooperation:** If the opponent has no history (first round), the strategy defaults to cooperating (`axelrod.Action.C`).
+- **Cooperation History:**  It calculates the proportion of times the opponent has cooperated in the past. If this proportion is greater than or equal to 0.8 (80%), the strategy cooperates.
+- **Defection Otherwise:** If the opponent's cooperation rate is below 80%, the strategy defects (`axelrod.Action.D`).
+
+
+
+Let me know if you would like to explore more sophisticated strategies!

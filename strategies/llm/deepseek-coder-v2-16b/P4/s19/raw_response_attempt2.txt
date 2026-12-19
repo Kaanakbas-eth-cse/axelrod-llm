@@ -1,0 +1,20 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.rng.seed(0)  # Seed the random number generator for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        # Implement a strategy that decides whether to SHARE or KEEP based on the history of moves
+        # Here, we use a simple random strategy for demonstration
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy class `MyTrader` that inherits from `Trader`. It initializes a random number generator with a fixed seed for reproducibility. The `decide` method implements a simple random strategy, where it chooses SHARE with a 50% probability and KEEP with the remaining 50%.

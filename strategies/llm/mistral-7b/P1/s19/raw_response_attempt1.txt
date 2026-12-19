@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def avg_score(history, own_action=Action.C):
+            return sum([1 if h[-1] == own_action and h[-2] == opponent.strategy_name else 0 for h in history]) / len(history)
+
+        if not opponent.strategy_name:
+            return Action.C  # respond co-operatively if no opponent strategy is known
+
+        my_avg = avg_score(self.history)
+        opp_avg = avg_score(opponent.history, Action.D)
+
+        if my_avg + opp_avg > 1:  # if both have been mostly co-operative
+            return Action.C
+        elif my_avg + opp_avg < 2:  # if both have been mostly defective
+            return Action.D
+        else:  # if one has been more co-operative than the other
+            return Action.C if my_avg > opp_avg else Action.D
+```
+
+The strategy LLM (Logical Learning Machine) calculates the average cooperation between itself and its opponent based on past moves. If both players have been mostly cooperative or defective, the strategy continues in the same way. However, if one player has been more cooperative than the other, the strategy chooses to cooperate. If the opponent's strategy is unknown, the strategy will cooperate on the first round.

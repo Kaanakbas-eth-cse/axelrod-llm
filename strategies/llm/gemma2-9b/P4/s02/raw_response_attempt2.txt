@@ -1,0 +1,20 @@
+This strategy aims to exploit patterns in the opponent's behavior. 
+
+It will initially SHARE in hopes of receiving a cooperative response.
+
+If the opponent starts keeping, the strategy will switch to KEEP, attempting to punish non-cooperative behavior.
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+  def decide(self, my_moves, their_moves):
+    if len(their_moves) == 0:
+      return SHARE
+    if their_moves[-1] == KEEP:
+      return KEEP
+    return SHARE 
+```
+
+
+
+Let me know if you have any more questions!

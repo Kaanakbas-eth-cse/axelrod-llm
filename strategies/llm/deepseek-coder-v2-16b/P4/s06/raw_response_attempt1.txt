@@ -1,0 +1,28 @@
+ Here's a Python code block for the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+    
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        if sum(their_moves) / len(their_moves) > 0.5:
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+Explanation:
+1. The strategy starts by importing necessary components and initializing a random number generator.
+2. The `MyTrader` class inherits from `Trader` and overrides the `decide` method.
+3. If `my_moves` or `their_moves` are empty (i.e., the game hasn't started yet), it chooses `SHARE`.
+4. If the average of `their_moves` is greater than 0.5 (meaning the other participant has chosen SHARE more than half the time), it chooses `SHARE`.
+5. Otherwise, it randomly decides between `SHARE` and `KEEP` with a 50% probability.
+
+This strategy is a simple probabilistic one that tends to share if the opponent has a history of sharing, otherwise it shares or keeps with equal probability.

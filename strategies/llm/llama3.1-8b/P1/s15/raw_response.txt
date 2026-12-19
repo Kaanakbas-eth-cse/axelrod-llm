@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Simple Tit for Tat with Punishment**
+
+We implement a variation of the classic Tit for Tat strategy, where we punish our opponent for past defections.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            # We start by cooperating
+            return axelrod.Action.C
+
+        last_opponent_action = opponent.history[-1]
+        last_my_action = self.history[-1]
+
+        if last_opponent_action == axelrod.Action.D and last_my_action == axelrod.Action.C:
+            # We punish our opponent for defecting after we cooperated
+            return axelrod.Action.D
+        else:
+            # Otherwise, we mirror our opponent's last action
+            return last_opponent_action
+```
+
+This strategy uses a simple punishment mechanism to deter opponents from defecting. If an opponent defects after we cooperated, we defect in retaliation. Otherwise, we mirror our opponent's last action, effectively playing a Tit for Tat strategy.

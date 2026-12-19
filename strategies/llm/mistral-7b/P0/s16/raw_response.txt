@@ -1,0 +1,23 @@
+ I'm sorry for the confusion in my previous response. Here's a corrected version that follows the contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the opponent cooperated more than 60% of the time
+        # Defect otherwise or if the number of rounds is less than 120
+        if len(self.history) < 120 or \
+                sum(1 for action in opponent.history if action == Action.C) / len(opponent.history) > 0.6:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy will cooperate if the opponent has cooperated more than 60% of the time, or if the number of rounds is less than 120 (which is a compromise between the original 200 rounds and the 100 rounds suggested by the tournament description). If neither condition is met, the strategy will defect.

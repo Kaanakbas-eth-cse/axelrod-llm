@@ -1,0 +1,21 @@
+From the contract, I understand that we need to implement a strategy for a repeated exchange game using a class `MyTrader` that inherits from the `Trader` class. The `decide` method should return either `SHARE` or `KEEP` based on the history of past moves. Additionally, we need to ensure that the random number generator is properly seeded.
+
+Here is a corrected version of the code that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()  # Seed the random number generator
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:
+            return self.rng.choice([SHARE, KEEP])  # Random choice for the first move
+        else:
+            # Simple strategy: copy the opponent's last move
+            return their_moves[-1]
+```
+
+In this version, the `MyTrader` class is initialized with a seeded random number generator. The `decide` method checks if this is the first move and makes a random choice if it is. Otherwise, it copies the opponent's last move. This strategy can be improved over time, but it serves as a starting point.

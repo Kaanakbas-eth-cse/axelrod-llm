@@ -1,0 +1,55 @@
+ Here's the Python code for a simple strategy named LLMStrategy, which stands for "Look-back Learning with Memory" in the iterated prisoner's dilemma game. This strategy uses a look-back window to analyze the opponent's recent moves and make a decision based on the frequency of cooperative or defection moves.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+import itertools
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def __init__(self, lookback=5):
+        self.lookback = lookback
+        self.memory = {}
+
+    def strategy(self, opponent):
+        action = Action.C
+
+        if self.history:
+            # Calculate the frequency of cooperative and defective moves by the opponent
+            opp_history = [action for _, action in self.history]
+            opp_freq = self.count_frequency(opp_history, self.lookback)
+
+            # Check the frequency of opponent's cooperative moves
+            if opp_freq[Action.C] > opp_freq[Action.D]:
+                action = Action.C
+            else:
+                # Check the frequency of the opponent's defection moves
+                if opp_freq[Action.D] > (1 - opp_freq[Action.C]) * 0.9:
+                    action = Action.D
+
+        return action
+
+    def count_frequency(self, history, lookback):
+        freq = {}
+        for action in [Action.C, Action.D]:
+            freq[action] = 0
+
+        for i in range(lookback, len(history)):
+            if history[i] not in freq:
+                freq[history[i]] = 0
+            freq[history[i]] += 1
+
+        total = sum(freq.values())
+        return {action: freq[action]/total for action in freq}
+```
+
+The strategy has the following key features:
+
+1. The strategy calculates the frequency of cooperative (C) and defection (D) moves by the opponent within a look-back window (default is 5).
+2. It chooses cooperation if the opponent has been more cooperative than defection during the look-back window.
+3. If the opponent has been more defection than cooperative, it chooses defection, but only if the defection frequency is above a threshold (90%).
+4. It uses the `count_frequency` helper method to easily calculate move frequencies.
+5. It is random-compliant by using the `self._random.random()` generator provided by the Axelrod library.

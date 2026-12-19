@@ -1,0 +1,25 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        self.history.append(self.choose_action())
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        opponent.history.append(opponent.choose_action())
+        return self.choose_action()
+
+    def choose_action(self):
+        if not self.history:
+            return axelrod.Action.C
+        if len(self.history) < 5:
+            return axelrod.Action.C
+        if len(self.history) >= 5 and len(self.history) % 2 == 0:
+            if sum(self.history[-5:]) / 5 >= 0.6:
+                return axelrod.Action.D
+        return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` for the iterated prisoner's dilemma tournament. The class inherits from `axelrod.Player` and implements a strategy method that uses a simple rule to decide between cooperating (C) and defecting (D). The strategy is based on the player's history, specifically looking at the last five actions: if the average of these actions is 0.6 or higher, the player defects; otherwise, it cooperates. This approach aims to balance cooperation and defection based on recent patterns.

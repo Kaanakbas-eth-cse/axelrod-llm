@@ -1,0 +1,18 @@
+The strategy implemented below is a variant of Tit for Tat, a well-known strategy in the iterated prisoner's dilemma. It starts by cooperating and then mimics the opponent's previous move. This approach is effective because it is both nice (starts with cooperation) and retaliatory (punishes defection). The strategy also includes a random element to avoid predictability, which can help in breaking cycles with other retaliatory strategies.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        else:
+            # Randomly decide with a 10% chance to defect to break cycles
+            if self._random.random() < 0.1:
+                return axelrod.Action.D
+            else:
+                return opponent.history[-1]
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks the opponent's history. If the opponent has not played yet, it cooperates. Otherwise, it defects with a 10% probability to add some unpredictability, and otherwise mirrors the opponent's last move.

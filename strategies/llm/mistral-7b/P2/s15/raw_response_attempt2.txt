@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Action, Player
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+    description = "Strategie that cooperates more often if opponent cooperated more in the past."
+
+    def strategy(self, opponent):
+        self.history_length = 50 if len(self.history) > 50 else len(self.history)
+        cooperative_actions = sum([1 for action in self.history[-self.history_length:] if action == Action.C])
+        opponent_cooperative_actions = sum([1 for action in opponent.history[-self.history_length:] if action == Action.C])
+        random_number = self._random.random()
+        probability_of_cooperate = 0.5 + (0.5 * cooperative_actions / opponent_cooperative_actions)
+
+        if random_number < probability_of_cooperate:
+            return Action.C
+        else:
+            return Action.D
+```
+
+In this code, the LLMStrategy class inherits from the Player class provided by Axelrod. The strategy method defines the behavior of the strategy, taking the opponent as an argument. The method calculates the probability of cooperating based on the history of cooperative actions of both the player and the opponent, and then chooses either Action.C (cooperate) or Action.D (defect) according to that probability using the _random generator provided by Axelrod. The strategy prefers cooperation when the opponent has cooperated more in the past. The history_length variable is adjusted to fit the length of the history, ensuring that the strategy does not overstep the bounds of the past actions.

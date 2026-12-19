@@ -1,0 +1,32 @@
+This strategy implements a simple "Tit for Tat" approach with a touch of randomness.  It shares in the first round and then mirrors the opponent's previous move. However, it occasionally deviates from this pattern by choosing a random action with a small probability.
+
+```python
+from exchange import Trader, SHARE, KEEP;
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        else:
+            if self.rng.random() < 0.1:
+                return SHARE if self.rng.random() < 0.5 else KEEP
+            else:
+                return SHARE if their_moves[-1] == SHARE else KEEP 
+```
+
+
+
+**Explanation:**
+
+1. **Initialization:** The `MyTrader` class inherits from the `Trader` class provided by the `exchange` module.
+2. **Decision-Making:** The `decide` method takes two lists as input: `my_moves` (your past choices) and `their_moves` (the opponent's past choices). 
+3. **Tit for Tat:**
+   - If it's the first round (`len(their_moves) == 0`), the strategy always starts by `SHARE`.
+   - Otherwise, it mirrors the opponent's last move (`SHARE` if they last `SHARE`, `KEEP` if they last `KEEP`).
+4. **Random Deviation:**
+   - With a 10% probability (`self.rng.random() < 0.1`), the strategy randomly chooses either `SHARE` or `KEEP`. This introduces a small element of unpredictability.
+
+
+
+
+Let me know if you'd like to explore other strategies or variations!

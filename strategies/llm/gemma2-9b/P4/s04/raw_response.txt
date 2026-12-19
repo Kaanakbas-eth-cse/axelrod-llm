@@ -1,0 +1,17 @@
+This code implements a simple strategy for the repeated exchange game that favors cooperation.
+
+It starts by assuming cooperation and occasionally switches to defection. This introduces randomness and makes it harder for opponents to predict your moves.
+
+The strategy aims to balance the benefits of cooperation (higher payoff in both SHARE/SHARE scenarios) with the potential for exploiting defectors (higher payoff in KEEP/SHARE scenarios).
+
+
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if self.rng.random() < 0.8:
+            return SHARE
+        else:
+            return KEEP 
+```

@@ -1,0 +1,19 @@
+This code implements a strategy called "Always Cooperate" in the Iterated Prisoner's Dilemma. It will always choose to cooperate (C), regardless of the opponent's past actions.
+
+```python
+from axelrod import Action, Player, Strategy
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+      return Action.C 
+```
+
+**Explanation:**
+
+- **`class LLMStrategy(Player):`**: This line defines a new class called `LLMStrategy` which inherits from the `axelrod.Player` class. This is necessary to adhere to the Axelrod framework.
+- **`def strategy(self, opponent):`**: This defines the core method of our strategy. It takes the `opponent` object as input and is responsible for returning either `Action.C` (cooperate) or `Action.D` (defect).
+- **`return Action.C`**: This line indicates that our strategy always chooses to cooperate, regardless of the opponent's past actions.
+
+
+
+Let me know if you have any other questions.

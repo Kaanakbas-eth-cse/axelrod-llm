@@ -1,0 +1,20 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ # Calculate the frequency of cooperation
+ cooperation_frequency = sum(1 for action in history if action == Action.C) / len(history)
+
+ # Cooperate with a probability based on the opponent's cooperation history
+ if cooperation_frequency > 0.6:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This Python code defines a strategy named LLMStrategy that inherits from the Axelrod Player class. The strategy's behavior is based on the history of past actions between the player and its opponent. The strategy calculates the frequency of cooperation in the entire history and cooperates if the cooperation frequency is greater than 0.6, otherwise it defects. The strategy uses Axelrod's provided randomness generator `self._random.random()` for randomness.

@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM Corrected"
+
+    def strategy(self, opponent):
+        self.history = list(filter(None, self.history))  # remove None values
+        opponent_history = list(filter(None, opponent.history))
+
+        # handle division by zero error
+        if len(self.history) == 0 or len(opponent_history) == 0:
+            return Action.C
+
+        my_avg = sum(self.history[-100:]) / len(self.history[-100:])
+        opp_avg = sum(opponent_history[-100:]) / len(opponent_history[-100:])
+
+        if my_avg > 0.7 and opp_avg < 0.3:
+            return Action.D
+        elif my_avg < 0.3 and opp_avg > 0.7:
+            return Action.C
+        else:
+            return Action(math.floor(random.uniform(0, 1)))  # randomly choose between C or D
+```
+
+In this code block, I have made corrections to avoid the ZeroDivisionError by adding a condition to handle when the history lists are empty. The strategy calculates the average actions of both players for the last 100 moves and makes a decision based on that average. If the player's average is greater than 0.7 and the opponent's average is less than 0.3, it defects. If the player's average is less than 0.3 and the opponent's average is greater than 0.7, it cooperates. Otherwise, it randomly chooses between C or D.

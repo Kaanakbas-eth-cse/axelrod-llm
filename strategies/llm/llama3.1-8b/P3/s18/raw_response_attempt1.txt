@@ -1,0 +1,31 @@
+**Iterated Prisoner's Dilemma Tournament Strategy**
+==============================================
+
+**Strategy Overview**
+-------------------
+
+This strategy is a simple but effective Tit-for-Tat strategy with a small random element added to prevent mutual defection.
+
+**Code**
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 2 or self.history[-1] == axelrod.Action.C:
+            # If we've never interacted before or the opponent last played C, play C
+            return axelrod.Action.C
+        else:
+            # If the opponent last played D, play D
+            return axelrod.Action.D
+        # Small chance to flip our previous action due to random mistake
+        if self._random.random() < 0.05:
+            return self.history[-1] ^ axelrod.Action.C
+```
+This strategy works as follows:
+
+1. If the opponent has not played two moves before, or if they played C last move, we play C.
+2. If the opponent played D last move, we play D.
+3. With a 5% chance, we flip our previous action (either C to D or D to C) due to the possibility of a random mistake.
+
+Note that the `^` operator is used to flip the previous action, where `C ^ C = D` and `D ^ D = C`.

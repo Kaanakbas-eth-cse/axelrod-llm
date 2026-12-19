@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        if len(self.history) < 200:  # only start reciprocating after 200 rounds
+            return Action.C
+
+        reciprocal_count = sum(1 for action in self.history[-200::-1] if action == opponent.latest_action())
+        own_defects_count = sum(1 for action in self.history[-200::-1] if action == Action.D)
+
+        if reciprocal_count > own_defects_count:
+            return Action.C  # cooperate if opponent has been more cooperative
+        elif own_defects_count > reciprocal_count:
+            return Action.D  # defect if opponent has been more defective
+        else:
+            return self._random.random() < 0.5 and Action.C  # randomize between cooperation and defection
+```
+
+This code defines a Python class named LLMStrategy, which inherits from the built-in Player class provided by the Axelrod library. The strategy method calculates the number of times the opponent has cooperated and the number of times the player has defected. It then decides whether to cooperate or defect based on the ratio of cooperative actions between the player and the opponent. After 200 rounds, the strategy starts to reciprocate the opponent's actions. The last part of the condition ensures some randomness to prevent the strategy from being exploited by an opponent that only defects.

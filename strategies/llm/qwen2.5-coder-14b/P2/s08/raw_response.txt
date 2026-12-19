@@ -1,0 +1,20 @@
+The strategy implemented is based on Tit for Tat with a probabilistic forgiveness mechanism. It starts by cooperating and then mirrors the opponent's last move. However, with a small probability, it defects randomly to avoid getting trapped in cycles of defection. This approach values mutual cooperation while maintaining robustness against exploitation.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.forgiveness_rate = 0.05  # Probability of randomly defecting
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Start by cooperating
+        if self._random.random() < self.forgiveness_rate:
+            return axelrod.Action.D  # Randomly defect with a small probability
+        return opponent.history[-1]  # Mirror the opponent's last move
+```
+
+This code defines a strategy that starts with cooperation and then copies the opponent's last action, except with a small probability it defects randomly to avoid getting stuck in cycles of defection. This approach aims to encourage cooperation while maintaining robustness against exploitation.

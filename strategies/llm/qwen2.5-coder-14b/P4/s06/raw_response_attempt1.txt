@@ -1,0 +1,26 @@
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Initial round: randomly choose to SHARE or KEEP
+        if not my_moves:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+
+        # If the other player has shared more than they have kept, share to encourage cooperation
+        if their_moves.count(SHARE) > their_moves.count(KEEP):
+            return SHARE
+        # Otherwise, keep to protect from exploitation
+        else:
+            return KEEP
+```
+
+Explanation:
+- The strategy starts by randomly choosing between SHARE and KEEP in the first round to avoid predictable patterns.
+- For subsequent rounds, it analyzes the other player's past moves.
+- If the other player has shared more than they have kept, it assumes a cooperative stance and shares, as this encourages mutual benefit.
+- If the other player has kept more than they have shared, it assumes a more competitive stance and keeps, protecting itself from potential exploitation.

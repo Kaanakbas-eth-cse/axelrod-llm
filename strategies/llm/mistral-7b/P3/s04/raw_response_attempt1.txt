@@ -1,0 +1,20 @@
+ Here is a Python code for a simple iterated prisoner's dilemma strategy named "RandomCooperater" that cooperates most of the time and defects occasionally. This strategy uses the provided `axelrod.Player` class and its `strategy` method.
+
+```python
+from axelrod import Player, Action
+import math, random, statistics
+
+class LLMStrategy(Player):
+    name = "RandomCooperater"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate most of the time (95%) and defect 5% of the time.
+        flip_threshold = 0.05
+        if self._random.random() > flip_threshold:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy will cooperate most of the time (95%) and defect 5% of the time, accounting for the possibility of a mistake in the opponent's action choice due to the 0.05 probability of an action being flipped.

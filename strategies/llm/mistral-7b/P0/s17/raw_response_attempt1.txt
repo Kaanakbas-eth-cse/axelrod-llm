@@ -1,0 +1,33 @@
+ Here's a simple LLMStrategy that follows Tit-for-Tat strategy, which is a popular strategy in the iterated prisoner's dilemma. This strategy starts cooperating and then copies the opponent's last action.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+    """
+    Tit-for-Tat strategy
+    """
+
+    name = "Tit-for-Tat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        """
+        Choose action C (cooperate) or D (defect).
+        """
+        history = copy.deepcopy(self.history) + copy.deepcopy(opponent.history)
+        if not history:
+            return Action.C
+
+        if len(history) < 2:
+            return history[-1]
+
+        last_opponent_action = history[-1]
+        my_last_action = history[-2]
+        if last_opponent_action == Action.D and my_last_action == Action.C:
+            return Action.D
+        return last_opponent_action
+```
+
+This Tit-for-Tat strategy keeps track of the last actions of both itself and its opponent. If the opponent defects when the player cooperates, the player will also defect in the next round. Otherwise, the player will copy the opponent's last action.

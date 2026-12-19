@@ -1,0 +1,23 @@
+This code implements a strategy for the iterated prisoner's dilemma that focuses on rewarding cooperation and punishing defection. It uses a simple tit-for-tat approach, cooperating initially and then mirroring the opponent's previous action.  
+
+
+```python
+from axelrod import Action, Player, run_tournament
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        return Action.C if opponent.history[-1] == Action.C else Action.D 
+```
+
+**Explanation:**
+
+- The `LLMStrategy` class inherits from `axelrod.Player` to conform to the tournament structure.
+- The `strategy(self, opponent)` method determines the player's action (Cooperate or Defect) based on the opponent's history.
+- If there's no past history, the player starts by Cooperating.
+- Otherwise, the player mirrors the opponent's last action. This tit-for-tat approach encourages cooperation.
+
+
+
+Let me know if you'd like to explore other strategies or have any further questions!

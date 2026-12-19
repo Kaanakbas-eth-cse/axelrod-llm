@@ -1,0 +1,16 @@
+This Python code implements a simple strategy for the repeated exchange game. 
+
+It focuses on exploiting a common pattern: if an opponent consistently keeps, the strategy will switch to sharing. This aims to take advantage of the opponent's predictable behavior. 
+
+It utilizes randomness to break any pattern and avoid predictability.
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if their_moves[-1] == KEEP and len(their_moves) > 5 and all(x == KEEP for x in their_moves[-5:]):
+            return SHARE
+        return self.rng.random() < 0.5 and SHARE or KEEP 
+``` 
+
+

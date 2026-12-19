@@ -1,0 +1,15 @@
+This strategy is a version of Tit for Tat with a twist of probabilistic retaliation to deter repeated defection. It starts by sharing, assuming cooperation. If the opponent shares, it continues to share. However, if the opponent defects, it defects in the next round but has a 10% chance to forgive the defection and share again. This approach encourages cooperation while allowing for punishment of defection with a chance for redemption.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return SHARE
+        if their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.1 else KEEP
+```

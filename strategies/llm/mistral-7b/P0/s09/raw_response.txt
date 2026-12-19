@@ -1,0 +1,22 @@
+ Here is a simple strategy called "Random Cooperator" that chooses to cooperate with a probability of 0.8 in each round. This strategy mimics the behavior of a cooperator in the initial stages of the tournament, but also shows some degree of defection to avoid being exploited.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "Random Cooperator"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Choose to cooperate with a probability of 0.8
+        probability = 0.8
+        if self._random.random() < probability:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy assumes that `self._random` is provided by Axelrod, as described in the prompt. The strategy can be easily modified to change the probability of cooperation based on the behavior of the opponent or other factors.

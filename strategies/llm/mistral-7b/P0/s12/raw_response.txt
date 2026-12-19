@@ -1,0 +1,18 @@
+ Here's a simple LLMStrategy that follows Tit-For-Tat (TFT) approach. TFT is a popular strategy in the iterated prisoner's dilemma, where it cooperates in the first move and then mimics the opponent's previous move in the subsequent rounds.
+
+```python
+from axelrod import Action, Player
+
+class LLMStrategy(Player):
+    name = "TFT"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        if not self.history or len(self.history) == 1:
+            return Action.C
+
+        last_action = self.history[-1] if self.history else None
+        return opponent.history[-1] if opponent.history else None or last_action
+```
+
+This Python code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method is implemented to determine the action (cooperate or defect) based on the player's own and the opponent's history of past actions. If the history is empty or only contains one action, the player will cooperate in the first move. Subsequent moves will follow the opponent's previous action, mimicking a Tit-For-Tat approach.

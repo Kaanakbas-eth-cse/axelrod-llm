@@ -1,0 +1,33 @@
+This Python code implements a strategy for the iterated prisoner's dilemma tournament. 
+
+It focuses on rewarding cooperation and punishing defection.
+
+The strategy uses a simple tit-for-tat approach with a random starting point.
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 and len(opponent.history) == 0:
+            return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+        else:
+            return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D
+``` 
+
+**Explanation:**
+
+1. **Class Definition:**  The code defines a class `LLMStrategy` that inherits from `axelrod.Player`. This indicates that it's a strategy designed for the Axelrod tournament framework.
+
+2. **Strategy Method:** The `strategy` method is the core of the player's logic. It takes the opponent's history as input and returns either `axelrod.Action.C` (Cooperate) or `axelrod.Action.D` (Defect).
+
+3. **Random Start:** On the first interaction (both histories are empty), the strategy randomly chooses to either cooperate or defect.
+
+4. **Tit-for-Tat:** After the initial interaction, the strategy implements a tit-for-tat approach. It cooperates if the opponent cooperated in the previous round and defects otherwise. 
+
+
+
+Let me know if you'd like to explore variations of this strategy or discuss other aspects of the iterated prisoner's dilemma!

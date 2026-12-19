@@ -1,0 +1,42 @@
+ ```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize a dictionary to store the probabilities of cooperation for each round
+        probabilities = {}
+        
+        # If there is history, calculate the probability of cooperation based on past outcomes
+        if len(self.history) > 0:
+            # Calculate the cumulative sum of rewards for cooperation and defection
+            sum_coop = sum(self.history)
+            sum_defect = len(self.history) - sum_coop
+            
+            # Calculate the probability of cooperation based on the ratio of cooperation to total actions
+            if len(self.history) > 0:
+                prob_coop = sum_coop / len(self.history)
+            else:
+                prob_coop = 0.5  # Default probability if no history
+            
+            # Randomly flip the probability with a 5% chance
+            if self._random.random() < 0.05:
+                prob_coop = 1 - prob_coop
+            
+            # Make a decision based on the calculated probability
+            if self._random.random() < prob_coop:
+                action = axelrod.Action.C
+            else:
+                action = axelrod.Action.D
+        else:
+            # If there is no history, choose randomly (exploring)
+            if self._random.random() < 0.5:
+                action = axelrod.Action.C
+            else:
+                action = axelrod.Action.D
+        
+        return action
+```
+
+This strategy class, `LLMStrategy`, implements a simple probabilistic decision-making based on past outcomes. It calculates the probability of cooperation based on the ratio of cooperation to total actions in the history. It also includes a 5% chance of flipping the decision due to a mistake, which adds a level of randomness and exploration to the strategy.

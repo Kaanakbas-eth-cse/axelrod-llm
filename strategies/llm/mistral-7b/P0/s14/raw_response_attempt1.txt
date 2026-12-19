@@ -1,0 +1,34 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        def weighted_average(histories, weights):
+            total_weights = sum(weights)
+            total_values = sum([w * v for w, v in zip(weights, histories)])
+            return total_values / total_weights
+
+        def get_payoffs(history):
+            payoffs = [(3, 3) if action1 == action2 == Action.C else \
+                        (0, 5) if action1 == Action.C and action2 == Action.D else \
+                        (5, 0) if action1 == Action.D and action2 == Action.C else (1, 1) \
+                        for action1, action2 in zip(history[::2], history[1::2])]
+            return payoffs
+
+        my_history = get_payoffs(self.history)
+        opponent_history = get_payoffs(opponent.history)
+
+        cooperate_rate = weighted_average(my_history, [1 for _ in range(len(my_history))])
+        opponent_cooperate_rate = weighted_average(opponent_history, [1 for _ in range(len(opponent_history))])
+
+        if cooperate_rate + opponent_cooperate_rate > 2.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This Python code defines a strategy named "LLM Strategy" that inherits from the `axelrod.Player` class. The strategy chooses to cooperate or defect based on the average payoffs from the past actions of itself and its opponent. The strategy uses a weighted average to calculate the cooperate rates of both players and decides to cooperate if the sum of the cooperate rates is greater than 2.5. It utilizes the `axelrod.Action.C` and `axelrod.Action.D` actions for cooperation and defection, respectively. The strategy uses the `self.history` and `opponent.history` attributes to access the past actions, and the `_random.random()` provided by Axelrod for randomness.

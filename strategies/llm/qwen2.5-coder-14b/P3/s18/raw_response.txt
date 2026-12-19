@@ -1,0 +1,18 @@
+The strategy implemented here is a variant of the well-known Tit for Tat strategy, which is a simple yet effective strategy for the iterated prisoner's dilemma. It starts by cooperating and then mirrors the opponent's last move in subsequent rounds. This approach tends to foster cooperation and rewards reciprocity. Additionally, to account for the 5% mutation rate, the strategy occasionally defects with a small probability to prevent the opponent from becoming too predictable. This added element of unpredictability can help in maintaining a balance in interactions with different opponents.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        if self._random.random() < 0.05:
+            return axelrod.Action.D
+        return opponent.history[-1]
+
+    def reset(self):
+        super().reset()
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method checks if the opponent has played any moves yet. If not, it cooperates. Otherwise, it checks if a random number is less than 0.05 to simulate the mutation rate, defecting if true. If not, it plays the same move as the opponent's last move, aiming to encourage mutual cooperation. The `reset` method is overridden to ensure the player's state is properly reset at the start of each match.

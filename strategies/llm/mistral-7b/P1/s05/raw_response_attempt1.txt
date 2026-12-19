@@ -1,0 +1,31 @@
+ ```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[0]
+        opponent_history = opponent.history[0]
+
+        my_coop_count = sum(1 for action in self_history if action == Action.C)
+        opp_coop_count = sum(1 for action in opponent_history if action == Action.C)
+
+        # If I have cooperated more, cooperate again
+        if my_coop_count > opp_coop_count:
+            return Action.C
+
+        # If they have cooperated more and I have cooperated at least once, defect
+        elif opp_coop_count > my_coop_count and my_coop_count > 0:
+            return Action.D
+
+        # If it's a tie or neither has cooperated, defect
+        else:
+            return Action.D
+```
+
+This code defines a Python class `LLMStrategy` that is a player in the iterated Prisoner's Dilemma game. The strategy uses the history of the current player and the opponent to decide whether to cooperate or defect. If the current player has cooperated more in the past, they will cooperate again. If the opponent has cooperated more but the current player has cooperated at least once, they will defect. In all other cases, they will defect. The strategy follows the specified requirements.

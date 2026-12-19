@@ -1,0 +1,22 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If the other player has never shared, share first to see if they will reciprocate
+        if not their_moves or their_moves[-1] == KEEP:
+            return SHARE
+        # If the other player has shared at least once, use a tit-for-tat strategy
+        elif their_moves[-1] == SHARE:
+            return SHARE
+        # If the other player has kept at least once, keep to see if they change their mind
+        else:
+            return KEEP
+```
+
+This code defines a trader strategy that starts by sharing if the other player has never shared. If the other player has shared at least once, it shares as well (tit-for-tat strategy). If the other player has kept at least once, it keeps to see if the other player changes their mind.

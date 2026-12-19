@@ -1,0 +1,28 @@
+This code implements a strategy that starts by acting randomly for a few rounds, then shifts to a Tit-for-Tat strategy.  The number of initial random rounds is determined by a variable `random_rounds`. 
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) <= 10:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:
+            return SHARE if their_moves[-1] == SHARE else KEEP
+```
+
+
+
+Let me break down the code:
+
+1. **Initialization:**
+   - We define a class `MyTrader` that inherits from `Trader`, the base class for our strategy.
+2. **`decide` Method:**
+   - This method takes `my_moves` and `their_moves` as input, representing the history of choices made by you and your opponent, respectively.
+   - **Initial Randomization:**  The code checks if the number of rounds played is less than or equal to 10 (`len(my_moves) <= 10`). If so, it randomly chooses between `SHARE` and `KEEP` with a 50% probability using `self.rng.random() < 0.5`. This allows the strategy to explore different actions early on.
+   - **Tit-for-Tat:** Once more than 10 rounds have been played, the strategy switches to a Tit-for-Tat approach. It mirrors the opponent's last move:
+      - If the opponent chose `SHARE` in the previous round, you choose `SHARE`.
+      - If the opponent chose `KEEP` in the previous round, you choose `KEEP`. 
+
+
+
+Let me know if you have any more questions or want to explore other strategies!

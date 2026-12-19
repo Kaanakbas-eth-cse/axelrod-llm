@@ -1,0 +1,25 @@
+This strategy is based on the concept of "Tit for Tat" with added elements of forgiveness and probabilistic retaliation. The strategy starts by cooperating and then mirrors the opponent's last action, aiming for cooperation. However, if the opponent defects, there is a chance of forgiving the defect in the next round. This reduces the likelihood of unnecessary retaliation and encourages cooperation, while still deterring persistent defection.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self._random = random.Random()
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            if self._random.random() < 0.1:  # 10% chance to forgive
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+This strategy balances cooperation with a mechanism to handle defections, aiming to achieve high scores while maintaining a cooperative stance when possible.

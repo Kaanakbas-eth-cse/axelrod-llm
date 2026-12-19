@@ -1,0 +1,39 @@
+**Reinforcement Learning Strategy for Repeated Exchange Game**
+===========================================================
+
+**Strategy Description:**
+We implement a simple reinforcement learning strategy that learns to cooperate in the repeated exchange game by balancing the rewards of mutual cooperation (SHARE/SHARE) and the potential gains of defecting (KEEP).
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.state_value = 0
+        self.last_state = (SHARE, SHARE)
+        self.learn_rate = 0.1
+
+    def decide(self, my_moves, their_moves):
+        # Update state value
+        shares = [move for move in my_moves + their_moves if move == SHARE]
+        keeps = [move for move in my_moves + their_moves if move == KEEP]
+        self.state_value = self.state_value * 0.9 + self.rng.random() * 0.1
+
+        # Choose action
+        if self.last_state == (SHARE, SHARE):
+            # Cooperate if we've just had a mutual cooperation
+            return SHARE
+        elif shares[-1] == SHARE and keeps[-1] == KEEP:
+            # Defect if our opponent defected in the previous round
+            return KEEP
+        else:
+            # Cooperate with some probability based on state value
+            return SHARE if self.rng.random() < self.state_value else KEEP
+
+        self.last_state = (SHARE, SHARE) if return_val == SHARE else (KEEP, KEEP)
+```
+
+This code defines a `MyTrader` class that inherits from `Trader`. The `decide` method uses a simple reinforcement learning strategy to decide whether to share or keep, based on the state of the game (i.e., the history of past moves).

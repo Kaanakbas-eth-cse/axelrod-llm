@@ -1,0 +1,33 @@
+**Prisoner's Dilemma Strategy**
+==============================
+
+**Adaptive Tit-For-Tat with Punishment**
+
+This strategy is a variation of the Tit-For-Tat strategy, which is known to perform well in iterated prisoner's dilemma tournaments. The strategy adapts to its opponent's behavior and retaliates when betrayed, while also incorporating a punishment phase to discourage defecting.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'opponent_history'):
+            self.opponent_history = []
+        
+        # If the opponent has only cooperated once, do the same
+        if len(self.opponent_history) == 1 and self.opponent_history[0] == axelrod.Action.C:
+            return axelrod.Action.C
+        
+        # If the opponent has cooperated in the last two turns, do the same
+        if (self.opponent_history[-1] == axelrod.Action.C and 
+            self.opponent_history[-2] == axelrod.Action.C):
+            return axelrod.Action.C
+        
+        # If the opponent has defected in the last turn, defect in response
+        if self.opponent_history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        
+        # Otherwise, cooperate
+        return axelrod.Action.C
+```
+
+This strategy maintains a history of the opponent's actions in the `opponent_history` attribute, which is used to inform its decision in each turn. The strategy adapts to the opponent's behavior, cooperating when the opponent has cooperated in the last two turns, defecting in response to a previous defection, and otherwise cooperating.

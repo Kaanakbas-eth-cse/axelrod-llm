@@ -1,0 +1,16 @@
+This code implements a Tit for Tat strategy, a classic and successful approach in iterated prisoner's dilemma tournaments. 
+
+It starts by cooperating (C) in the first round. Subsequently, it mirrors the opponent's previous action: if the opponent cooperated, it cooperates; if the opponent defected, it defects.
+
+This strategy balances the immediate gain of defecting with the long-term benefit of fostering cooperation.
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1]) 
+```

@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_score, opp_score = 0, 0
+
+        for action in self.history + opponent.history:
+            if action == Action.C:
+                self_score += 3 if action.other_action == Action.C else 0
+                opp_score += 5 if action.other_action == Action.C else 1
+            else:
+                self_score += 0 if action.other_action == Action.C else 5
+                opp_score += 3 if action.other_action == Action.C else 1
+
+        if self_score > opp_score:
+            return Action.C
+        elif self_score < opp_score:
+            return Action.D
+        else:
+            return Action.C if self._random.random() < 0.5 else Action.D
+```
+
+This Python code defines a Player strategy called LLM that keeps a running total of points earned from past actions with an opponent, and returns an action of cooperation (C) if it has scored more points or if the points are equal and a random choice is made, and a defect (D) action if the opponent has scored more points. The strategy uses the provided `_random` generator for randomness.

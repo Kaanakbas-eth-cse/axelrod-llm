@@ -1,0 +1,23 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            return axelrod.Action.C
+        
+        # Check if opponent's history is longer, and if so, store the last action
+        if len(opponent.history) > len(self.history):
+            last_opponent_action = opponent.history[-1]
+        else:
+            last_opponent_action = None
+        
+        # If opponent's history is longer, use the last action of the opponent
+        if last_opponent_action is not None:
+            return last_opponent_action
+        
+        # Otherwise, default to cooperating
+        return axelrod.Action.C
+```
+
+This strategy, `LLMStrategy`, is a simple implementation that always cooperates on the first move and then mimics the last action of the opponent if the opponent's history is longer than the player's history. If the opponent's history is not longer, it defaults to cooperating. This strategy is based on the idea of mimicking the opponent's last action, which is a common approach in iterated prisoner's dilemma to exploit patterns in opponents' behavior.

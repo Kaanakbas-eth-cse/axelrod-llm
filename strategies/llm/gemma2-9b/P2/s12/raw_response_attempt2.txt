@@ -1,0 +1,27 @@
+This code implements a strategy that starts by cooperating and then defects if the opponent has previously defected. It aims to promote initial cooperation while retaliating against defection.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        return axelrod.Action.C
+``` 
+
+
+
+**Explanation:**
+
+1. **Inheritance:** The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, making it a compatible strategy for the Axelrod tournament.
+2. **Strategy Method:** The `strategy` method takes the `opponent` object as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+3. **Decision Logic:** The strategy first checks if either the player's or the opponent's history is empty. If so, it always cooperates. Otherwise, it looks at the opponent's last action. If the opponent defected, it defects in retaliation; otherwise, it cooperates.
+
+
+
+Let me know if you have any other questions.

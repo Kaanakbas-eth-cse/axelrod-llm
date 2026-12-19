@@ -1,0 +1,30 @@
+ ```python
+import axelrod
+import random
+import math
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize a probability for cooperation
+        prob_coop = 0.5
+        
+        # If there is history, update the probability based on opponent's actions
+        if len(opponent.history) > 0:
+            # Calculate the probability of opponent defecting based on its history
+            opponent_defect_ratio = sum(opponent.history) / len(opponent.history)
+            prob_coop = 1 - opponent_defect_ratio
+        
+        # Randomly flip the probability with a 5% chance
+        if self._random.random() < 0.05:
+            prob_coop = 1 - prob_coop
+        
+        # Choose action based on the updated probability
+        if self._random.random() < prob_coop:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy class, LLMStrategy, inherits from axelrod.Player and defines a strategy method that uses a probability for cooperation (`prob_coop`). It starts with a neutral probability of 0.5. If there is any history (i.e., if `opponent.history` has elements), it calculates the probability of the opponent defecting (`opponent_defect_ratio`) and uses this to update its own probability for cooperation.
+
+Additionally, there is a 5% chance that the probability for cooperation will be flipped, and the action is chosen based on this updated probability. This approach ensures that the strategy can adapt based on past interactions and introduces a small degree of randomness to avoid overly predictable behavior.

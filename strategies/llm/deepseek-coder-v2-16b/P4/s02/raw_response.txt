@@ -1,0 +1,24 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        if self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. We start with necessary imports.
+2. We define a class `MyTrader` that inherits from `Trader`.
+3. In the constructor (`__init__`), we initialize the random number generator `self.rng`.
+4. In the `decide` method, we check if either `my_moves` or `their_moves` is empty, and if so, we return `SHARE`.
+5. Otherwise, we use a random number generator to decide whether to return `SHARE` or `KEEP`. We do this by comparing the random number to 0.5. If the random number is less than 0.5, we return `SHARE`; otherwise, we return `KEEP`.

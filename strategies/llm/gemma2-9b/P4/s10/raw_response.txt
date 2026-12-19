@@ -1,0 +1,17 @@
+This strategy implements a simple tit-for-tat approach with a slight randomization element.
+
+It starts by sharing in the first round. Subsequently, it mirrors the opponent's previous move. However, there's a small probability of randomizing and choosing the opposite action to avoid getting stuck in a suboptimal loop.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math, random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        previous_move = their_moves[-1]
+        if self.rng.random() < 0.05:
+            return KEEP if previous_move == SHARE else SHARE
+        return SHARE if previous_move == SHARE else KEEP 
+```

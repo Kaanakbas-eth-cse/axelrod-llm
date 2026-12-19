@@ -1,0 +1,39 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.scores = {(SHARE, SHARE): 0, (SHARE, KEEP): 0, (KEEP, SHARE): 0, (KEEP, KEEP): 0}
+        self.move_count = 0
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves and not their_moves:
+            # Random initial choice
+            choice = self.rng.random() < 0.5 and SHARE or KEEP
+        else:
+            choice = self.greedy_move(my_moves, their_moves)
+
+        self.move_count += 1
+        payoffs = [(6,6), (0,10), (10,0), (2,2)][(my_move, their_move) for my_move, their_move in zip(my_moves[-1], their_moves[-1])]
+        self.scores[payoffs] += 1
+
+        # Q-Learning with epsilon-greedy strategy
+        if self.move_count < 50 or self.rng.random() < 0.1:
+            return choice
+        else:
+            best_score = max(self.scores.values())
+            return max(self.scores, key=lambda x: self.scores[x] / max(self.move_count, 1) if x != (2,2) else best_score / self.move_count)[0]
+
+    def greedy_move(self, my_moves, their_moves):
+        # Return the move with the highest expected payoff based on past games
+        payoffs = [(6,6), (0,10), (10,0), (2,2)][(my_move, their_move) for my_move, their_move in zip(my_moves[-1], their_moves[-1])]
+        if payoffs == (2,2):
+            # Avoid repeated KEEP/KEEP situations
+            return my_moves[-1] if my_moves[-1] == KEEP else SHARE
+        return payoffs[0] if payoffs[0] > payoffs[1] else payoffs[1]
+```
+
+This strategy uses a Q-Learning algorithm with epsilon-greedy exploration. It starts by randomly choosing a move in the first 50 rounds or 10% of the total rounds, then switches to greedily choosing the move with the highest expected payoff based on past games. The payoffs for each move combination are predefined in the game description. The strategy also includes a mechanism to avoid repeated KEEP/KEEP situations.

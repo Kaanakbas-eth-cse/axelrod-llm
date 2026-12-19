@@ -1,0 +1,19 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        if sum(their_moves) > len(their_moves) / 2:
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This code defines a trader class `MyTrader` that inherits from `Trader` and overrides the `decide` method. The `decide` method returns `SHARE` if the list of past choices is empty or if the opponent's past choices indicate a tendency to share more than not. Otherwise, it returns `KEEP` with a 50% probability using `self.rng.random()`.

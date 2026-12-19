@@ -1,0 +1,15 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent is a copy of this strategy, return the opposite action to the last one taken by the opponent
+        if opponent.classifier['Memory'] == 1:
+            if len(opponent.history) > 0:
+                last_action = opponent.history[-1]
+                return 'C' if last_action == 'D' else 'D'
+        # Otherwise, return 'C'
+        return 'C'
+```
+
+This strategy class, LLMStrategy, inherits from axelrod.Player. The strategy method checks if the opponent is a copy of this strategy by examining the 'Memory' classifier. If the opponent is a copy, it returns the opposite action to the last one taken by the opponent. If not, it defaults to cooperating. The use of self._random.random() for randomness is not needed here as the strategy is deterministic based on the opponent's history and type.

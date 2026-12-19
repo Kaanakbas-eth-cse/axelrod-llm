@@ -1,0 +1,20 @@
+This Python code implements a simple strategy for the repeated exchange game.  It uses a strategy called "Tit for Tat" where it initially shares and then mirrors the opponent's previous move.  
+
+```python
+from exchange import Trader, SHARE, KEEP;
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        return their_moves[-1]
+``` 
+
+This code defines a class `MyTrader` that inherits from the `Trader` class provided by the `exchange` module. The `decide` method takes two lists as input: `my_moves` (your past moves) and `their_moves` (the opponent's past moves). 
+
+- If the opponent has made no moves yet (first round), the strategy chooses `SHARE`.
+- Otherwise, it simply mirrors the opponent's last move.
+
+
+
+Let me know if you'd like to explore other strategies!

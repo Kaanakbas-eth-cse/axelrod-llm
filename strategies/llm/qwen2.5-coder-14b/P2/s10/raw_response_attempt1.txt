@@ -1,0 +1,25 @@
+To participate in the iterated prisoner's dilemma tournament, I will create a strategy class called `LLMStrategy` that inherits from `axelrod.Player`. This strategy will prioritize mutual cooperation by initially cooperating and then adapting based on the opponent's previous actions. The strategy will use a simple tit-for-tat approach with a slight modification to occasionally defect to avoid getting trapped in a cycle of mutual defection. This approach balances the desire for cooperation with the need for protection from exploitation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        # If there's no history, cooperate
+        if not self.history:
+            return axelrod.Action.C
+        
+        # Otherwise, default to tit-for-tat
+        last_opponent_move = opponent.history[-1]
+        if last_opponent_move == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            # With a small probability, defect to avoid getting trapped in a cycle
+            if self._random.random() < 0.05:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+This code defines the `LLMStrategy` class, which follows a cooperative yet adaptive approach. It starts by cooperating and then mirrors the opponent's last move, with a slight probability to defect to prevent getting stuck in a cycle of defection. This strategy aims to value mutual cooperation while maintaining robustness against exploitation.

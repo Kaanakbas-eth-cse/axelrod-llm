@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ actions = ['C', 'D']
+ history = self.history + opponent.history
+
+ if not history:
+ return Action.C
+
+ coop_count = sum(1 for action in history if action == 'C')
+ flip_prob = 0.05
+
+ if coop_count > len(history) * (1 - flip_prob):
+ return Action.C
+
+ if coop_count < (len(history) * flip_prob) // 2:
+ return Action.D
+
+ return Action(random.choice(actions))
+```
+
+The strategy named LLMStrategy follows the given requirements. It takes the history of actions from both the player and the opponent and counts the number of cooperative actions. If the ratio of cooperative actions to total actions exceeds 50%, the strategy chooses to cooperate. If the ratio is less than 50% minus the mistake flip probability, the strategy chooses to defect. In all other cases, the strategy makes a random choice between cooperate and defect. The strategy makes use of the provided _random generator to generate random numbers for the random choice.

@@ -1,0 +1,28 @@
+ ```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history), 200)
+
+        def average_actions(player, side='C'):
+            count = sum(1 for round_action in player.history[-history_length:] if round_action == side)
+            return count / history_length
+
+        my_cooperation = average_actions(self, 'C')
+        opponent_cooperation = average_actions(opponent)
+
+        # Tit for Tat strategy: cooperate if opponent has cooperated more often than me, defect otherwise
+        action = Action.C if my_cooperation < opponent_cooperation else Action.D
+
+        # Account for random mistakes
+        if random.random() < 0.05:
+            action = Action.opposite(action)
+
+        return action
+```
+
+This code defines a player named LLM Strategy for an iterated prisoner's dilemma game. The strategy is based on Tit for Tat, which cooperates if the opponent has cooperated more often, and defects otherwise. The strategy also accounts for random mistakes by flipping the action 5% of the time. The LLM Strategy reads the history of actions from the opponent and uses only the past 200 actions (or the entire history if it's shorter) to make decisions. It doesn't access any other attributes or methods of the opponent.

@@ -1,0 +1,36 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        super().__init__(id)
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if any(my_move == SHARE for my_move in my_moves[-3:]) and any(their_move == SHARE for their_move in their_moves[-3:]):
+            # If both parties have shared in the last three moves, continue to share
+            return SHARE
+
+        # Calculate average moves for the last 100 moves of each participant
+        my_avg = sum(my_moves[-100:]) / 100
+        their_avg = sum(their_moves[-100:]) / 100
+
+        # If the other player keeps more frequently, keep to encourage them to share
+        if their_avg > 0.6:
+            return KEEP
+
+        # If the other player shares more frequently, share to encourage them to keep
+        elif my_avg > 0.6:
+            return SHARE
+
+        # If neither player has a clear preference, use randomness
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This Python code defines a strategy named "MyTrader" that participates in the exchange game. The strategy uses a mix of pattern recognition, past moves analysis, and randomness to decide whether to share or keep in each round. It calculates the average moves for each participant over the last 100 moves and adjusts its own moves based on the other player's past choices. If the other player keeps more frequently, the strategy will share to encourage them to keep. Conversely, if the other player shares more frequently, the strategy will keep to encourage them to share. If neither player has a clear preference, the strategy will use randomness to decide.

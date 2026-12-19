@@ -1,0 +1,30 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(opponent, 'history'):
+            return axelrod.Action.C
+        
+        # If opponent's history is not available, default to cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Calculate the probability of cooperating based on the opponent's history
+        cooperate_prob = sum([1 for action in opponent.history if action == axelrod.Action.C]) / len(opponent.history)
+        
+        # Randomly decide to cooperate or defect based on the calculated probability
+        if self._random.random() < cooperate_prob:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+Explanation:
+1. **Initialization**: The strategy class `LLMStrategy` inherits from `axelrod.Player`.
+2. **Strategy Method**: The `strategy` method takes the opponent as an argument.
+3. **Initial Cooperation**: If the opponent's history is not available, it defaults to cooperating.
+4. **Probability Calculation**: It calculates the probability of the opponent cooperating based on its history.
+5. **Random Decision**: It uses a random number generator to decide whether to cooperate or defect based on the calculated probability.
+
+This strategy uses the opponent's history to determine the probability of cooperation and acts accordingly, aiming to maximize the total score through strategic decision-making based on past interactions.

@@ -1,0 +1,17 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent is a copy of this strategy
+        if len(opponent.history) > 0 and opponent.history[-1] == opponent.history[0]:
+            return axelrod.Action.D
+        # If not a copy, cooperate if the opponent has cooperated in the last round
+        if opponent.history:
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+        # Otherwise, defect
+        return axelrod.Action.D
+```
+
+This strategy inherits from `axelrod.Player` and implements a simple rule based on the opponent's history. If the opponent has a history of repeating the same action (presumably the same as the first action in its history), the player defects. Otherwise, it cooperates if the opponent cooperated in the last round. This strategy is designed to exploit copying opponents by defecting against them and cooperating against non-copying opponents.

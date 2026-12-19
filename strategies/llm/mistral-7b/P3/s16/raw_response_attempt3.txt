@@ -1,0 +1,27 @@
+ Here's a corrected version of the LLMStrategy, following the given contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        actions = [action for round_history in history for action in round_history]
+        cooperations = actions.count(Action.C)
+        total_actions = len(actions)
+        randomness = self._random.random()
+
+        if cooperations / total_actions > 0.7:
+            return Action.C
+        if total_actions - cooperations <= 1 and randomness > 0.5:
+            return Action.C
+        return Action.D
+```
+
+This strategy calculates the ratio of cooperative actions to total actions in the entire game history and decides to cooperate if the ratio is above 0.7 or when the difference between total actions and cooperations is one and the randomness value is greater than 0.5. It only uses the provided imports and follows the given contract.

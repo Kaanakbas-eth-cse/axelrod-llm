@@ -1,0 +1,27 @@
+The task is to create a strategy for the iterated prisoner's dilemma that values mutual cooperation. The strategy should take into account the opponent's history to decide whether to cooperate or defect in each round. Here is a Python code block that implements the `LLMStrategy` class, which inherits from `axelrod.Player`. The strategy uses the opponent's history to count the number of times each action has been taken and decides based on the most frequent action.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "LLMStrategy"
+    classifier = {
+        'memory_depth': float('inf'),
+        'stochastic': False,
+        'makes_use_of': set(),
+        'long_run_time': False,
+        'manipulates_opponent': False
+    }
+
+    def strategy(self, opponent):
+        if not opponent.history:  # If it's the first round, cooperate
+            return axelrod.Action.C
+        c_count = opponent.history.count(axelrod.Action.C)
+        d_count = opponent.history.count(axelrod.Action.D)
+        if c_count >= d_count:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy counts the number of times the opponent has cooperated (`C`) and the number of times the opponent has defected (`D`). In each round, it cooperates if the opponent has cooperated more often than defected, and defects otherwise. This approach aims to promote mutual cooperation while being able to respond to defection when necessary.

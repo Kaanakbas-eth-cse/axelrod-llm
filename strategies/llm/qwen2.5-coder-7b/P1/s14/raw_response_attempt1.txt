@@ -1,0 +1,14 @@
+A common strategy in the Iterated Prisoner's Dilemma is Tit-for-Tat, where a player starts by cooperating and then mirrors the opponent's previous move in each subsequent round. Here's a Python implementation of a Tit-for-Tat strategy:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy starts with a cooperation (C) and then mirrors the opponent's previous action (C or D) in each subsequent round. This approach aims to maximize cooperation while still being prepared to defect if the opponent defects, which is a fundamental principle of the Tit-for-Tat strategy.

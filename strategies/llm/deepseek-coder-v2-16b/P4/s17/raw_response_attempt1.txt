@@ -1,0 +1,22 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Cooperate in the first round
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        # Tit For Tat strategy: mimic the last move of the opponent
+        if their_last_move == SHARE:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a strategy named `MyTrader` that inherits from the `Trader` class provided by the `exchange` module. It uses a Tit For Tat strategy, where the player will cooperate (SHARE) if the opponent has cooperated in the previous round, and defects (KEEP) otherwise. If it's the first round or if the opponent has never cooperated, the player will start by cooperating.

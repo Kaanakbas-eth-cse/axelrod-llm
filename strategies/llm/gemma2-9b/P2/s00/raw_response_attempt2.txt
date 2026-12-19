@@ -1,0 +1,37 @@
+This Python code implements a strategy for the iterated Prisoner's Dilemma based on cooperation and a degree of forgiveness. It uses past actions to track cooperation and defection patterns, aiming to promote mutual cooperation while responding to defections cautiously. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        
+        coop_count = sum(1 for act in self.history if act == axelrod.Action.C)
+        defect_count = sum(1 for act in self.history if act == axelrod.Action.D)
+        
+        if coop_count > defect_count:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D   
+```
+
+**Explanation:**
+
+- The `LLMStrategy` class inherits from `axelrod.Player`, adhering to the tournament's requirements.
+- The `strategy` method takes the `opponent` as input and returns either `axelrod.Action.C` (Cooperate) or `axelrod.Action.D` (Defect).
+- It begins by checking if either player has a history. If not, it always chooses to cooperate, as there's no information to base a decision on.
+- It then calculates the number of cooperative and defection actions in its own history.
+- If the count of cooperative actions exceeds the count of defection actions, the strategy chooses to cooperate. Otherwise, it chooses to defect.
+
+**Key Points:**
+
+- This strategy prioritizes cooperation but is willing to defect if the opponent's past actions suggest a pattern of defection. 
+- The strategy's simplicity allows for fast execution during the tournament. 
+
+
+
+Let me know if you'd like to explore variations on this strategy, such as introducing a level of forgiveness or a tit-for-tat approach!

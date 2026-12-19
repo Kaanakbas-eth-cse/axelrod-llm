@@ -1,0 +1,32 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If the opponent has never shared, share to encourage cooperation
+        if not their_moves or their_moves[-1] == KEEP:
+            return SHARE
+        # If the opponent has shared, decide based on past rewards
+        else:
+            my_total_reward = 0
+            their_total_reward = 0
+            for i in range(len(my_moves)):
+                if my_moves[i] == SHARE:
+                    my_total_reward += 6 if their_moves[i] == SHARE else 0
+                    my_total_reward += 2 if their_moves[i] == KEEP else 0
+                if their_moves[i] == SHARE:
+                    their_total_reward += 6 if my_moves[i] == SHARE else 0
+                    their_total_reward += 2 if my_moves[i] == KEEP else 0
+            # If the opponent's reward from sharing is higher than their keeping, share
+            if their_total_reward > my_total_reward:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This code defines a strategy that starts by sharing if the opponent has never shared. If the opponent has shared, it evaluates the total rewards from past rounds to decide whether to share or keep. The strategy aims to cooperate initially and then follows a reward-based decision if the opponent has previously shared.

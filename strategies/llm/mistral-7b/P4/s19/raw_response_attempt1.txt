@@ -1,0 +1,39 @@
+ The strategy implemented here is a simple Q-learning agent that learns to optimize its choices based on past experiences. It stores the scores of each possible pair of previous moves and updates them after each round.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import collections
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.scores = collections.defaultdict(lambda: collections.defaultdict(lambda: 0))
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) + len(their_moves) > 200:
+            # Forget past data if the limit is reached
+            self.scores = collections.defaultdict(lambda: collections.defaultdict(lambda: 0))
+
+        q_values = {
+            (SHARE, SHARE): self.scores[(SHARE, SHARE)][(SHARE, SHARE)],
+            (SHARE, KEEP): self.scores[(SHARE, KEEP)][(SHARE, KEEP)],
+            (KEEP, SHARE): self.scores[(KEEP, SHARE)][(KEEP, SHARE)],
+            (KEEP, KEEP): self.scores[(KEEP, KEEP)][(KEEP, KEEP)],
+        }
+
+        # Explore/exploit tradeoff by selecting the maximum Q-value action with a probability of epsilon
+        epsilon = 0.1
+        action = max(q_values, key(lambda action: q_values[action]) if self.rng.random() > epsilon else random.choice(list(q_values.keys())))
+
+        # Update Q-values for future use
+        rewards = {SHARE: 6, KEEP: 10, KEEP: 10, KEEP: 2}
+        current_q_value = q_values[action]
+        current_score = rewards[my_moves[-1]] + 2 * rewards[their_moves[-1]]
+        self.scores[my_moves[-2:]][their_moves[-2:]] = (1 - self.rng.random()) * current_q_value + self.rng.random() * (current_score - current_q_value)
+
+        return action
+```
+
+This strategy uses a fixed epsilon-greedy approach with a decaying exploration rate of 0.1 and updates the Q-values based on the rewards received in each round. The Q-values are stored in a way that allows it to remember its own and the opponent's moves up to the last two rounds.

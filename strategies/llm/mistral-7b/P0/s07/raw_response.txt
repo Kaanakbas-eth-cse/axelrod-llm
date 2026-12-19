@@ -1,0 +1,21 @@
+ Here is a simple strategy named "RandomCooperator" that cooperates with a probability of 0.8 and defects otherwise. This strategy aims to cooperate more often to maintain a cooperative relationship, but with some random defects to avoid being exploited.
+
+```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "RandomCooperator"
+    version = (1, "Initial Release")
+
+    def strategy(self, opponent):
+        # Cooperate with a probability of 0.8
+        cooperate_prob = 0.8
+        if self._random.random() < cooperate_prob:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy can be adjusted by changing the `cooperate_prob` value to alter the probability of cooperating. A higher value will result in more cooperation, while a lower value will result in more defections.

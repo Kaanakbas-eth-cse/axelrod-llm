@@ -1,0 +1,26 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        self.history.append(self.determine_action())
+        opponent.history.append(opponent.determine_action())
+        
+        return self.determine_action()
+    
+    def determine_action(self):
+        if not self.history:
+            return axelrod.Action.C
+        
+        if sum(self.history) / len(self.history) > 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method uses a simple heuristic: if the average of the player's history is greater than 0.5, it cooperates; otherwise, it defects. This is a basic strategy that cooperates more often than it defects based on past actions.

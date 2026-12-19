@@ -1,0 +1,27 @@
+To create a strategy that maximizes the payoff in this repeated exchange game, we can use the concept of the Iterated Prisoner's Dilemma (IPD). One effective strategy is the Tit-for-Tat (TFT) approach, which starts with KEEP and then mirrors the opponent's previous move. This strategy has been shown to perform well in a variety of experimental settings.
+
+Here is the Python code for the `MyTrader` class that implements the TFT strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.first_move = True
+
+    def decide(self, my_moves, their_moves):
+        if self.first_move:
+            self.first_move = False
+            return KEEP
+        else:
+            return their_moves[-1]
+```
+
+Explanation:
+1. `from exchange import Trader, SHARE, KEEP`: Imports the necessary classes and constants.
+2. `import random`: Imports the random module to use for any randomness if needed.
+3. `class MyTrader(Trader)`: Defines a new class `MyTrader` that inherits from `Trader`.
+4. `def __init__(self)`: Initializes the `MyTrader` object, setting up a random number generator and a flag to track whether it's the first move.
+5. `def decide(self, my_moves, their_moves)`: The method that decides whether to SHARE or KEEP based on the opponent's previous move. It starts with KEEP on the first move and then mirrors the opponent's move on subsequent turns.

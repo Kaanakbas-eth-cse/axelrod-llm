@@ -1,0 +1,29 @@
+ Here is a corrected version of the strategy, using the allowed random functions and data structures:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        self.id = id
+        self.rng = np.random.default_rng(id)
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:
+            return self.rng.random() > 0.5 and SHARE or KEEP
+
+        my_score = sum(6 if a == b else (0 if a == SHARE else 10) for a, b in zip(my_moves[-200:], my_moves))
+        their_score = sum(6 if a == b else (0 if a == SHARE else 10) for a, b in zip(their_moves[-200:], their_moves))
+
+        if my_score > their_score:
+            return self.rng.random() > 0.7 and SHARE or KEEP
+        elif my_score < their_score:
+            return self.rng.random() < 0.3 and SHARE or KEEP
+        else:
+            return self.rng.random() > 0.5 and SHARE or KEEP
+```
+
+This strategy remembers the past 200 moves from each participant and their own moves and calculates a score based on the payoffs. If the score is higher for the agent, it will be more likely to SHARE. If the score is lower, it will be more likely to KEEP. If the scores are equal, it will randomly choose either action. The random number generation is done using the provided self.rng function.

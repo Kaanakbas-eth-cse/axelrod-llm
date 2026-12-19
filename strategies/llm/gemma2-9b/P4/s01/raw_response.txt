@@ -1,0 +1,29 @@
+This Python code defines a strategy for the repeated exchange game. It uses a simple approach based on the opponent's past choices to determine whether to SHARE or KEEP.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        share_count = their_moves.count(SHARE)
+        return SHARE if share_count > len(their_moves) / 2 else KEEP 
+```
+
+
+
+**Explanation:**
+
+1. **Import Statements:**
+   - `from exchange import Trader, SHARE, KEEP`: Imports necessary classes and constants from the `exchange` module.
+   - `import random`: Imports the `random` module for generating random numbers.
+
+2. **MyTrader Class:**
+   - Inherits from the `Trader` class, providing a framework for strategy implementation.
+   - The `decide` method takes the history of your moves (`my_moves`) and the opponent's moves (`their_moves`) as input.
+   - It calculates the proportion of times the opponent has chosen `SHARE`.
+   - If this proportion is greater than 50%, it chooses `SHARE`; otherwise, it chooses `KEEP`. This strategy aims to exploit patterns in the opponent's behavior.
+
+
+
+Let me know if you have any other questions about this strategy or would like to explore alternative approaches!

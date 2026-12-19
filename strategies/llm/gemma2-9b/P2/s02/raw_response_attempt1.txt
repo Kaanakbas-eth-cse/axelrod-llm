@@ -1,0 +1,25 @@
+This strategy favors cooperation, but with a tit-for-tat element. It starts by cooperating, and then mirrors the opponent's previous action. This encourages reciprocal cooperation and punishes defection.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    def __init__(self):
+        self.last_action = Action.C
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1])
+``` 
+
+
+
+Let me know if you'd like to explore variations on this strategy! We could incorporate things like:
+
+* **Forgiving:**  Having the strategy cooperate again after a period of defection.
+* **Randomization:**  Adding a small chance of random defection to make the strategy less predictable.
+* **Sophisticated Memory:**  Remembering past interactions for a longer period to make more informed decisions.

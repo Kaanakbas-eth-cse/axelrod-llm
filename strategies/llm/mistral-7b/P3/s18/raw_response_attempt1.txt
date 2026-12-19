@@ -1,0 +1,28 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history), 200)
+        my_choices = [action for _, action in self.history[-history_length:]]
+        opponent_choices = [action for _, action in opponent.history[-history_length:]]
+        cooperative_moves = sum(my_choices == [Action.C] and opponent_choices == [Action.C] for _ in range(history_length))
+        recent_cooperation_rate = cooperative_moves / history_length
+
+        # Cooperate if the opponent has cooperated more than 60% of the time in the past 200 moves.
+        if recent_cooperation_rate > 0.6:
+            return Action.C
+
+        # If the opponent has flipped a cooperative move, defect to avoid being taken advantage of.
+        if len(set(my_choices) & set(opponent.history[-1])) == 1 and self._random.random() < 0.05:
+            return Action.D
+
+        # Otherwise, defect to maintain uncertainty and incentivize future cooperation.
+        return Action.D
+```
+
+The strategy "LLM" (Let's Look at Mutual Cooperation) is designed to cooperate with opponents who have a high history of cooperative moves. The strategy also takes into account the possibility of opponent's moves being flipped due to mistakes, ensuring it does not unnecessarily cooperate when the opponent has flipped a cooperative move. The strategy defects to maintain uncertainty and incentivize future cooperation.

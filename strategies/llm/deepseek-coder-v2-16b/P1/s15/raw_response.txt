@@ -1,0 +1,23 @@
+ Here's the implementation of a strategy class for the iterated prisoner's dilemma tournament:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D  # Defect if the opponent defected last round
+        else:
+            return axelrod.Action.C  # Cooperate otherwise
+```
+
+Explanation:
+1. **Class Definition**: `LLMStrategy` inherits from `axelrod.Player`.
+2. **Strategy Method**: 
+   - If `self.history` is empty (i.e., it's the first round), it cooperates (`axelrod.Action.C`).
+   - If the opponent defected in the last round (`opponent.history[-1] == axelrod.Action.D`), it defects (`axelrod.Action.D`).
+   - Otherwise, it cooperates (`axelrod.Action.C`).
+
+This strategy is a simple tit-for-tat variant, where it cooperates on the first move and then defects if the opponent defected in the previous round.

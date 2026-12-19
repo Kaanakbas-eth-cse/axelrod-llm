@@ -1,0 +1,25 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If this is the first round, or the opponent has a history of always choosing SHARE, choose KEEP
+        if not my_moves or their_moves.count(SHARE) == len(their_moves):
+            return KEEP
+        # Otherwise, choose SHARE if the expected payoff from SHARE is higher than that from KEEP
+        elif self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+Explanation:
+1. **Initialization**: The `__init__` method initializes the random number generator `self.rng` for use in the `decide` method.
+2. **Decision Making**: In the `decide` method:
+   - If it's the first round or the opponent has consistently chosen `SHARE` throughout their history (`their_moves.count(SHARE) == len(their_moves)`), the strategy chooses `KEEP`.
+   - Otherwise, it uses a random choice with a 50% probability of choosing `SHARE` and 50% probability of choosing `KEEP`. This randomness introduces some unpredictability and adaptability to the strategy.

@@ -1,0 +1,22 @@
+To ensure that the strategy is reproducible and adheres to the contract, I've corrected the random number generation by seeding the random number generator with a fixed value. This is done by initializing the random number generator in the constructor of the `MyTrader` class. The rest of the strategy remains the same, where the trader will start by sharing and then mimic the opponent's previous move if the opponent has made at least one move.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        # Seed the random number generator for reproducibility
+        self.rng = random.Random(42)  # Using a fixed seed for reproducibility
+
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            # Start by sharing
+            return SHARE
+        else:
+            # Mimic the opponent's last move
+            return their_moves[-1]
+```
+
+This version of the strategy ensures that the random number generator is seeded, which is a requirement according to the contract. The strategy starts by sharing and then mirrors the opponent's last move, which is a simple form of Tit-for-Tat that often performs well in repeated exchange games.

@@ -1,0 +1,27 @@
+ I'm sorry for the confusion in my previous response. Here is a corrected version of the Python code that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            frequency_my_share = sum([1 for move in my_moves if move == SHARE]) / len(my_moves)
+            frequency_their_share = sum([1 for move in their_moves if move == SHARE]) / len(their_moves)
+
+            if frequency_my_share > 0.6 and frequency_their_share > 0.6:
+                return SHARE
+            elif frequency_my_share > 0.6:
+                return KEEP
+            elif frequency_their_share > 0.6:
+                return SHARE
+            else:
+                return self.rng.random() > 0.5 and KEEP or SHARE
+        else:
+            return KEEP
+```
+
+In this version, I've modified the decision-making logic to ensure that `my_moves` and `their_moves` are lists, not single boolean values. The strategy now calculates the frequency of SHARE choices for both players over the past moves and tends to mirror the opponent's behavior if they have consistently chosen SHARE more than 60% of the time. If the opponent's behavior is not clear, the strategy makes a random choice.

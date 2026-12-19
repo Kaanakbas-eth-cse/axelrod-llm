@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import random
+import math
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if not self.history or len(self.history) < 20:
+ return Action.C  # Cooperate in the first 20 rounds
+
+ last_20_rounds = self.history[-20:]
+ opponent_defects = sum(1 for action in opponent.history[-20:} if action == Action.D)
+
+ if opponent_defects > 15:
+ return Action.D  # Defect if the opponent has defected more than 15 times in the last 20 rounds
+
+ if opponent_defects >= len(last_20_rounds) // 2:
+ return Action.D  # Defect if the opponent has defected more than half of the time in the last 20 rounds
+
+ return Action.C  # Cooperate otherwise
+```
+
+This code defines a Python class `LLMStrategy` that inherits from the `axelrod.Player` class, which represents an AI player in the iterated prisoner's dilemma game. The strategy method calculates the actions based on the player's history and the opponent's history. In the first 20 rounds, the strategy cooperates. After that, the strategy defects if the opponent has defected more than 15 times in the last 20 rounds or more than half of the time in the last 20 rounds. Otherwise, it cooperates. The strategy uses the randomness generator provided by Axelrod.

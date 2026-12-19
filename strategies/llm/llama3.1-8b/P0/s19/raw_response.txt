@@ -1,0 +1,18 @@
+**Iterated Prisoner's Dilemma Strategy using Axelrod's Library**
+===========================================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        """
+        Strategy: Cooperate on the first round, then mirror opponent's last action.
+        """
+        if not self.history:
+            return ax.Action.C  # First round: cooperate
+        else:
+            last_opponent_action = opponent.history[-1]
+            return last_opponent_action if last_opponent_action != ax.Action.C else ax.Action.D
+```
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method returns either `ax.Action.C` (cooperate) or `ax.Action.D` (defect) based on the opponent's last action. In the first round, it cooperates.

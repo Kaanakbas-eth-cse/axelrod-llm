@@ -1,0 +1,20 @@
+ Here's a simple LLMStrategy that implements the Tit for Tat strategy, a popular choice in iterated prisoner's dilemma tournaments. This strategy cooperates on the first move and in subsequent rounds, it responds with the same action that was used in the previous round by the opponent. If the opponent defects, it defects in the next round and then resumes cooperating.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+    name = "Tit for Tat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        if not self.history or len(self.history) == 1:
+            return Action.C
+
+        previous_action = self.history[-1][0]
+        return previous_action
+```
+
+This strategy assumes that the tournament initializes the game by sending an empty history for the first move, as is standard in many implementations. If your tournament does not follow this convention, you may need to adapt the strategy accordingly.

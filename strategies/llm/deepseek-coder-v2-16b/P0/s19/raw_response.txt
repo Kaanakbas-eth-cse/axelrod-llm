@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has a history, use the tit_for_tat strategy
+        if opponent.history:
+            # If the opponent has defected in the previous round, defect this round
+            if opponent.history[-1] == axelrod.Action.D:
+                return axelrod.Action.D
+            # Otherwise, cooperate
+            else:
+                return axelrod.Action.C
+        # If the opponent has no history, cooperate to start
+        else:
+            return axelrod.Action.C
+```
+
+This strategy uses the tit-for-tat approach, where it cooperates if the opponent has cooperated in the previous round, and defects if the opponent has defected in the previous round. If the opponent has no history (i.e., it's the first round), it cooperates. This strategy is based on the assumption that cooperation is beneficial in the iterated prisoner's dilemma, and it aims to mirror the opponent's previous move.

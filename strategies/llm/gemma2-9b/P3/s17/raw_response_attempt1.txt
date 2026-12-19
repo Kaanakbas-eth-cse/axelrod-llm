@@ -1,0 +1,16 @@
+This Python code defines a strategy for the Iterated Prisoner's Dilemma tournament. It implements a simple strategy that starts by cooperating and then switches to defecting if the opponent has ever defected. This strategy aims to exploit defectors while maintaining a degree of cooperation initially.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+

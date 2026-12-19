@@ -1,0 +1,15 @@
+The strategy implemented below is based on the Tit for Tat (TFT) approach, a well-known strategy in the iterated prisoner's dilemma. This strategy cooperates on the first move and then mirrors the opponent's previous move in subsequent rounds. If the opponent defects, the strategy defects in the next round, and if the opponent cooperates, it cooperates. This strategy is effective because it is simple, retaliates against defections, and can lead to cooperation if both players follow it.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Start with cooperation
+        if not self.history:
+            return axelrod.Action.C
+        # Mirror the opponent's last action
+        return opponent.history[-1]
+```
+
+This strategy aims to encourage cooperation while also deterring defection through immediate retaliation. It balances exploration (starting with cooperation) and exploitation (mirroring the opponent's actions) to adapt to different playing styles.

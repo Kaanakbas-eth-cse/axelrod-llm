@@ -1,0 +1,33 @@
+ Here's an implementation of the LLMStrategy that uses the Tit-for-Tat strategy with a small deviation based on the initial moves of the opponent. The strategy is famous for its performance in the Prisoner's Dilemma and is designed to mimic a cooperative relationship.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        if history[-2:] == [Action.C, Action.C]:
+            # Cooperation when both players cooperated last time
+            return Action.C
+        elif history[-1:] == [Action.C]:
+            # Defection when opponent cooperated last time, but player defected before
+            return Action.D
+        elif history[-2:] == [Action.D, Action.C]:
+            # Defection when opponent defected last time, but player cooperated before
+            return Action.D
+        else:
+            # Cooperation as a default when neither of the previous conditions apply
+            return Action.C
+```
+
+This strategy works as follows:
+
+1. If the last two actions of the players were both cooperation, the player cooperates as well.
+2. If the opponent cooperated and the player defected in the previous round, the player defects this round.
+3. If the opponent defected and the player cooperated in the previous round, the player defects this round.
+4. As a default, the player cooperates if none of the previous conditions apply.

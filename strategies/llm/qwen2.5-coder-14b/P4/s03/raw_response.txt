@@ -1,0 +1,14 @@
+The strategy I'll implement is based on Tit-for-Tat, a well-known approach in game theory. This strategy starts with cooperation and then mirrors the opponent's previous move. This approach incentivizes cooperation while also deterring defection. To ensure reproducibility and compliance with the contract, I'll use the provided `self.rng.random()` method for any randomness needed.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0:  # First move
+            return SHARE
+        else:
+            return their_moves[-1]  # Mirror the opponent's last move
+```
+
+This strategy ensures that the trader starts with cooperation and continues to cooperate unless the opponent defects in the previous round.

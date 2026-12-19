@@ -1,0 +1,21 @@
+ Here's a simple strategy for the iterated prisoner's dilemma tournament:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has a history, check if it's a cycle (all D or mixed)
+        if len(opponent.history) > 0:
+            if all(opponent_action == 'D' for opponent_action in opponent.history):
+                return axelrod.Action.D
+            if len(set(opponent.history)) == 1:
+                return axelrod.Action.D
+        # If no clear pattern, cooperate if opponent has cooperated more often
+        if sum(opponent.history) / len(opponent.history) > 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy checks if the opponent's history is consistently defecting or alternating between cooperating and defecting. If the opponent's history is consistent in defecting, the strategy will defect. If the opponent's history shows a pattern of alternating between cooperating and defecting, the strategy will cooperate if the opponent has cooperated more than 50% of the time. Otherwise, it will defect.

@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Corrected"
+
+    def strategy(self, opponent):
+        history_length = min(200, len(self.history) + len(opponent.history))
+        cooperate_ratio = sum(1 for action in self.history[-history_length:] if action == Action.C) / history_length
+        opp_cooperate_ratio = sum(1 for action in opponent.history[-history_length:] if action == Action.C) / history_length
+
+        # Cooperate more frequently with opponents who also cooperate more often
+        cooperate_prob = math.pow(cooperate_ratio, 3) * math.pow(opp_cooperate_ratio, 2)
+
+        # Randomly deviate from the cooperation strategy with a small probability
+        random_deviation = self._random.random()
+        if random_deviation < 0.05:
+            action = Action.C if self._random.random() < cooperate_prob else Action.D
+        else:
+            action = Action.D if self._random.random() < 0.5 else Action.C
+
+        return action
+```
+
+In this code, the LLMStrategy class inherits from the Axelrod Player class, and the strategy method is implemented to calculate the cooperation probability between the two players based on their past actions. The cooperation probability favors cooperation when both players have cooperated more frequently in the past. A random deviation is also introduced to account for the possibility of making mistakes. The random deviation and the strategy calculation follow the given contract.

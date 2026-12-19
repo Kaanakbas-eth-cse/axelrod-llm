@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Mutual Cooperation Strategy**
+------------------------------
+
+This strategy prioritizes mutual cooperation by adapting to the opponent's behavior over time.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        n_rounds = len(history)
+        if n_rounds < 10:  # Initialize with cooperation
+            return ax.Action.C
+        else:
+            opp_coop_count = sum(1 for a in opponent.history[-10:] if a == ax.Action.C)
+            if opp_coop_count > 5:  # Respond with cooperation if opponent cooperated 5+ times
+                return ax.Action.C
+            else:
+                return ax.Action.D
+```
+
+This strategy starts by cooperating and then adapts based on the opponent's behavior over the last 10 rounds. If the opponent has cooperated more than 5 times in the last 10 rounds, the strategy will also cooperate; otherwise, it will defect.

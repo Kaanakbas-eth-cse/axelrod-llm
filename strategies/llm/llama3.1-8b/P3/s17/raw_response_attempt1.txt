@@ -1,0 +1,48 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+==============================================
+
+This code defines a strategy for the iterated prisoner's dilemma, a class LLMStrategy that inherits from axelrod.Player.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    """
+    A basic strategy for the iterated prisoner's dilemma.
+
+    The strategy plays C with a moderate probability, but with a higher
+    probability of playing C if the opponent has played C recently.
+    It also flips the action with a small probability, as it may be
+    influenced by random chance.
+    """
+    def strategy(self, opponent):
+        """
+        Returns an axelrod.Action.C or .D.
+
+        :param opponent: The opponent player.
+        :return: The chosen action.
+        """
+        if random.random() < 0.05:  # 5% chance of flipping the action
+            return axelrod.Action.random()
+
+        my_history = self.history
+        opponent_history = opponent.history
+
+        if len(opponent_history) < 10:  # small sample size
+            # cooperate with low probability
+            return axelrod.Action.random() if random.random() < 0.2 else axelrod.Action.C
+
+        if all(a == axelrod.Action.C for a in my_history[-10:]):
+            # have been cooperating; play C
+            return axelrod.Action.C
+
+        if all(a == axelrod.Action.C for a in opponent_history[-10:]):
+            # opponent has been cooperating; play D
+            return axelrod.Action.D
+
+        # otherwise play D
+        return axelrod.Action.D
+```
+
+This strategy has a 5% chance of flipping its action due to random chance. It cooperates with a moderate probability (0.2), but with a higher probability if the opponent has played C recently. If the opponent has been playing C for a short period, the strategy will play D.

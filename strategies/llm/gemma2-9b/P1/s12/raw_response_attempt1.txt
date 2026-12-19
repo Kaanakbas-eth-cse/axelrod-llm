@@ -1,0 +1,21 @@
+This Python code defines a strategy for the iterated prisoner's dilemma tournament.  
+
+The strategy, called "LLMStrategy",  uses a simple approach: cooperating initially and then mirroring the opponent's previous action. This "tit-for-tat" strategy is known to perform well in many iterated prisoner's dilemma scenarios.
+
+The code adheres to the specified contract, using the `axelrod` library and the provided `self._random` generator for randomness.
+
+
+
+```python
+from axelrod import Action, Player, Strategy
+
+class LLMStrategy(Strategy):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1]) 
+``` 

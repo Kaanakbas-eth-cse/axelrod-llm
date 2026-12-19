@@ -1,0 +1,15 @@
+The Iterated Prisoner's Dilemma (IPD) is a classic game theory scenario where two players repeatedly choose between cooperating (C) or defecting (D) against each other. The goal is to maximize one's score, which is determined by the outcomes of each round. One effective strategy in this game is the Tit-For-Tat strategy, which starts by cooperating and then mirrors the opponent's previous move. If the opponent defects, the Tit-For-Tat strategy defects in the next round and then reverts to cooperating if the opponent cooperates.
+
+Here is a Python implementation of the Tit-For-Tat strategy following the given contract:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        return opponent.history[-1]
+```
+
+This strategy follows the Tit-For-Tat approach, which has been shown to perform well in iterated prisoner's dilemma tournaments due to its simplicity and cooperation-based nature.

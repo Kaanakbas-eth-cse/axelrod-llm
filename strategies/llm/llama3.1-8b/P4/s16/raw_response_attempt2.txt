@@ -1,0 +1,25 @@
+**Strategy Description**
+------------------------
+
+This is a basic tit-for-tat strategy, where the agent imitates the opponent's last move unless it receives a payoff of (0, 10), in which case it changes its behavior.
+
+**Python Code**
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) > 1 and their_moves[-1] == SHARE and their_moves[-2] == SHARE:
+            return SHARE
+        elif len(my_moves) > 0 and my_moves[-1] == SHARE and len(their_moves) > 0 and their_moves[-1] == SHARE:
+            return SHARE
+        elif len(their_moves) > 0 and their_moves[-1] == KEEP and len(my_moves) > 0 and my_moves[-1] == KEEP:
+            return KEEP
+        elif my_moves[-1] == SHARE and their_moves[-1] == KEEP:
+            return SHARE
+        elif my_moves[-1] == KEEP and their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            return SHARE
+```

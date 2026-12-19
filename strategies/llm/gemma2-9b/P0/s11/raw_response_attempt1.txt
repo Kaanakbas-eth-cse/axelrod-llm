@@ -1,0 +1,28 @@
+This Python code defines a strategy for the iterated Prisoner's Dilemma game.
+
+The strategy is a simple tit-for-tat approach with a small probability of random defection.
+
+It remembers past interactions and cooperates if the opponent cooperated in the previous round. Otherwise, it defects. A small random chance is introduced to break symmetry and avoid getting stuck in a "always defect" loop.
+
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.history = []
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        last_my_action = self.history[-1]
+        last_opponent_action = opponent.history[-1]
+        if last_opponent_action == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D if self._random.random() > 0.95 else axelrod.Action.C  
+```
+

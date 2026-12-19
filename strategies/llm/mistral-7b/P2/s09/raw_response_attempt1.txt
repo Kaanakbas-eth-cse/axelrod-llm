@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_coop = sum(action == Action.C for action in self.history[-100:])
+        opp_coop = sum(action == Action.C for action in opponent.history[-100:])
+
+        def weighted_average(w, items):
+            return sum(w[i] * items[i] for i in range(len(w))) / sum(w)
+
+        cooperative_score = weighted_average([self_coop, opp_coop], [1, self._random.random()])
+        if cooperative_score >= 0.75:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This Python code defines a strategy named "LLM Strategy" that inherits from the `axelrod.Player` class. The strategy chooses to cooperate or defect based on the past 100 actions of both the player and the opponent. It calculates a weighted average of the number of cooperative actions taken by both players, with more recent actions being given more weight. If the weighted average is greater than or equal to 0.75, the strategy chooses to cooperate; otherwise, it chooses to defect.

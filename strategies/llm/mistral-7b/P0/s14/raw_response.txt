@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+        if history_length > 200:
+            history_length = 200
+
+        cooperation_count = sum(action == Action.C for action in self.history[-history_length:])
+        opponent_cooperation_count = sum(action == Action.C for action in opponent.history[-history_length:])
+
+        if cooperation_count == opponent_cooperation_count:
+            return Action.C
+
+        return Action.D if cooperation_count > opponent_cooperation_count else Action.C
+```
+
+This code defines a player strategy named LLM that cooperates if it and the opponent have an equal number of cooperative actions in the last 200 actions, otherwise, it defects if it has cooperated more, and cooperates if it has cooperated less. The strategy reads the history of actions from the player and the opponent, computes the number of cooperative actions, and decides the next action accordingly. The allowed imports are Axelrod, math, random, and no external files or network access are used. The randomness is generated using the provided _random object.

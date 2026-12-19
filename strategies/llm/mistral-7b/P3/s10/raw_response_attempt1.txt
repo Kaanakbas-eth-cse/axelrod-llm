@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[-100:]
+        opponent_history = copy.deepcopy(opponent.history[-100:])
+        coop_count_self = sum(action == Action.C for action in self_history)
+        coop_count_opp = sum(action == Action.C for action in opponent_history)
+
+        # Cooperate more often if opponent has cooperated more recently
+        cooperate_prob = math.exp(coop_count_opp / 100) if coop_count_opp > coop_count_self else math.exp(coop_count_self / 100)
+
+        # Account for potential errors in opponent's actions
+        cooperate_prob *= 0.95
+
+        # Randomly decide between cooperate and defect based on probability
+        if self._random.random() < cooperate_prob:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This Python code defines a strategy named LLM (Learning and Long-term Memory) for the iterated prisoner's dilemma game. The strategy keeps track of the last 100 actions of itself and the opponent, calculates the ratio of cooperative actions for each player, and adjusts the probability of cooperating based on this ratio. The strategy also accounts for potential errors in the opponent's actions by adjusting the cooperative probability accordingly. Finally, it randomly decides between cooperating and defecting based on the calculated probability.

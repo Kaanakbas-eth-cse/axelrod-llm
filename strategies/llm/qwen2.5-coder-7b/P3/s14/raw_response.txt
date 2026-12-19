@@ -1,0 +1,14 @@
+**Explanation:** This strategy implements a combination of Tit-for-Tat and a random action. It begins by cooperating and follows the opponent's previous move thereafter, except with a 5% chance to defect randomly, which helps avoid exploitation by unscrupulous opponents. This approach balances cooperation and the ability to exploit defectors, leveraging the stochastic nature of the environment.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        elif self._random.random() < 0.05:
+            return axl.Action.D
+        else:
+            return opponent.history[-1]
+```

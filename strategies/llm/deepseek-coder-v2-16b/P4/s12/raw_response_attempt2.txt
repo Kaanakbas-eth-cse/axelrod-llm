@@ -1,0 +1,24 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0 or len(their_moves) == 0:
+            return SHARE  # First move is to SHARE
+
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+
+        # If the other player has chosen SHARE more than half the time, cooperate, otherwise defect
+        if sum(their_moves) > len(their_moves) / 2:
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.7 else KEEP
+```
+
+This code defines a strategy that starts by always choosing SHARE unless there are no moves to consider (in which case it also chooses SHARE). If the opponent has chosen SHARE more than half the time, it continues to choose SHARE. Otherwise, it has a 70% chance to choose SHARE and a 30% chance to choose KEEP, using a random number generator for randomness.

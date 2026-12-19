@@ -1,0 +1,24 @@
+To develop a strategy for this repeated exchange game, we can use a combination of cooperative and competitive elements. The strategy will start by assuming that the opponent will cooperate (SHARE) and will only defect (KEEP) if the opponent has a history of defection. This approach is based on Tit for Tat, a well-known strategy in iterated games. It promotes cooperation but also retaliates against defection, aiming for a balance between trust and caution.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # If there are no previous moves, start by sharing
+        if not their_moves:
+            return SHARE
+        
+        # Check the opponent's last move
+        last_move = their_moves[-1]
+        
+        # If the opponent has shared in the past, continue sharing
+        if last_move == SHARE:
+            return SHARE
+        
+        # If the opponent has defected, defect in return
+        elif last_move == KEEP:
+            return KEEP
+```
+
+This strategy is simple yet effective, leveraging the principles of cooperation and retaliation to maintain a balance in the game. It assumes that the opponent will cooperate initially and only defects if they have a history of doing so, which is a common assumption in iterated games.

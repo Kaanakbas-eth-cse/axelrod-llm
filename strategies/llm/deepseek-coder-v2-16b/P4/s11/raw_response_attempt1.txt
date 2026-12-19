@@ -1,0 +1,27 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        if len(my_moves) == 1:
+            return SHARE if their_moves[0] == SHARE else KEEP
+        if len(my_moves) >= 2:
+            if my_moves[-1] == SHARE and their_moves[-1] == SHARE:
+                return SHARE
+            if my_moves[-1] == SHARE and their_moves[-1] == KEEP:
+                return KEEP if self.rng.random() < 0.7 else SHARE
+            if my_moves[-1] == KEEP and their_moves[-1] == SHARE:
+                return KEEP if self.rng.random() < 0.7 else SHARE
+            if my_moves[-1] == KEEP and their_moves[-1] == KEEP:
+                return KEEP if self.rng.random() < 0.7 else SHARE
+        return SHARE
+```
+
+This code defines a strategy where the trader always shares if it's the first round or if they have shared in the previous round. If they have kept in the previous round and it's not the first round, they will sometimes share based on a random number generator, with a probability of 0.7 for sharing and 0.3 for keeping. This randomness introduces a slight element of unpredictability, which can be advantageous in repeated games where strategies can evolve based on past interactions.

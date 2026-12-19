@@ -1,0 +1,35 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, seed=None):
+        super().__init__()
+        self.rng = random.Random(seed)
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Start by sharing if no history
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE  # Cooperate if both shared last round
+        if my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP   # Defect if they kept last round
+        if my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP   # Defect if you kept last round
+        if my_last_move == KEEP and their_last_move == KEEP:
+            if self.rng.random() < 0.5:  # Randomly choose to cooperate or defect
+                return SHARE
+            else:
+                return KEEP
+```
+
+Explanation:
+1. **Initialization**: The `__init__` method initializes the random number generator with a seed for reproducibility.
+2. **Decide Method**:
+   - If there's no history (`my_moves` or `their_moves` is empty), it defaults to `SHARE`.
+   - If both parties shared in the last round (`SHARE/SHARE`), it continues to share.
+   - If you shared and the other party kept (`SHARE/KEEP`), you keep to avoid吃亏.
+   - If you kept and the other party shared (`KEEP/SHARE`), you keep to exploit.
+   - If both parties kept in the last round (`KEEP/KEEP`), there's a 50% chance to share and a 50% chance to keep, using a random decision for exploration.
