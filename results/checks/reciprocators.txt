@@ -8,15 +8,15 @@ Grudger                1.43  2.47              2.91     1.25      1.15        4.
 Defector               1.35  2.44              2.94     1.15      1.14        4.71
 Cooperator             2.80  2.86              1.61     0.51      0.20        2.95
 
-Final share of 25 invaders (rows) among 875 residents (columns), 30 runs:
+Final share of 25 invaders (rows) among 875 residents (columns), 100 runs:
 
 complete
 resident          GTFT  Grudger  TitForTat  WinStayLoseShift
 invader                                                     
-GTFT               NaN      0.0        1.0               0.0
+GTFT               NaN     0.00        1.0               0.0
 Grudger            0.0      NaN        0.0               1.0
-TitForTat          0.0      0.0        NaN               0.0
-WinStayLoseShift   0.0      0.0        0.0               NaN 
+TitForTat          0.0     0.02        NaN               0.0
+WinStayLoseShift   0.0     0.00        0.0               NaN 
 
 moore
 resident          GTFT  Grudger  TitForTat  WinStayLoseShift

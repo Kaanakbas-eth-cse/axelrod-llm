@@ -1,5 +1,5 @@
 name: e4
-llm_root: strategies/llm
+llm_root: null
 results_root: results
 classical:
 - TitForTat
@@ -31,6 +31,6 @@ imitation: true
 sum_graphs:
 - scale_free
 mutation: 0.0
-repetitions: 30
+repetitions: 100
 generations: 500
 invaders: 25

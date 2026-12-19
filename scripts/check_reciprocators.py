@@ -20,9 +20,7 @@ RECIPROCAL = ["TitForTat", "GTFT", "WinStayLoseShift", "Grudger"]
 GRAPHS = ["moore", "small_world_0.1", "complete"]
 
 if __name__ == "__main__":
-    config = NetworkConfig(
-        name="check_reciprocators", graphs=GRAPHS, betas=[10.0], repetitions=100
-    )
+    config = NetworkConfig(name="check_reciprocators", graphs=GRAPHS, betas=[10.0], repetitions=100)
     specs = classical_specs(STRATEGIES)
     payoffs = compute_payoffs(specs, 0.05, config.turns, config.payoff_repetitions, jobs=2)
     names = [s.id for s in specs]
