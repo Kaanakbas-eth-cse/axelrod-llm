@@ -19,6 +19,7 @@ EXPERIMENTS = {
     "e3": "e3_moran.yaml",
     "e4": "e4_networks.yaml",
     "llm": "llm.yaml",
+    "balanced": "balanced.yaml",
 }
 
 
@@ -48,6 +49,31 @@ def generate(
     metas = generate_all(models)
     valid = sum(m["status"] == "valid" for m in metas)
     typer.echo(f"{len(metas)} generated, {valid} valid")
+
+
+@app.command(name="top-up")
+def top_up(
+    config: ConfigOption = Path("configs/models.yaml"),
+    plan: Annotated[Path, typer.Option()] = Path("configs/top_up.yaml"),
+) -> None:
+    """Complete the groups of the third plan. Local models only."""
+    from axllm.config import TopUp
+    from axllm.generate import top_up as complete
+
+    models = load(config, ModelsFile)
+    if any(not (m.base_url or "").startswith("http://localhost") for m in models.models):
+        raise typer.BadParameter("top-up has no cost estimate and is limited to local models")
+    complete(models, load(plan, TopUp))
+
+
+@app.command()
+def recheck(root: Annotated[Path, typer.Option()] = Path("strategies/llm")) -> None:
+    """Apply the corrected checks to rejected programs, next to the original verdict."""
+    from axllm.generate import recheck_rejected
+
+    metas = recheck_rejected(root)
+    accepted = sum(m["recheck"]["status"] == "valid" for m in metas)
+    typer.echo(f"{len(metas)} rejected programs, {accepted} accepted by the corrected checks")
 
 
 @app.command()
@@ -143,6 +169,30 @@ def _run_study(path: Path) -> Path:
     return finish(folder)
 
 
+def _run_balanced(path: Path) -> Path:
+    from axllm.balanced import primary_tests, sensitivity, strategy_table
+    from axllm.config import BalancedConfig
+    from axllm.llm_study import run_study
+    from axllm.runinfo import finish, new_run
+
+    config = load(path, BalancedConfig)
+    folder = new_run(config)
+    study = run_study(config)
+    table, bar = strategy_table(study.panel, study.behaviour, study.duels)
+    tables = {
+        "panel": study.panel,
+        "behaviour": study.behaviour,
+        "duels": study.duels,
+        "failures": study.failures,
+        "strategies": table,
+        "tests": primary_tests(table, bar, config),
+        "sensitivity": sensitivity(table, bar, config),
+    }
+    for name, content in tables.items():
+        content.to_csv(folder / f"{name}.csv", index=False)
+    return finish(folder)
+
+
 def _run_controls(path: Path) -> Path:
     from axllm.config import Experiment
     from axllm.controls import run_controls
@@ -162,6 +212,7 @@ RUNNERS = {
     "e3": _run_moran,
     "e4": _run_networks,
     "llm": _run_study,
+    "balanced": _run_balanced,
 }
 
 

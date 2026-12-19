@@ -41,5 +41,10 @@
         "output_tokens": 333
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "valid",
+    "reason": "",
+    "detail": ""
+  }
 }

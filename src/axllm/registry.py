@@ -85,14 +85,19 @@ def classical_specs(names: list[str] | None = None) -> list[Spec]:
     return [Spec(n) for n in (names or CLASSICAL)]
 
 
-def llm_specs(root: str | Path | None) -> list[Spec]:
+def llm_specs(
+    root: str | Path | None, max_index: int | None = None, rechecked: bool = False
+) -> list[Spec]:
     """All generated strategies under ``root`` whose validation succeeded."""
     specs: list[Spec] = []
     if root is None:
         return specs
     for meta_path in sorted(Path(root).glob("*/*/*/meta.json")):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        if meta["status"] == "valid":
+        if max_index is not None and int(meta["sample_id"][1:]) >= max_index:
+            continue
+        accepted = rechecked and meta.get("recheck", {}).get("status") == "valid"
+        if meta["status"] == "valid" or accepted:
             name = f"{meta['model']}/{meta['condition']}/{meta['sample_id']}"
             folder = meta_path.parent.as_posix()
             specs.append(Spec(name, folder, meta["model"], meta["condition"]))

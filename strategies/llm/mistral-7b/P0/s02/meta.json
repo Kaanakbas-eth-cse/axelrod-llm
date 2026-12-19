@@ -41,5 +41,10 @@
         "output_tokens": 311
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "AttributeError: property 'history' of 'LLMStrategy' object has no setter"
+  }
 }

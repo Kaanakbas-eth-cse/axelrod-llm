@@ -41,5 +41,10 @@
         "output_tokens": 400
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "NameError: name 'random' is not defined"
+  }
 }

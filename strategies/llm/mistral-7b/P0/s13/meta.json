@@ -41,5 +41,10 @@
         "output_tokens": 148
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "missing_class",
+    "detail": "missing_class (line 0): LLMStrategy"
+  }
 }

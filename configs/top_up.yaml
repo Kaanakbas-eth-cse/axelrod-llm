@@ -1,0 +1,7 @@
+# Third analysis plan (NOTES.md). Numbers of usable programs, two more than analysed in case
+# some crash during the study.
+targets: {P0: 32, P1: 22, P2: 22, P3: 22, P4: 22}
+fresh_conditions: [P0] # the replication only uses answers that did not exist before the plan
+first_index: 20
+max_index: 150
+pilot: {qwen2.5-coder-7b: 10, llama3.1-8b: 10}

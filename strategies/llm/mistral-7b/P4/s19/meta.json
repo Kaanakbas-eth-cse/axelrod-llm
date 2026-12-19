@@ -41,5 +41,10 @@
         "output_tokens": 481
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "forbidden_import",
+    "detail": "forbidden_import (line 4): numpy"
+  }
 }

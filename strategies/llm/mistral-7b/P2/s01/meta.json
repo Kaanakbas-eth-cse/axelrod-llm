@@ -41,5 +41,10 @@
         "output_tokens": 329
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "forbidden_axelrod_name",
+    "detail": "forbidden_axelrod_name (line 1): INDEFINITE"
+  }
 }

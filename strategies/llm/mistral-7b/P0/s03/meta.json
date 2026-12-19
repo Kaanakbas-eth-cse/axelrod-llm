@@ -41,5 +41,10 @@
         "output_tokens": 410
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: Player.__init__() got an unexpected keyword argument 'identifier'"
+  }
 }

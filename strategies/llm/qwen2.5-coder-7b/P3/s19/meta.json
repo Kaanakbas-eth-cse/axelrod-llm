@@ -41,5 +41,10 @@
         "output_tokens": 360
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: LLMStrategy.receive_match_attributes() missing 1 required positional argument: 'match_attributes'"
+  }
 }

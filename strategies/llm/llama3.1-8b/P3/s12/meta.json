@@ -41,5 +41,10 @@
         "output_tokens": 368
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "AttributeError: property 'cooperations' of 'LLMStrategy' object has no setter"
+  }
 }

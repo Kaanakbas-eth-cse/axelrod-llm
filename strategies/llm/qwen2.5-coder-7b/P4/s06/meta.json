@@ -41,5 +41,10 @@
         "output_tokens": 138
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "reset_failure",
+    "detail": "replay differs against Cooperator"
+  }
 }

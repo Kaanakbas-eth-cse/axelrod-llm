@@ -1,0 +1,16 @@
+# Third plan: equal groups and a replication on new answers. Only 5% noise is needed.
+name: balanced
+llm_root: strategies/llm
+rechecked: true # programs accepted by the corrected checks
+max_index: 150
+noise: [0.05]
+repetitions: 20
+population: 20
+moran_repetitions: 1000
+payoff_repetitions: 50
+networks: {name: balanced, graphs: [], noise: []}
+pilot: {qwen2.5-coder-7b: 10, llama3.1-8b: 10}
+first_index: 20
+fresh_size: 30
+group_size: 20
+sizes: [qwen2.5-coder-14b, qwen2.5-coder-7b]

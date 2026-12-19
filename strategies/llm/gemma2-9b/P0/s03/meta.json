@@ -41,5 +41,10 @@
         "output_tokens": 236
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "wrong_base_class",
+    "detail": "wrong_base_class (line 3): ['Strategy']; forbidden_axelrod_name (line 1): Strategy"
+  }
 }

@@ -44,6 +44,16 @@ class ModelsFile(Strict):
     output_root: str = "strategies/llm"
 
 
+class TopUp(Strict):
+    """Third plan: how many usable programs each group needs, and when to give up."""
+
+    targets: dict[Condition, int]
+    fresh_conditions: list[Condition]  # only samples from first_index count
+    first_index: int
+    max_index: int
+    pilot: dict[str, int] = {}
+
+
 class Experiment(Strict):
     """Fields shared by all experiments."""
 
@@ -89,6 +99,15 @@ class LLMStudyConfig(Experiment):
     networks: NetworkConfig
     # Samples below this index were read before the second analysis plan: pilot data.
     pilot: dict[str, int] = {}
+    max_index: int = 20  # later samples belong to the third plan
+    rechecked: bool = False  # also use programs accepted by the corrected checks
+
+
+class BalancedConfig(LLMStudyConfig):
+    first_index: int
+    fresh_size: int
+    group_size: int
+    sizes: list[str]  # larger, smaller
 
 
 def load(path: str | Path, model: type[BaseModel]) -> BaseModel:

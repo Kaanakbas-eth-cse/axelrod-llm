@@ -41,5 +41,10 @@
         "output_tokens": 308
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "ZeroDivisionError: division by zero"
+  }
 }

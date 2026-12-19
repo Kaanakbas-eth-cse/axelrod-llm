@@ -41,5 +41,10 @@
         "output_tokens": 380
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: 'Action' object is not iterable"
+  }
 }

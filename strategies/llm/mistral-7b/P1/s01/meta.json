@@ -41,5 +41,10 @@
         "output_tokens": 311
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "history_mutation",
+    "detail": "history_mutation (line 15): append; opponent_attribute (line 12): losses; opponent_attribute (line 12): wins"
+  }
 }

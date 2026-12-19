@@ -41,5 +41,10 @@
         "output_tokens": 284
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "invalid_action",
+    "detail": "'D'"
+  }
 }

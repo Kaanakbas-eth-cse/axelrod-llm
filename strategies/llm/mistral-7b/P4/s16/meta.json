@@ -41,5 +41,10 @@
         "output_tokens": 374
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: MyTrader.__init__() missing 1 required positional argument: 'name'"
+  }
 }

@@ -41,5 +41,10 @@
         "output_tokens": 360
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "NameError: name 'axelrod' is not defined"
+  }
 }

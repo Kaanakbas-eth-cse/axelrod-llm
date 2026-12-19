@@ -41,5 +41,10 @@
         "output_tokens": 481
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "missing_class",
+    "detail": "missing_class (line 0): LLMStrategy; forbidden_import (line 2): copy; opponent_attribute (line 32): last_action_probability"
+  }
 }

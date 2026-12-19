@@ -41,5 +41,10 @@
         "output_tokens": 419
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: Player.__init__() takes 1 positional argument but 3 were given"
+  }
 }

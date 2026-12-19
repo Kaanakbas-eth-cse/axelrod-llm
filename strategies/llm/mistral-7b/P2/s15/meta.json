@@ -41,5 +41,10 @@
         "output_tokens": 315
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "AttributeError: 'builtin_function_or_method' object has no attribute 'choice'"
+  }
 }

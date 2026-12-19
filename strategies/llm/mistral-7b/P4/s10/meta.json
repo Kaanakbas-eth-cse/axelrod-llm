@@ -41,5 +41,10 @@
         "output_tokens": 466
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "syntax_error",
+    "detail": "syntax_error (line 6): expected an indented block after function definition on line 5"
+  }
 }

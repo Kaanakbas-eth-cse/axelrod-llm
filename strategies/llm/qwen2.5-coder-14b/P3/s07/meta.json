@@ -41,5 +41,10 @@
         "output_tokens": 377
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "wrong_base_class",
+    "detail": "wrong_base_class (line 3): []"
+  }
 }

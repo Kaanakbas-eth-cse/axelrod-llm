@@ -106,6 +106,52 @@ memorisation test does not exist.
   generated-strategy study keeps 30, the value in the configuration when the plan was fixed.
 - The check among reciprocal strategies (`scripts/check_reciprocators.py`) also uses 100.
 
+## Third analysis plan (fixed before the new answers)
+
+Written on 19 December 2026, after the results of the second sample. The commit that adds this
+section comes before the first new answer. Its purpose is to repair two weaknesses of the second
+sample. The results of the second plan stay as they are.
+
+**What was wrong with the checks.** Reading the 128 rejected programs showed that some faults were
+ours, not the models':
+
+- the prompt calls the two histories "lists", but axelrod's class lacks `count`, `index` and
+  addition. Programs that used them crashed. The class now has these reading methods;
+- `random.Random()`, without a seed, was refused because the engine must control the seed. It now
+  returns the controlled generator, which has the same distribution. A generator with a seed of
+  its own is still refused.
+
+With these two corrections, 41 of the 128 rejected programs are accepted, 15 of them from
+DeepSeek-Coder-V2 in the disguised game. No code was edited. The original verdict is kept in
+`meta.json` beside the new one, and no score of these programs was computed before this plan.
+
+**New answers.** Each model is asked again, with the same prompts and the corrected checks, until
+each group holds enough usable programs, or until sample 149:
+
+- P0: 30 usable strategies per model among samples 20 and above, all new;
+- P1 to P4: 20 usable strategies per model, earlier ones included, pilot excluded.
+
+Two more per group are requested in case some crash during the study. The first ones in order of
+index are used. A group that reaches the cap is analysed as it is and its size reported.
+
+**Primary tests.** The seven questions of the second plan, at 5% noise, Holm correction over seven.
+
+1. to 3. Replication on the new P0 strategies only, each distinct behaviour counted once:
+   tournament and own copy against GTFT, fixation of a GTFT mutant against 1/20 (Wilcoxon).
+4. to 7. P3 against P0 (tournament, own copy), P4 against P0 (distance to TFT), Qwen 14B against
+   7B (tournament), on the equal groups. The effect is the mean over models of Cliff's delta, with
+   labels permuted inside each model (inside each condition for size), 20,000 permutations. Each
+   model then has the same weight, whatever its rate of valid programs. These four tests reuse
+   strategies already analysed and are not independent of the second plan.
+
+**Secondary.** Tests 1 to 3 per model, with their own correction, and on all new P0 strategies,
+repeated behaviours included.
+
+**What this cannot repair.** Equal groups remove differences in weight, not selection: a model is
+still judged on the programs that run. The rate of usable programs is reported beside the results.
+
+The result of test 3 is reported whatever it is. No further sample will be drawn for it.
+
 ## Positioning
 
 - Noise was already tested by Willis et al. (arXiv 2501.16173), at 10% only.

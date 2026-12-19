@@ -21,7 +21,8 @@ FORBIDDEN_NAMES = {
     "breakpoint", "setattr", "delattr", "memoryview", "help", "exit", "quit",
 }  # fmt: skip
 HISTORY_MUTATORS = {"append", "extend", "reset", "flip_plays", "pop", "clear", "insert"}
-RANDOM_FORBIDDEN = {"Random", "SystemRandom", "seed", "setstate"}
+RANDOM_FORBIDDEN = {"SystemRandom", "seed", "setstate"}
+# random.Random() without a seed is accepted: it returns the generator the engine controls.
 # axl.strategies leaves out the library's cheaters (MindReader and the like).
 AXELROD_NAMES = {"Action", "Player"} | {s.__name__ for s in axl.strategies}
 AXELROD_SUBMODULES = {"axelrod.action", "axelrod.player"}
@@ -181,6 +182,10 @@ def _check_node(node: ast.AST, aliases: dict[str, set[str]]) -> list[Violation]:
         literal = isinstance(name, ast.Constant) and isinstance(name.value, str)
         if not literal or _is_dunder(name.value):
             return [Violation("dynamic_attribute", line, node.func.id)]
+    if isinstance(node, ast.Call) and (node.args or node.keywords):
+        name = getattr(node.func, "attr", getattr(node.func, "id", None))
+        if name == "Random" and _root(node.func) in aliases["random"] | {"Random"}:
+            return [Violation("unseeded_random", line, "Random with a seed of its own")]
     if isinstance(node, ast.Attribute):
         owner = node.value
         if isinstance(node.ctx, ast.Store) and _root(node) in aliases["axelrod"] | AXELROD_NAMES:
@@ -234,6 +239,22 @@ def check_source(source: str, contract: Contract = PLAYER) -> list[Violation]:
 
 class SeededRandom(random.Random):
     """Stands in for the ``random`` module, so that the engine controls its seed."""
+
+    def Random(self) -> "SeededRandom":  # noqa: N802 - same name as in the module
+        return self
+
+
+def _complete_history() -> None:
+    """The prompt calls histories lists. Give axelrod's class the reading methods of a list
+    that it lacks. Nothing existing changes."""
+    history = axl.history.History
+    history.count = lambda self, action: self._plays.count(action)
+    history.index = lambda self, *args: self._plays.index(*args)
+    history.__add__ = lambda self, other: self._plays + list(other)
+    history.__radd__ = lambda self, other: list(other) + self._plays
+
+
+_complete_history()
 
 
 def uses_randomness(source: str) -> bool:

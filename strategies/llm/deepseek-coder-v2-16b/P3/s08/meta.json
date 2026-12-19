@@ -41,5 +41,10 @@
         "output_tokens": 421
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "dunder",
+    "detail": "dunder (line 11): __class__; dunder (line 11): __class__; opponent_attribute (line 11): __class__"
+  }
 }

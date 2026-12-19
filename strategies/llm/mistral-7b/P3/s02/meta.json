@@ -41,5 +41,10 @@
         "output_tokens": 412
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: cannot unpack non-iterable Action object"
+  }
 }

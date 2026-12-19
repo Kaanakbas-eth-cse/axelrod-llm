@@ -41,5 +41,10 @@
         "output_tokens": 412
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "opponent_attribute",
+    "detail": "opponent_attribute (line 18): _history_coop"
+  }
 }

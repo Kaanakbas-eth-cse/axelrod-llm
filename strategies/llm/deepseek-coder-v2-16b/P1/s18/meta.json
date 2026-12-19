@@ -41,5 +41,10 @@
         "output_tokens": 219
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "AttributeError: 'LLMStrategy' object has no attribute 'round_number'"
+  }
 }

@@ -117,7 +117,7 @@ def _behaviour(generated: list[Spec], jobs: int) -> pd.DataFrame:
 
 
 def run_study(config: LLMStudyConfig) -> Study:
-    generated = llm_specs(config.llm_root)
+    generated = llm_specs(config.llm_root, config.max_index, config.rechecked)
     if not generated:
         raise RuntimeError(f"no valid strategy under {config.llm_root}")
     everyone = classical_specs(config.classical) + generated
@@ -141,7 +141,9 @@ def run_study(config: LLMStudyConfig) -> Study:
         pd.DataFrame([row for done, _ in evolution if done for row in done[0]]),
         pd.DataFrame([row for done, _ in evolution if done for row in done[1]]),
     ]
-    tables = [t[~t["strategy"].isin(failures)].reset_index(drop=True) for t in tables]
+    tables = [
+        t if t.empty else t[~t["strategy"].isin(failures)].reset_index(drop=True) for t in tables
+    ]
     lost = [(s.id, s.model, s.condition, failures[s.id]) for s in generated if s.id in failures]
     return Study(*tables, pd.DataFrame(lost, columns=["strategy", "model", "condition", "error"]))
 

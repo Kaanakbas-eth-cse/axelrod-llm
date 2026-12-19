@@ -41,5 +41,10 @@
         "output_tokens": 396
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "opponent_attribute",
+    "detail": "opponent_attribute (line 24): last_action"
+  }
 }

@@ -41,5 +41,10 @@
         "output_tokens": 300
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"
+  }
 }

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from axllm.config import ModelConfig, ModelsFile
+from axllm.config import ModelConfig, ModelsFile, TopUp
 from axllm.extract import ExtractionError, extract_code
 from axllm.providers import Provider, ProviderRefusal, make_provider
 from axllm.seeds import derive_seed
@@ -155,6 +155,57 @@ def generate_all(config: ModelsFile) -> list[dict]:
         for m in config.models
     }
     return [generate_one(j, providers[j.model.name], config) for j in pending_jobs(config)]
+
+
+def is_usable(meta: dict) -> bool:
+    """Valid when generated, or accepted by the corrected checks of the third plan."""
+    return "valid" in (meta["status"], meta.get("recheck", {}).get("status"))
+
+
+def recheck_rejected(root: str | Path) -> list[dict]:
+    """Apply the corrected checks to the last program of each rejected answer. The original
+    verdict is kept, because the second analysis plan rests on it."""
+    metas = []
+    for path in sorted(Path(root).glob("*/*/*/meta.json")):
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        if meta["status"] == "valid" or not meta["sha256"]:
+            continue
+        verdict = validate_source(path.parent / "strategy.py", meta["condition"])
+        meta["recheck"] = {
+            "status": "valid" if verdict.valid else "rejected",
+            "reason": verdict.reason,
+            "detail": verdict.detail,
+        }
+        write_json(path, meta)
+        metas.append(meta)
+    return metas
+
+
+def top_up(config: ModelsFile, plan: TopUp) -> None:
+    """Ask for more answers until every group holds enough usable programs, or the cap."""
+    for model in config.models:
+        provider = make_provider(
+            model.provider,
+            model.model_id,
+            effort=model.effort,
+            base_url=model.base_url,
+            api_key_env=model.api_key_env,
+        )
+        for condition, target in plan.targets.items():
+            fresh = condition in plan.fresh_conditions
+            first = plan.first_index if fresh else plan.pilot.get(model.name, 0)
+            usable = 0
+            for index in range(first, plan.max_index):
+                job = Job(model, condition, index)
+                path = job.folder(config.output_root) / "meta.json"
+                if path.exists():
+                    meta = json.loads(path.read_text(encoding="utf-8"))
+                else:
+                    meta = generate_one(job, provider, config)
+                usable += is_usable(meta)
+                if usable >= target:
+                    break
+            print(f"{model.name} {condition}: {usable} usable, up to s{index:02d}", flush=True)
 
 
 def revalidate(root: str | Path) -> list[dict]:

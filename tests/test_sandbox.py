@@ -1,5 +1,6 @@
 """One test per static rule."""
 
+import axelrod as axl
 import pytest
 
 from axllm.providers.mock import DISGUISED, STRATEGIES
@@ -66,7 +67,8 @@ def test_forbidden_body(body, rule):
         ("from subprocess import run", "forbidden_import"),
         ("from . import x", "forbidden_import"),
         ("from axelrod import Match", "forbidden_axelrod_name"),
-        ("from random import Random", "unseeded_random"),
+        ("from random import Random\nr = Random(3)", "unseeded_random"),
+        ("import random\nr = random.Random(3)", "unseeded_random"),
         ("import random\nr = random.SystemRandom()", "unseeded_random"),
     ],
 )
@@ -115,3 +117,21 @@ def test_randomness_detection():
     assert uses_randomness(STRATEGIES["generous"])
     assert not uses_randomness(STRATEGIES["tit_for_tat"])
     assert uses_randomness(DISGUISED)
+
+
+def test_own_generator_is_the_controlled_one():
+    source = DISGUISED.replace(
+        "class MyTrader", "import random\nOWN = random.Random()\n\nclass MyTrader", 1
+    )
+    assert check_source(source, TRADER) == []
+    cls, rng = load_class(source, TRADER)
+    assert cls.decide.__globals__["OWN"] is rng
+
+
+def test_histories_read_like_lists():
+    C, D = axl.Action.C, axl.Action.D
+    history = axl.history.History([C, D, C], [C, C, C])
+    assert history.count(C) == 2
+    assert history.index(D) == 1
+    assert history + history == [C, D, C, C, D, C]
+    assert [D] + history == [D, C, D, C]

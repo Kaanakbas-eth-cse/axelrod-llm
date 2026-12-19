@@ -41,5 +41,10 @@
         "output_tokens": 357
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "IndexError: list index out of range"
+  }
 }

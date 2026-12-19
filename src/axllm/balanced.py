@@ -1,0 +1,121 @@
+"""Third analysis plan: groups of equal size, and a replication on new answers.
+
+The plan is in NOTES.md and was fixed before the new answers were generated. It only uses the
+payoff against the references, the payoff against a copy and the fixation of a GTFT mutant.
+"""
+
+import numpy as np
+import pandas as pd
+from scipy.stats import wilcoxon
+
+from axllm.analysis import cliffs_delta, holm
+from axllm.config import BalancedConfig
+
+NOISE = 0.05
+PERMUTATIONS = 20_000
+
+
+def strategy_table(
+    panel: pd.DataFrame, behaviour: pd.DataFrame, duels: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.Series]:
+    """One row per generated strategy at 5% noise, and the GTFT values."""
+    at = panel[panel["noise"] == NOISE]
+    mutant = duels[(duels["noise"] == NOISE) & (duels["opponent"] == "GTFT")]
+    table = at[at["model"] != "classical"].merge(mutant[["strategy", "invaded"]], on="strategy")
+    table = table.merge(behaviour[["strategy", "behaviour_id", "distance_to_tft"]], on="strategy")
+    table["index"] = table["strategy"].str.extract(r"/s(\d+)$", expand=False).astype(int)
+    bar = at[at["strategy"] == "GTFT"].iloc[0][["score", "self_score"]].astype(float)
+    bar["invaded"] = 1 / 20
+    return table.sort_values(["model", "condition", "index"]).reset_index(drop=True), bar
+
+
+def fresh_sample(table: pd.DataFrame, config: BalancedConfig) -> pd.DataFrame:
+    """The first usable P0 strategies of each model written after the plan."""
+    new = table[(table["condition"] == "P0") & (table["index"] >= config.first_index)]
+    return new.groupby("model").head(config.fresh_size)
+
+
+def balanced_sample(table: pd.DataFrame, config: BalancedConfig) -> pd.DataFrame:
+    """The first usable strategies of each group, pilot left out."""
+    first = table["model"].map(lambda m: config.pilot.get(m, 0))
+    return table[table["index"] >= first].groupby(["model", "condition"]).head(config.group_size)
+
+
+def stratified_test(x: pd.DataFrame, y: pd.DataFrame, value: str, stratum: str) -> tuple:
+    """Mean over strata of Cliff's delta, and its two-sided permutation p-value.
+
+    Labels are exchanged inside a stratum only, so each stratum has the same weight and a
+    difference between strata cannot pass for an effect.
+    """
+    rng = np.random.default_rng(0)
+    observed, null = [], np.zeros(PERMUTATIONS)
+    for name in sorted(set(x[stratum]) & set(y[stratum])):
+        a = x.loc[x[stratum] == name, value].to_numpy()
+        b = y.loc[y[stratum] == name, value].to_numpy()
+        observed.append(cliffs_delta(a, b))
+        both = np.concatenate([a, b])
+        signs = np.sign(np.subtract.outer(both, both))
+        for k in range(PERMUTATIONS):
+            order = rng.permutation(len(both))
+            null[k] += signs[np.ix_(order[: len(a)], order[len(a) :])].mean()
+    null /= len(observed)
+    effect = float(np.mean(observed))
+    extreme = np.sum(np.abs(null) >= abs(effect) - 1e-12)
+    return effect, float((extreme + 1) / (PERMUTATIONS + 1)), len(observed)
+
+
+def primary_tests(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> pd.DataFrame:
+    """The seven questions of the second plan, with the sampling corrected."""
+    once = fresh_sample(table, config).drop_duplicates("behaviour_id")
+    rows = []
+    for question, measure, worse in (
+        ("tournament, new P0 against GTFT", "score", -1),
+        ("own copy, new P0 against GTFT", "self_score", -1),
+        ("GTFT mutant, new P0 against neutral", "invaded", 1),
+    ):
+        gap = once[measure].to_numpy() - bar[measure]
+        p = float(wilcoxon(gap).pvalue) if (gap != 0).any() else 1.0
+        rows.append([question, measure, len(once), 0, once[measure].median(), bar[measure],
+                     float(np.sign(gap).mean()), p, float((worse * gap > 0).mean())])  # fmt: skip
+    equal = balanced_sample(table, config)
+    by = {c: equal[equal["condition"] == c] for c in ("P0", "P3", "P4")}
+    size = {m: equal[equal["model"] == m] for m in config.sizes}
+    for question, measure, x, y, stratum in (
+        ("noise announced: P3 against P0", "score", by["P3"], by["P0"], "model"),
+        ("noise announced: P3 against P0", "self_score", by["P3"], by["P0"], "model"),
+        ("memorisation: P4 against P0", "distance_to_tft", by["P4"], by["P0"], "model"),
+        ("size: 14B against 7B", "score", size[config.sizes[0]], size[config.sizes[1]],
+         "condition"),
+    ):  # fmt: skip
+        if not (set(x[stratum]) & set(y[stratum])):
+            continue
+        effect, p, _ = stratified_test(x, y, measure, stratum)
+        rows.append([question, measure, len(x), len(y), x[measure].median(), y[measure].median(),
+                     effect, p, np.nan])  # fmt: skip
+    columns = ["question", "measure", "n_first", "n_second", "median_first", "median_second",
+               "effect", "p_value", "share_worse"]  # fmt: skip
+    tests = pd.DataFrame(rows, columns=columns)
+    tests["p_holm"] = holm(tests["p_value"].to_numpy())
+    return tests
+
+
+def sensitivity(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> pd.DataFrame:
+    """Secondary: the first three tests by model, and every new P0 strategy counted."""
+    fresh = fresh_sample(table, config)
+    groups = {"all models, every strategy": fresh}
+    groups |= {
+        f"{m}, distinct": g.drop_duplicates("behaviour_id") for m, g in fresh.groupby("model")
+    }
+    rows = []
+    for name, group in groups.items():
+        for measure, worse in (("score", -1), ("self_score", -1), ("invaded", 1)):
+            gap = group[measure].to_numpy() - bar[measure]
+            p = float(wilcoxon(gap).pvalue) if (gap != 0).any() else 1.0
+            rows.append([name, measure, len(group), group[measure].median(),
+                         float((worse * gap > 0).mean()), p])  # fmt: skip
+    columns = ["group", "measure", "n", "median", "share_worse", "p_value"]
+    out = pd.DataFrame(rows, columns=columns)
+    by_model = out["group"] != "all models, every strategy"
+    out["p_holm"] = out["p_value"]
+    out.loc[by_model, "p_holm"] = holm(out.loc[by_model, "p_value"].to_numpy())
+    return out

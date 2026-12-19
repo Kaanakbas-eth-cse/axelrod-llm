@@ -41,5 +41,10 @@
         "output_tokens": 427
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "AttributeError: 'MyTrader' object has no attribute 'id'"
+  }
 }

@@ -41,5 +41,10 @@
         "output_tokens": 229
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "opponent_escape",
+    "detail": "opponent_escape (line 7): opponent"
+  }
 }

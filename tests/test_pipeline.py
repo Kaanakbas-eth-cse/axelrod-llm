@@ -41,6 +41,11 @@ def test_everything_with_the_mock_provider(tmp_path, monkeypatch):
                          "moran_repetitions": 10, "population": 5, "payoff_repetitions": 2,
                          "networks": {"name": "llm", "repetitions": 1, "nodes": 100, "betas": [1.0],
                                       "graphs": ["moore", "scale_free"], "generations": 5}},
+        "balanced": shared | {"name": "balanced", "repetitions": 2, "noise": [0.05],
+                              "moran_repetitions": 10, "population": 5, "payoff_repetitions": 2,
+                              "networks": {"name": "balanced", "graphs": [], "noise": []},
+                              "first_index": 2, "fresh_size": 3, "group_size": 3,
+                              "sizes": ["mock-a", "mock-b"]},
     }  # fmt: skip
     runner = CliRunner()
 

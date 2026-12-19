@@ -41,5 +41,10 @@
         "output_tokens": 200
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "unseeded_random",
+    "detail": "unseeded_random (line 7): Random with a seed of its own"
+  }
 }

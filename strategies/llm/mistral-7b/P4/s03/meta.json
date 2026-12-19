@@ -41,5 +41,10 @@
         "output_tokens": 187
       }
     }
-  ]
+  ],
+  "recheck": {
+    "status": "rejected",
+    "reason": "exception",
+    "detail": "TypeError: MyTrader.__init__() missing 2 required positional arguments: 'id' and 'rng'"
+  }
 }
