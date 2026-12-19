@@ -9,7 +9,6 @@ models:
     send_temperature: true
     usd_per_mtok_input: 0
     usd_per_mtok_output: 0
-    samples_per_condition: 20 # samples 0-9 are the pilot
   - name: llama3.1-8b
     provider: openai
     model_id: llama3.1:8b
@@ -17,7 +16,6 @@ models:
     send_temperature: true
     usd_per_mtok_input: 0
     usd_per_mtok_output: 0
-    samples_per_condition: 20
   - name: qwen2.5-coder-14b
     provider: openai
     model_id: qwen2.5-coder:14b
@@ -48,6 +46,6 @@ models:
     usd_per_mtok_output: 0
 generation:
   temperature: 1.0
-  samples_per_condition: 10
+  samples_per_condition: 20 # samples 0-9 of the first two models are the pilot
   max_retries: 2
   announced_noise: 0.05

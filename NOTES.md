@@ -43,9 +43,13 @@ noise, mostly reflects the payoff without noise. It also had little power. It be
 its planned tests are still reported as announced, but it enters none of the tests below.
 
 **Sample.** Ten more strategies per condition from the two pilot models (samples 10 to 19, seeds
-never used), and ten per condition from four more open models served by Ollama:
+never used), and twenty per condition from four more open models served by Ollama:
 Qwen2.5-Coder 14B, Mistral 7B, Gemma 2 9B and DeepSeek-Coder-V2 16B (default quantised
-versions). Same prompts, temperature 1, same checks, at most two corrections. 300 answers.
+versions). Same prompts, temperature 1, same checks, at most two corrections. 500 answers.
+
+Revision, same day, before any answer of the second sample was analysed: at the author's request
+the four new models give twenty strategies per condition instead of ten (500 answers instead of
+300). Nothing else changed.
 Programs that crash during the study are left out, as in the pilot.
 
 **Robustness to noise, measured by levels.** At ε = 0.05, three levels, each compared with GTFT:
