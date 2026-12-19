@@ -20,7 +20,9 @@ RECIPROCAL = ["TitForTat", "GTFT", "WinStayLoseShift", "Grudger"]
 GRAPHS = ["moore", "small_world_0.1", "complete"]
 
 if __name__ == "__main__":
-    config = NetworkConfig(name="check_reciprocators", graphs=GRAPHS, betas=[10.0])
+    config = NetworkConfig(
+        name="check_reciprocators", graphs=GRAPHS, betas=[10.0], repetitions=100
+    )
     specs = classical_specs(STRATEGIES)
     payoffs = compute_payoffs(specs, 0.05, config.turns, config.payoff_repetitions, jobs=2)
     names = [s.id for s in specs]
@@ -37,7 +39,7 @@ if __name__ == "__main__":
     pd.set_option("display.width", 200)
     print("Mean payoff per round, row against column, 5% noise:\n")
     print(matrix.round(2).to_string())
-    print("\nFinal share of 25 invaders (rows) among 875 residents (columns), 30 runs:\n")
+    print("\nFinal share of 25 invaders (rows) among 875 residents (columns), 100 runs:\n")
     for graph, table in shares.groupby(level=0):
         print(graph)
         print(table.droplevel(0).round(2).to_string(), "\n")

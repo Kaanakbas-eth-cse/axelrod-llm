@@ -8,7 +8,7 @@ sum_graphs: [scale_free]
 betas: [0.1, 1.0, 10.0]
 imitation: true
 noise: [0.0, 0.01, 0.05]
-repetitions: 30
+repetitions: 100
 generations: 500
 invaders: 25
 payoff_repetitions: 50
