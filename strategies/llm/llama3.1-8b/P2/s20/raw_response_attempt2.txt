@@ -1,0 +1,35 @@
+You must cooperate if your opponent always cooperates.
+You should defect if your opponent has always defected in the last two rounds.
+If your opponent has switched from defecting to cooperating at least once, you should cooperate.
+If your opponent has switched from cooperating to defecting at least once, you should defect.
+Otherwise, you should cooperate.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        self_history = self.history
+        opponent_history = opponent.history
+        opponent_last_action = opponent_history[-1]
+        
+        # If the opponent has always defected, we defect.
+        if all(action == ax.Action.D for action in opponent_history):
+            return ax.Action.D
+        
+        # If the opponent has always cooperated, we cooperate.
+        elif all(action == ax.Action.C for action in opponent_history):
+            return ax.Action.C
+        
+        # If the opponent has switched from defecting to cooperating at least once, we cooperate.
+        elif any(opponent_history[i] == ax.Action.D and opponent_history[i + 1] == ax.Action.C for i in range(len(opponent_history) - 1)):
+            return ax.Action.C
+        
+        # If the opponent has switched from cooperating to defecting at least once, we defect.
+        elif any(opponent_history[i] == ax.Action.C and opponent_history[i + 1] == ax.Action.D for i in range(len(opponent_history) - 1)):
+            return ax.Action.D
+        
+        # Otherwise, we cooperate.
+        else:
+            return ax.Action.C
+```

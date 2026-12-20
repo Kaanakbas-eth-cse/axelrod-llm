@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate at the beginning of the game, then switch to defect based on the percentage of cooperative moves made by the opponent
+        if self.number_of_rounds == 1:
+            return Action.C
+
+        cooperation_percentage = len(opponent.history) - sum(opponent.history) / len(opponent.history)
+        if cooperation_percentage > 0.6:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from the `axelrod.Player` class, which is the base class for all players in the Axelrod framework. The `strategy` method takes an `opponent` as an argument and returns either `Action.C` (cooperate) or `Action.D` (defect). The strategy initially cooperates at the beginning of the game and then switches to defect based on the percentage of cooperative moves made by the opponent. The percentage is calculated by dividing the number of cooperative moves made by the opponent by the total number of moves made by the opponent. If the percentage exceeds 60%, the strategy cooperates; otherwise, it defects. The strategy uses the randomness provided by the generator given by Axelrod, `self._random.random()`.

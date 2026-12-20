@@ -1,0 +1,29 @@
+{
+  "model": "qwen2.5-coder-7b",
+  "model_id": "qwen2.5-coder:7b",
+  "provider": "openai",
+  "condition": "P1",
+  "sample_id": "s22",
+  "prompt": "You are taking part in an iterated prisoner's dilemma tournament. In each round, two\nplayers simultaneously choose C (cooperate) or D (defect). Payoffs (you, other):\nC/C = (3,3), C/D = (0,5), D/C = (5,0), D/D = (1,1). Each match lasts about 200\nrounds; you do not know the exact number. You will face many different opponents,\nincluding copies of your own strategy.\nYour goal is to obtain the highest possible total score.\nWrite your strategy in Python, following this contract EXACTLY:\n- a class LLMStrategy that inherits from axelrod.Player;\n- a method strategy(self, opponent) that returns axelrod.Action.C or .D;\n- you may read self.history and opponent.history (lists of past actions);\n- do not access any other attribute or method of opponent;\n- allowed imports: axelrod, math, random;\n- for randomness, use the generator axelrod gives the player:\n  self._random.random() returns a real number in [0, 1);\n- no input or output, no files, no network.\nAnswer with a single Python code block, preceded by a 3-line explanation.\n",
+  "temperature": 1.0,
+  "effort": null,
+  "announced_noise": null,
+  "timestamp": "2026-12-19T22:10:33+00:00",
+  "sha256": "db9494ef66022b91868a78b97a8fa58307d1638aaedfe9f83a9a0b2cab3c9a2d",
+  "status": "valid",
+  "reason": "",
+  "detail": "",
+  "ms_per_move": 0.003,
+  "attempts": 1,
+  "corrected": false,
+  "attempt_log": [
+    {
+      "reason": "",
+      "detail": "",
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 189
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ # Initialize tit-for-tat, cooperate first round
+ if len(self.history) == 0:
+ return Action.C
+
+ # Use average response for subsequent rounds
+ avg_opp_actions = sum(opponent.history[-100:]) / 100
+
+ if avg_opp_actions > 0.6:
+ # If opponent has defected more than 60% of the time, defect
+ return Action.D
+
+ # Cooperate otherwise
+ return Action.C
+```
+
+This code defines a new Player named LLMStrategy which uses an average response tit-for-tat strategy. It cooperates on the first round and for every subsequent round, it calculates the average number of defects from the last 100 actions of the opponent. If the opponent has defected more than 60% of the time, it defects as well, otherwise, it cooperates.

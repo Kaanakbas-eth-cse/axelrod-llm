@@ -1,0 +1,48 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        random_threshold = 0.05
+        my_actions = self.history[-200:]
+        opponent_actions = opponent.history[-200:]
+
+        # Count the number of times each action was played
+        my_counts = {Action.C: 0, Action.D: 0}
+        for action in my_actions:
+            my_counts[action] += 1
+
+        opponent_counts = {Action.C: 0, Action.D: 0}
+        for action in opponent_actions:
+            opponent_counts[action] += 1
+
+        # Calculate the average number of times each action was played
+        my_averages = {Action.C: my_counts[Action.C] / len(my_actions),
+                       Action.D: my_counts[Action.D] / len(my_actions)}
+
+        opponent_averages = {Action.C: opponent_counts[Action.C] / len(opponent_actions),
+                             Action.D: opponent_counts[Action.D] / len(opponent_actions)}
+
+        # Check if the opponent is a copy of the strategy
+        if opponent_averages == my_averages:
+            if random.random() > random_threshold:
+                return Action.C  # cooperate if the strategy is a copy and not influenced by randomness
+            else:
+                flipped_action = Action.D if self._random.random() > random_threshold else Action.C
+                return flipped_action  # defect with some probability due to possible random errors
+
+        # If the opponent is not a copy, choose the action that maximizes payoff
+        payoffs = {Action.C: {Action.C: 3, Action.D: 0},
+                   Action.D: {Action.C: 5, Action.D: 1}}
+
+        best_action = max(my_actions[-1], key=lambda action: payoffs[action][opponent.choose_action()])
+
+        return best_action  # always choose the action that maximizes payoff against the opponent
+```
+
+This code defines a player strategy called "LLM" for the iterated prisoner's dilemma game. It reads the history of the player's and opponent's past actions and calculates the average frequency of each action. If the opponent is a copy of the strategy (meaning their average action frequencies match the player's), it will cooperate if the strategy is not influenced by randomness. Otherwise, it chooses the action that maximizes payoff. If the opponent is not a copy, the player's strategy will always choose the action that maximizes payoff against the opponent. Randomness is accounted for through the use of the provided `_random` generator, with a 5% probability of each action being flipped.

@@ -1,0 +1,26 @@
+This code defines a strategy for the Iterated Prisoner's Dilemma using a simple Tit for Tat approach with a random starting choice. It inherits from the `axelrod.Player` class and implements the `strategy` method as specified.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+  def strategy(self, opponent):
+    if len(self.history) == 0:
+      return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+    return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D
+``` 
+
+
+
+**Explanation:**
+
+* **Inheritance:**  The code creates a class `LLMStrategy` that inherits from `axelrod.Player`, providing the necessary framework for interacting with the Axelrod tournament environment.
+* **Tit for Tat with Random Start:**
+    * If this is the first round (empty history), the strategy randomly chooses either cooperation (C) or defection (D).
+    * For subsequent rounds, the strategy mirrors the opponent's previous action. It cooperates if the opponent cooperated last round and defects if the opponent defected last round.
+
+
+
+Let me know if you have any other questions about this strategy or the Iterated Prisoner's Dilemma!

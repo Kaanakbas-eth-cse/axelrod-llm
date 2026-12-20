@@ -1,0 +1,27 @@
+Here is the code for the iterated prisoner's dilemma strategy.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        elif self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.D
+        else:
+            # If the opponent has cooperated last round and the player has not seen the opponent defect twice in a row
+            if opponent.history[-2] == axelrod.Action.C and self.history[-2] != axelrod.Action.D:
+                return axelrod.Action.C
+            # With a small probability, defect
+            else:
+                return axelrod.Action.D
+```
+
+This strategy works as follows:
+- Cooperate if the opponent cooperated last round.
+- If the opponent defected last round, cooperate.
+- If the opponent defected last round and the player has not seen the opponent defect twice in a row, cooperate.
+- Otherwise, with a small probability (the default 0.05), defect.

@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Mutual Cooperation Tendency (MCT) Strategy**
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        """
+        Determine the next action based on past behavior and opponent's type.
+        """
+        self.history = [action for action in opponent.history if action != axelrod.Action.NOOP]
+        my_coop_count = len([action for action in self.history if action == axelrod.Action.C])
+        their_coop_count = len([action for action in opponent.history if action == axelrod.Action.C])
+
+        # If opponent has cooperated more often than me, I tend to cooperate
+        if their_coop_count > my_coop_count:
+            return axelrod.Action.C
+
+        # If opponent has defected more often than me, I tend to defect
+        if their_coop_count < my_coop_count:
+            return axelrod.Action.D
+
+        # If we have cooperated equally often, I tend to cooperate
+        if their_coop_count == my_coop_count:
+            return axelrod.Action.C
+
+        # If we have defected equally often, I tend to defect
+        return axelrod.Action.D
+```
+
+This strategy, based on the Mutual Cooperation Tendency (MCT) concept, attempts to determine the opponent's behavior and adjust the player's actions accordingly. It favors cooperation if the opponent has cooperated more often, and defect if the opponent has defected more often. If both have cooperated equally often, the strategy tends to cooperate. If both have defected equally often, the strategy tends to defect.

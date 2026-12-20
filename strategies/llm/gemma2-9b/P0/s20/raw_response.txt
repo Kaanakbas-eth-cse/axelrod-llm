@@ -1,0 +1,43 @@
+This strategy implements a simple "Tit for Tat" approach with a small probability of randomizing its actions. 
+
+```python
+from axelrod import Action, Player, Strategy
+import math
+
+class LLMStrategy(Strategy):
+    def __init__(self):
+        super().__init__()
+        self._random = self.seed_random()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.C:
+            return Action.C
+        else:
+            return Action.D 
+```
+
+
+**Explanation:**
+
+1. **`from axelrod import Action, Player, Strategy`**: Imports necessary classes from the Axelrod library.
+2. **`import math`**: Imports the math module, although it's not used in this specific strategy.
+3. **`class LLMStrategy(Strategy):`**: Defines a new strategy class `LLMStrategy` that inherits from `axelrod.Strategy`.
+
+
+
+**How the Strategy Works:**
+
+* **Initialization:** The `__init__` method sets up a random number generator (`self._random`) using the `seed_random()` method provided by Axelrod.
+* **`strategy(self, opponent)` Method:**
+    * **First Round:** If it's the first round (`len(self.history) == 0`), the strategy always cooperates (returns `Action.C`).
+    * **Subsequent Rounds:** The strategy examines the opponent's last action. 
+        * If the opponent cooperated in the previous round, the strategy also cooperates.
+        * If the opponent defected, the strategy defects.
+
+* **Randomization (Not Implemented):** The `_random` generator is available for adding randomness to the strategy, but this particular implementation doesn't use it.
+
+
+
+Let me know if you'd like to explore adding more sophisticated features, like different levels of randomization or learning from opponent behavior.

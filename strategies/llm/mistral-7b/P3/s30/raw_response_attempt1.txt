@@ -1,0 +1,50 @@
+ Here is a Python code for an iterated Prisoner's Dilemma strategy named `LLMStrategy` which is inspired by the Tit-for-Tat strategy. This strategy cooperates initially and retaliates against defectors, but forgives them after some time.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    """
+    LLM Strategy: Long-term Cooperation strategy
+    """
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[0]
+        current_round = len(self.history)
+        my_last_action = self_history[-1] if self_history else None
+
+        if current_round <= 10:  # Cooperate initially
+            return Action.C
+
+        if my_last_action == Action.D and current_round - my_last_index < 100:  # Retaliate against recent defections
+            return Action.D
+
+        forgiveness_threshold = math.ceil(current_round / 10)  # Forgive after certain rounds
+        if forgiveness_threshold > my_last_index + 10:  # Forgive if it's been long enough since last defection
+            return Action.C
+
+        return my_last_action  # Otherwise, mimic the opponent's last move
+
+        def get_random_action(self):
+            """
+            Randomly choose between C or D
+            """
+            if random.random() < 0.05:  # 5% chance of error
+                return self._random.randint(0, 1)
+            return int(my_last_action)  # Otherwise, mimic the opponent's last move
+
+        def get_random_index(self):
+            """
+            Randomly choose an index from self.history
+            """
+            return int(random.random() * len(self.history))
+
+        my_last_index = self.get_random_index() if my_last_action is None else my_last_index
+```
+
+This strategy works by cooperating for the first 10 rounds, retaliating against opponents who have defected recently, and forgiving them after a certain number of rounds (which is determined by the current round number). The strategy will also mimic the opponent's last move with a 5% chance due to the possibility of random errors in the game.

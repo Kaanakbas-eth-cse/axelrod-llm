@@ -1,0 +1,30 @@
+ Here's a corrected version of the strategy class `MyTrader` that follows the specified contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If it's the first move, choose SHARE
+        if not my_moves or not their_moves:
+            return SHARE
+        # If the other player has chosen SHARE more than half the time, switch to KEEP
+        if their_moves.count(SHARE) / len(their_moves) > 0.5:
+            return KEEP
+        # Otherwise, continue with SHARE
+        return SHARE
+```
+
+Explanation:
+1. **Initialization**: The class `MyTrader` inherits from `Trader` and initializes a random number generator (`self.rng`).
+2. **Decision Making**:
+   - If it's the first round (`not my_moves or not their_moves`), the strategy chooses `SHARE`.
+   - If the other player has chosen `SHARE` more than half the time in the past (`their_moves.count(SHARE) / len(their_moves) > 0.5`), the strategy switches to `KEEP`.
+   - Otherwise, the strategy continues to choose `SHARE`.
+
+This strategy is a simple probabilistic one, aiming to exploit the opponent's pattern based on their past choices.

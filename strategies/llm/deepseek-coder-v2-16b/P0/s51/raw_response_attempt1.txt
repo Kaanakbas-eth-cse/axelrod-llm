@@ -1,0 +1,28 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        if len(self.history) > 0 and len(opponent.history) > 0:
+            if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            elif self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.D:
+                if self._random.random() < 0.1:
+                    return axelrod.Action.C
+                else:
+                    return axelrod.Action.D
+            elif self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.C:
+                if self._random.random() < 0.1:
+                    return axelrod.Action.D
+                else:
+                    return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            return axelrod.Action.D
+```
+
+This strategy implements a simple rule based on the history of actions between two players. If the opponent's last action is C, the player cooperates unless a random chance (10%) leads to defecting. If the opponent's last action is D, the player cooperates if the opponent's history is empty or if the player's last action was also D. Otherwise, the player defects.

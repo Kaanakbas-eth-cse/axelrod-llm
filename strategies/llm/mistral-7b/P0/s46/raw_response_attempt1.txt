@@ -1,0 +1,29 @@
+ Here's a Python code for a simple LLMStrategy that imitates Tit-for-Tat strategy, a well-known strategy in the iterated Prisoner's Dilemma game. This strategy maintains cooperation if the opponent has been cooperative, but defects if the opponent has previously defected.
+
+```python
+from axelrod import Player, Action
+import math, random, itertools
+
+class LLMStrategy(Player):
+    """
+    A simple LLM (Long Live Me) strategy that follows Tit-for-Tat.
+    """
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        """
+        Choose action C (cooperate) or D (defect) based on the opponent's history.
+        """
+        self_actions, opponent_actions = self.history, opponent.history
+        cooperative_run = itertools.accumulate(self_actions + [Action.C], lambda x, y: 0 if y != y[0] else x[-1])
+        opponent_cooperative_run = itertools.accumulate(opponent_actions + [Action.C], lambda x, y: 0 if y != y[0] else x[-1])
+
+        # Defect if the opponent has previously defected or if the cooperation run ends
+        if opponent_cooperative_run[-1] != cooperative_run[-1] or cooperative_run[-1] == 0:
+            return Action.D
+        # Cooperate otherwise
+        return Action.C
+```
+
+This code follows the contract you provided and uses Python's built-in functions and libraries, including the axelrod library for handling the game and randomness.

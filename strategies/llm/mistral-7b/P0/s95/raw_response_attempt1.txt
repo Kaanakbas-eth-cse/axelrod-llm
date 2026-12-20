@@ -1,0 +1,24 @@
+ Here is a simple Tit-for-Tat strategy, which cooperates in the first move and then mimics the opponent's previous move in subsequent rounds. This strategy follows the Rock-Paper-Scissors-like pattern, where it responds cooperatively unless the opponent has defected in the previous round.
+
+```python
+from axelrod import Player, Action
+import random, itertools
+
+class LLMStrategy(Player):
+    name = "Tit-for-Tat"
+    version = "1"
+
+    def strategy(self, opponent):
+        self._history = self.history + [Action.C]
+        if not self._history:
+            self._history = [Action.C]
+
+        if all(self._history[-2:] == [Action.C, Action.C]):
+            return Action.C
+        elif self._history[-1] == opponent.last_action():
+            return self._history[-1]
+        else:
+            return Action.D
+```
+
+This Tit-for-Tat strategy assumes the `opponent.last_action()` function returns the last action the opponent made. It uses the provided randomness generator, `self._random.random()`. It records the player's moves in `self._history` for comparison with the opponent's moves in `opponent.history`.

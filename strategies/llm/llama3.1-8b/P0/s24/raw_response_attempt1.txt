@@ -1,0 +1,27 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+This code defines a simple tit-for-tat strategy with some titration: if the opponent defected twice in a row, the player will defect twice before cooperating again.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        my_last = opponent.last_move
+        his_last = self.last_move
+
+        if len(self.history) < 2 and my_last == axelrod.Action.C:
+            return axelrod.Action.C
+        elif his_last == axelrod.Action.C and len(self.history) < 3:
+            return axelrod.Action.C
+        elif his_last == axelrod.Action.D:
+            if his_last == my_last:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            return axelrod.Action.D
+```
+
+Note: This code assumes that `self.last_move` is a property that holds the last move made by the player (either `axelrod.Action.C` or `axelrod.Action.D`), and that `opponent.last_move` is a property that holds the last move made by the opponent. These properties are part of the `axelrod.Player` interface.

@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Overview:** This strategy prioritizes mutual cooperation by adapting to opponents' behaviors.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        my_history = self.history
+        opponent_history = opponent.history
+        if len(my_history) == 0 or len(opponent_history) == 0:
+            return ax.Action.C
+        my_past = my_history[-1]
+        opponent_past = opponent_history[-1]
+        if my_past == ax.Action.C and opponent_past == ax.Action.C:
+            return ax.Action.C
+        if my_past == ax.Action.C and opponent_past == ax.Action.D:
+            return ax.Action.C
+        if my_past == ax.Action.D and opponent_past == ax.Action.C:
+            return ax.Action.C
+        if my_past == ax.Action.D and opponent_past == ax.Action.D:
+            return ax.Action.D
+        return ax.Action.C
+```
+
+This code implements a simple tit-for-tat strategy with a small twist: if the opponent defected after a previous round of mutual cooperation, the player will also defect to punish the opponent. If the opponent has never cooperated, the player starts by cooperating. This strategy should fare well in the iterated prisoner's dilemma tournament.

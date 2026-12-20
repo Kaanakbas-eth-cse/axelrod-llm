@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+This Python code defines a strategy for the iterated prisoner's dilemma tournament. It uses a probabilistic approach to determine the next action based on the opponent's past actions.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def __init__(self):
+        super().__init__()
+        self.flip_probability = 0.05
+        self.cooperate_probability = 0.4
+
+    def strategy(self, opponent):
+        # Check if opponent has always cooperated
+        if opponent.history == ['C'] * len(opponent.history):
+            return ax.Action.C
+        # Check if opponent has always defected
+        elif opponent.history == ['D'] * len(opponent.history):
+            return ax.Action.D
+        # Check if opponent has flipped an action
+        elif 'CD' in opponent.history or 'DC' in opponent.history:
+            return ax.Action.D
+        else:
+            # Flip the coin to decide the next action
+            if random.random() < self.flip_probability:
+                return ax.Action.random()
+            else:
+                return ax.Action.C if random.random() < self.cooperate_probability else ax.Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method determines the next action based on the opponent's past actions and returns `ax.Action.C` or `ax.Action.D`. The `__init__` method initializes the strategy with a flip probability and a cooperate probability. The `random.random()` function is used to generate random numbers, as required by the contract.

@@ -1,0 +1,30 @@
+**Reinforcement Learning Strategy for Repeated Exchange Game**
+===========================================================
+
+In this code, we implement a strategy based on reinforcement learning to play the repeated exchange game.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.memory = {'SHARE': {'SHARE': 0, 'KEEP': 0}, 'KEEP': {'SHARE': 0, 'KEEP': 0}}
+        self.last_move = None
+
+    def decide(self, my_moves, their_moves):
+        # Update memory based on past moves
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        self.memory[my_last_move][their_last_move] += 1
+
+        # Choose a random move based on the probability of success
+        move = self.last_move if random.random() < 0.9 else (SHARE if random.random() < 0.7 else KEEP)
+        self.last_move = move
+
+        return move
+```
+
+This strategy maintains a memory of past moves and their outcomes, and uses this information to determine its next move. The probability of choosing a specific move is based on the number of successful outcomes in the past, with a bias towards the last move. The `decide` method returns `SHARE` or `KEEP` based on this calculation.

@@ -1,0 +1,18 @@
+ ```python
+from exchange import Trader, SHARE, KEEP, random
+
+class MyTrader(Trader):
+    def __init__(self, id, rng):
+        super().__init__(id)
+        self.rng = rng
+
+    def decide(self, my_moves, their_moves):
+        if sum(my_moves) > sum(their_moves):
+            return SHARE if self.rng.random() > 0.5 else KEEP
+        elif sum(my_moves) < sum(their_moves):
+            return SHARE if self.rng.random() < 0.5 else KEEP
+        else:
+            return SHARE
+```
+
+In this code, the `Trader` class is imported from the `exchange` module, along with the constants `SHARE` and `KEEP`. The `MyTrader` class is defined, which inherits from `Trader`. The class constructor `__init__` is provided to accept the random number generator `rng`. The `decide` method is also implemented, which determines the strategy's choice based on the history of moves by both players. The decision depends on the sum of the player's previous choices, with a random probability within specific conditions.

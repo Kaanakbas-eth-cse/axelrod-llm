@@ -1,0 +1,14 @@
+The strategy we'll use is a combination of Tit-for-Tat and random actions. Tit-for-Tat is a well-known cooperative strategy where a player starts by cooperating and then mirrors the previous action of the opponent. We'll add randomness to break out of any potential cycles that might arise from simple retaliatory strategies. This increases the complexity of the opponent's possible strategies they might use, thus giving us an advantage.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C
+        if self._random.random() < 0.1:  # Randomly choose D with 10% probability
+            return axl.Action.D
+        else:
+            return opponent.history[-1]  # Otherwise, copy the opponent's last action
+```

@@ -1,0 +1,23 @@
+ Here's a simple LLMStrategy that follows the Tit for Tat strategy, a common strategy in iterated Prisoner's Dilemma. This strategy cooperates on the first move, and then mimics the opponent's previous move.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    """Tit for Tat strategy"""
+
+    name = "LLM Tit for Tat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        if not self.history or len(self.history) == 1:
+            return Action.C
+
+        return opponent_history[-1]
+```
+
+This strategy will cooperate on the first move and then mimic the opponent's previous move for the rest of the game. If the opponent starts by cooperating, the strategy will continue cooperating. If the opponent starts by defecting, the strategy will also defect, but if the opponent switches to cooperating, the strategy will follow suit.

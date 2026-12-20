@@ -1,0 +1,30 @@
+This problem requires implementing a strategy for the Iterated Prisoner's Dilemma (IPD) using the Axelrod library in Python. The strategy should favor mutual cooperation while accounting for the potential for encounters with defectors and copies of the same strategy.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "LLMStrategy"
+    classifier = {
+        'memory_depth': float('inf'),  # LLM strategies typically have infinite memory
+        'stochastic': False,
+        'inspects_source': False,
+        'manipulates_source': False,
+        'manipulates_state': False
+    }
+
+    def strategy(self, opponent):
+        # If the opponent has cooperated at least once, cooperate
+        if any(opponent.history) == axl.Action.C:
+            return axl.Action.C
+        # Otherwise, defect
+        else:
+            return axl.Action.D
+```
+
+Explanation:
+- The strategy class `LLMStrategy` inherits from `axelrod.Player`.
+- The `strategy` method takes an `opponent` as an argument.
+- If the opponent has ever cooperated (`any(opponent.history) == axl.Action.C`), the strategy will cooperate in the current round.
+- If the opponent has not cooperated at any point (`any(opponent.history)` evaluates to `False`), the strategy will defect.
+- The strategy is designed to maximize the chance of mutual cooperation while being prepared for defection.

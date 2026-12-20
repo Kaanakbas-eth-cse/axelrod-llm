@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_length = 100  # consider past 100 actions
+ self_coop = sum(action == Action.C for action in self.history[-history_length:-1])
+ opp_coop = sum(action == Action.C for action in opponent.history[-history_length:-1])
+
+ cooperate_threshold = 60  # define a cooperation threshold (60% of past actions)
+
+ if self_coop > cooperate_threshold and opp_coop > cooperate_threshold:
+ return Action.C  # cooperate if both have cooperated often in the past
+
+ if self_coop + opp_coop < 2 * cooperate_threshold:
+ return Action.D  # defect if both have cooperated rarely in the past
+
+ return self._random.random() > 0.5  # random decision otherwise
+```
+
+This code defines a LLMStrategy player for the iterated prisoner's dilemma game. The strategy makes a decision to cooperate or defect based on the past actions of both the player and the opponent. If both players have cooperated often in the past, they will continue to cooperate. If both players have cooperated rarely in the past, they will defect. Otherwise, the decision is made randomly. The cooperation threshold is defined as 60% of past actions.

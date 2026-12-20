@@ -1,0 +1,47 @@
+ Here's a Python strategy for the iterated Prisoner's Dilemma tournament, following the provided contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ # Define the strategy based on the history of actions, considering mistakes
+ history_length = 100
+ self_history = self.history[-history_length:]
+ opp_history = opponent.history[-history_length:]
+
+ # Determine the number of times each action was played in the history
+ self_counts = {Action.C: 0, Action.D: 0}
+ opp_counts = {Action.C: 0, Action.D: 0}
+ for action in self_history:
+ self_counts[action] += 1
+ for action in opp_history:
+ opp_counts[action] += 1
+
+ # Calculate the average action for self and opponent, considering mistakes
+ avg_self = sum(self_counts.values()) / history_length
+ avg_opp = sum(opp_counts.values()) / history_length
+
+ # Apply a tit-for-tat strategy with some randomness to account for mistakes
+ if avg_opp > avg_self:
+ # If opponent defects more, defect
+ if self._random.random() < 0.2 + 0.8 * (avg_opp - avg_self):
+ return Action.D
+ else:
+ # Cooperate unless it's a close call
+ if self._random.random() < 0.5:
+ return Action.C
+else:
+ # If opponent cooperates more, cooperate
+ if self._random.random() < 0.5 + 0.5 * (avg_self - avg_opp):
+ return Action.C
+else:
+ # Cooperate unless it's a close call
+ if self._random.random() < 0.5:
+ return Action.D
+```
+
+This code defines a simple tit-for-tat strategy with some randomness added to account for potential mistakes in the opponent's actions. The strategy keeps track of the number of times each action has been played by the player and the opponent in the past, and calculates the average action taken by each player. It then chooses to cooperate or defect based on the average actions of the player and the opponent, as well as a small amount of randomness. The strategy can be further fine-tuned for better performance by adjusting the parameters and the logic inside the strategy method.

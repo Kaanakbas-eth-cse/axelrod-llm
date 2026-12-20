@@ -1,0 +1,15 @@
+The strategy implemented is a variation of the Grim trigger strategy, which starts by cooperating and then defects if the opponent defects at any point. This strategy is designed to be both cooperative and retaliatory, encouraging other players to follow the cooperate strategy.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:  # First move
+            return axl.Action.C  # Cooperate
+        if axl.Action.D in opponent.history:  # Opponent has defected
+            return axl.Action.D  # Retaliate by defecting
+        return axl.Action.C  # Otherwise, continue cooperating
+```
+
+This strategy ensures that the player cooperates initially and only defects if the opponent has ever defected, thus making it difficult for the opponent to exploit through repeated defections.

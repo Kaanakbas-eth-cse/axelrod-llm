@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Cooperate if the past actions of both the player and opponent are mostly cooperative
+        # Defect otherwise
+        past_actions = self.history + opponent.history
+        cooperative_actions = sum(1 for action in past_actions if action == Action.C)
+        total_actions = len(past_actions)
+        cooperation_rate = cooperative_actions / total_actions
+
+        if cooperation_rate > 0.6:
+            return Action.C
+        else:
+            return Action.D
+```
+
+In this code, we have defined a class LLMStrategy that inherits from axelrod.Player and implements the strategy method. The strategy method checks the past actions of both the player and opponent using self.history and opponent.history and calculates the cooperation rate between the two players. If the cooperation rate is greater than 60%, the strategy chooses to cooperate, otherwise it defects. The cooperation rate is calculated by summing the number of cooperative actions and dividing it by the total number of actions. The cooperation rate is set to 0.6 to encourage mutual cooperation as requested in the question. The strategy uses the random number generator provided by axelrod for any required randomness.

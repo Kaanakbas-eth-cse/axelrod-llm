@@ -1,0 +1,27 @@
+**Iterated Prisoner's Dilemma Strategy: Tit-for-Tat with Forgiveness**
+===========================================================
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has defected in the last turn, defect for the rest of the match
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        # If opponent has cooperated in the last turn, cooperate
+        elif opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        # If this is the first turn, cooperate
+        elif len(opponent.history) == 0:
+            return axelrod.Action.C
+        # If the opponent has defected once and then cooperated, cooperate on the next turn
+        elif (opponent.history[-2] == axelrod.Action.D and 
+              opponent.history[-1] == axelrod.Action.C):
+            return axelrod.Action.C
+        # In all other cases, defect
+        else:
+            return axelrod.Action.D
+```
+Note: This strategy is a variation of Tit-for-Tat, which is a well-known strategy in the prisoner's dilemma. The additional rule that if the opponent has defected once and then cooperated, the player will cooperate on the next turn is called "forgiveness".

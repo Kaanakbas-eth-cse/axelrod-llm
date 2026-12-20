@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_avg_reward = sum(self.history[-100:]) / 100
+        opp_avg_reward = sum(opponent.history[-100:]) / 100
+
+        # Cooperate if the average rewards of the last 100 rounds for both player and opponent are close
+        if abs(my_avg_reward - opp_avg_reward) < 0.5:
+            return Action.C
+
+        # Otherwise, defect if the opponent's average reward in the last 100 rounds is higher than yours
+        if opp_avg_reward > my_avg_reward:
+            return Action.D
+
+        # Otherwise, defect if the opponent's average reward in the last 100 rounds is lower than yours
+        return Action.C
+```
+
+This Python code defines a strategy called "LLM" for the iterated prisoner's dilemma game. The strategy calculates the average rewards for the player and the opponent for the last 100 rounds, and decides to cooperate if their average rewards are close, otherwise it defects if the opponent's average reward in the last 100 rounds is higher than yours, and cooperates otherwise. The strategy utilizes the provided `axelrod` library and uses the given randomness generator to ensure a fair and reproducible environment.

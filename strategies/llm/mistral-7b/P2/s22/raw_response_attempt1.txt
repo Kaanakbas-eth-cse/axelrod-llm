@@ -1,0 +1,29 @@
+ Here's a simple implementation of the Tit-for-Tat strategy, which cooperates initially and thereafter mimics the opponent's last action. This strategy encourages mutual cooperation.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[1:] if self.history else []
+        opponent_history = copy.deepcopy(opponent.history[1:]) if opponent.history else []
+
+        if len(self_history) > len(opponent_history):
+            opponent_history += [Action.C] * (len(self_history) - len(opponent_history))
+
+        last_opponent_action = opponent_history[-1]
+        response = Action.C
+
+        if last_opponent_action == Action.D:
+            response = Action.D
+        elif len(self_history) >= 2 and self_history[-2] == Action.D:
+            response = Action.D
+
+        return response
+```
+
+This strategy uses the `history` attribute to access past actions, mimics the opponent's last action when they have defected, and maintains cooperation if the opponent has cooperated in the previous two rounds or the player has defected in the previous round. The Tit-for-Tat strategy is well-known for its success in iterated Prisoner's Dilemma tournaments.

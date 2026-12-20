@@ -1,0 +1,16 @@
+ Here is a simple strategy called "RandomCooperater" which cooperates randomly with a probability of 0.8 in each round.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "RandomCooperater"
+    version = (1, "Initial Release")
+
+    def strategy(self, opponent):
+        return Action.C if random.random() < 0.8 else Action.D
+```
+
+This strategy does not consider the opponent's history and simply cooperates with a probability of 0.8, making a random decision for the rest of the matches. The opponent's history is not accessed to keep the strategy in compliance with the given contract.

@@ -1,0 +1,38 @@
+ I'm sorry for the inconvenience. Here's a revised strategy that avoids division by zero:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = np.random.default_rng()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            payoffs = {
+                ('SHARE', 'SHARE'): (6, 6),
+                ('SHARE', 'KEEP'): (0, 10),
+                ('KEEP', 'SHARE'): (10, 0),
+                ('KEEP', 'KEEP'): (2, 2)
+            }
+
+            my_score = sum([payoffs[m][0] for m in zip(my_moves[-2:], my_moves[-2:])])
+            their_score = sum([payoffs[m][1] for m in zip(their_moves[-2:], their_moves[-2:])])
+
+            if my_score > their_score:
+                return KEEP
+            elif my_score < their_score:
+                return SHARE
+            else:
+                # Prefer to share to reduce the chance of getting stuck in a zero-sum game
+                return SHARE
+        else:
+            # If no past moves, return a random choice
+            return self.rng.choice([SHARE, KEEP])
+```
+
+This strategy looks at the last two moves of both players to calculate the payoffs. It keeps if the past payoffs were in its favor and shares otherwise, to encourage cooperation. If there are no past moves, it randomly chooses between SHARE and KEEP.

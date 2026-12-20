@@ -1,0 +1,23 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+Here is a simple strategy that prioritizes mutual cooperation: the **"TFT" (Tit-for-Tat) strategy**.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If we haven't played before, cooperate
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+
+        # If the opponent has been cooperating, cooperate too
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+
+        # Otherwise, defect
+        return axelrod.Action.D
+```
+
+This strategy will cooperate if the opponent has cooperated in the previous round, and will defect otherwise. This should lead to a high level of mutual cooperation over many rounds, while still being able to punish defectors.

@@ -1,0 +1,23 @@
+To perform well in the iterated prisoner's dilemma tournament, our strategy needs to balance cooperation and defection based on the opponent's behavior and the context of the game. We will use a combination of Tit-for-Tat (starting with cooperation and mirroring the opponent's previous move) and forgiveness (randomly cooperating occasionally) to encourage cooperation while maintaining a defense against defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Start with cooperation
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Mirror cooperation
+        if opponent.history[-1] == axelrod.Action.D:
+            if len(self.history) < 2 or self.history[-1] == axelrod.Action.D:
+                return axelrod.Action.D  # Continue defection if opponent defected twice in a row
+            if self._random.random() < 0.1:
+                return axelrod.Action.C  # Occasionally forgive
+            return axelrod.Action.D  # Mirror defection
+
+    def reset(self):
+        super().reset()
+```
+
+This strategy starts by cooperating to build trust. It then mirrors the opponent's last move, which is a common and effective approach in the iterated prisoner's dilemma. If the opponent defects, the strategy continues to defect as a countermeasure but occasionally forgives (cooperates) with a small probability to encourage the opponent to return to cooperation. This balancing act helps in maintaining a good score while adapting to different playing styles of opponents.

@@ -1,0 +1,23 @@
+ Here is a Python code for a simple strategy named "RandomCooperate" that cooperates with a probability of 0.8 and defects with a probability of 0.2. This strategy can be used as a starting point for more complex strategies.
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "RandomCooperate"
+    version = (1, "Initial release")
+
+    def strategy(self, opponent):
+        # Cooperate with a probability of 0.8 and defect with a probability of 0.2
+        prob_cooperate = 0.8
+        if self.number_of_rounds > 0:
+            prob_cooperate += (self.number_of_rounds - 1) * 0.01  # Adapt to the number of rounds
+        if self._random.random() < prob_cooperate:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy increases the probability of cooperation slightly as the game progresses. In the beginning, it will cooperate with a probability of 0.8, and this probability will increase by 0.01 for each round. This can help build trust with opponents and potentially lead to more cooperative outcomes. However, it still defects with a 20% chance in each round to prevent being taken advantage of.

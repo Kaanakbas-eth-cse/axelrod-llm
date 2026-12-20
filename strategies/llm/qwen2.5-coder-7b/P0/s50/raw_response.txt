@@ -1,0 +1,12 @@
+The Iterated Prisoner's Dilemma tournament requires a strategy that can adapt and learn from the actions of the opponent over multiple rounds. A good strategy might start by cooperating and then adjust based on the opponent's behavior. In this solution, we'll implement a "TIT FOR TAT" strategy, which cooperates on the first move and then mimics the opponent's previous move thereafter. This approach is known for being effective in the iterated game as it encourages cooperation and helps to break through exploitation by defectors.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axl.Action.C
+        else:
+            return opponent.history[-1]
+```

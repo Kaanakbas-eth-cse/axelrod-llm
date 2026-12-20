@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_score, opp_score = self.score()
+        if self_score > opp_score:
+            return Action.C
+        elif self_score < opp_score:
+            return Action.D
+        else:
+            choice = random.choice([Action.C, Action.D])
+            if self._random.random() < 0.5:
+                choice = Action.C
+            return choice
+```
+
+This code defines a strategy named "LLM" that participates in the iterated prisoner's dilemma tournament. The strategy checks its own score and the opponent's score after every move, and it cooperates (chooses `Action.C`) if it has a higher score. If it has a lower score, it defects (chooses `Action.D`). If both scores are equal, the strategy randomly decides between cooperation and defection, with a slight bias towards cooperation (a 50% chance to choose cooperation). The strategy uses the `_random` generator provided by Axelrod to introduce randomness in its decisions.

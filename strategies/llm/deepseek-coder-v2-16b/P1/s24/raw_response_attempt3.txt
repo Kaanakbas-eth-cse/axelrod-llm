@@ -1,0 +1,23 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent's last move is cooperative
+        if opponent.history and opponent.history[-1] == axelrod.Action.C:
+            # Cooperate if the opponent has been cooperative in the past
+            if random.random() < 0.7:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            # Defect if the opponent has not been cooperative in the past
+            return axelrod.Action.D
+```
+
+Explanation:
+1. This strategy class inherits from `axelrod.Player`.
+2. The `strategy` method checks the opponent's last move to decide whether to cooperate or defect.
+3. If the opponent has cooperated in the past, there is a 70% chance to cooperate and a 30% chance to defect.
+4. If the opponent has not cooperated in the past, it defects.

@@ -1,0 +1,18 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the opponent has cooperated more often than defected
+        if sum(opponent.history[-200:] == [Action.C]) > sum(opponent.history[-200:] == [Action.D]):
+            return Action.C
+        else:
+            return Action.D
+```
+
+This Python code defines a player strategy named "LLM Strategy" for the iterated Prisoner's Dilemma game. The strategy chooses to cooperate if the opponent has cooperated more often than defected in the past 200 moves, and defects otherwise. It follows the given contract and uses the provided randomness generator.

@@ -1,0 +1,30 @@
+ Here's the corrected version of the LLMStrategy in Python, following the contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ actions = {'C': {'C': 3, 'D': 0},
+            'D': {'C': 5, 'D': 1}}
+
+ total_points = sum(self.history + opponent.history) / 2
+ my_last_action = self.history[-1] if total_points > 0 else None
+ opponent_last_action = opponent.history[-1] if total_points > 0 else None
+
+ if total_points == 0:
+ return Action.C  # cooperate if no past actions
+
+ if (my_last_action, opponent_last_action) in actions:
+ return Action(actions[(my_last_action, opponent_last_action)]['D'] if my_last_action == Action.C else Action.C)
+
+ if random.random() < math.exp(1 - total_points) * 100:
+ return Action.D  # defect with probability e^(-total_points)
+
+ return Action.C  # otherwise cooperate
+```
+
+This version corrects the AttributeError issue by not setting the 'history' attribute of the opponent object. Instead, it uses the `opponent.history` attribute to access the opponent's past actions.

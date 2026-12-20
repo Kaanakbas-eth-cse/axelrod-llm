@@ -1,0 +1,39 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.response_count = {Action.C: 0, Action.D: 0}
+        self.opponent_count = {Action.C: 0, Action.D: 0}
+
+        # Cooperate on the first move to avoid immediate loss
+        if len(self.history) == 0:
+            return Action.C
+
+        # Count opponent's actions and own responses
+        for action in self.history[-20:]:
+            self.response_count[action] += 1
+            if action == opponent.latest_action:
+                self.opponent_count[action] += 1
+
+        # If the opponent has been cooperative more than self has defected
+        if self.opponent_count[Action.C] > self.response_count[Action.D]:
+            return Action.C
+
+        # If the opponent has been defective more than self has cooperated
+        if self.opponent_count[Action.D] > self.response_count[Action.C]:
+            return Action.D
+
+        # Otherwise, randomly choose between cooperating and defecting
+        if self._random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This Python code defines a player strategy named LLM that participates in the iterated prisoner's dilemma tournament. The strategy maintains a count of the opponent's actions and its own responses in the last 20 moves. If the opponent has cooperated more than the strategy has defected, it chooses to cooperate. If the opponent has defected more than the strategy has cooperated, it chooses to defect. In all other cases, the strategy randomly chooses between cooperating and defecting. The strategy follows the given contract by using the provided axelrod module and its functions, as well as the random generator provided by axelrod.

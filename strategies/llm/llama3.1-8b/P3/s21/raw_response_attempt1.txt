@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**Basic Strategy Description**
+-----------------------------
+
+This is an implementation of the "TFT (Tit for Tat) with mistakes" strategy. In each round, the strategy plays C (cooperate) if the opponent played C in the previous round, or if it was the first round and the opponent also played C. Otherwise, it plays D (defect). If an action is chosen but is subject to a mistake, it will be flipped with probability 0.05.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self, random_generator=None):
+        super().__init__()
+        self.random = random_generator or axelrod.RandomGenerator()
+
+    def strategy(self, opponent):
+        # If it's the first round or the opponent cooperated in the last round,
+        # play C. Otherwise play D.
+        if len(opponent.history) == 0 or opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+
+    # Method to handle mistakes, playing a random action with probability 0.05
+    def act(self, opponent):
+        action = self.strategy(opponent)
+        if self.random.random() < 0.05:
+            action = axelrod.Action.flip(action)
+        return action
+```
+
+Note: The strategy class inherits from axelrod.Player, as required, and implements the `strategy` method to return either C or D based on the opponent's last action. The `act` method is also implemented to handle mistakes according to the problem's requirements. The `RandomGenerator` class is used to generate a random number between 0 and 1, as required by the problem.

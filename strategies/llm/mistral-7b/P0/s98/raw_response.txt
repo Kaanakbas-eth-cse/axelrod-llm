@@ -1,0 +1,20 @@
+ Here is a simple Python code for a strategy called Tit-for-Tat, which cooperates in the first round and then copies the opponent's last move. This strategy has been successful in iterated prisoner's dilemma tournaments.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_history = self.history[0:200]
+        if not my_history:
+            return Action.C
+        last_move = my_history[-1] if len(my_history) > 0 else None
+        return last_move if last_move is not None else opponent.history[-1]
+```
+
+This Tit-for-Tat strategy first checks if there is any history data. If not, it cooperates in the first round. After that, it copies the last move from its own history or the opponent's history if there is no data from its own history. This strategy encourages cooperation as long as the opponent also cooperates, but it retaliates with defection when the opponent defects.

@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opp_last_actions = opponent.history[-100:]
+        my_last_actions = self.history[-100:]
+
+        cooperative_ratio = sum(1 for action in my_last_actions if action == Action.C) / 100
+
+        if cooperative_ratio > 0.6 and sum(action == Action.C for action in opp_last_actions) > sum(action == Action.D for action in opp_last_actions):
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a Python class called `LLMStrategy` that inherits from `axelrod.Player`. It implements a strategy named "LLM" in the iterated prisoner's dilemma game. The `strategy` method takes an opponent as an argument and returns either `Action.C` or `Action.D` based on the last 100 actions from both the player and the opponent. If the player's cooperative actions ratio is greater than 60% and the opponent has more cooperative actions than defection actions in the last 100 rounds, it returns `Action.C`, otherwise it returns `Action.D`.

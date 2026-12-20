@@ -1,0 +1,18 @@
+The previous answer was rejected because the `random` module was not imported. To correct this, I will import the `random` module and ensure that all references to randomness use `self.rng.random()` instead of `random.random()`.
+
+Here is the corrected Python code block:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Simple strategy: random choice
+        return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This strategy randomly decides between `SHARE` and `KEEP` in each round, ensuring that all randomness is handled through `self.rng.random()`.

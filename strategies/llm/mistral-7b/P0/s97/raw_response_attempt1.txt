@@ -1,0 +1,19 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+
+ # Cooperate more often when opponent has cooperated more
+ cooperation_ratio = sum(opponent.history[-100:] == Action.C) / 100
+
+ # Randomly defect with a probability proportional to the ratio of defections by the opponent
+ if self._random.random() < cooperation_ratio:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The strategy is implemented in the method `strategy(self, opponent)` which returns either `axelrod.Action.C` or `.D`. The strategy is based on the cooperation ratio between the opponent's past actions. It calculates the ratio of times the opponent has cooperated in the last 100 rounds and then randomly defects with a probability proportional to that cooperation ratio. The `self._random.random()` function is used for generating randomness.

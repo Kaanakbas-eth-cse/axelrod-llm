@@ -1,0 +1,20 @@
+ Here's a simple Python code for a Prisoner's Dilemma strategy named Tit-For-Tat (TFT). TFT starts by cooperating and then mimics the opponent's last move in the previous round. This strategy has been successful in several tournaments due to its simplicity and cooperative nature.
+
+```python
+from axelrod import GameHistory, Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+    name = "TFT"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate in the first move and mimic the opponent's last move
+        history = GameHistory(self.history + opponent.history)
+        if len(history) > 1:
+            return history[-1].actions[-1]  # mimic opponent's last move
+        else:
+            return Action.C  # cooperate in the first move
+```
+
+This code creates a Tit-For-Tat strategy that cooperates in the first round and then mimics the opponent's action from the previous round. The strategy is named "TFT" and is defined within the `LLMStrategy` class. The `strategy` method is used to decide the action based on the history of past moves from both the player and the opponent. If there's only one move in the history (i.e., the first round), the strategy cooperates (chooses action C). Otherwise, the strategy mimics the opponent's last move. The `GameHistory` class is used to maintain the history of past moves, and the opponent's last move is accessed using `history[-1].actions[-1]`.

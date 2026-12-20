@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = [action for round_, action in reversed(list(self.history))]
+        opponent_history = [action for round_, action in reversed(list(opponent.history))]
+
+        # Keep track of the other player's past choices
+        other_choices = [opponent_history[-1]]
+
+        # Calculate the frequency of cooperation and defection by the other player
+        cooperation_frequency = len([choice for choice in other_choices if choice == Action.C]) / len(other_choices)
+
+        # Use the Tit for Tat strategy, but with a twist: if the opponent cooperates 80% of the time, defect
+        if cooperation_frequency >= 0.8:
+            return Action.D
+
+        # Otherwise, use the mirror strategy: cooperate if the other player cooperated last round, defect otherwise
+        return self_history[-1] if self_history[-1] == opponent_history[-1] else Action.D
+```
+
+This strategy mimics the Tit for Tat strategy, but with a twist: if the opponent cooperates 80% of the time, the strategy defects. Otherwise, it cooperates if the other player cooperated last round, and defects otherwise, following the mirror strategy. The strategy uses the provided `_random` generator for randomness and takes into account the history of actions of both the player and the opponent.

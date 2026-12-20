@@ -1,0 +1,35 @@
+ Here is a simple LLMStrategy that follows the requirements:
+
+```python
+from axelrod import Player, Action, HistoricalRecords
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_len = min(len(self.history), len(opponent.history))
+
+ # Cooperate if both have mostly cooperated in the past, defect otherwise
+ if self.wins(opponent) > opponent.wins(self) or \
+ (sum(action == Action.C for action in self.history[-history_len:]) >
+ sum(action == Action.D for action in self.history[-history_len:])):
+ return Action.C
+ else:
+ return Action.D
+
+ def concede(self):
+ # In this strategy, we don't concede
+ pass
+
+ def record(self, opponent, action, reward):
+ # We don't need to record anything for this strategy
+ pass
+
+def playsimulation(self, opponent):
+ # This is a helper function for debugging purposes, not required for the tournament
+ action = self.strategy(opponent)
+ if self._random.random() < 0.05:
+ action = Action.D if action == Action.C else Action.C
+ return action
+```
+
+This LLMStrategy class implements the described strategy. It cooperates if the opponent has won fewer rounds against the player or if the player has cooperated more in the past, and defects otherwise. The `playsimulation` function is a helper function for debugging purposes, which introduces a small chance of flipping the action to account for the mistakes in the tournament.

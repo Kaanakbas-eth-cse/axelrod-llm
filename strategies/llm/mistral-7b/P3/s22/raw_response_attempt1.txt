@@ -1,0 +1,30 @@
+ Here's a simple implementation of the LLMStrategy in the Prisoner's Dilemma tournament, which follows a tit-for-tat approach. The strategy cooperates initially and retaliates if the opponent defects, while forgiving the opponent if they return to cooperation.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        my_last_action = self.history[-1] if self.history else None
+        opponent_last_action = opponent_history[-1] if opponent_history else None
+
+        if my_last_action is None:
+            return Action.C
+
+        if my_last_action == Action.C and opponent_last_action == Action.D:
+            return Action.D
+        elif my_last_action == Action.D and opponent_last_action == Action.C:
+            return Action.C
+        else:
+            return my_last_action
+```
+
+In this code, the LLMStrategy cooperates initially by returning `Action.C` when it doesn't have a previous action in its history (`self.history[-1] is None`). If the opponent defected in the previous round (`my_last_action == Action.C and opponent_last_action == Action.D`), the strategy will defect in the current round. However, if the strategy itself defected in the previous round (`my_last_action == Action.D`), it will cooperate if the opponent cooperated in the previous round (`opponent_last_action == Action.C`). This strategy aims to maintain cooperation when possible while retaliating if the opponent defects.

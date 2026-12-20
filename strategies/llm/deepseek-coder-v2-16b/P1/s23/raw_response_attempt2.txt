@@ -1,0 +1,33 @@
+ Here's a Python strategy for the iterated prisoner's dilemma tournament using Axelrod's framework. The strategy is a simple tit-for-tat approach but includes a twist to avoid getting exploited by strategies that defect in the first round:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(opponent, 'history'):
+            # If this is the first round, cooperate
+            return axelrod.Action.C
+        if len(opponent.history) == 1:
+            # Tit-for-tat in the first round
+            return opponent.history[0]
+        # Tit-for-tat in subsequent rounds
+        if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        if self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.D
+        if self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+```
+
+Explanation:
+1. **Initialization**: The strategy does not require explicit initialization beyond what is inherited from `axelrod.Player`.
+2. **First Round**: If it's the first round, the player cooperates (`axelrod.Action.C`).
+3. **Subsequent Rounds**: For subsequent rounds, the strategy follows a tit-for-tat pattern:
+   - If the last action by both players was cooperation (`axelrod.Action.C`), it cooperates.
+   - If the last action by the opponent was defection (`axelrod.Action.D`), it defects.
+   - If the last action by the player was defection (`axelrod.Action.D`), it defects unless the opponent has defected in all previous rounds, which would prompt a defection in response.
+
+This strategy is simple and reactive to the opponent's previous moves, aiming to balance cooperation and defection based on the opponent's behavior.

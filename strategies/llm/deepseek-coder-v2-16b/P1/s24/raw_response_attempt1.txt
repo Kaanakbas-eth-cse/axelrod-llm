@@ -1,0 +1,28 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        self.history.append(opponent.history)
+        
+        if len(self.history) < 2:
+            return axelrod.Action.C  # Cooperate in the first round
+        
+        # Check the last two rounds
+        last_round = self.history[-1]
+        second_last_round = self.history[-2]
+        
+        # If both cooperated in the last round, cooperate
+        if last_round[-1] == axelrod.Action.C and second_last_round[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        
+        # If either has defected in the last two rounds, defect
+        if last_round[-1] == axelrod.Action.D or second_last_round[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        
+        # Cooperate if no strong reason to defect
+        return axelrod.Action.C
+```
+This strategy class, `LLMStrategy`, inherits from `axelrod.Player`. It uses the history of actions between itself and its opponent to decide its next action. In the first round, it always cooperates. If both players have cooperated in the last two rounds, it cooperates; otherwise, it defects. This strategy is a simple version of tit-for-tat but with a focus on recent reciprocity, as it considers the last two rounds of actions.

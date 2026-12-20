@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate initially, then defect based on average opponent's actions
+        initial_cooperation = 50  # number of initial cooperative moves
+        self_actions = self.history[-initial_cooperation:]
+        opponent_actions = opponent.history[-initial_cooperation:]
+        avg_opponent_actions = sum(Action.to_int(action) for action in opponent_actions) / initial_cooperation
+
+        if avg_opponent_actions > 2.0:  # opponent cooperates more than defects
+            return Action.C
+        elif avg_opponent_actions < 1.0:  # opponent defects more than cooperates
+            return Action.D
+        else:  # opponent's actions are balanced
+            return Action.random()  # randomly choose between cooperate and defect
+```
+
+This code defines an Axelrod player named LLM (Learning Limited Memory) that cooperates initially and then adjusts its strategy based on the average number of cooperative moves made by the opponent during the initial cooperation phase. The strategy eventually defects if the opponent defects more than cooperates, cooperates if the opponent cooperates more than defects, and randomly chooses between cooperate and defect if the opponent's actions are balanced.

@@ -1,0 +1,27 @@
+ Here is a corrected version of the LLMStrategy for the iterated prisoner's dilemma tournament, following the provided contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    def __init__(self, name="LLM"):
+        super().__init__(name)
+
+    def strategy(self, opponent):
+        # Store opponent's previous 5 moves
+        last_5_opponent_moves = opponent.history[-5:]
+
+        # Calculate the frequency of each action (C or D) in opponent's past 5 moves
+        c_frequency = len([move for move in last_5_opponent_moves if move == Action.C]) / 5
+        d_frequency = 1 - c_frequency
+
+        # Cooperate more often if opponent has cooperated more frequently in the past
+        cooperate_probability = c_frequency + math.sqrt((d_frequency * (1 - c_frequency)) / 2)
+
+        # Use randomness to make decisions based on the calculated probability
+        return Action.C if self._random.random() < cooperate_probability else Action.D
+```
+
+This strategy uses the Tit-for-Tat approach but adds a slight randomness to prevent the strategy from being too predictable. It calculates the opponent's tendency to cooperate and adapts its cooperation probability accordingly. The probability of cooperating is slightly higher if the opponent has cooperated more frequently in the past, and slightly lower if the opponent has defected more frequently. The added randomness is used to make the strategy more resilient to various opponents and to avoid getting stuck in cycles of cooperation or defection.

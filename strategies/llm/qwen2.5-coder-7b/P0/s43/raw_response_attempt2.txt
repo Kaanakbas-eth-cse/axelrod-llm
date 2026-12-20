@@ -1,0 +1,49 @@
+In this iterated Prisoner's Dilemma tournament, we'll develop a strategy that aims to cooperate most of the time but occasionally defects to exploit defectors while retaliating against them. The strategy will keep track of the opponent's cooperation and defection patterns over time and adjust its behavior accordingly.
+
+Here's the Python code implementing the strategy:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = 'LLMStrategy'
+    classifier = {
+        'memory_depth': -1,  # Memory size of -1 indicates the strategy is memoryless
+        'stochastic': True,
+        'inspects_opponent_history': True,
+        'long_run_time': False,
+        'manipulates_state': False,
+        'manipulates_cycle': False,
+        'generous': False,
+        'vengeful': False
+    }
+
+    def __init__(self):
+        super().__init__()
+        self.cooperation_count = 0
+        self.defection_count = 0
+        self.last_opponent_action = None
+
+    def strategy(self, opponent):
+        # Initialize cooperation and defection counts if they're 0
+        if not self.cooperation_count:
+            self.cooperation_count = sum(1 for _ in opponent.history if _ == axelrod.Action.C)
+            self.defection_count = sum(1 for _ in opponent.history if _ == axelrod.Action.D)
+
+        # Adjust the threshold for cooperation based on observed opponent behavior
+        cooperation_threshold = 0.5 * (self.cooperation_count / (self.cooperation_count + self.defection_count))
+
+        # Make a decision based on the current round and observed behavior
+        if len(self.history) < 100:  # Initial phase: cooperate more
+            return axelrod.Action.C
+        elif self._random.random() < cooperation_threshold:  # Most of the time, cooperate
+            return axelrod.Action.C
+        else:  # Occasionally defect to exploit defectors
+            return axelrod.Action.D
+
+    def update_history(self, opponent):
+        super().update_history(opponent)
+        self.last_opponent_action = opponent.history[-1]
+```
+
+This strategy keeps track of the opponent's cooperation and defection counts and adjusts the threshold for cooperation based on these counts. It cooperates more often in the initial phase and mostly cooperates after that. Occasionally, it defects to exploit defectors.

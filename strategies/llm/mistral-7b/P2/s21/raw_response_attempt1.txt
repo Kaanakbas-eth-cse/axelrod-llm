@@ -1,0 +1,21 @@
+ Here's the Python code for a cooperative strategy named "LLMStrategy" that values mutual cooperation.
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    def __init__(self, name='LLMStrategy'):
+        super().__init__(name)
+
+    def strategy(self, opponent):
+        # Cooperate more often to encourage mutual cooperation
+        cooperate_probability = 0.7
+        if random.random() < cooperate_probability:
+            return Action.C
+        else:
+            return Action.D
+```
+
+In this code, the strategy chooses to cooperate with a probability of 0.7, and defect otherwise. The probability of cooperation can be adjusted to better suit the desired cooperation level. The strategy does not take into account the history of actions, but only relies on randomness to decide its next move. This encourages the strategy to cooperate more often than defecting, promoting mutual cooperation.

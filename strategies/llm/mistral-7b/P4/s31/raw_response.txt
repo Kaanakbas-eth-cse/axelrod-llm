@@ -1,0 +1,15 @@
+ I'm sorry for the confusion. Here's a revised version using the allowed import: random instead of numpy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if random.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this code, we first import the required libraries, and then define a class `MyTrader` that inherits from `Trader`. The `decide` method takes two arguments: `my_moves` and `their_moves`, which are lists of past choices, and returns either `SHARE` or `KEEP`. The strategy here is to choose `SHARE` with a probability of 0.5 and `KEEP` with a probability of 0.5, simulating random behavior.

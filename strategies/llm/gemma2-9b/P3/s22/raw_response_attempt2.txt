@@ -1,0 +1,27 @@
+The provided code snippet defines a strategy for the iterated Prisoner's Dilemma game, adhering to the specified contract. 
+
+It uses a simple "always cooperate" strategy. The strategy analyzes the opponent's past actions and cooperates if the opponent has cooperated in a majority of the past interactions. 
+
+```python
+from axelrod import Player, Action, C, D
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        opponent_history = opponent.history
+        my_history = self.history
+        cooperation_count = sum(1 for a in opponent_history if a == C)
+        total_rounds = len(opponent_history)
+        if total_rounds > 0 and cooperation_count / total_rounds > 0.5:
+            return C
+        else:
+            return D  
+```
+
+**Explanation:**
+
+- The code defines a class `LLMStrategy` that inherits from `axelrod.Player`.
+- The `strategy` method takes the opponent's history as input.
+- It calculates the proportion of times the opponent has cooperated in the past. If this proportion is greater than 0.5, the strategy chooses to cooperate; otherwise, it defects. 
+
+
+

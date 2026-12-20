@@ -1,0 +1,19 @@
+**Repeated Exchange Game Strategy**
+================================
+
+This code implements a trader that will cooperate with others in the first 80 rounds, then defect forever after. This strategy will likely lead to the emergence of cooperation in the population, as those who cooperate will have higher payoffs on average, but will also have to deal with the occasional defector.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        rounds_played = len(my_moves) + 1
+        if rounds_played <= 80:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This code defines a class `MyTrader` that inherits from `Trader`. The `decide` method determines the trader's move based on the number of rounds played. If the number of rounds played is less than or equal to 80, the trader cooperates by choosing `SHARE`, otherwise it defects by choosing `KEEP`. The method uses the `random` module to select a move only when necessary, i.e., when the number of rounds played is unknown.

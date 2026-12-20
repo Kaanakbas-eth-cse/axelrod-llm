@@ -1,0 +1,28 @@
+ ```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize a dictionary to store the opponent's behavior
+        opponent_behavior = {
+            'C': 0,
+            'D': 0
+        }
+        
+        # Update the dictionary with the opponent's actions in the history
+        for action in opponent.history:
+            opponent_behavior[action] += 1
+        
+        # Calculate the probability of cooperation based on the opponent's behavior
+        prob_cooperate = 0.05 + 0.9 * (1 - opponent_behavior['C'] / max(len(opponent.history), 1))
+        
+        # Use a random number to decide whether to cooperate or defect
+        if self._random.random() < prob_cooperate:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method calculates the probability of cooperation based on the opponent's behavior, which is inferred from their actions in the history. The probability is adjusted to consider the probability of a mistake in choosing an action (5% fixed probability plus a 90% chance based on the opponent's cooperation frequency). A random number is then used to decide whether to cooperate or defect based on this calculated probability.

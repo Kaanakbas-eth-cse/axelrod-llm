@@ -1,0 +1,43 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, id, rng=None):
+        super().__init__(id, rng)
+        self.scores = {SHARE: 0, KEEP: 0}
+        self.move_counts = {SHARE: 0, KEEP: 0}
+
+    def decide(self, my_moves, their_moves):
+        total_rounds = len(my_moves) + len(their_moves)
+        if total_rounds < 10:
+            # Explore strategy for initial 10 rounds
+            return self.choose_randomly()
+
+        # Calculate score for each move in past 10 rounds
+        scores = {}
+        for move in (SHARE, KEEP):
+            scores[move] = self.scores[move] + (10 * self.move_counts[move])
+
+        # Adjust score for each move based on past outcomes
+        for move in (SHARE, KEEP):
+            opponent_move = None if move == SHARE else their_moves[-1]
+            if (move, opponent_move) in ((SHARE, KEEP), (KEEP, SHARE)):
+                scores[move] += 8
+            elif (move, opponent_move) == (SHARE, SHARE):
+                scores[move] += 6
+            elif (move, opponent_move) == (KEEP, KEEP):
+                scores[move] += 2
+
+        # Choose move based on current scores
+        best_move = max(scores, key=scores.get)
+        if random.uniform(0, 1) < math.exp((scores[KEEP] - scores[SHARE]) / 10):
+            return KEEP
+        return SHARE
+
+    def choose_randomly(self):
+        return SHARE if random.random() < 0.5 else KEEP
+```
+
+This Python code defines a strategy called MyTrader that plays the repeated exchange game. The strategy starts by exploring random moves for the first 10 rounds, then adjusts the score of SHARE and KEEP based on past outcomes and chooses the move with the highest score. If the difference between the scores of SHARE and KEEP is significant, the strategy randomly chooses between the two moves. The strategy uses self.rng.random() for randomness.

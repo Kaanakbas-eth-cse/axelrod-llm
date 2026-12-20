@@ -1,0 +1,23 @@
+ Here's a simple tit-for-tat strategy for the iterated prisoner's dilemma:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Cooperate if the opponent cooperated last round
+        return axelrod.Action.D  # Otherwise, defect
+```
+
+Explanation:
+1. **Import Axelrod**: Ensure the strategy is compatible with the Axelrod library.
+2. **Class Definition**: Define a class `LLMStrategy` that inherits from `axelrod.Player`.
+3. **Strategy Method**: Implement the `strategy` method:
+   - Cooperate on the first move if no history is available.
+   - Cooperate if the opponent cooperated in the last round.
+   - Otherwise, defect.
+
+This strategy mimics the opponent's last action by cooperating if the opponent cooperated in the previous round and defects otherwise. This is a basic tit-for-tat strategy, which is often effective in iterated prisoner's dilemma games.

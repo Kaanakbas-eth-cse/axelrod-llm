@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+
+ past_cooperations = sum(1 for r in self.history + opponent.history if r == Action.C)
+ past_defects = sum(1 for r in self.history + opponent.history if r == Action.D)
+
+ if past_cooperations > past_defects:
+ return Action.C
+
+ if past_defects > past_cooperations + 2:
+ return Action.D
+
+ if self._random.random() < 0.3:
+ return Action.C
+
+ return Action.D
+```
+
+This strategy, named LLM (Loser's Lemmas Mimic), uses the Loser's Lemmas assumption which states that an opponent who has defected more than it has cooperated will continue to defect. The strategy also randomly cooperates 30% of the time, to avoid being too predictable. It keeps track of past actions to decide whether to cooperate or defect based on the number of cooperations and defects in the history.

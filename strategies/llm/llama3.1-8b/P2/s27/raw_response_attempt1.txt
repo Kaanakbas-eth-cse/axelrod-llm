@@ -1,0 +1,20 @@
+**Strategy Description**
+------------------------
+
+The following code implements a tit-for-tat strategy with forgiveness, adapted to the iterated prisoner's dilemma tournament. The strategy cooperates initially, and then mirrors the opponent's previous action, with a 20% chance to defect if the opponent defected previously.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history and self.history[-1] == ax.Action.C:
+            return ax.Action.C
+        elif self.history and self.history[-1] == ax.Action.D:
+            return ax.Action.C if self._random.random() < 0.2 else ax.Action.D
+        else:
+            return ax.Action.C
+```
+
+This strategy will initially cooperate and then mirror the opponent's previous action. If the opponent defected, the strategy will have a 20% chance to defect as well, mimicking a tit-for-tat with forgiveness behavior.

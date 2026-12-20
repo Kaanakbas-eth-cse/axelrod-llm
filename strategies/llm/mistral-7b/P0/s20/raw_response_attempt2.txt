@@ -1,0 +1,19 @@
+ ```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        n_defects_opponent = sum(1 for action in history if action == Action.D and opponent is history[-1][-1])
+        n_defects_self = sum(1 for action in history if action == Action.D and self is history[-1][-1])
+
+        if n_defects_opponent > n_defects_self:
+            return Action.C
+        elif n_defects_opponent == n_defects_self:
+            return Action.C if random.random() < 0.5 else Action.D
+        else:
+            return Action.D
+```
+
+In this code, the LLMStrategy class is defined which inherits from the Axelrod Player class. The strategy method calculates the number of defects by the opponent and by itself in the entire history of past actions. Based on the difference between these two numbers, the strategy decides whether to cooperate (C) or defect (D) in the current round. If the opponent has defected more times, the strategy will cooperate; if the number of defects is the same, it will cooperate half of the time and defect half of the time; otherwise, it will defect. The strategy uses the _random attribute provided by Axelrod to generate random numbers.

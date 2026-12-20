@@ -1,0 +1,21 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Initialize the opponent's last action to cooperate
+        if not hasattr(opponent, 'last_action'):
+            opponent.last_action = axelrod.Action.C
+        
+        # Calculate the opponent's cooperation rate
+        opponent_coop_rate = sum(opponent.history) / len(opponent.history) if opponent.history else 0.5
+        
+        # If the opponent's cooperation rate is low, defect
+        if opponent_coop_rate < 0.3:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The strategy method calculates the opponent's cooperation rate based on the history of actions. If the opponent's cooperation rate is below 0.3, it defects; otherwise, it cooperates. The cooperation rate is calculated as the ratio of cooperations to the total number of actions taken by the opponent.

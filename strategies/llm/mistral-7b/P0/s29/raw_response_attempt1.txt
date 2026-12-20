@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ # Start cooperating for a certain number of rounds based on opponent's history
+ cooperate_length = int(math.ceil(200 * (1 - self._random.random())))
+
+ # Cooperate if the opponent has also cooperated for the same number of rounds
+ # Otherwise, defect
+ if len(opponent.history) >= cooperate_length and len(self.history) >= cooperate_length:
+ if self.history[-cooperate_length:] == [Action.C] * cooperate_length and \
+ opponent.history[-cooperate_length:] == [Action.C] * cooperate_length:
+ return Action.C
+
+ # If the opponent hasn't cooperated as much as you, defect to teach them a lesson
+ return Action.D
+
+ # Cooperate with copies of the same strategy
+ if isinstance(opponent, LLMStrategy):
+ return Action.C
+```
+
+This code defines a strategy that cooperates with other instances of itself, and with opponents who have cooperated the same number of rounds as the strategy has. Otherwise, the strategy will defect to teach the opponent a lesson. It utilizes Python's class structure to inherit from the `axelrod.Player` class and access its attributes such as `self.history` and `opponent.history`. The strategy uses randomness provided by the generator `self._random.random()` to decide the number of rounds to cooperate initially, between 0 and the total number of rounds (1 - 200).

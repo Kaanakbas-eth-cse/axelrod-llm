@@ -1,0 +1,15 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has a history, check if it ends with 'D'
+        if opponent.history:
+            if opponent.history[-1] == axelrod.Action.D:
+                # Cooperate if opponent has defected in the previous round
+                return axelrod.Action.C
+        # Default to defecting
+        return axelrod.Action.D
+```
+
+This strategy, named `LLMStrategy`, inherits from `axelrod.Player`. It implements a simple rule: it cooperates if the opponent has defected in the last round, otherwise it defects. This is a basic tit-for-tat strategy, adapted for the iterated prisoner's dilemma tournament environment.

@@ -1,0 +1,20 @@
+**Explanation**:
+This strategy uses a probabilistic approach to decide whether to cooperate or defect based on the opponent's previous actions. It aims to balance between exploring the opponent's behavior and exploiting it by defecting when the opponent has previously cooperated. The probability of defecting increases when the opponent has cooperated more frequently.
+
+**Python Code**:
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Start by cooperating
+        cooperation_rate = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+        defect_probability = 0.2 + 0.8 * cooperation_rate  # Adjust based on opponent's cooperation rate
+        if self._random.random() < defect_probability:
+            return axelrod.Action.D  # Defect with probability defect_probability
+        else:
+            return axelrod.Action.C  # Otherwise, cooperate
+```
+
+This strategy aims to exploit the opponent's tendency to cooperate by defecting when the opponent has cooperated more frequently. It starts by cooperating to build trust and then adjusts its behavior based on the observed pattern of the opponent's actions.

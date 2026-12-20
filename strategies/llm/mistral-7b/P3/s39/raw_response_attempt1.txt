@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+        my_moves = [action for _, action in self.history[-history_length:]]
+        opponent_moves = [action for _, action in opponent.history[-history_length:]]
+
+        cooperative_moves = sum(my_moves.count(Action.C) >= 3) + sum(opponent_moves.count(Action.C) >= 3)
+        flipped_moves = sum(self._random.random() < 0.05 for _ in my_moves) + sum(self._random.random() < 0.05 for _ in opponent_moves)
+
+        if (cooperative_moves >= 4) or (flipped_moves > 0 and cooperative_moves >= 3):
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a Player named "LLM" that follows the LLM (Loose, Lost, More) strategy. The strategy checks the opponent's and its own history of past actions. If both players have cooperated at least 3 times in the past, the strategy chooses cooperation. If at least one cooperative move was flipped due to randomness, and both players have cooperated at least 3 times, it also chooses cooperation. Otherwise, it chooses defection. The strategy uses the provided _random generator for any required randomness.

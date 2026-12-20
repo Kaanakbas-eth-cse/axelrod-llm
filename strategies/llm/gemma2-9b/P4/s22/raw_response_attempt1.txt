@@ -1,0 +1,14 @@
+This strategy uses a simple rule: if the opponent has mostly kept, I'll keep too; otherwise, I'll share. 
+
+```python
+from exchange import Trader, SHARE, KEEP;
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        keep_count = their_moves.count(KEEP)
+        if keep_count / len(their_moves) > 0.7:
+            return KEEP
+        else:
+            return SHARE 
+``` 
+
+This strategy tracks the opponent's history and adjusts its own behavior accordingly. If the opponent has kept more than 70% of the time, the strategy assumes they are more likely to keep again and chooses to keep as well. Otherwise, the strategy assumes the opponent is more likely to share and chooses to share. 

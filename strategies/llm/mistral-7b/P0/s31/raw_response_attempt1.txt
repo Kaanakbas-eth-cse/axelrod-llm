@@ -1,0 +1,22 @@
+ Here is a simple strategy named Tit-for-Tat, which is a popular strategy in the Prisoner's Dilemma game. This strategy starts by cooperating and then does exactly what the opponent did in the previous round.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[0] if len(self.history) > 0 else []
+        opponent_history = copy.deepcopy(opponent.history[0])
+
+        for i in range(len(self_history) if len(self_history) <= len(opponent_history) else len(opponent_history)):
+            action = Action.C if self_history[-i-1] == opponent_history[-i-1] else Action.D
+            if len(self_history) > i+1:
+                opponent_history[-i-1] = action
+            yield action
+```
+
+This strategy follows the rule of cooperation on the first move and then matches the opponent's last move in the following rounds. The strategy is implemented in a class named `LLMStrategy` that inherits from `axelrod.Player`. The strategy method `strategy(self, opponent)` takes an opponent as an argument and returns the action to be played in each round, yielding the action one by one. The strategy uses the opponent's history to determine its next move. It keeps track of its own moves and the opponent's moves in two separate lists to ensure it only looks at its own moves and not the opponent's future moves. The strategy then adjusts the opponent's history to reflect its own actions, so that it can decide its next move based on the opponent's latest move.

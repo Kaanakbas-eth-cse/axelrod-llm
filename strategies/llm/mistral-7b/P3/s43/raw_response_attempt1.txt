@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ past_actions = self.history + opponent.history
+ coop_count = sum(1 for a in past_actions if a == Action.C)
+
+ if coop_count < math.floor(len(past_actions) / 2):
+ response = Action.D
+ else:
+ response = Action.C
+
+ flipped = self._random.random() < 0.05
+ if flipped:
+ response = Action(1 - response.value)
+
+ return response
+```
+
+This Python code block defines the LLMStrategy class, which represents the player in the iterated prisoner's dilemma tournament. The strategy method calculates the number of cooperative actions from both the player's and the opponent's past actions. If the count is less than half of the total number of past actions, the player defects. Otherwise, the player cooperates. To account for mistakes in the actions, there's a 5% chance that the chosen action will be flipped randomly. The Player class and Action enumeration are imported from the axelrod library, and the _random generator is provided by axelrod.

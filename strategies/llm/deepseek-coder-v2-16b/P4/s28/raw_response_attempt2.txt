@@ -1,0 +1,37 @@
+ Here's a corrected version of the strategy that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+Explanation:
+1. The class `MyTrader` inherits from `Trader` and initializes a random number generator.
+2. The `decide` method checks if either `my_moves` or `their_moves` is empty and returns `SHARE` if so.
+3. It then checks the last moves of both participants.
+4. If both have shared in the last round, it chooses to share.
+5. If you shared and the other kept, you keep.
+6. If you kept and the other shared, you keep.
+7. Otherwise, it uses a random decision to decide between sharing or keeping, with a 50% chance for each.

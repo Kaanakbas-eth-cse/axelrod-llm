@@ -1,0 +1,27 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+This strategy, LLMStrategy, implements a tit-for-tat approach with a small probability of retaliation after an opponent's defect.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        my_history = self.history
+        my_last_move = my_history[-1] if my_history else None
+        opponent_last_move = opponent.history[-1] if opponent.history else None
+
+        if opponent_last_move == axelrod.Action.C:
+            return axelrod.Action.C
+        elif opponent_last_move == axelrod.Action.D and my_last_move == axelrod.Action.C:
+            if random.random() < 0.1:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy starts by cooperating, but if the opponent defects after a previous cooperation, it retaliates with a 10% chance. If the opponent defects repeatedly, the strategy defects as well.

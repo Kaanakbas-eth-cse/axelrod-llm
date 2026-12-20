@@ -1,0 +1,25 @@
+The Iterated Prisoner's Dilemma (IPD) is a classic model in game theory and decision-making. The goal is to maximize one's score while considering the actions of an opponent. The payoffs indicate the points earned for each combination of actions (Cooperate vs. Cooperate, Cooperate vs. Defect, etc.).
+
+Here's a Python code block that implements a strategy called "Tit for Tat," which is known to perform well in the IPD due to its simplicity and fairness.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent: axl.Player) -> axl.Action:
+        if not opponent.history:  # First move
+            return axl.Action.C  # Cooperate
+        else:
+            return opponent.history[-1]  # Copy the opponent's previous move
+```
+
+### Explanation:
+1. **Class Definition**: The `LLMStrategy` class inherits from `axl.Player`.
+2. **Strategy Method**: The `strategy` method takes an `opponent` as input and returns an `axl.Action` (either `C` or `D`).
+   - **First Move**: If the opponent's history is empty, the player cooperates (`C`).
+   - **Subsequent Moves**: The player copies the opponent's last action (`opponent.history[-1]`).
+3. **Randomness**: The code does not use any randomness.
+4. **Imports**: Only `axelrod` is imported.
+5. **No External Access**: The player does not access any attributes or methods of the opponent other than `opponent.history`.
+
+Tit for Tat is a simple but effective strategy because it is nice (it starts by cooperating and then mirrors the opponent's previous move) and retaliates when the opponent defects. This strategy tends to lead to mutual cooperation over the long run, which maximizes the player's score.

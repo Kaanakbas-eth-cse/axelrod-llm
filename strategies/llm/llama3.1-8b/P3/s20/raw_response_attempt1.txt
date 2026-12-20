@@ -1,0 +1,34 @@
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def __init__(self):
+        super().__init__()
+        self.opponent_coop_count = 0
+        self.my_coop_count = 0
+        self.last_opponent_action = ax.Action.C
+        self.last_my_action = ax.Action.C
+        self.flip_probability = 0.05
+        self.randomness = self._random.random
+
+    def strategy(self, opponent):
+        self.history.append(ax.Action.C if self.last_my_action == ax.Action.C else ax.Action.D)
+        self.opponent_history.append(opponent.history[-1])
+        self.opponent_coop_count = self.history.count(ax.Action.C) - self.opponent_history.count(ax.Action.D)
+        self.my_coop_count = self.history.count(ax.Action.C) - self.opponent_history.count(ax.Action.C)
+
+        if random.random() < self.flip_probability:
+            return ax.Action.C if self.last_my_action == ax.Action.D else ax.Action.D
+
+        if self.my_coop_count > 10:
+            return ax.Action.D
+        if self.opponent_coop_count > 10:
+            return ax.Action.C
+
+        if self.last_my_action == ax.Action.C:
+            return ax.Action.D if random.random() < 0.8 else ax.Action.C
+        else:
+            return ax.Action.C if random.random() < 0.5 else ax.Action.D
+```
+The strategy implemented is a simple tit-for-tat algorithm with a probability of defecting after cooperating. It also takes into account the number of rounds played and the actions taken by both players in the past 10 rounds. Additionally, it introduces a small probability of flipping the action chosen.

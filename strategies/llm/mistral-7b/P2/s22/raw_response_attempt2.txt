@@ -1,0 +1,18 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    def __init__(self, determinism=0):
+        super().__init__(determinism=determinism)
+
+    def strategy(self, opponent):
+        # If the opponent has cooperated more than 60% of the time, cooperate.
+        if sum(opponent.history[-100:] == Action.C) / 100 > 0.6:
+            return Action.C
+        # Otherwise, defect.
+        return Action.D
+```
+
+This code defines a Python class `LLMStrategy` that inherits from `axelrod.Player`. The class has a single method, `strategy`, which takes an opponent as an argument and returns either `axelrod.Action.C` or `Action.D` based on the number of times the opponent has cooperated in the last 100 rounds. If the opponent has cooperated more than 60% of the time, the strategy will cooperate; otherwise, it will defect. The strategy uses the provided `self._random.random()` for any randomness requirements.

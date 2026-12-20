@@ -1,0 +1,24 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Start by sharing if it's the first round
+        if sum(their_moves) > len(their_moves) / 2:  # If the other player has shared more than half the time
+            return SHARE  # Cooperate more if the other player tends to share
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP  # Randomly decide to share or keep otherwise
+```
+
+Explanation:
+1. **Initialization (`__init__`)**: We initialize the random number generator and call the parent class constructor.
+2. **Decision Method (`decide`)**:
+   - **First Round**: If it's the first round, we always choose `SHARE` to start cooperation.
+   - **Previous Cooperations**: If the other player has shared more than half the time, we tend to cooperate by choosing `SHARE`.
+   - **Random Choice**: If the other player hasn't cooperated more than half the time, we use a random decision to either share or keep, with a 50% chance for each. This introduces some element of unpredictability and allows for exploration of different strategies.

@@ -1,0 +1,49 @@
+The code below implements a strategy that favors cooperation by sharing in most rounds, but with a small probability of defecting (keeping) to punish repeated defections.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) < 2:
+            return SHARE
+        
+        share_count = my_moves.count(SHARE)
+        keep_count = my_moves.count(KEEP)
+        their_share_count = their_moves.count(SHARE)
+        their_keep_count = their_moves.count(KEEP)
+
+        # If they are consistently defecting, defect too.
+        if their_keep_count / len(their_moves) > 0.8: 
+            return KEEP
+
+        # If we have cooperated more than them, keep cooperating.
+        if share_count / len(my_moves) > their_share_count / len(their_moves):
+            return SHARE
+
+        # Otherwise, there's a chance to defect.
+        return SHARE if self.rng.random() < 0.2 else KEEP  
+```
+
+
+
+**Explanation:**
+
+
+
+* The code initializes a random number generator `self.rng` for introducing randomness in decision making.
+* The `decide` method takes lists of past moves (`my_moves` and `their_moves`) as input.
+* It calculates the proportion of shares and keeps for both players based on past moves.
+* The strategy favors cooperation (sharing) if:
+    * The opponent's history shows consistent defection (keeping more than 80% of the time).
+    * The player's history shows more sharing than the opponent.
+
+
+
+*  Otherwise, there's a 20% chance of defecting (keeping).
+
+This strategy aims to balance cooperation and punishment to potentially achieve a higher payoff over the long run.

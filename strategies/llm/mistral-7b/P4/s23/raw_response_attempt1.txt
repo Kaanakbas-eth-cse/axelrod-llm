@@ -1,0 +1,30 @@
+ The strategy used here is the Tit-for-Tat strategy, which is a simple and popular strategy in repeated games. It imitates the behavior of a cooperative player by mimicking the other player's previous moves.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import itertools
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return KEEP
+
+        last_moves = list(itertools.islice(itertools.chain(my_moves, their_moves), -100, -1))
+        if self.last_cooperative(last_moves) and self.last_defective(last_moves):
+            return KEEP
+
+        return SHARE
+
+    def last_cooperative(self, moves):
+        return all(m == SHARE for m in moves[-10:])
+
+    def last_defective(self, moves):
+        return all(m == KEEP for m in moves[-10:])
+```
+
+The strategy starts by checking if there have been any moves at all. If not, it chooses to Keep as a default. Then, it looks back at the last 100 moves and checks if both the last 10 moves were Cooperative (SHARE) and the ones before that were Defective (KEEP). If this is the case, it chooses to Keep. Otherwise, it chooses to Share. This way, the strategy is forgiving to other cooperative players and punishes the defectors.

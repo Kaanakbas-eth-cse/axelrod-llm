@@ -1,0 +1,22 @@
+ Here is a Python code for the repeated exchange game strategy. The strategy is a simple variant of the Tit-for-Tat strategy, where the AI will start by sharing resources, but if the opponent stops sharing, the AI will also stop sharing.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import collections
+
+class MyTrader(Trader):
+    def __init__(self, id, rng):
+        super().__init__(id, rng)
+        self.opponent_history = collections.deque(maxlen=200)
+
+    def decide(self, my_moves, their_moves):
+        self.opponent_history.extend(their_moves)
+        if all(m == SHARE for m in self.opponent_history):
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this strategy, we maintain a deque (double-ended queue) to store the opponent's past moves. If the opponent has always chosen SHARE, the AI will also choose SHARE; otherwise, the AI will choose KEEP.

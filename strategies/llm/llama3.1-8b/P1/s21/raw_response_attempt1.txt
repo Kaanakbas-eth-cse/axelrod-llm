@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**Code**
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Initialize history tracking variables
+        self.history = [None, None]
+        opponent.history = [None, None]
+
+        # Track moves and update histories
+        move = ax.Action.C if self.history[-1] == ax.Action.D else ax.Action.C
+        opponent.history.append(move)
+
+        # Simple strategy based on opponent's last move
+        if opponent.history[-1] == ax.Action.C:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+**Explanation**
+
+This strategy is a simple Tit-for-Tat (TFT) strategy, which is a well-known and effective strategy in the Iterated Prisoner's Dilemma. It works by mimicking the opponent's last move. If the opponent cooperated last time, we cooperate this time. If the opponent defected last time, we defect this time. This strategy encourages cooperation but also allows for retaliation against defectors. The `history` attribute is used to track the moves, as per the contract.

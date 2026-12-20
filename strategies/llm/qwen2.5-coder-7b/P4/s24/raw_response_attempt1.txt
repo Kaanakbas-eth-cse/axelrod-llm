@@ -1,0 +1,29 @@
+To develop a robust strategy in this repeated exchange game, we can incorporate elements of both Tit for Tat and a bit of randomness. Tit for Tat is a well-known strategy that starts by KEEPing and then mirrors the opponent's previous move. However, adding a little randomness can help against players who exploit predictable strategies. Here's a Python code block that implements such a strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.first_move = True
+        self.last_opponent_move = None
+
+    def decide(self, my_moves, their_moves):
+        if self.first_move:
+            self.first_move = False
+            return KEEP  # Always start with KEEP
+        else:
+            # With 50% probability, mirror the opponent's last move
+            # With 50% probability, randomly choose SHARE or KEEP
+            if self.rng.random() < 0.5:
+                return self.last_opponent_move
+            else:
+                return SHARE if self.last_opponent_move == KEEP else KEEP
+
+        # Update the last opponent move
+        self.last_opponent_move = their_moves[-1]
+```
+
+This strategy uses the `random` module to occasionally deviate from mirroring the opponent's previous move, which can disrupt exploitative strategies. The `first_move` flag ensures that the first move is always `KEEP`, as per the rules.

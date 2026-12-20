@@ -1,0 +1,17 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Always cooperate if opponent has never defected
+        if not any(action == 'D' for action in opponent.history):
+            return axelrod.Action.C
+        # Otherwise, use a random strategy if the opponent has a history of cooperation
+        elif any(action == 'C' for action in opponent.history):
+            return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+        # Otherwise, defect
+        else:
+            return axelrod.Action.D
+```
+
+This strategy checks if the opponent has never defected. If so, it cooperates. If the opponent has a history of cooperation, it uses a 50-50 random strategy. If the opponent has only defected, it defects as well. This is based on the idea that the opponent could be a copy of this strategy, and cooperating gives a chance to build mutual cooperation.

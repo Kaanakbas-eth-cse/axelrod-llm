@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C  # Cooperate on the first move
+        
+        # Calculate the probability of cooperation based on the opponent's history
+        cooperation_prob = sum(opponent.history) / len(opponent.history)
+        
+        # Randomly decide to cooperate or defect based on the calculated probability
+        if self._random.random() < cooperation_prob:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy, `LLMStrategy`, mimics a basic machine learning approach by basing its decision on the probability of cooperation from the opponent's history. It cooperates with a probability equal to the average cooperation rate observed in the opponent's history. If the random number generated is less than this probability, it cooperates; otherwise, it defects.

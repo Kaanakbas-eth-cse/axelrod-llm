@@ -1,0 +1,26 @@
+ Here is a simple strategy for the repeated exchange game in Python:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+ def decide(self, my_moves, their_moves):
+ if len(my_moves) > 50 and len(their_moves) > 50:  # After 50 moves, start mimicking the opponent
+ return their_moves[-1] if their_moves[-1] == KEEP else SHARE
+
+ # Random strategy for the first 50 moves
+ elif len(my_moves) < 50 or len(their_moves) < 50:
+ if self.rng.random() > 0.5:  # Randomly choose either SHARE or KEEP
+ return SHARE
+ else:
+ return KEEP
+```
+
+This strategy has two parts:
+
+1. For the first 50 moves, it randomly chooses between SHARE and KEEP (50% chance of each).
+2. After 50 moves, it starts mimicking the opponent's last choice. If the opponent chooses KEEP, it will also choose KEEP; otherwise, it chooses SHARE.
+
+The idea is that the strategy starts off random to avoid any patterns that could be exploited by opponents. After a sufficient number of moves, it begins to observe and mimic the opponent's strategy, hoping to benefit from their consistent choices.

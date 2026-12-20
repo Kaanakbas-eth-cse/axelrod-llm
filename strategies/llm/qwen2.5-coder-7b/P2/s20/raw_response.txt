@@ -1,0 +1,16 @@
+Here is a Python code block that implements the Tit-For-Tat strategy for the iterated prisoner's dilemma. This strategy cooperates on the first move and then mimics the opponent's previous move in subsequent rounds. It is a simple yet effective strategy that values mutual cooperation, as it is the best response to any sequence of actions.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "Tit For Tat"
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy follows the contract exactly by inheriting from `axelrod.Player`, implementing a `strategy` method that returns `C` on the first move and mimics the opponent's last move thereafter. It does not access any other attributes or methods of `opponent` except for its history, and it uses randomness only as allowed by the `axelrod` framework.

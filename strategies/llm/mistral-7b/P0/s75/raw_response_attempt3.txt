@@ -1,0 +1,36 @@
+ Here is a corrected version of the LLMStrategy that follows the contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ actions = {
+ 'C': {'C': 3, 'D': 0},
+ 'D': {'C': 5, 'D': 1}
+ }
+
+ past_opponent_moves = opponent.history[-100:]
+ past_self_moves = self.history[-100:]
+
+ past_opponent_cooperate = sum(1 for move in past_opponent_moves if move == Action.C)
+ past_self_cooperate = sum(1 for move in past_self_moves if move == Action.C)
+
+ if past_self_cooperate >= 80 and past_opponent_cooperate >= 80:
+ return Action.C
+
+ average_opponent = sum(actions[self.last_action][opponent_action] for opponent_action in past_opponent_moves) / past_opponent_cooperate
+ average_self = sum(actions[self_action][opponent.last_action] for self_action in past_self_moves) / past_self_cooperate
+
+ if average_opponent > average_self:
+ return Action.D
+
+ return Action.C
+```
+
+This code defines a simple LLM strategy that keeps track of the past 100 moves of both itself and its opponent. It calculates the percentage of times each player has cooperated and checks if both players have cooperated more than 80% of the time in the past. If so, it cooperates.
+
+Otherwise, it calculates the average payoff for the opponent and itself based on the past moves and chooses the action that has been more profitable for the opponent in the past. If both actions have the same average payoff, it cooperates.

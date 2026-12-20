@@ -1,0 +1,19 @@
+This code implements a strategy for the iterated prisoner's dilemma that starts by cooperating and then switches to defecting if the opponent has ever defected. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+This strategy represents a simple form of retaliation, aiming to punish defection while remaining cooperative initially. It relies on the assumption that opponents will also prefer cooperation in the long run.
+
+
+

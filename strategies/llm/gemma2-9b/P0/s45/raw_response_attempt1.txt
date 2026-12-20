@@ -1,0 +1,19 @@
+This Python code defines a strategy for the iterated prisoner's dilemma using a simple tit-for-tat approach. It inherits from the `axelrod.Player` class, allowing interaction with the tournament framework. The `strategy` method analyzes past actions and returns either 'C' for cooperation or 'D' for defection based on the opponent's behavior.
+
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D 
+``` 
+
+
+
+This strategy starts by cooperating in the initial rounds. Afterward, it mirrors the opponent's previous action. If the opponent cooperated, the strategy cooperates; if the opponent defected, the strategy defects. This "tit-for-tat" approach aims to build trust and encourage cooperation while also punishing defection.

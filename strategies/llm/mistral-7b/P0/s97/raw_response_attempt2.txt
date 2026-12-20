@@ -1,0 +1,33 @@
+ Here is a corrected version of the code that follows the given contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        n_coop = len([a for a in history if a == Action.C])
+
+        # Cooperate more often if the other player has cooperated more often
+        if n_coop > len(history) // 2:
+            return Action.C
+
+        # If the number of cooperations is close to the average, defect with a probability of 0.5
+        elif n_coop == math.floor(len(history) / 2):
+            if self._random.random() < 0.5:
+                return Action.C
+            else:
+                return Action.D
+
+        # Defect if the other player has not cooperated more often
+        else:
+            return Action.D
+```
+
+This code defines a Player named LLMStrategy that follows the contract. The strategy method analyzes the history of actions between the player and the opponent to determine whether to cooperate (Action.C) or defect (Action.D). In this case, the player will cooperate more often if the opponent has cooperated more often in the history. If the number of cooperations is close to the average, the player will defect with a probability of 0.5. Otherwise, the player will defect. The player uses the random generator provided by Axelrod to add some randomness to its decisions.

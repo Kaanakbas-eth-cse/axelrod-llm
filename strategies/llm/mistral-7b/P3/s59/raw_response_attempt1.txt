@@ -1,0 +1,42 @@
+ Here is a simple LLMStrategy for the iterated Prisoner's Dilemma game. This strategy uses a Tit-for-Tat approach with some randomness to avoid getting stuck in a loss cycle. The strategy will cooperate in the beginning and respond to defection with defection for a number of rounds, but will also randomly switch to cooperation after a while.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+import itertools
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def __init__(self, _id):
+        super().__init__(_id)
+        self.history_length = 20
+        self.previous_actions = [Action.C for _ in range(self.history_length)]
+
+    def strategy(self, opponent):
+        current_round = len(self.previous_actions)
+        if current_round < self.history_length:
+            action = self.previous_actions[-1]
+        else:
+            previous_cooperation = sum(self.previous_actions[-self.history_length:] == Action.C)
+            if previous_cooperation > current_round - self.history_length:
+                action = Action.D
+            else:
+                action = Action.C
+
+        # Introduce some randomness
+        if random.uniform(0, 1) < 0.05:
+            action = Action(not action.value)
+
+        self.previous_actions.append(action)
+        self.previous_actions = self.previous_actions[-self.history_length:]
+        return action
+```
+
+This strategy has the following properties:
+- The strategy starts with a cooperative approach, as shown by the initial assignment of `self.previous_actions`.
+- After the initial phase (where history_length rounds have passed), it checks whether the opponent has recently cooperated. If not, it defects.
+- A small randomness is added to ensure that the strategy doesn't get stuck in a cycle of continuous defection or cooperation.
+- The strategy keeps track of the most recent history_length rounds and uses that information to decide the action in the current round.

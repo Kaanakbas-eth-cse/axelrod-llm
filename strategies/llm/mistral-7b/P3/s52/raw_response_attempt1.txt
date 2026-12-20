@@ -1,0 +1,61 @@
+ Here is a Python code for the LLMStrategy in the iterated Prisoner's Dilemma tournament using the Axelrod API:
+
+```python
+from axelrod import Player, Action
+import random
+import math
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_length = min(len(self.history), len(opponent.history), 200)
+
+ # Calculate the payoff matrix for the last 'history_length' moves
+ payoffs = [
+ [self.payoff(self.history[-i], opponent.history[-i]) for i in range(1, history_length+1)]
+ for _ in range(history_length+1)
+ ]
+
+ # Find the strategy that the opponent is most likely using
+ opponent_strategy = self._find_opponent_strategy(payoffs)
+
+ # If the opponent is likely to cooperate, cooperate 80% of the time
+ # and defect 20% of the time to account for mistakes
+ if opponent_strategy == 'cooperate':
+ return Action.C if random.random() < 0.8 else Action.D
+
+ # If the opponent is likely to defect, cooperate 20% of the time
+ # and defect 80% of the time to punish defections and account for mistakes
+ if opponent_strategy == 'defect':
+ return Action.C if random.random() < 0.2 else Action.D
+
+ # If the opponent's strategy is unclear, defect 50% of the time
+ # and cooperate 50% of the time to avoid being exploited
+ return Action.C if random.random() < 0.5 else Action.D
+
+ def payoff(self, my_action, opponent_action):
+ match = {(Action.C, Action.C): (3, 3), (Action.C, Action.D): (0, 5),
+ (Action.D, Action.C): (5, 0), (Action.D, Action.D): (1, 1)}
+ return match[(my_action, opponent_action)]
+
+ def _find_opponent_strategy(self, payoffs):
+ # Calculate the average payoff for each action against the opponent
+ payoffs_sum = [sum(row) for row in payoffs]
+
+ # Find the action that the opponent gets the highest average payoff for
+ if payoffs_sum.count(payoffs_sum[0]) == len(payoffs_sum):
+ # If the opponent consistently gets the same payoff, they may be making mistakes
+ return 'unclear'
+
+ payoffs_dict = {Action.C: 0, Action.D: 0}
+ for i in range(len(payoffs)):
+ for j in range(len(payoffs[i])):
+ payoffs_dict[payoffs[i][j]] += payoffs[i][j]
+
+ if payoffs_dict[Action.C] > payoffs_dict[Action.D]:
+ return 'cooperate'
+ else:
+ return 'defect'
+```
+
+This strategy tries to determine the opponent's strategy based on the past moves and adjusts its own strategy accordingly. It cooperates more if it believes the opponent will cooperate and defects more if it believes the opponent will defect. The strategy also accounts for mistakes by randomly switching actions 5% of the time.

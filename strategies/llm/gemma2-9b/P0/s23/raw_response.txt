@@ -1,0 +1,36 @@
+This strategy implements a simple tit-for-tat approach with a memory of the past 5 moves. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) < 5 or len(opponent.history) < 5:
+            return axelrod.Action.C
+        recent_self_actions = self.history[-5:]
+        recent_opponent_actions = opponent.history[-5:]
+        
+        # Check if the opponent has cooperated in the last 5 moves
+        opponent_cooperative_count = sum(1 for action in recent_opponent_actions if action == axelrod.Action.C)
+        
+        # If the opponent cooperated, cooperate
+        if opponent_cooperative_count >= 4:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+
+**Explanation:**
+
+* **Class Definition:**  The code defines a class `LLMStrategy` that inherits from `axelrod.Player`. This is required for the strategy to be compatible with the Axelrod framework.
+
+* **Strategy Method:**  The core of the strategy is the `strategy(self, opponent)` method. This method takes the opponent's history as input and returns either `axelrod.Action.C` (Cooperate) or `axelrod.Action.D` (Defect).
+* **Memory:** The strategy uses a simple memory mechanism to track the opponent's recent actions. It looks back at the last 5 moves of both itself and the opponent.  
+* **Tit-for-Tat with Memory:** The strategy implements a modified tit-for-tat approach. It cooperates if the opponent has cooperated in at least 4 out of the last 5 moves. Otherwise, it defects. 
+
+
+
+Let me know if you would like to explore other strategies or modifications to this one!

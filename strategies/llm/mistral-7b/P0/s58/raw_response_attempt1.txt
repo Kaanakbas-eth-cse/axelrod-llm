@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ past_opponent_actions = opponent.history[-100:]
+ past_self_actions = self.history[-100:]
+
+ cooperative_ratio = sum(1 for action in past_opponent_actions if action == Action.C) / 100
+
+ if cooperative_ratio > 0.6:
+ return Action.C
+ elif cooperative_ratio < 0.4:
+ return Action.D
+ else:
+ return Action.C if self._random.random() < 0.5 else Action.D
+```
+
+This code defines a Player strategy called LLMStrategy that cooperates more often if its opponent has a cooperative ratio greater than 60%, defects more often if its opponent has a cooperative ratio less than 40%, and chooses randomly in other cases. The strategy uses the past 100 actions of both the self and the opponent to calculate the opponent's cooperative ratio. The opponent's past actions are accessed through the opponent.history list, and the self's past actions are accessed through self.history. The strategy uses self._random.random() to make random decisions when the cooperative ratio is between 40% and 60%.

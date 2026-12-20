@@ -1,0 +1,26 @@
+This code implements a strategy that starts by cooperating and then switches to defecting if the opponent has ever defected. This is a common strategy in the iterated prisoner's dilemma known as tit-for-tat.
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or opponent.history[0] == Action.C:
+            return Action.C
+        else:
+            return Action.D
+```
+
+
+Let me break down the strategy:
+
+* **Initialization:** The strategy starts by assuming the opponent will cooperate. So, it cooperates on the first round.
+
+* **Subsequent Rounds:**
+    * If the opponent has never defected (or cooperated on the first round), the strategy continues to cooperate.
+    * If the opponent has defected at any point in the past, the strategy switches to defecting. This "tit-for-tat" approach punishes defection and encourages cooperation.
+
+
+
+This strategy leverages the concept of reciprocity, aiming to build trust with cooperative opponents while deterring defection. 

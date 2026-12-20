@@ -1,0 +1,18 @@
+In this iterated prisoner's dilemma tournament, the strategy involves a combination of cooperation and defection based on past interactions and probabilistic decisions. The strategy aims to maximize the payoff by adapting to the opponent's behavior. If the opponent cooperates, the strategy will also cooperate. However, if the opponent defects, the strategy will defect with a certain probability to avoid exploitation. This approach helps in maintaining a balance between cooperation and defection, which is crucial in long-term interactions.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Start with cooperation
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Cooperate if the opponent cooperated
+        else:
+            # Defect with a probability of 0.1 if the opponent defected
+            if self._random.random() < 0.1:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```

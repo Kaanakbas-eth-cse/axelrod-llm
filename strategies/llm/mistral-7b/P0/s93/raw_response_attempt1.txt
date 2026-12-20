@@ -1,0 +1,31 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def weighted_choice(weights, choices):
+            total = sum(weights)
+            choice_probabilities = [weight / total for weight in weights]
+            return random.choices(choices, choice_probabilities)[0]
+
+        past_opponent_actions = [action for round_, action in opponent.history]
+        past_self_actions = [action for round_, action in self.history]
+
+        cooperate_opponent_count = sum(1 for action in past_opponent_actions if action == Action.C)
+        cooperate_self_count = sum(1 for action in past_self_actions if action == Action.C)
+
+        cooperate_weight = math.exp((cooperate_opponent_count + cooperate_self_count) / 200)
+        defect_weight = 1 - cooperate_weight
+
+        if self._random.random() < cooperate_weight:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a simple LLM strategy for the iterated prisoner's dilemma game, which cooperates with an opponent that has cooperated more often than it has defected in the past, and defects otherwise. The strategy uses a weighted choice function to determine whether to cooperate or defect, with the weights depending on the number of times the opponent and the player have cooperated in the past 200 rounds. The weights are calculated such that the strategy is more likely to cooperate when the opponent has cooperated more often and the player has also cooperated more often. The strategy uses the random number generator provided by Axelrod.

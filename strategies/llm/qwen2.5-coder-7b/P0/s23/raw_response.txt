@@ -1,0 +1,27 @@
+To create a strategy for the iterated Prisoner's Dilemma tournament, we can use a combination of Tit-for-Tat (TFT) and random deviation to avoid getting trapped in bad cycles while maintaining cooperation. Here is the Python code for the strategy:
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        # Tit-for-Tat with a small probability of random deviation
+        if not self.history:
+            return axl.Action.C  # First move is always cooperate
+        else:
+            last_opponent_move = opponent.history[-1]
+            if last_opponent_move == axl.Action.D:
+                return axl.Action.D  # Defect if opponent defects
+            else:
+                # 5% chance to defect randomly
+                if self._random.random() < 0.05:
+                    return axl.Action.D
+                else:
+                    return axl.Action.C  # Otherwise, cooperate
+```
+
+Explanation:
+- The strategy starts with cooperation (`C`) on the first move.
+- For each subsequent move, it follows the opponent's last move (`Tit-for-Tat`).
+- There is a 5% chance of defecting randomly even if the opponent cooperates, to avoid getting stuck in a cycle where both players defect. This helps maintain higher overall cooperation rates.

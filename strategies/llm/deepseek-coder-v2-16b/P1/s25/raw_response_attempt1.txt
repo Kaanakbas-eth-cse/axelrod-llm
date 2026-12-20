@@ -1,0 +1,21 @@
+ Here's a Python code block for a strategy in the iterated prisoner's dilemma tournament, following the provided contract:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has defected more than 50% of the time in the past, defect
+        if sum(opponent.history) / len(opponent.history) > 0.5:
+            return axelrod.Action.D
+        # Otherwise, cooperate
+        else:
+            return axelrod.Action.C
+```
+
+### Explanation:
+1. **Class Definition**: We define a class `LLMStrategy` that inherits from `axelrod.Player`.
+2. **Strategy Method**: The `strategy` method takes `opponent` as an argument.
+3. **Conditional Strategy**: We check the ratio of defections in the opponent's history. If the opponent has defected more than 50% of the time, we choose to defect (`axelrod.Action.D`). Otherwise, we cooperate (`axelrod.Action.C`).
+
+This strategy is a simple and effective way to respond to the opponent's history, aiming to maximize the score based on the given payoffs.

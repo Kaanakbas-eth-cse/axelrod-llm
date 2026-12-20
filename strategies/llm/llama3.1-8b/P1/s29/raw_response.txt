@@ -1,0 +1,30 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Description**
+
+This strategy, `LLMStrategy`, is designed to adapt to various opponents by tracking their history of cooperation and defection. It cooperates more often against opponents who have also cooperated in the past, while defecting against those who have defected.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        my_history = self.history[-2:]
+        opponent_history = opponent.history[-2:]
+
+        # Cooperate if opponent has cooperated in the past 2 rounds
+        if opponent_history == ['C', 'C']:
+            return ax.Action.C
+
+        # Cooperate with probability proportional to the number of past rounds the opponent has cooperated
+        coop_prob = (opponent_history.count('C') + 1) / (len(opponent_history) + 1)
+        if self._random.random() < coop_prob:
+            return ax.Action.C
+
+        # Otherwise, defect
+        return ax.Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player` and implements the `strategy` method. It uses the opponent's history to determine whether to cooperate or defect in each round. The probability of cooperating increases as the opponent has cooperated in the past.

@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    description = "Strictly cooperates for the first 100 rounds, then adapts to the opponent."
+
+    def strategy(self, opponent):
+        if len(self.history) < 200:
+            return Action.C
+        else:
+            # Calculate the cooperative rate of the opponent
+            cooperative_rate = sum(action == Action.C for action in opponent.history[-100:]) / 100
+
+            # If the opponent has cooperated more than 60% of the time, cooperate
+            # If not, defect
+            return Action.C if cooperative_rate > 0.6 else Action.D
+```
+
+This code defines a strategy named LLM (Long-term Love and Mutualism) for the iterated prisoner's dilemma game. The strategy cooperates for the first 200 rounds and then adapts its behavior based on the cooperative rate of the opponent in the previous 100 moves. If the opponent has cooperated more than 60% of the time, it will continue cooperating; otherwise, it will defect. The strategy utilizes the given random generator provided by Axelrod to make decisions.

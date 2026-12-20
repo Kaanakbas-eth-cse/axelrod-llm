@@ -1,0 +1,26 @@
+This code implements a Tit-for-Tat strategy with a probabilistic element. 
+
+It starts by cooperating in the first round, and then mirrors the opponent's previous move in subsequent rounds. However, with a small probability (controlled by the `p` variable), it randomly defects instead of mirroring.
+
+This combines the simplicity of Tit-for-Tat with a degree of unpredictability that can be useful against opponents who are too easily predictable.
+
+
+
+```python
+from axelrod import Action, Player
+import math
+
+class LLMStrategy(Player):
+  def __init__(self):
+    super().__init__()
+    self.p = 0.1  # Probability of random defection
+
+  def strategy(self, opponent):
+    if len(self.history) == 0:
+      return Action.C
+    if self._random.random() < self.p:
+      return Action.D
+    return Action(opponent.history[-1]) 
+``` 
+
+

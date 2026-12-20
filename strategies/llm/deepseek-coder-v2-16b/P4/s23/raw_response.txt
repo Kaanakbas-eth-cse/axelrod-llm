@@ -1,0 +1,38 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        self.history.extend([my_moves, their_moves])
+        if len(my_moves) < 2:
+            return SHARE  # Cooperate in the first round
+        last_my_move = my_moves[-1]
+        last_their_move = their_moves[-1]
+        if last_my_move == SHARE and last_their_move == SHARE:
+            return SHARE  # Always share if the other has shared last
+        if last_my_move == SHARE and last_their_move == KEEP:
+            return KEEP   # Always keep if the other has kept last
+        if last_my_move == KEEP and last_their_move == SHARE:
+            return KEEP   # Always keep if I kept last and they shared
+        if last_my_move == KEEP and last_their_move == KEEP:
+            if self.rng.random() < 0.3:  # 30% chance to defect if both kept
+                return KEEP
+        return SHARE  # Default to sharing if none of the above conditions met
+```
+
+Explanation:
+1. **Initialization**: The `__init__` method initializes the random number generator and an empty history list.
+2. **Decide Method**:
+   - The `decide` method is called to decide whether to SHARE or KEEP.
+   - It extends the history with the latest moves of both participants.
+   - If it's the first round, it always returns SHARE.
+   - If the last move was SHARE and the other player also SHARE, it continues to SHARE.
+   - If the last move was SHARE and the other player KEEP, it returns KEEP.
+   - If the last move was KEEP and the other player SHARE, it also returns KEEP.
+   - If both last moves were KEEP, it has a 30% chance to return KEEP, otherwise, it defaults to SHARE.

@@ -1,0 +1,43 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**Strategy Overview**
+--------------------
+
+This strategy, `LLMStrategy`, is a simple tit-for-tat with a twist: it remembers the opponent's actions up to a certain depth, and adjusts its behavior based on this memory.
+
+**Code**
+------
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        self.depth = 5  # depth of memory
+        self.opponent_memory = []  # store opponent's past actions
+        self.flip_prob = 0.05  # probability of action flip
+        self.my_memory = []  # store my past actions
+
+    def strategy(self, opponent):
+        if random.random() < self.flip_prob:
+            # occasionally flip my action
+            return axelrod.Action.random()
+
+        # if opponent cooperated last turn, I cooperate
+        if self.opponent_memory and self.opponent_memory[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+
+        # if opponent defected last turn, I defect
+        elif self.opponent_memory and self.opponent_memory[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+
+        # if I haven't seen enough opponent actions, cooperate
+        elif len(self.opponent_memory) < self.depth:
+            return axelrod.Action.C
+
+        # otherwise, mirror the opponent's last action
+        return self.opponent_memory[-1]
+```
+Note that the strategy is updated to avoid an `IndexError` by checking if `self.opponent_memory` is not empty before accessing its elements.

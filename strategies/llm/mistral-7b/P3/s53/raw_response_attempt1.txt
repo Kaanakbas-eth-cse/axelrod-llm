@@ -1,0 +1,32 @@
+ Here's a simple LLMStrategy that plays the Tit-For-Tat game in the iterated Prisoner's Dilemma tournament. This strategy cooperates initially and responds to the opponent's previous action in each round. If the opponent has been cooperative, it continues to cooperate; otherwise, it defects. The strategy also accounts for the possibility of mistakes in action execution.
+
+```python
+from axelrod import Player, Action, CHECK_FREQUENCY
+import math, random, itertools
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = [2, 0]
+
+    def strategy(self, opponent):
+        self.history, opponent.history = zip(*sorted(itertools.chain(self.history, opponent.history), key=lambda x: x[0]))
+        current_round = len(self.history)
+        if current_round < 2:
+            return Action.C
+
+        my_last_action = self.history[-1][1]
+        opponent_last_action = opponent.history[-1][1]
+        if my_last_action == opponent_last_action == Action.C:
+            return Action.C
+        elif my_last_action == Action.C:
+            return Action.D
+        elif opponent_last_action == Action.C:
+            return Action.C
+        else:
+            return Action.D
+
+    def check_frequency(self, n_games):
+        return CHECK_FREQUENCY.NEVER
+```
+
+In this implementation, the `LLMStrategy` class extends `axelrod.Player`, which provides the required interface for the tournament. The `strategy()` method calculates and returns the appropriate action based on the strategy's logic and the game's history. The `check_frequency()` method sets the checking frequency to never, as it is not needed in this implementation.

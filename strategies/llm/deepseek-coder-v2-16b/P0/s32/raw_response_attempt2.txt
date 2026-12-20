@@ -1,0 +1,16 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent is a copy of this strategy
+        if any(isinstance(opponent, t) for t in [LLMStrategy]):
+            # If so, mimic the opponent's last move
+            if opponent.history:
+                return opponent.history[-1]
+        # Otherwise, default to cooperating
+        return axelrod.Action.C
+```
+
+This strategy class, LLMStrategy, inherits from axelrod.Player. It uses a simple strategy: if the opponent is a copy of this strategy, it mimics the opponent's last move; otherwise, it cooperates. The check for opponent type is based on introspection, looking for instances of LLMStrategy in the list of the opponent's classes. The history of actions is accessed from opponent, and the last action is used as a guideline for the current action.

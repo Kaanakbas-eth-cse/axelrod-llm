@@ -1,0 +1,32 @@
+ Here is a Python code for a strategy named `LLMStrategy` that cooperates for the first few rounds and then switches to a tit-for-tat approach, focusing on mutual cooperation. This strategy values cooperation but also considers previous actions of the opponent.
+
+```python
+from axelrod import Action, Player, OPPONENT, INDIVIDUAL_SCORING
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def __init__(self, deterministic=True):
+        super().__init__(deterministic=deterministic)
+        self.cooperation_window = 20
+        self.cooperative_moves = 0
+        self.opponent_history = []
+
+    def strategy(self, opponent):
+        if len(self.opponent_history) == 0:
+            return Action.C
+
+        if self.cooperative_moves < self.cooperation_window and opponent.latest_action(self) == Action.C:
+            self.cooperative_moves += 1
+            return Action.C
+        elif self.cooperative_moves >= self.cooperation_window and opponent.latest_action(self) == Action.D:
+            return opponent.latest_action(self)
+        else:
+            return self._random.random() > 0.5 and Action.C or Action.D
+
+    def update_opponent_history(self, opponent):
+        self.opponent_history = opponent.history[0:len(self.opponent_history)+1]
+```
+
+In this code, the `LLMStrategy` cooperates in the first 20 rounds (`self.cooperation_window`) and then mirrors the opponent's last action (`tit-for-tat`). If the opponent defects after the cooperation window, the strategy will defect as well. The strategy is deterministic if provided with the `deterministic=True` argument during instantiation.

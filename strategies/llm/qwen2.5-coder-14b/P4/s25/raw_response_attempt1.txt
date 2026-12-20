@@ -1,0 +1,27 @@
+In this repeated exchange game, the goal is to maximize the total payoff over the rounds. A successful strategy involves balancing cooperation (choosing SHARE) to gain mutual benefits and defection (choosing KEEP) to avoid being exploited. The strategy here uses a probabilistic approach to decide between SHARE and KEEP, influenced by the history of past moves. If the opponent has cooperated more than defected, the strategy is more likely to cooperate; otherwise, it defaults to defecting.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            # Start with a random choice to avoid predictable patterns
+            return self.rng.choice([SHARE, KEEP])
+        
+        # Calculate the ratio of SHARE to KEEP from the opponent's past moves
+        share_count = their_moves.count(SHARE)
+        keep_count = their_moves.count(KEEP)
+        if keep_count == 0:
+            share_ratio = 1.0
+        else:
+            share_ratio = share_count / keep_count
+        
+        # Decide based on the share ratio and a random threshold
+        if share_ratio > 2.0 and self.rng.random() < 0.8:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This strategy starts with a random choice to break potential cycles and then adapts based on the opponent's past behavior. It aims to encourage cooperation while being cautious of exploitation by using a probabilistic threshold.

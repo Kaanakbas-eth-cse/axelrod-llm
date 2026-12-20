@@ -1,0 +1,29 @@
+ Here's a corrected version of the LLMStrategy that follows the contract:
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    def __init__(self, _):
+        super().__init__()
+        self.history = []
+        self.opponent_history = []
+
+    def strategy(self, opponent):
+        self.history.append(self.action)
+        self.opponent_history += opponent.history[1:]  # exclude the first action of opponent (self.action)
+
+        # Determine the number of times opponent has cooperated and defected in the past 'n' rounds
+        cooperation_count = sum(1 for action in self.opponent_history[-20:] if action == Action.C)
+        defection_count = len(self.opponent_history[-20:]) - cooperation_count
+
+        # If opponent has cooperated more than defected in the past 20 rounds, cooperate
+        if cooperation_count > defection_count:
+            return Action.C
+
+        # Otherwise, defect
+        return Action.D
+```
+
+This strategy keeps track of its own and the opponent's past actions and calculates the number of times the opponent has cooperated and defected in the past 20 rounds. If the opponent has cooperated more than defected, the strategy will cooperate; otherwise, it will defect.

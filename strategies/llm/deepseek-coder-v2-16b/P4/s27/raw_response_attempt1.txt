@@ -1,0 +1,37 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # First move is to SHARE as there's no history yet
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        
+        # If the other player has a history of SHARE, return SHARE with a 60% chance
+        # Otherwise, return KEEP with a 60% chance
+        if their_last_move == SHARE:
+            if self.rng.random() < 0.6:
+                return SHARE
+            else:
+                return KEEP
+        else:
+            if self.rng.random() < 0.6:
+                return KEEP
+            else:
+                return SHARE
+```
+
+Explanation:
+1. Import necessary modules.
+2. Define a class `MyTrader` that inherits from `Trader`.
+3. In the constructor (`__init__`), initialize `self.rng` for random number generation.
+4. In the `decide` method:
+   - If there's no history (`my_moves` or `their_moves` is empty), return `SHARE`.
+   - Otherwise, based on the last move of the other player (`their_last_move`), decide to `SHARE` or `KEEP` with a 60% probability.
+   - This strategy is a simple probabilistic rule based on the last move of the opponent, aiming to explore cooperation (SHARE) and competition (KEEP) based on the opponent's behavior.

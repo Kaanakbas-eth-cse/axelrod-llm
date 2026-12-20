@@ -1,0 +1,31 @@
+This strategy, inspired by tit-for-tat, adapts to the opponent's behavior over time. It starts by cooperating, then mirrors the opponent's previous move. If the opponent defects consecutively, the strategy defects for a few rounds to punish. Randomness is introduced to avoid predictability, especially against exploitative strategies.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.rounds_defected = 0
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        
+        if opponent.history[-1] == axelrod.Action.D:
+            self.rounds_defected += 1
+            if self.rounds_defected < 3:
+                return axelrod.Action.D
+            else:
+                self.rounds_defected = 0
+                if self._random.random() < 0.1:  # 10% chance to defect randomly
+                    return axelrod.Action.D
+                else:
+                    return axelrod.Action.C
+        else:
+            self.rounds_defected = 0
+            return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. It keeps track of consecutive defections by the opponent and responds accordingly, with a random element to avoid predictability.

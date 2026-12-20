@@ -1,0 +1,19 @@
+ Here is a simple strategy named "RandomLLM" that chooses to cooperate or defect randomly in each round.
+
+```python
+from axelrod import Player, Action
+import random
+import math
+
+class RandomLLM(Player):
+    name = 'RandomLLM'
+
+    def strategy(self, opponent):
+        # Chooses to cooperate or defect randomly
+        if random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy uses the `random.random()` method to generate a random number between 0 and 1, and if the number is less than 0.5, it chooses to cooperate, otherwise it chooses to defect. It follows the contract by inheriting from the `axelrod.Player` class, defining the `strategy` method, and using only the provided imports.

@@ -1,0 +1,20 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Get a random number between 0 and 1
+        random_num = self._random.random()
+
+        # If random number is less than 0.3, cooperate
+        if random_num < 0.3:
+            return ax.Action.C
+        # Otherwise, defect
+        else:
+            return ax.Action.D
+```
+
+This strategy, which we'll call "LLMStrategy", is a simple random choice between cooperation and defection. The probability of cooperation is set to 0.3, which can be adjusted as needed. In each round, the strategy generates a random number between 0 and 1, and cooperates if the number is less than 0.3. Otherwise, it defects. This strategy does not learn or adapt based on the opponent's past behavior.

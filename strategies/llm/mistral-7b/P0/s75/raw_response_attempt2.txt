@@ -1,0 +1,29 @@
+ Here is a corrected version of the LLMStrategy for the iterated prisoner's dilemma tournament. The strategy is a simple tit-for-tat, which cooperates in the first round and mimics the opponent's previous move in the subsequent rounds.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+    name = "LLM_TitForTat"
+
+    def strategy(self, opponent):
+        self.history = copy.deepcopy(self.history)
+        self.opponent_history = copy.deepcopy(opponent.history)
+
+        if not self.history:  # first round
+            return Action.C
+
+        if len(self.history) > len(self.opponent_history):
+            history_len_diff = len(self.history) - len(self.opponent_history)
+            self.opponent_history += [Action.C] * history_len_diff
+
+        last_action = self.opponent_history[-1]
+        if last_action == Action.C:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy class named LLM_TitForTat inherits from the Player class provided by Axelrod. The strategy() method takes the opponent as input and returns the next action to be taken, either Action.C or Action.D. It keeps track of its own history and the opponent's history using the lists provided by Axelrod. It cooperates in the first round and then mimics the opponent's previous move.

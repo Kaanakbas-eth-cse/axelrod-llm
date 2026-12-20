@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ # Count the number of cooperative actions
+ cooperation_count = sum(1 for action in history if action == Action.C)
+
+ # Calculate the proportion of cooperative actions
+ cooperation_ratio = cooperation_count / len(history)
+
+ # If the opponent has cooperated more, cooperate; otherwise, defect
+ if cooperation_ratio > 0.5:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This code defines a strategy called LLMStrategy that cooperates if the opponent has cooperated more than half the time in the history of actions. It uses the provided `axelrod.Player` class and the given `axelrod.Action.C` and `axelrod.Action.D` constants. The strategy uses the `self.history` and `opponent.history` attributes to access past actions and the `random` library's generator provided by Axelrod to generate random numbers.

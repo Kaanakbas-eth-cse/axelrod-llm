@@ -1,0 +1,25 @@
+**Repeated Exchange Game Strategy**
+=====================================
+
+**Description**: A MyTrader class implementing a simple tit-for-tat strategy with a random element, allowing for occasional cooperation even after a participant has been cheated.
+**Strategy**: The trader starts by cooperating (sharing) in the first round. From then on, it mirrors its opponent's moves, except with a 20% probability of switching to the other move.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # first round
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if self.rng.random() < 0.2:
+            # 20% chance to switch
+            return KEEP if my_last_move == SHARE else SHARE
+        else:
+            # mirror opponent's last move
+            return SHARE if their_last_move == SHARE else KEEP
+```
+
+Note that the `random` import is used to generate the random number for the 20% probability of switching moves. The `my_moves` and `their_moves` lists are used to access the last moves made by both participants, which are used to mirror their moves and occasionally switch.

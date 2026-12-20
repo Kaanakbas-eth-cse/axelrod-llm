@@ -1,0 +1,30 @@
+ Here's a corrected version of the LLMStrategy, which addresses the AttributeError issue:
+
+```python
+from axelrod import Action, Player
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = [a for a in self.history if len(self.history) > a >= 0]
+        opponent_history = [a for a in opponent.history if len(opponent.history) > a >= 0]
+
+        if not self_history or not opponent_history:
+            return Action.C
+
+        num_previous_cooperation = sum(1 for _ in zip(self_history[-20:], opponent_history[-20:]) if _ == (Action.C, Action.C))
+
+        if num_previous_cooperation / 20 > 0.7:
+            return Action.D
+        elif num_previous_cooperation / 20 < 0.3:
+            return Action.C
+        else:
+            flip = self._random.random()
+            return Action.D if flip < 0.05 else Action.C
+```
+
+In this version, I fixed the AttributeError issue by initializing `self_history` and `opponent_history` as lists containing the last 20 actions for each player. The strategy then looks at the number of cooperations between the two players in the last 20 actions, and determines whether to defect or cooperate based on that number. If there is a high number of cooperations, it is less likely to cooperate; if there is a low number of cooperations, it is more likely to cooperate. A small random factor is also added to account for potential mistakes.

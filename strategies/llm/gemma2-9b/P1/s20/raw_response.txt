@@ -1,0 +1,31 @@
+This Python code implements a simple strategy for the Iterated Prisoner's Dilemma that starts by cooperating and then defects after observing a previous defection. 
+
+It leverages the `axelrod` library for interacting with the tournament framework.
+
+```python
+from axelrod import Action, Player
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.D:
+            return Action.D
+        return Action.C
+```
+
+
+
+**Explanation:**
+
+* **`LLMStrategy` Class:** Defines the player's strategy, inheriting from `axelrod.Player`.
+
+* **`strategy(self, opponent)` Method:** 
+    -  Determines the action (Cooperate or Defect) for the current round based on the opponent's history.
+    -  **Initial Cooperation:**  If it's the first round (`len(self.history) == 0`), the player always cooperates (Action.C).
+    -  **Tit for Tat:** If the opponent defected in the previous round (`opponent.history[-1] == Action.D`), the player defects in response (Action.D). Otherwise, the player cooperates (Action.C). 
+
+
+
+
+Let me know if you'd like to explore other Iterated Prisoner's Dilemma strategies!

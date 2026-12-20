@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    description = "A strategy that cooperates if it's ahead in the match, defects otherwise."
+
+    def strategy(self, opponent):
+        self_score, opponent_score = sum(map(self.score, self.history[-200:])), sum(map(self.score, opponent.history[-200:]))
+        if self_score > opponent_score:
+            return Action.C
+        elif self_score < opponent_score:
+            return Action.D
+        else:
+            # In case of a tie, defect to avoid getting trapped in a cycle of cooperation
+            return Action.D
+
+    def score(self, action):
+        if action == self.action(self.opponent):
+            return 3.0
+        elif self.action(self.opponent) == Action.C:
+            return 5.0
+        else:
+            return 1.0
+```
+
+This code defines a player strategy called LLM (Long-Run Match) for the Iterated Prisoner's Dilemma game. The strategy keeps track of the scores of itself and its opponent over the past 200 moves, and cooperates if it's ahead, defects if it's behind, and defects in case of a tie to avoid getting trapped in a cycle of cooperation. The strategy's score function is also defined to match the payoff structure of the game.

@@ -1,0 +1,27 @@
+ Here is a Python code for the LLMStrategy in the iterated prisoner's dilemma tournament:
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ # Calculate the average action of the opponent
+ avg_opponent_action = sum(opponent_action for _,_,opponent_action in history) / len(history)
+
+ # Probability of cooperating based on opponent's average action
+ prob_cooperate = 0.7 + 0.3 * (1 - math.exp(-4 * (avg_opponent_action - 0.5)))
+
+ # Flip the action due to mistake with the given probability
+ if random.random() < self._random.random():
+ action = Action.D if random.random() < prob_cooperate else Action.C
+ else:
+ action = Action.C if random.random() < prob_cooperate else Action.D
+
+ return action
+```
+
+This code defines a strategy named LLMStrategy that cooperates with a probability based on the opponent's average action in the past. The strategy also accounts for the possibility of mistakes by checking a separate randomness generator provided by the game environment.

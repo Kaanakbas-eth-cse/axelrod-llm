@@ -1,0 +1,27 @@
+To succeed in the iterated prisoner's dilemma tournament, we need a strategy that balances cooperation to maximize mutual benefit while also protecting against exploitation. A good approach is to start with cooperation but switch to defection if the opponent defects more than a certain threshold. This strategy is known as "Tit for Tat" with a forgiveness mechanism. By keeping track of past actions, we can adapt our strategy dynamically to respond to the opponent's behavior.
+
+Here's the implementation of the strategy:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperation_threshold = 0.6  # Threshold to determine if opponent is cooperative
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Cooperate on the first move
+
+        # Calculate the ratio of cooperation in the opponent's history
+        cooperation_ratio = opponent.history.count(axelrod.Action.C) / len(opponent.history)
+
+        # Decide action based on cooperation ratio
+        if cooperation_ratio > self.cooperation_threshold:
+            return axelrod.Action.C  # Cooperate if opponent is cooperative
+        else:
+            return axelrod.Action.D  # Defect if opponent is not cooperative
+```
+
+This strategy initializes with cooperation and then assesses the opponent's past behavior. If the opponent has cooperated more than 60% of the time, the player continues to cooperate. Otherwise, the player defects. This approach aims to build trust when possible while being cautious of exploitation.

@@ -1,0 +1,29 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=============================================
+
+This code implements a strategy for the iterated prisoner's dilemma using the Axelrod library.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if self._random.random() < 0.05:
+            # Randomly flip the action with a 5% probability
+            return axelrod.Action.random()
+
+        # Calculate the probability of cooperation based on past actions
+        cooperation_prob = 0.7
+        if opponent.history and opponent.history[-1] == axelrod.Action.C:
+            cooperation_prob *= 0.9
+
+        if cooperation_prob > self._random.random():
+            # Cooperate with a higher probability if opponent cooperated last round
+            return axelrod.Action.C
+        else:
+            # Defect otherwise
+            return axelrod.Action.D
+```
+
+This strategy uses a combination of randomization and observation of past actions to determine its next move. It cooperates with a higher probability if the opponent cooperated last round, but also randomly flips its action with a 5% probability to introduce some noise.

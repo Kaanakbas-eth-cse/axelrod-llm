@@ -1,0 +1,24 @@
+ The strategy I will implement is called Tit-for-Tat, which is a popular strategy in repeated games. It starts cooperative and then mimics the opponent's previous move.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = np.random.default_rng()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves and not their_moves:
+            return SHARE
+        if len(my_moves) > len(their_moves):
+            my_moves = my_moves[-len(their_moves):]
+        strategy = MyTrader()
+        strategy.history = my_moves + their_moves
+        return SHARE if all(move == SHARE for move in strategy.history) else KEEP
+```
+
+This code defines a class `MyTrader` that mimics the behavior of Tit-for-Tat strategy. It stores past moves in a history list, and in each round, it returns SHARE if all past moves were SHARE, otherwise it returns KEEP. The `MyTrader` instance is used to simulate the behavior of the opponent in the decision function.

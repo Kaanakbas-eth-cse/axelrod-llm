@@ -1,0 +1,36 @@
+The iterated prisoner's dilemma (IPD) is a classic model in game theory used to analyze the evolution of cooperation in populations. The provided payoff matrix and mutation rate introduce an element of noise and non-determinism into the game, making strategies that rely solely on past actions less predictable and potentially more robust.
+
+The strategy provided below uses a probabilistic approach to decide between cooperating (C) and defecting (D). It considers the history of both the player and its opponent to make decisions, but introduces a small probability of random deviation to account for the mutation rate. This strategy aims to balance exploration and exploitation by occasionally deviating from the most successful past behavior.
+
+Here is the Python code implementing the described strategy:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:  # First move: Cooperate
+            return axelrod.Action.C
+
+        # Calculate the probability of cooperating based on opponent's history
+        cooperate_count = opponent.history.count(axelrod.Action.C)
+        defect_count = opponent.history.count(axelrod.Action.D)
+        if cooperate_count + defect_count == 0:
+            cooperate_probability = 0.5  # Equal chance if history is empty
+        else:
+            cooperate_probability = cooperate_count / (cooperate_count + defect_count)
+
+        # Apply mutation rate
+        mutation = self._random.random() < 0.05
+        if mutation:
+            return axelrod.Action.D if cooperate_probability > 0.5 else axelrod.Action.C
+
+        # Otherwise, decide based on the probability
+        return axelrod.Action.C if self._random.random() < cooperate_probability else axelrod.Action.D
+```
+
+This strategy works as follows:
+1. On the first move, it always cooperates.
+2. For subsequent moves, it calculates the probability of cooperation based on the opponent's past actions.
+3. It then flips a coin to decide whether to mutate. If mutated, it defects if the probability of cooperating is greater than 0.5, otherwise it cooperates.
+4. If not mutated, it decides to cooperate or defect based on the previously calculated probability.

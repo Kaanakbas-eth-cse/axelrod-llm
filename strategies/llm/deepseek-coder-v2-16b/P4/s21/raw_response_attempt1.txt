@@ -1,0 +1,30 @@
+ Here's the Python code for the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE
+        my_last_move = my_moves[-1]
+        their_last_move = their_moves[-1]
+        if my_last_move == SHARE and their_last_move == SHARE:
+            return SHARE
+        elif my_last_move == SHARE and their_last_move == KEEP:
+            return KEEP
+        elif my_last_move == KEEP and their_last_move == SHARE:
+            return KEEP
+        elif my_last_move == KEEP and their_last_move == KEEP:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This strategy starts by inheriting from the `Trader` class and initializing a random number generator. In the `decide` method, it shares if it's the first move or if both parties shared in the last round. If it shared and the other party kept, it keeps. If it kept and the other party shared, it also keeps. If both kept, it makes a random decision between share and keep with a 50% probability.

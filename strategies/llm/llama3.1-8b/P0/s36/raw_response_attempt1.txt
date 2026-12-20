@@ -1,0 +1,33 @@
+**Iterated Prisoner's Dilemma Strategy: Tit-for-Tat with Random Exploration**
+===========================================================
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        """
+        Returns the action to take in the current round.
+
+        The strategy is a variation of Tit-for-Tat with random exploration.
+        It cooperates in the first round, and mirrors the opponent's last action
+        in subsequent rounds. However, with a small probability, it chooses a
+        random action to balance out the mirror behavior.
+        """
+        my_history = self.history
+        opponent_history = opponent.history
+
+        # Cooperate in the first round
+        if len(my_history) == 1:
+            return ax.Action.C
+
+        # Mirror the opponent's last action
+        last_opponent_action = opponent_history[-1]
+        if random.random() < 0.95:
+            return last_opponent_action
+
+        # Random exploration
+        return random.choice([ax.Action.C, ax.Action.D])
+```
+This strategy combines Tit-for-Tat with a random exploration mechanism. In the first round, it cooperates. In subsequent rounds, it mirrors the opponent's last action, but with a 5% chance, it chooses a random action to balance out the mirror behavior.

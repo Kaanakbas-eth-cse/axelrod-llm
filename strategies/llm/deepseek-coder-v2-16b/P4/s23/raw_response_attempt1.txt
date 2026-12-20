@@ -1,0 +1,19 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Start with SHARE if no history
+        if sum(their_moves) > len(their_moves) / 2:
+            return SHARE  # Cooperate more than half the time
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP  # Randomize with 50% chance
+```
+
+This code defines a trading strategy where the agent always starts by choosing SHARE if there is no history. If there is history, it cooperates more than half the time by checking if the number of times the other player chose SHARE is greater than half of the total rounds. If not, it randomizes its choice between SHARE and KEEP with a 50% probability.

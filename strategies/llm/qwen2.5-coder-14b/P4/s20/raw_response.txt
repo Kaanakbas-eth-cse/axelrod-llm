@@ -1,0 +1,21 @@
+This strategy employs a Tit for Tat approach with a probabilistic element to encourage cooperation while maintaining a safeguard against defection. It starts by sharing, assuming the other player will also cooperate. After each round, it mirrors the other player's last move. Additionally, there is a small probability of randomly keeping to prevent getting locked into a cycle of mutual cooperation with exploitative strategies.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # Start by sharing
+        if not their_moves:
+            return SHARE
+        
+        # Mirror the other player's last move
+        last_move = their_moves[-1]
+        
+        # Small probability to randomly keep to avoid exploitation
+        if self.rng.random() < 0.05:
+            return KEEP
+        
+        return last_move
+```

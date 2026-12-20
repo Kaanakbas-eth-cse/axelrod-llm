@@ -1,0 +1,17 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+Here is the Python code for a basic iterated prisoner's dilemma strategy:
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if opponent cooperated last turn
+        if opponent.history and opponent.history[-1] == axelrod.Action.C:
+            # If opponent cooperated, cooperate with probability 0.7
+            return axelrod.Action.C if self._random.random() < 0.7 else axelrod.Action.D
+        # If opponent defected, defect with probability 0.8
+        return axelrod.Action.D if self._random.random() < 0.8 else axelrod.Action.C
+```
+This strategy uses a simple heuristic: cooperate with a higher probability if the opponent cooperated last turn, and defect with a higher probability if the opponent defected last turn. The exact probabilities are chosen to be 0.7 and 0.8, but these can be adjusted as desired. The strategy also uses the random number generator provided by the `axelrod` library to make truly random choices.

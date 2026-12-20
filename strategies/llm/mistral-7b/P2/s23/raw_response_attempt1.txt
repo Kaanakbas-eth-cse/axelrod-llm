@@ -1,0 +1,21 @@
+ Here is a Python code for a strategy called `LLMStrategy` that cooperates most of the time but also defects occasionally to avoid being exploited by opponents who might be using a similar cooperation-heavy strategy:
+
+```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate most of the time, but defect a small percentage to avoid being exploited
+        cooperation_threshold = 0.7
+        if len(self.history) > cooperation_threshold * len(self.opponent_history):
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy keeps track of the history of actions (cooperation and defection) and, if the number of cooperative actions exceeds 70% of the total number of actions, it cooperates. Otherwise, it defects. The percentage can be adjusted to suit different play styles.

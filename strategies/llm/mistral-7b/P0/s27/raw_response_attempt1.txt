@@ -1,0 +1,32 @@
+ Here's a simple Python implementation of the Tit-for-Tat strategy, a popular and successful strategy in the iterated Prisoner's Dilemma. The strategy mimics cooperation initially and then copies the opponent's last move.
+
+```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[1:] if self.history else []
+        opponent_history = opponent.history[1:] if opponent.history else []
+
+        if not self_history or not opponent_history:
+            return Action.C
+
+        if len(self_history) >= len(opponent_history):
+            return self_history[-1]
+        else:
+            return opponent_history[-1]
+```
+
+In this code:
+1. The `LLMStrategy` class is derived from `axelrod.Player`.
+2. The `strategy` method takes an opponent as argument and returns `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+3. The strategy looks back at the history of both players and initially chooses cooperation if no previous moves exist.
+4. If either player has no previous moves, the strategy defaults to cooperation.
+5. If the player's history contains more moves than the opponent's history, the strategy adopts the last move made by the opponent.
+6. Otherwise, the strategy copies its own last move.
+7. The strategy does not access any attributes or methods of the opponent beyond the provided history.
+8. For randomness, the `self._random` object is used, which Axelrod provides.

@@ -1,0 +1,35 @@
+**Repeated Exchange Game Strategy**
+====================================
+
+**Overview**
+------------
+
+The following Python code implements a strategy for a repeated exchange game using a Trader class that inherits from the `exchange.Trader` class.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 2 or len(their_moves) < 2:
+            return SHARE  # start with a cooperative move
+
+        # calculate the payoff differences
+        share_share_payoff_diff = 6 - 6
+        share_keep_payoff_diff = 0 - 10
+        keep_share_payoff_diff = 10 - 0
+        keep_keep_payoff_diff = 2 - 2
+
+        # calculate the probabilities of each move
+        p_share = (share_share_payoff_diff + share_keep_payoff_diff) / (share_share_payoff_diff + share_keep_payoff_diff + keep_share_payoff_diff + keep_keep_payoff_diff)
+        p_keep = 1 - p_share
+
+        # use the probabilities to make a decision
+        if self.rng.random() < p_share:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This strategy uses a simple probabilistic approach to decide whether to SHARE or KEEP in each round. It calculates the probabilities of each move based on the payoff differences and then uses these probabilities to make a decision. If the length of the move history is less than 2, it starts with a cooperative move (SHARE).

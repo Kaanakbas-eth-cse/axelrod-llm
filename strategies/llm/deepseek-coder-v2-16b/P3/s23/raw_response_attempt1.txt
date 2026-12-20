@@ -1,0 +1,28 @@
+ ```python
+import axelrod
+import random
+import math
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check for self-play to apply a different strategy
+        if opponent.__class__ == self.__class__:
+            # If opponent is the same strategy, cooperate
+            if opponent.history[-1] == 'C':
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            # For other opponents, use a probabilistic strategy
+            # Calculate the probability of defecting based on opponent's history
+            defect_prob = sum(opponent.history) / len(opponent.history) if opponent.history else 0.5
+            # Add a small noise term to account for the 0.05 chance of flipping
+            noise = 0.05
+            if self._random.random() < 0.5 - noise:
+                return axelrod.Action.C
+            elif self._random.random() < 0.5 + defect_prob - noise:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+```
+This strategy first checks if it is playing against a copy of itself. If so, it tends to cooperate if the opponent cooperated last round. Otherwise, it uses a probabilistic approach, cooperating with a 50% chance plus a small adjustment based on the opponent's history, which is perturbed by the 0.05 chance of flipping error.

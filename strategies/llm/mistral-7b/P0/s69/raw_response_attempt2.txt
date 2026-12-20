@@ -1,0 +1,53 @@
+ I apologize for the mistake in my previous response. Here's a corrected version of the code for an LLMStrategy in Python that addresses the issue you mentioned and follows the provided contract:
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+
+        if self.number_of_rounds is None:
+            self.number_of_rounds = history_length + 1
+
+        if history_length < self.number_of_rounds:
+            past_actions = self.history[-history_length:]
+            opponent_actions = opponent.history[-history_length:]
+        else:
+            past_actions = self.history[-self.number_of_rounds:]
+            opponent_actions = opponent.history[-self.number_of_rounds:]
+
+        def get_reward(history):
+            rewards = []
+            for i in range(len(history) - 1):
+                action1, action2 = history[i], history[i+1]
+                if action1 == action2:
+                    rewards.append(3)
+                elif action1 == Action.C and action2 == Action.D:
+                    rewards.append(0)
+                elif action1 == Action.D and action2 == Action.C:
+                    rewards.append(5)
+                else:
+                    rewards.append(1)
+            return sum(rewards) / len(rewards)
+
+        self_reward = get_reward(past_actions)
+        opponent_reward = get_reward(opponent_actions)
+
+        if self._random.random() < 0.5:
+            if self_reward > opponent_reward:
+                return Action.C
+            else:
+                return Action.D
+        else:
+            if self_reward > opponent_reward or self.number_of_rounds < self._tournament.num_rounds:
+                return Action.C
+            else:
+                return Action.D
+```
+
+This strategy uses the last few moves (up to the number of rounds specified in the contract) to compute rewards for the past actions, and uses a random decision-making mechanism to choose between cooperating or defecting. If the number of rounds has not been initialized yet, it will be set to the length of the history.

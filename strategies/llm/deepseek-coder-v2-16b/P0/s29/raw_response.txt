@@ -1,0 +1,20 @@
+ Here's a Python code block implementing a simple strategy for the iterated prisoner's dilemma tournament:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has cooperated at least once, cooperate; otherwise, defect.
+        if any(opponent_action == axelrod.Action.C for opponent_action in opponent.history):
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The method `strategy` checks if the opponent has ever cooperated in the past. If so, the strategy cooperates (`axelrod.Action.C`). If not, it defects (`axelrod.Action.D`).
+3. The strategy is based solely on the opponent's history, adhering to the constraints of the problem.
+
+This strategy is a basic tit-for-tat type, where it defaults to defecting if the opponent has never cooperated, but cooperates if it has witnessed any cooperation from the opponent.

@@ -1,0 +1,38 @@
+This code implements a Tit for Tat strategy with a forgiving element. It starts by cooperating and then mirrors the opponent's previous action. However, it will cooperate after a certain number of consecutive defections to avoid getting stuck in a fully defection loop.
+
+```python
+from axelrod import Player, Action, Strategy
+import math, random
+
+class LLMStrategy(Strategy):
+    def __init__(self):
+        super().__init__()
+        self.history = [] 
+        self.last_defection_count = 0
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        last_action = self.history[-1]
+        if last_action == Action.D:
+            self.last_defection_count += 1
+        else:
+            self.last_defection_count = 0
+        if self.last_defection_count > 5:
+            return Action.C
+        else:
+            return opponent.history[-1]
+```
+
+
+
+**Explanation:**
+
+*   **Inheritance:** The `LLMStrategy` class inherits from `axelrod.Player`, enabling it to participate in the tournament.
+*   **`strategy(self, opponent)`:** This method takes the opponent's history as input and returns either `Action.C` (Cooperate) or `Action.D` (Defect).
+*   **History Tracking:** `self.history` stores the player's past actions.
+*   **Forgiving Tit for Tat:** The strategy starts by cooperating. If the opponent defects, it defects in return.  However, if the opponent defects more than 5 times consecutively, the strategy switches to cooperating again. This allows the strategy to avoid getting stuck in a fully defection loop.
+
+
+
+**Remember:** This strategy is a starting point. You can modify it to explore other possibilities and find the best-performing strategy for your tournament.

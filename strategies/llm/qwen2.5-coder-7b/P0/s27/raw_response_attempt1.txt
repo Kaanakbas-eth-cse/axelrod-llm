@@ -1,0 +1,14 @@
+This solution implements a strategy that alternates between cooperation and defection based on the opponent's previous moves. If the opponent has defected more than cooperated, the player will defect; otherwise, they will cooperate. This strategy aims to exploit the opponent's tendencies while being unpredictable enough to deter exploitation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C
+        if opponent.defections > opponent.cooperations:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```

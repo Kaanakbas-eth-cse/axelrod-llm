@@ -1,0 +1,18 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has a history, check if it ends with a defect
+        if opponent.history:
+            if opponent.history[-1] == axelrod.Action.D:
+                return axelrod.Action.C
+        # Otherwise, use a random choice
+        return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The method `strategy(self, opponent)` decides the action based on the opponent's last action or a random choice if no history is available.
+3. It uses `opponent.history` to check if the opponent has a history, and specifically looks at the last action in that history. If the last action is a defect (`D`), the strategy cooperates (`C`). Otherwise, it makes a random choice between cooperate and defect.

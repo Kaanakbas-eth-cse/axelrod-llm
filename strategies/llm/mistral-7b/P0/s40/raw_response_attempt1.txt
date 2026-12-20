@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random, itertools
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ past_actions = list(itertools.chain(self.history, opponent.history))
+ cooperative_moves = sum(1 for action in past_actions if action == Action.C)
+
+ # Tit for Tat with a long memory, playing cooperatively at the start
+ if len(past_actions) < 200:
+ if self._random.random() < 0.2:
+ return Action.C
+
+ # Cooperate if opponent has been cooperative 3 out of the last 4 moves
+ if cooperative_moves >= 3 and len(past_actions) > 196:
+ return Action.C
+
+ # Otherwise, play the opposite of the opponent's last move
+ return opponent.last_action()
+```
+
+This Python code defines a strategy called LLMStrategy that plays the iterated prisoner's dilemma. It cooperates at the start (20% of the time) and plays cooperatively when the opponent has been cooperative 3 out of the last 4 moves. Otherwise, it plays the opposite of the opponent's last move. The strategy utilizes the given contract, accesses the history of past actions, and generates random numbers using the provided random generator.

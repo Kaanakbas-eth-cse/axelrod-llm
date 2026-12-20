@@ -1,0 +1,21 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+This strategy is a simple form of Tit-for-Tat, which starts by cooperating and then mirrors the opponent's previous action.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        history = self.history
+        if len(history) < 2:
+            return ax.Action.C
+        else:
+            if history[-1] == ax.Action.C:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `ax.Player`. The `strategy` method is where the decision to cooperate or defect is made. It uses the `history` attribute to determine the opponent's previous action, and mirrors it to determine the current action. If the history is not long enough to determine the previous action, it starts by cooperating.

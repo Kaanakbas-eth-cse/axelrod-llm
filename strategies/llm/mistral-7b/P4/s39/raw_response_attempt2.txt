@@ -1,0 +1,33 @@
+ I apologize for the previous mistake. Here's a revised version of the Python code that avoids the division by zero error and follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = np.random.RandomState()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        self.history.append((my_moves[-1], their_moves[-1]))
+
+        if len(my_moves) > 10 and len(their_moves) > 10:
+            frequency = self.count_frequency(my_moves, their_moves)
+            if frequency['SHARE_SHARE'] > frequency['OTHER'] + frequency['KEEP_KEEP']:
+                return SHARE
+            elif frequency['KEEP_KEEP'] > frequency['OTHER'] + frequency['SHARE_SHARE']:
+                return KEEP
+
+        return KEEP if self.rng.random() > 0.6 else SHARE
+
+    def count_frequency(self, my_moves, their_moves):
+        frequency = {'SHARE_SHARE': 0, 'KEEP_KEEP': 0, 'OTHER': 0}
+        for my_move, their_move in zip(my_moves[-11:], their_moves[-11:]):
+            frequency[my_move + '_' + their_move] += 1
+        return frequency
+```
+
+This strategy first checks if there's enough data from the past 10 moves to make an informed decision based on the frequency of past choices. If there's enough data, it uses the frequency of SHARE/SHARE, KEEP/KEEP, and other combinations to decide between SHARE and KEEP. If there isn't enough data, it randomly chooses between SHARE and KEEP.

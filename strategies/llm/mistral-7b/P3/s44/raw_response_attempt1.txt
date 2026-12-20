@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+        own_moves = [action for action, _ in self.history[-history_length:]]
+        opponent_moves = [action for _, action in opponent.history[-history_length:]]
+
+        own_cooperative = sum(own_move == Action.C for own_move in own_moves)
+        opponent_defensive = sum(opponent_move == Action.D for opponent_move in opponent_moves)
+
+        # Cooperate if the opponent has been mostly defensive or we have been mostly cooperative
+        if (opponent_defensive >= len(opponent_moves) - math.floor(len(opponent_moves) * 0.45)) or \
+           (own_cooperative >= len(own_moves) - math.floor(len(own_moves) * 0.45)):
+            return Action.C
+
+        # Defect otherwise or if the action was flipped by mistake
+        return Action.D if self._random.random() < 0.05 else self.random_action()
+```
+
+This Python code defines the LLMStrategy that follows the given contract. The strategy takes into account its own and the opponent's past moves by checking their frequency of cooperation and defense. It chooses to cooperate if the opponent has been mostly defensive or the player itself has been mostly cooperative. Otherwise, it chooses to defect or flips the action if there's a 5% chance of a mistake. The `self._random.random()` method is used for randomness provided by the tournament, and `self.random_action()` is used to handle the case where the action was flipped by mistake.

@@ -1,0 +1,36 @@
+Here is the corrected code block.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Get opponent's last action (if any)
+        opponent_last_action = opponent.history[-1] if opponent.history else None
+        # Get our last action (if any)
+        self_last_action = self.history[-1] if self.history else None
+        
+        # Flip coin with small probability
+        if random.random() < 0.05:
+            return ax.Action.C if self_last_action == ax.Action.C else ax.Action.D
+            return ax.Action.D if self_last_action == ax.Action.D else ax.Action.C
+        
+        # If opponent last played D, retaliate
+        if opponent_last_action == ax.Action.D:
+            return ax.Action.D
+        # If both have played the same action, continue
+        elif self_last_action == opponent_last_action:
+            return self_last_action
+        # If we last played C and opponent last played D, cooperate
+        elif self_last_action == ax.Action.C and opponent_last_action == ax.Action.D:
+            return ax.Action.C
+        # If we last played D and opponent last played C, defect
+        elif self_last_action == ax.Action.D and opponent_last_action == ax.Action.C:
+            return ax.Action.D
+        # If both have played a different action, defect
+        else:
+            return ax.Action.D
+```
+
+This strategy is a basic version of tit-for-tat, combined with a small probability of randomisation.

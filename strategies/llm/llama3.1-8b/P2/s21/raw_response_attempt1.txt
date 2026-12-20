@@ -1,0 +1,40 @@
+**Iterated Prisoner's Dilemma Strategy: Tit-for-Tat with Forgiveness**
+===========================================================
+
+We define a strategy that combines the Tit-for-Tat algorithm with a forgiveness mechanism, allowing the player to cooperate after an opponent's cooperation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        self.last_opponent_action = None
+
+    def strategy(self, opponent):
+        # Forgiveness: cooperate after 5 rounds without defecting
+        forgiveness_rounds = 5
+
+        # Check opponent's history for the last 5 rounds
+        history = opponent.history[-forgiveness_rounds:]
+        for action in history:
+            if action == axelrod.Action.D:
+                # If opponent defected, cooperate
+                return axelrod.Action.C
+
+        # Tit-for-Tat: mirror the opponent's last action
+        if self.last_opponent_action is None:
+            # If no past action, cooperate
+            return axelrod.Action.C
+
+        # Mirror the opponent's last action
+        return self.last_opponent_action
+
+    def reset(self):
+        self.last_opponent_action = None
+
+    def after_match(self, other):
+        # Update last opponent's action
+        self.last_opponent_action = other.history[-1]
+```
+
+This code defines a strategy that combines Tit-for-Tat with a forgiveness mechanism. The player will cooperate after 5 rounds without defecting, allowing for the possibility of mutual cooperation. The player will also mirror the opponent's last action, making it a Tit-for-Tat strategy. The `reset` method is used to reset the player's state after a match, and the `after_match` method is used to update the player's last opponent's action after a match.

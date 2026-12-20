@@ -1,0 +1,35 @@
+ Here is a simple strategy named `LLMStrategy` that uses the Tit-For-Tat approach with a small modification to handle the possibility of a mistake in the opponent's actions.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        if len(history) > 0:
+            last_opp_action = history[-1] if history[-1] is not None else history[-2]
+            if last_opp_action == Action.D:
+                # Punish opponents who defected in the past
+                return Action.D
+            elif sum(1 for action in history if action == Action.D) > math.ceil(len(history) * 0.15):
+                # If opponent defects too much, switch to defecting
+                return Action.D
+            else:
+                # Cooperate by default, mimicking opponent if necessary
+                return Action.C if len(history) > 10 else self._random.random() > 0.5
+        else:
+            # Random initial action
+            return Action.C if self._random.random() > 0.5 else Action.D
+```
+
+This strategy works as follows:
+1. It keeps track of the past actions between itself and the opponent.
+2. If the opponent defected in the past, it will defect as well.
+3. If the opponent has defected more than 15% of the time so far, it will defect as well.
+4. By default, it cooperates, but with a 50/50 chance of defecting during the first few moves.
+5. If there is no past history, it randomly decides whether to cooperate or defect.
+
+This strategy is a variant of the well-known Tit-For-Tat strategy, which cooperates by default and retaliates against defection. The modification allows for a small margin of error in the opponent's actions due to the possibility of mistakes.

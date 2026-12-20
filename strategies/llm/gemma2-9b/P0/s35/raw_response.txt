@@ -1,0 +1,16 @@
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 and len(opponent.history) == 0:
+            return Action.C
+        else:
+            return Action.C if self._random.random() < 0.5 else Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player` and implements a strategy for the iterated Prisoner's Dilemma.  The `strategy` method takes the opponent's history as input and returns either `Action.C` (cooperate) or `Action.D` (defect). It uses a 50% probability to choose between cooperating and defecting.
+
+
+
+Let me know if you have any other questions!

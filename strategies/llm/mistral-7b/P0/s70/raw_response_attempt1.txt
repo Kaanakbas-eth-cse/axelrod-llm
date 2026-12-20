@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_wins = sum(1 for a, o in zip(self.history, opponent.history) if a == Action.C and o != Action.C)
+        opp_wins = sum(1 for a, o in zip(self.history, opponent.history) if a != Action.C and o == Action.C)
+
+        if my_wins > opp_wins:
+            return Action.C
+        elif my_wins < opp_wins:
+            return Action.D
+        else:
+            return Action.random(self._random)
+```
+
+This code defines a class `LLMStrategy` that represents a player for an iterated prisoner's dilemma tournament. The player employs a strategy that bases its decision to cooperate or defect based on the number of wins it has against its opponent compared to the number of wins the opponent has against the player. The player also employs randomness to avoid being predictable.

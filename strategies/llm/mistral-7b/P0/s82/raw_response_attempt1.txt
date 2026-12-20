@@ -1,0 +1,23 @@
+ Here is a Python code block for a strategy named "Tit-for-Tat" in the iterated Prisoner's Dilemma tournament. This strategy cooperates on the first move and then mimics the opponent's previous move in the next round.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.last_move = None
+
+    def strategy(self, opponent):
+        if not self.history or len(self.history) <= 1:
+            return Action.C
+        self.last_move = self.history[-1][-1]
+        return self.last_move
+```
+
+In this code:
+1. The class `LLMStrategy` inherits from `axelrod.Player` which is a common base class for players in the Axelrod framework.
+2. The `__init__` method is a constructor that initializes the `last_move` attribute to None.
+3. The `strategy` method implements the core logic of the Tit-for-Tat strategy. If the history is empty or contains only one action (initial move), it returns `Action.C`. Otherwise, it retrieves the `last_move` from the history and returns it. This means the strategy will cooperate when the opponent starts with cooperation and defect if the opponent defected in the previous round.

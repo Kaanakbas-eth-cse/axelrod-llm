@@ -1,0 +1,26 @@
+ Here's a Python class `LLMStrategy` that inherits from `axelrod.Player` and implements a simple strategy based on the last-minute tit-for-tat (LTFT) principle, with a slight modification to defect if the opponent's defect ratio exceeds a threshold:
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    """
+    A strategy that mimics LTFT but defects if the opponent's defect ratio exceeds a threshold.
+    """
+    def strategy(self, opponent):
+        # If opponent has never cooperated, cooperate
+        if not any(opponent.history):
+            return axelrod.Action.C
+        # Otherwise, mimic LTFT but defect if opponent's defect ratio exceeds 0.3
+        if sum(opponent.history) / len(opponent.history) > 0.3:
+            return axelrod.Action.D
+        else:
+            # If the opponent has cooperated in the previous round, cooperate, otherwise defect
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+This strategy begins by cooperating unless it has observed the opponent defecting (or, in the case of an empty history, cooperating). If the opponent's defect ratio (sum of defects divided by total rounds) exceeds 0.3, the player defects in response to the next move. Otherwise, it follows the LTFT pattern, cooperating if the opponent cooperated last round and defecting if the opponent defected last round.

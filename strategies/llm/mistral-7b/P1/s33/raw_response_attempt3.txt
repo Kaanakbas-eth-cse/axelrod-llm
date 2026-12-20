@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = [action for action, _ in self.history]
+        opponent_history = [action for _, action in opponent.history]
+
+        cooperative_moves = sum(1 for action in self_history if action == Action.C)
+        cooperative_opponent_moves = sum(1 for action in opponent_history if action == Action.C)
+
+        if cooperative_opponent_moves > len(opponent_history) - cooperative_opponent_moves:
+            return Action.C
+
+        if len(opponent_history) > 50 and cooperative_moves > len(self_history) - cooperative_moves:
+            return Action.D
+
+        return self._random.random() > 0.5 and self._random.random() < 1 - (1 / (len(self_history) + 1))
+```
+
+This strategy, named LLM, keeps track of the number of cooperative moves made by itself and the opponent throughout the game. If the opponent has made a majority of cooperative moves, the strategy cooperates. If the player has made a majority of cooperative moves and the game has been going on for more than 50 rounds, the strategy defects. Additionally, the strategy randomly decides to defect in the beginning stages of the game as a countermeasure against other strategies that might take advantage of the initial cooperative moves. The randomness is generated using the provided random generator.

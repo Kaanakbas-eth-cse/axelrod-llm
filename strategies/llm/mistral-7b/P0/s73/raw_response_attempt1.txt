@@ -1,0 +1,23 @@
+ Here is a simple strategy named "RandomLLMStrategy" that cooperates with a probability of 0.75 and defects otherwise. This strategy follows the contract you've specified.
+
+```python
+from axelrod import Action, Player
+import random
+import math
+
+class RandomLLMStrategy(Player):
+    """
+    A random strategy that cooperates with a probability of 0.75.
+    """
+
+    name = "RandomLLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        """
+        Decides whether to cooperate or defect based on a probability of 0.75.
+        """
+        return Action.C if self._random.random() < 0.75 else Action.D
+```
+
+This strategy uses the `_random` object provided by Axelrod to generate a random number between 0 and 1. If the number is less than 0.75, it chooses to cooperate, otherwise it chooses to defect. The strategy name and version are also set to comply with Axelrod's conventions.

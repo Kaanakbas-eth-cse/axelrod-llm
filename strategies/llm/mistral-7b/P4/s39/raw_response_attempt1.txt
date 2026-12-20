@@ -1,0 +1,25 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Favor sharing if the opponent has been mostly sharing,
+        # and favor keeping if the opponent has been mostly keeping.
+        # Randomize the choice slightly to avoid always making the same move.
+
+        shares_ratio = sum(my_moves.count(SHARE) for my_move in my_moves) / len(my_moves)
+        their_shares_ratio = sum(their_moves.count(SHARE) for their_move in their_moves) / len(their_moves)
+
+        decision = SHARE if 0.5 < their_shares_ratio <= 1 or 0 <= their_shares_ratio < 0.3 else KEEP
+        decision = SHARE if math.isclose(shares_ratio, 1) else KEEP
+        decision = SHARE if self.rng.random() < 0.05 else decision
+
+        return decision
+```
+
+This Python code defines a simple strategy for the exchange game. The strategy chooses to share if the opponent has been mostly sharing, and keeps if the opponent has been mostly keeping, while also introducing a slight randomness to avoid predictability. The strategy is defined within the `MyTrader` class, which inherits from the provided `Trader` class, and contains a `decide` method that makes the decision based on the past moves of both the opponent and the agent itself. The `decide` method uses the provided `rng.random()` function for randomness, and the rest of the code calculates the ratios of shares among past moves for the agent and the opponent.

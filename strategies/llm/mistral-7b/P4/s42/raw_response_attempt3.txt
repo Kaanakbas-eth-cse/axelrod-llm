@@ -1,0 +1,20 @@
+ Here is a revised version of the Python code that follows the contract, addressing the NameError:
+
+```python
+from exchange import Trader, SHARE, KEEP
+from random import randint
+
+class MyTrader(Trader):
+    def __init__(self, rng=None):
+        self.rng = rng if rng is not None else randint
+
+    def decide(self, my_moves, their_moves):
+        # Keep a majority of 60% as SHARE and rest as KEEP
+        threshold = int(len(my_moves) * 0.6)
+        if my_moves.count(SHARE) >= threshold:
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this version, I have imported the `random` module, specifically the `randint` function, to generate random numbers. I also added the missing `__init__` method in the class `MyTrader` to initialize the random number generator (`self.rng`) with `randint` if one is not provided during instantiation. The `decide` method now checks the majority of past moves (60%) and decides whether to choose SHARE or KEEP based on that.

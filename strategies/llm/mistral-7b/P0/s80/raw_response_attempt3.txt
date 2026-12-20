@@ -1,0 +1,23 @@
+ I'm sorry for the confusion in my previous response. Here's a corrected version of the LLMStrategy:
+
+```python
+from axelrod import Action, Player, BaseStrategy
+import math, random
+
+class LLMStrategy(BaseStrategy):
+
+ def strategy(self, opponent):
+ if not opponent or len(opponent.history) < 2:
+ return Action.C
+
+ recent_games = max(100, len(opponent.history) - 10)
+ games_with_player = [game for game in self.history[-recent_games:] if game[0] == opponent]
+ games_opponent_cooperated = sum(1 for game in games_with_player if game[1] == Action.C)
+
+ if games_opponent_cooperated > (recent_games / 2):
+ return Action.C
+
+ return Action.D
+```
+
+This strategy looks at the past 100 actions of the opponent (or all actions if there are less than 100). If more than half of the games the opponent cooperated, the strategy also cooperates. Otherwise, it defects. The strategy also checks if the opponent is not defined (to avoid errors when facing a different strategy for the first time) and if the opponent's history is not empty (to avoid the IndexError that was mentioned).

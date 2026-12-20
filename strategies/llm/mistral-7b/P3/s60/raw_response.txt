@@ -1,0 +1,21 @@
+ ```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_self = self.history[-100:]
+        history_opponent = opponent.history[-100:]
+
+        coop_self = sum([action == Action.C for action in history_self])
+        coop_opponent = sum([action == Action.C for action in history_opponent])
+
+        if coop_self + coop_opponent >= 80:
+            return Action.C
+
+        self._random.random() > 0.8 and return Action.D
+```
+
+This code block creates a custom strategy called "LLM" that inherits from the `Player` class provided by the Axelrod library. The strategy determines its action in each round based on the last 100 actions of itself and its opponent. If the combined number of cooperative actions for both players in the past 100 rounds is 80 or more, the strategy chooses to cooperate. Otherwise, it decides to defect with a probability of 0.8. The strategy uses the random number generator provided by Axelrod to introduce randomness in its decision-making process.

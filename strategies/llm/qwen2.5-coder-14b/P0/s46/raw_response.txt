@@ -1,0 +1,22 @@
+In this scenario, the optimal strategy is to use a form of Tit-for-Tat, which is a well-known strategy in the iterated prisoner's dilemma. This strategy involves cooperating on the first move and then mirroring the opponent's previous move thereafter. This approach tends to foster cooperation and retaliate against defection, leading to a higher payoff over multiple rounds.
+
+Additionally, to adapt to the possibility of facing copies of the same strategy, a component of randomness is introduced. This prevents predictable behavior and can deter simple copying strategies from exploiting the player's actions.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If it's the first move, always cooperate
+        if not self.history:
+            return axelrod.Action.C
+        
+        # Otherwise, mimic the opponent's last move
+        last_opponent_move = opponent.history[-1]
+        
+        # Introduce a small probability of random choice to avoid strict copying
+        if self._random.random() < 0.05:
+            return self._random.choice([axelrod.Action.C, axelrod.Action.D])
+        
+        return last_opponent_move
+```

@@ -1,0 +1,20 @@
+ ```python
+from axelrod import Player, Action, OPPONENT, History
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+    version = "1.0"
+
+    def __init__(self, number_of_rounds=None):
+        super().__init__()
+        self.number_of_rounds = number_of_rounds
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        recent_opponent_actions = history[-self.number_of_rounds:] if self.number_of_rounds else opponent.history
+        if all(action == Action.C for action in recent_opponent_actions):
+            return Action.C
+        return Action.D
+```
+
+This code defines an LLMStrategy player that cooperates if the opponent has only cooperated in the last `number_of_rounds` (default is all rounds), otherwise it defects. It follows the contract by inheriting from axelrod.Player, implementing the strategy method and using the provided randomness generator.

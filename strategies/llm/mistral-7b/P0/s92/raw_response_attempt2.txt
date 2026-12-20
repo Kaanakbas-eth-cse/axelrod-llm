@@ -1,0 +1,19 @@
+ Here's a corrected version of the LLMStrategy that follows the contract:
+
+```python
+from axelrod import Player, Action, History
+
+class LLMStrategy(Player):
+    name = "LLM Corrected"
+
+    def strategy(self, opponent):
+        actions = set()
+        for action in opponent.history:
+            actions.add(action)
+        if len(actions) > 1:
+            if 15 * (self._random.random() - 0.5) < len(actions) - 1:
+                return Action.C
+        return Action.D
+```
+
+In this version, the strategy chooses cooperation if the opponent has played more than one action in the history, and defect otherwise. The probability of cooperation is proportional to the number of different actions the opponent has played minus one.

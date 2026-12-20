@@ -1,0 +1,22 @@
+ Here's a Python class `LLMStrategy` that inherits from `axelrod.Player` and implements a strategy based on the Last Move Model. This strategy cooperates if the opponent has cooperated in the last round, otherwise it defects.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Cooperate if the opponent cooperated last round
+        else:
+            return axelrod.Action.D  # Defect if the opponent defected last round
+```
+
+Explanation:
+1. The class `LLMStrategy` is defined by inheriting from `axelrod.Player`.
+2. The `strategy` method is overridden to implement the LLM (Last Move) model.
+3. If the history is empty (i.e., it's the first round), the strategy returns `axelrod.Action.C` (cooperate).
+4. If the opponent's last action was `axelrod.Action.C` (cooperate), the strategy also cooperates.
+5. If the opponent's last action was not `axelrod.Action.C` (defect), the strategy defects.

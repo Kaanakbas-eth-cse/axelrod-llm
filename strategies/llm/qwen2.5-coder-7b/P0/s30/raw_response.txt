@@ -1,0 +1,29 @@
+### Explanation:
+The Iterated Prisoner's Dilemma Tournament requires a strategy that can adapt based on the opponent's behavior over the 200 rounds. One effective approach is to use a Tit-for-Tat strategy with a bit of randomness to break any patterns the opponent might have. This strategy will cooperate initially and then mimic the opponent's previous move, but with a small probability of defecting to prevent exploitation.
+
+### Python Code:
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "Adaptive Tit-for-Tat"
+    classifier = {
+        'memory_depth': float('inf'),  # The memory grows with the history
+        'stochastic': True,
+        'inspects_history': True,
+        'manipulates_state': False,
+        'manipulates_opponent': False,
+    }
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # Cooperate initially
+        else:
+            # Defect with probability 0.1 to prevent exploitation
+            if self._random.random() < 0.1:
+                return axl.Action.D
+            else:
+                return opponent.history[-1]  # Mimic the opponent's last move
+```
+
+This strategy combines the simplicity of Tit-for-Tat with a tiny bit of noise to increase the complexity and make it harder for the opponent to exploit.

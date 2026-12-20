@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        opponent_defects = sum(opponent.history)
+        total_rounds = len(self.history)
+        if opponent_defects / total_rounds > 0.5:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+Explanation:
+1. The strategy class `LLMStrategy` inherits from `axelrod.Player`.
+2. In the `strategy` method, if the player's history is empty (i.e., no previous moves), it cooperates (`axelrod.Action.C`).
+3. It calculates the proportion of times the opponent has defected by dividing the number of times the opponent has defected (`opponent_defects`) by the total number of rounds (`total_rounds`).
+4. If this proportion is greater than 0.5, the player defects (`axelrod.Action.D`); otherwise, it cooperates.

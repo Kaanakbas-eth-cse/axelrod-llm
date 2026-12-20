@@ -1,0 +1,17 @@
+**Iterated Prisoner's Dilemma Strategy using Axelrod Library**
+===========================================================
+
+Here is a strategy that cooperates on the first round and then mirrors the opponent's action.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy cooperates in the first round, mirroring the behavior of Tit-for-Tat. It then mirrors the opponent's last action, adapting to the opponent's strategy.

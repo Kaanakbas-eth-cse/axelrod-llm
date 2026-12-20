@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+==============================================
+
+This code defines a strategy for the iterated prisoner's dilemma tournament. The strategy is a hybrid of tit-for-tat and tit-for-two-tats, with a small chance of defecting.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) < 2 or opponent.history[-1] == axelrod.Action.C:
+            # Cooperate on the first two rounds or if the opponent has cooperated
+            return axelrod.Action.C
+        else:
+            # Otherwise, mirror the opponent's last action with a 90% chance
+            if self._random.random() < 0.9:
+                return opponent.history[-1]
+            # or defect with a 10% chance
+            return axelrod.Action.D
+```
+
+This strategy works by:
+
+1. Cooperating on the first two rounds, or if the opponent has cooperated.
+2. Mirroring the opponent's last action with a 90% chance.
+3. Defecting with a 10% chance.
+
+This hybrid strategy balances cooperation and defection, while taking into account the opponent's past behavior.

@@ -1,0 +1,22 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=============================================
+
+This code defines a strategy for the iterated prisoner's dilemma game, prioritizing mutual cooperation.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # If the opponent has always cooperated, cooperate as well
+        if len(opponent.history) >= 2 and opponent.history[-2:] == ['C', 'C']:
+            return ax.Action.C
+        # If the opponent has defected in the last two rounds, defect
+        if len(opponent.history) >= 2 and opponent.history[-2:] == ['D', 'D']:
+            return ax.Action.D
+        # Otherwise, choose a random action
+        return random.choice([ax.Action.C, ax.Action.D])
+```
+
+This strategy uses a simple heuristic to decide between cooperation and defection based on the opponent's past actions. It prefers mutual cooperation but is willing to defect if the opponent appears to be exploiting it. The use of a random choice in the final case helps to avoid being predictable.

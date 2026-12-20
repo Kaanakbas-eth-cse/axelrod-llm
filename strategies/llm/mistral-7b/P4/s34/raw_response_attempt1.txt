@@ -1,0 +1,31 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, rng=random.Random()):
+        self.rng = rng
+
+    def decide(self, my_moves, their_moves):
+        # Keep a ratio of shares to keeps in past moves
+        shares_ratio = sum(1 for move in my_moves if move == SHARE) / len(my_moves)
+
+        # Keep a ratio of keeps to shares in past moves by the other player
+        their_keeps_ratio = sum(1 for move in their_moves if move == KEEP) / len(their_moves)
+
+        # Adjust the shares ratio based on the other player's keeping tendency
+        adjustment = math.ceil(their_keeps_ratio * 4) - math.floor(shares_ratio * 4)
+
+        # If the other player has kept more than 4 times as often as sharing, favor keeping
+        if adjustment > 4:
+            return KEEP
+        # If the other player has shared more than 4 times as often as keeping, favor sharing
+        elif adjustment < -4:
+            return SHARE
+        # Otherwise, make a random decision
+        else:
+            return SHARE if self.rng.random() > 0.5 else KEEP
+```
+
+This strategy maintains a ratio of shares to keeps in past moves and a ratio of keeps to shares in past moves by the other player. It adjusts its own sharing tendency based on the other player's keeping tendency, favoring keeping if the other player has kept more than 4 times as often as sharing, and favoring sharing if the other player has shared more than 4 times as often as keeping. If the other player's keeping and sharing tendencies are roughly equal, it makes a random decision.

@@ -1,0 +1,27 @@
+ Here is a simple strategy named "RandomLLM" that cooperates with a probability of 0.5 and defects otherwise. This strategy aims to mimic the base prisoner's dilemma game with a slight chance of mistakes.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class RandomLLM(Player):
+    """
+    A simple RandomLLM strategy that cooperates with a probability of 0.5
+    and defects otherwise.
+    """
+
+    def __init__(self, id, name="RandomLLM"):
+        super().__init__(id, name)
+
+    def strategy(self, opponent):
+        """
+        Returns C or D depending on the probability of cooperation.
+        """
+        if random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy will randomly select an action based on a 50/50 chance of cooperation. The chance of mistake is built-in using the random module, which generates numbers between 0 and 1, and the strategy chooses to cooperate if the number is less than 0.5.

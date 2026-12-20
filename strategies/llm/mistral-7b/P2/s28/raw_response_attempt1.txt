@@ -1,0 +1,40 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate initially, then respond to opponent's moves
+        self_history = self.history[-100:]
+        opponent_history = opponent.history[-100:]
+
+        # Cooperate for the first 50 rounds to build trust
+        if len(self_history) < 50:
+            return Action.C
+
+        # If opponent has cooperated more than defected in the last 50 moves, cooperate
+        if sum(opponent.action_counts[-50:][Action.C] > sum(opponent.action_counts[-50:][Action.D])) > 37:
+            return Action.C
+
+        # If opponent has defected more than cooperated in the last 10 moves, defect
+        if sum(opponent.action_counts[-10:][Action.D]) > sum(opponent.action_counts[-10:][Action.C]):
+            return Action.D
+
+        # Otherwise, defect with a probability based on the number of defects in the last 50 moves
+        if sum(opponent.action_counts[-50:][Action.D]) > 25:
+            return Action.D if self._random.random() < math.exp(-(sum(opponent.action_counts[-50:][Action.D]) - 25) / 100) else Action.C
+
+        # If no conditions are met, cooperate with a probability based on the total number of moves
+        if len(self_history) > 100:
+            return Action.C if self._random.random() < math.exp(-len(self_history) / 200) else Action.D
+
+        # In case of a tie or no move history, defect
+        return Action.D
+```
+
+This code defines a Player named LLMStrategy that cooperates initially and then adjusts its cooperative behavior based on the opponent's past moves. The strategy will cooperate more if the opponent has cooperated more, and defect more if the opponent has defected more, with some randomness to account for uncertainty.

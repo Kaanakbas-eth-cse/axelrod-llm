@@ -1,0 +1,36 @@
+ This strategy is based on the idea of tit-for-tat, a popular strategy in repeated games, but with a twist to punish inconsistency. The strategy maintains a 'score' for the opponent and responds with SHARE if the opponent has been fair (scores around 2 or higher), and KEEP otherwise.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import statistics
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.score = 0
+        self.rounds = 0
+
+    def decide(self, my_moves, their_moves):
+        self.rounds += 1
+
+        avg_score = statistics.mean(their_moves)
+        if avg_score < 2:
+            self.score -= 1
+            if self.score < 0:
+                self.score = 0
+        elif avg_score > 3:
+            self.score += 1
+            if self.score > 4:
+                self.score = 4
+
+        if self.score > 3:
+            return SHARE
+        elif self.score > 2:
+            return self.rng.random() > 0.5 and SHARE
+        else:
+            return KEEP
+```
+
+This strategy allows for some leniency (avoiding immediate retaliation) in the beginning but punishes the opponent more harshly if they continue to be unfair.

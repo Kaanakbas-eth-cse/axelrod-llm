@@ -1,0 +1,29 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        # Append the current actions to the history
+        self.history.append(self.last_move)
+        opponent.history.append(opponent.last_move)
+        
+        # Check the last move of the opponent
+        if len(opponent.history) >= 1:
+            last_move_opponent = opponent.history[-1]
+            if last_move_opponent == axelrod.Action.C:
+                # If the opponent cooperated last round, cooperate this round
+                return axelrod.Action.C
+            else:
+                # If the opponent defected last round, defect this round
+                return axelrod.Action.D
+        else:
+            # If no history, cooperate as a default action
+            return axelrod.Action.C
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The strategy method follows the contract by checking the last move of the opponent and making a decision based on that move. If the opponent has a history, it uses the last move to decide whether to cooperate or defect. If the opponent does not have a history, it cooperates by default. The history of the player and the opponent is updated with each round.

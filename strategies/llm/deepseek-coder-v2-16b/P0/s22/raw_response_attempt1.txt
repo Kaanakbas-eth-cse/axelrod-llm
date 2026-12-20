@@ -1,0 +1,22 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if the opponent has a history longer than 0
+        if len(opponent.history) == 0:
+            # If opponent has no history, default to cooperate
+            return axelrod.Action.C
+        
+        # Calculate the probability of cooperating based on the opponent's history
+        cooperate_prob = sum(opponent.history) / len(opponent.history)
+        
+        # Randomly decide to cooperate or defect based on the calculated probability
+        if self._random.random() < cooperate_prob:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+Explanation:
+This strategy selects actions based on the opponent's history. It first checks if the opponent has any history (i.e., if the length of `opponent.history` is 0), and if so, it defaults to cooperating. If the opponent has a history, it calculates the probability of cooperating based on the sum of the opponent's actions divided by the length of the history. It then uses this probability to decide whether to cooperate or defect, with the decision being random based on the opponent's history.

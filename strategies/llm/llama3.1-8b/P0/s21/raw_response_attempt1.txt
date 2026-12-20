@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**LLMStrategy Class**
+-------------------
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Keep track of opponent's past actions
+        opponent_history = opponent.history
+        if len(opponent_history) == 0:
+            # If opponent has no history, cooperate
+            return ax.Action.C
+        # Count the number of times opponent cooperated in the last 50 moves
+        coops = sum(1 for action in opponent_history[-50:] if action == ax.Action.C)
+        # If opponent cooperated more than 50% of the time, cooperate
+        if coops > 25:
+            return ax.Action.C
+        # Otherwise, defect
+        return ax.Action.D
+```
+
+This strategy, dubbed `LLM` for "Look at Last Moves", observes the opponent's past actions and adjusts its strategy accordingly. If the opponent has no history, it assumes the opponent is a "copy" of itself and cooperates. If the opponent has cooperated more than 50% of the time in the last 50 moves, the strategy cooperates as well, hoping to get a better payoff. Otherwise, it defects to gain a higher payoff in the event the opponent defects.

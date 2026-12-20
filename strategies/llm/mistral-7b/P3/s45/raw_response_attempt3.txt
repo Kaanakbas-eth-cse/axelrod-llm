@@ -1,0 +1,32 @@
+ ```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+
+        def cooperative_ratio(player):
+            return sum(1 for action in player.history[-history_length:] if action == Action.C) / history_length
+
+        my_coop_ratio = cooperative_ratio(self)
+        opp_coop_ratio = cooperative_ratio(opponent)
+
+        # Cooperate if both players are mostly cooperative
+        if my_coop_ratio > 0.6 and opp_coop_ratio > 0.6:
+            return Action.C
+
+        # If opponent has defected more than cooperated recently, defect
+        if opp_coop_ratio < 0.4:
+            return Action.D
+
+        # Otherwise, flip a coin
+        if self._random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a Player named "LLM" that bases its decisions on the past actions of both itself and its opponent. It calculates the cooperative ratio for each player (i.e., the proportion of actions that were cooperative) and makes a decision to cooperate if both players have a high cooperative ratio, defect if the opponent has a low cooperative ratio, or flips a coin otherwise. The strategy uses the given randomness generator provided by Axelrod.

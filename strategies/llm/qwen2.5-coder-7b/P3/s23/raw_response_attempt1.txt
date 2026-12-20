@@ -1,0 +1,24 @@
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    name = "LLM Strategy"
+    classifier = {
+        'stochastic': True,
+        'memory_depth': float('inf'),
+        'long_run_time': False,
+        'manipulates_opponent': False,
+    }
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        recent_opponent_cooperation = sum(opponent.history[-10:] == axl.Action.C)
+        if recent_opponent_cooperation > 5:
+            return axl.Action.C
+        elif recent_opponent_cooperation < 5:
+            return axl.Action.D
+        else:
+            return self._random.choice([axl.Action.C, axl.Action.D])
+```

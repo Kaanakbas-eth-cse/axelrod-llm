@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy: Tit for Tat with Forgiveness**
+===========================================================
+
+We implement a variant of the Tit for Tat strategy, which initially cooperates and mirrors the opponent's previous move, but allows for occasional defection to adapt to changing opponents.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.forgive_rounds = 10  # rounds to forgive opponent's defection
+        self.opponent_last_action = None
+
+    def strategy(self, opponent):
+        if len(self.history) < 2:
+            # Cooperate on the first move
+            return axelrod.Action.C
+        else:
+            # If opponent defected in previous round, cooperate only if opponent last cooperated
+            if self.opponent_last_action == axelrod.Action.D and self.history[-2] == axelrod.Action.C:
+                return axelrod.Action.C
+            elif self.opponent_last_action == axelrod.Action.D:
+                # Defect with a small probability to adapt to changing opponent
+                return axelrod.Action.D if self._random.random() < 0.2 else axelrod.Action.C
+            else:
+                # Mirror opponent's previous action
+                return self.opponent_last_action
+
+    def opponent_moved(self, action):
+        self.opponent_last_action = action
+```
+
+Note that the `opponent_moved` method is required to be implemented in the strategy class, but it does not affect the strategy's logic.

@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    def __init__(self, id):
+        super().__init__(id)
+
+    def strategy(self, opponent):
+        previous_rounds = min(len(self.history), len(opponent.history))
+        cooperative_moves = sum([1 for move in self.history[-previous_rounds:] if move == Action.C])
+        opponent_cooperative_moves = sum([1 for move in opponent.history[-previous_rounds:] if move == Action.C])
+
+        # Cooperate if the opponent has cooperated more than 70% of the time in the last few rounds
+        if opponent_cooperative_moves > math.floor(previous_rounds * 0.7):
+            return Action.C
+
+        # Defect otherwise
+        return Action.D
+```
+
+This strategy, named LLMStrategy, is designed to prioritize cooperation in the iterated prisoner's dilemma game. It keeps track of the number of cooperative moves by both itself and the opponent in the last few rounds and makes a decision to cooperate or defect based on the opponent's cooperative moves percentage. The strategy will cooperate if the opponent has cooperated more than 70% of the time in the last few rounds. If the opponent has cooperated less than or equal to 70%, the strategy will defect. The strategy does not access any other attribute or method of the opponent, as required by the contract.

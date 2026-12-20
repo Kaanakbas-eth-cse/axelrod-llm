@@ -1,0 +1,30 @@
+ Here's a corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves or not their_moves:
+            return SHARE  # Start with SHARE if no history
+        if sum(my_moves) > len(my_moves) / 2:
+            return SHARE  # Shifts to SHARE if I've shared more than half the time
+        if sum(their_moves) > len(their_moves) / 2:
+            return KEEP  # Shifts to KEEP if the other player has shared more than half the time
+        return SHARE if self.rng.random() < 0.5 else KEEP  # Random decision if no clear pattern
+```
+
+Explanation:
+1. **Initialization**: The class `MyTrader` inherits from `Trader` and initializes a random number generator (`self.rng`).
+2. **Decision Making**:
+   - If there is no history (`my_moves` or `their_moves` is empty), it defaults to `SHARE`.
+   - If the number of times I have chosen `SHARE` (`my_moves`) is more than half of the rounds, it switches to `SHARE`.
+   - If the number of times the other participant has chosen `SHARE` (`their_moves`) is more than half of the rounds, it switches to `KEEP`.
+   - Otherwise, it randomly decides between `SHARE` and `KEEP` with a 50% probability.
+
+This strategy ensures a basic response to the history of the game, with a random fallback for uncertainty.

@@ -1,0 +1,25 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent is a copy of self, use TitForTat
+        if isinstance(opponent, LLMStrategy):
+            if len(opponent.history) == 0:
+                return axelrod.Action.C
+            elif opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        # If opponent is not a copy of self, use TitForTat for the first 10 rounds, then always defect
+        if len(self.history) < 10:
+            if len(opponent.history) == 0:
+                return axelrod.Action.C
+            elif opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            return axelrod.Action.D
+```
+This strategy is a combination of TitForTat and a different behavior when facing a copy of itself or when it has less than 10 rounds of history with the opponent. It cooperates if the opponent is a copy of itself or if it hasn't faced the opponent long enough to have a pattern. Otherwise, it defects.

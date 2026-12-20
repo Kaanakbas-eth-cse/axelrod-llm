@@ -1,0 +1,39 @@
+ ```python
+from axelrod import Player, Action
+import random
+import math
+
+class LLMStrategy(Player):
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        self._random = self.create_random_instance()
+
+        def tit_for_tat(other):
+            actions = [other[-1]]
+            response = Action.C
+
+            if len(actions) > 5:
+                if sum(1 for a in actions if a == Action.C) > sum(1 for a in actions if a == Action.D):
+                    response = Action.C
+                else:
+                    response = Action.D
+
+            return response
+
+        if not self.is_finals() and len(self.history) < 20:
+            return tit_for_tat(opponent)
+
+        past_actions = [a for a in self.history if a != Action.NONE]
+        other_past_actions = [a for a in opponent.history if a != Action.NONE]
+
+        cooperate_frequency = sum(1 for a in past_actions if a == Action.C)
+        other_cooperate_frequency = sum(1 for a in other_past_actions if a == Action.C)
+
+        if cooperate_frequency >= len(past_actions) * 0.6 and other_cooperate_frequency >= len(other_past_actions) * 0.6:
+            return Action.C
+
+        return tit_for_tat(opponent)
+```
+
+This Python code defines a strategy named `LLMStrategy` which inherits from the `Player` class. The strategy `strategy(self, opponent)` method is implemented to decide the action between cooperating (`C`) and defecting (`D`). In the beginning of the game or when the number of previous actions is less than 20, the strategy follows a variation of the "Tit for Tat" strategy. In the latter stages, the strategy cooperates if the opponent and the player have cooperated more than 60% of the time in the past. Otherwise, the strategy reverts to the Tit for Tat strategy. The strategy uses the `_random` instance provided by Axelrod for any randomness required.

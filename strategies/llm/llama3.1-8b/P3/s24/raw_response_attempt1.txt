@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+This code defines a simple strategy for the iterated prisoner's dilemma. The strategy is based on a probabilistic approach, where the player cooperates with a certain probability and defects with the remaining probability.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def __init__(self):
+        super().__init__()
+        self.flip_prob = 0.05
+
+    def strategy(self, opponent):
+        # Calculate the opponent's average action
+        opponent_coop_prob = sum(opponent.history) / len(opponent.history)
+        # Generate a random number between 0 and 1
+        random_number = self._random.random()
+        # Cooperate if the opponent is too greedy, otherwise defect
+        if opponent_coop_prob < 0.1 or random_number < 0.5 * (1 + self.flip_prob):
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+This strategy, named LLMStrategy, calculates the average cooperation probability of the opponent from the opponent's past history. If the opponent is too greedy (cooperates less than 10% of the time), the player cooperates. Otherwise, the player generates a random number and cooperates if the number is less than 0.5 * (1 + flip_prob). The flip_prob is the probability of flipping an action by mistake, and is included in the random number to simulate the effect of mistakes on the strategy.

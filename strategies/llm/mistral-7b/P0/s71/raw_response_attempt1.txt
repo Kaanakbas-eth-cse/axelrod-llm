@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        actions_count = len(self.history) + len(opponent.history)
+
+        if actions_count < 200:
+            return Action.C
+
+        coop_opponent = sum(opponent.history[-100:] == Action.C) / 100
+        own_coop_history = sum(self.history[-100:] == Action.C)
+
+        if own_coop_history > coop_opponent:
+            return Action.C
+        elif random.random() < (1 - math.pow(0.99, actions_count - 200)):
+            return Action.D
+        else:
+            return Action.C
+```
+
+This code defines a Player named "LLM Strategy" which adapts its cooperative behavior based on the opponent's history. The strategy starts by cooperating for the first 200 rounds. Afterward, it considers the number of cooperative actions in the opponent's history for the past 100 rounds and compares it to the player's own cooperative actions during that same period. If the player has cooperated more than the opponent, it will continue to cooperate. In other cases, the strategy randomly switches between cooperation and defection. The probability of defection increases as the game progresses. The strategy uses the provided `self._random` for generating randomness.

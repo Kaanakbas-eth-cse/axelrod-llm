@@ -1,0 +1,48 @@
+ Here's the Python code for the LLMStrategy that plays the iterated Prisoner's Dilemma game:
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+
+ # Keep track of the past 100 actions
+ past_actions = self.history[-100:]
+
+ # Initialize payoff matrix scores
+ C_C = 3
+ C_D = 0
+ D_C = 5
+ D_D = 1
+
+ # Count the number of times each action was played
+ C_count = D_count = 0
+ for action in past_actions:
+ if action == Action.C:
+ C_count += 1
+ elif action == Action.D:
+ D_count += 1
+
+ # Calculate average payoffs for each action
+ C_average = C_C * C_count / len(past_actions)
+ D_average = D_D * D_count / len(past_actions)
+
+ # If there is a significant difference between the average payoffs
+ # for C and D, choose the action with the higher average payoff
+ if abs(C_average - D_average) > 0.2:
+ if C_average > D_average:
+ return Action.C
+ else:
+ return Action.D
+
+ # If there is no significant difference, choose C with 5% probability
+ else:
+ if random.random() < 0.05:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This strategy keeps track of the past 100 actions against the opponent, calculates the average payoffs for cooperating (C) and defecting (D), and chooses the action with the higher average payoff if there is a significant difference between them. If there is no significant difference, it chooses to cooperate with a 5% probability.

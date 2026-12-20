@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent has not cooperated in the past, defect
+        if not any(a == axelrod.Action.C for a in opponent.history):
+            return axelrod.Action.D
+        # Otherwise, if the opponent has a history of cooperation, cooperate
+        elif all(a == axelrod.Action.C for a in opponent.history):
+            return axelrod.Action.C
+        # Use a random decision for the first move
+        elif len(self.history) == 0:
+            return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+        # Otherwise, default to defect
+        else:
+            return axelrod.Action.D
+```
+
+This strategy initially defects if the opponent has not cooperated in the past. If the opponent has a history of cooperation, it cooperates. For the first move, it randomly decides between cooperate and defect. For subsequent moves, it defaults to defect. This strategy is based on a simple rule: if the opponent hasn't cooperated before, defect; if the opponent has always cooperated, cooperate; otherwise, use a random decision for the first move and default to defect.

@@ -1,0 +1,24 @@
+ Here is a corrected version of the Python code that follows the provided contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        super().__init__(id)
+        self.rng = np.random.RandomState(id)
+
+    def decide(self, my_moves, their_moves):
+        # Calculate average of both player's choices
+        avg_my_moves = sum(my_moves) / len(my_moves) if my_moves else 0
+        avg_their_moves = sum(their_moves) / len(their_moves) if their_moves else 0
+
+        # If average of my moves is closer to 6, choose SHARE, otherwise choose KEEP
+        choice = SHARE if abs(avg_my_moves - 6) <= abs(avg_their_moves - 6) else KEEP
+        return choice
+```
+
+This code creates a new class `MyTrader` that inherits from `Trader`. The `__init__` function is called when an instance of the class is created, and it takes the player's ID as an argument, which is then passed to the superclass's constructor. The `decide` function calculates the average of the past choices of both players and chooses either SHARE or KEEP based on the difference between the averages and 6. The `numpy` library is used for generating random numbers.

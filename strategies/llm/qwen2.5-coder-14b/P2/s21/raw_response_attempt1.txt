@@ -1,0 +1,20 @@
+In the iterated prisoner's dilemma, mutual cooperation is highly valued as it results in the highest payoff for both players (3,3). However, the challenge lies in maintaining this cooperation in the face of potential defections from opponents. To achieve this, the strategy should start with cooperation, reward cooperation from the opponent, and punish defection. By keeping track of the opponent's history, the strategy can adapt its actions to promote mutual cooperation while minimizing the impact of defections.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Start with cooperation
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C  # Continue cooperation if opponent cooperates
+        else:
+            # Randomly decide to defect or continue cooperating to avoid repetitive cycles
+            return axelrod.Action.D if self._random.random() < 0.5 else axelrod.Action.C
+
+    def __repr__(self):
+        return "LLMStrategy"
+```
+
+This strategy begins by cooperating, aiming to build trust. It then continues to cooperate if the opponent has cooperated in the previous round, reinforcing mutual cooperation. If the opponent defects, the strategy randomly decides whether to defect or cooperate, introducing an element of unpredictability that can deter repetitive cycles of defection and cooperation. This approach balances the desire for cooperation with the need for resilience against defection.

@@ -1,0 +1,31 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        self_history = self.history[1:] if self.history else []
+        opp_history = opponent.history[1:] if opponent.history else []
+
+        avg_self_cooperation = sum(1 for action in self_history if action == Action.C) / len(self_history) if self_history else 0
+        avg_opp_cooperation = sum(1 for action in opp_history if action == Action.C) / len(opp_history) if opp_history else 0
+
+        if avg_self_cooperation > 0.8 and avg_opp_cooperation > 0.8:
+            return Action.C
+        elif avg_self_cooperation < 0.2 and avg_opp_cooperation < 0.2:
+            return Action.D
+        else:
+            if self._random.random() < 0.5:
+                return Action.C
+            else:
+                return Action.D
+```
+
+In this code, I created a new class `LLMStrategy` that inherits from `axelrod.Player`. I then implemented the `strategy` method, which is called in each round. Inside the `strategy` method, I defined two variables: `self_history` and `opp_history`. These variables store the past actions of the player (self) and the opponent, respectively.
+
+To access the past actions, I used the `history` attribute provided in the contract. However, since the history contains the first action in the game (initialization) as well, I removed it by slicing the list using `[1:]`. If the history does not exist yet (for the first round), I use an empty list instead.
+
+Next, I calculated the average cooperation rate of both the player and the opponent using the `sum` function and the length of the history lists. Finally, I used conditional statements and randomness (provided by `self._random.random()`) to decide whether to cooperate or defect based on the average cooperation rates of both players.

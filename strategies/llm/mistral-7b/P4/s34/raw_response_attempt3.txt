@@ -1,0 +1,20 @@
+ I'm sorry for the mistake in the previous response. Here's a revised version that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if my_moves[-1] == their_moves[-1] and my_moves[-1] != KEEP:
+            # If both participants have been sharing and didn't keep lately, continue sharing
+            return SHARE
+
+        # If one or both participants have kept recently, choose keeping to maximize payoff
+        return KEEP
+```
+
+This strategy assumes that the other participant will keep if they have kept recently, and it will continue sharing if both participants have been sharing and didn't keep lately. This behavior aims to encourage cooperation by reciprocating shares, but switching to keeping if it detects the other participant has stopped sharing.

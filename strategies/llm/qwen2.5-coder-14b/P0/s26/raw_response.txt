@@ -1,0 +1,17 @@
+To succeed in the iterated prisoner's dilemma tournament, we need a strategy that balances cooperation and defection effectively. By analyzing the history of past actions with the opponent, we can make informed decisions. This strategy will start with cooperation and adjust based on the opponent's behavior, aiming to maximize our score while avoiding exploitation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Start with cooperation
+        cooperation_rate = opponent.cooperations / len(opponent.history)
+        if cooperation_rate > 0.5:
+            return axelrod.Action.C  # Cooperate if the opponent cooperates more than 50% of the time
+        else:
+            return axelrod.Action.D  # Defect if the opponent cooperates less than or equal to 50% of the time
+```
+
+This strategy begins by cooperating, assuming the opponent will also cooperate. It then calculates the ratio of the opponent's cooperation to the total number of rounds played. If the opponent cooperates more than 50% of the time, it continues to cooperate; otherwise, it defects. This approach helps in building trust when possible and responding defensively when necessary.

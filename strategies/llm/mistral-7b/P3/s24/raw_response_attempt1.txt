@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_length = min(len(self.history), len(opponent.history), 200)
+
+ # Calculate average actions of self and opponent
+ avg_self = sum([self._history[i] for i in range(history_length)]) / history_length
+ avg_opponent = sum([opponent._history[i] for i in range(history_length)]) / history_length
+
+ # Decide action based on average actions and randomness
+ if (avg_self + avg_opponent) / 2 >= 0.7:
+ return Action.C
+ else:
+ return Action.D
+
+ # Use axelrod's random generator
+ self._random.seed()
+```
+
+This code defines an iterated prisoner's dilemma strategy called LLM (Linear-Linear Matching). It inherits from the `axelrod.Player` class and implements the `strategy` method to decide the action (C or D) based on the average of past actions (self.history and opponent.history) in each round. The average is calculated over a minimum of the current round's history length, the history length of the opponent, or 200 rounds. The strategy is simple: it cooperates if the average action of both players is above 0.7, and defects otherwise. The strategy utilizes axelrod's built-in randomness generator `self._random.random()`.

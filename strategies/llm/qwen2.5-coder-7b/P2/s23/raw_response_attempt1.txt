@@ -1,0 +1,13 @@
+This strategy will cooperate with the opponent if the opponent has a history that shows more cooperation than defection, and will defect otherwise. This approach is based on the idea that if the opponent is also cooperative, then mutual cooperation is more beneficial for both players. If the opponent is more likely to defect, then defecting becomes a better choice to avoid further losses.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axl.Action.C
+        num_coops = opponent.history.count(axl.Action.C)
+        num_defs = opponent.history.count(axl.Action.D)
+        return axl.Action.C if num_coops >= num_defs else axl.Action.D
+```

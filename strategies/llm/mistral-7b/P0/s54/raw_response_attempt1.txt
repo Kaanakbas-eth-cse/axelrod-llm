@@ -1,0 +1,26 @@
+ Here is a simple strategy named "RandomCooperator" that always cooperates with a probability of 0.8 in each round. If the opponent is also a "RandomCooperator", the probability of cooperation is increased to 0.9.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class RandomCooperator(Player):
+
+    name = "RandomCooperator"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        if self.name == opponent.name:
+            cooperate_prob = 0.9
+        else:
+            cooperate_prob = 0.8
+
+        if math.isqrt(len(history)) * (math.isqrt(len(history)) + 1) == len(history):
+            return Action.C if random.random() < cooperate_prob else Action.D
+        else:
+            return Action.C if random.random() < cooperate_prob * len(history) else Action.D
+```
+
+This strategy assumes that the number of actions in a round is a perfect square and calculates the square root of the round's length to check if the game is nearing its end. If the game is almost over, it increases the probability of cooperation. If the opponent is the same strategy, the probability of cooperation is increased further to encourage more cooperation and increase the chances of a higher payoff. The strategy randomly chooses either cooperate or defect based on the calculated probability.

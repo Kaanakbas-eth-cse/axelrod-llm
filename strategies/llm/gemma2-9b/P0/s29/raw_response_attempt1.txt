@@ -1,0 +1,25 @@
+This code implements a strategy for the Iterated Prisoner's Dilemma that starts by cooperating and then switches to defecting if the opponent has ever defected.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        for action in opponent.history:
+            if action == axelrod.Action.D:
+                return axelrod.Action.D
+        return axelrod.Action.C   
+```
+
+**Explanation:**
+
+1. **Class Definition:** We define a class `LLMStrategy` that inherits from `axelrod.Player`. This allows us to use the built-in features of Axelrod's framework.
+2. **Strategy Method:** The `strategy` method takes the `opponent` as input and returns either `axelrod.Action.C` (Cooperate) or `axelrod.Action.D` (Defect).
+3. **Logic:** The strategy first checks if the opponent has any past actions recorded. If not, it cooperates. If the opponent has defected in the past, it defects. Otherwise, it continues to cooperate.
+
+
+
+Let me know if you'd like to explore other strategies or variations on this one!

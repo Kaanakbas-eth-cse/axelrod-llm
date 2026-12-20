@@ -1,0 +1,47 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Overview**
+-------------------
+
+This strategy combines tit-for-tat behavior with a simple probability-based mechanism to handle random mistakes and adapt to new opponents.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def __init__(self):
+        self.rounds = 0
+        self.opponent_mistakes = 0
+        self.opponent_cooperations = 0
+
+    def strategy(self, opponent):
+        # Flip action with a small probability due to mistakes
+        if self._random.random() < 0.05:
+            action = ax.Action.random()
+        else:
+            # Simple tit-for-tat behavior
+            if len(opponent.history) == 0:
+                action = ax.Action.C
+            elif opponent.history[-1] == ax.Action.C:
+                action = ax.Action.C
+            else:
+                action = ax.Action.D
+
+            # Adjust strategy based on opponent's past actions
+            self.rounds += 1
+            if len(opponent.history) >= 2:
+                if opponent.history[-2] == ax.Action.C:
+                    self.opponent_cooperations += 1
+                else:
+                    self.opponent_mistakes += 1
+                    self.opponent_cooperations = 0
+
+                if self.opponent_cooperations > 5:
+                    action = ax.Action.C
+
+        return action
+```
+
+This code implements a strategy that will play C (cooperate) most of the time, but will occasionally defect if the opponent has defected recently or if there has been a random mistake. The strategy keeps track of the opponent's past actions and adjusts its behavior accordingly.

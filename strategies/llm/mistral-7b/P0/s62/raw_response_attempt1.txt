@@ -1,0 +1,22 @@
+ Here is a simple Tit-for-Tat strategy for the iterated Prisoner's Dilemma game, implemented in Python. This strategy cooperates initially and then responds to the opponent's previous move in the same way.
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+
+    def strategy(self, opponent):
+        self.previous_move = None
+
+        def tft_move():
+            if self.previous_move is None:
+                return Action.C
+            else:
+                return self.previous_move
+
+        self.previous_move = opponent.latest_action() if opponent.latest_action() != Action.Unknown else self.previous_move
+        return tft_move()
+```
+
+This code defines a new class `LLMStrategy` that inherits from the `Player` class provided by Axelrod. The `strategy` method implements the core logic of the Tit-for-Tat strategy, where it either cooperates or defects based on the opponent's latest move. The `previous_move` variable keeps track of the opponent's previous move, and `tft_move` is a helper function that decides the current move based on the `previous_move` value.

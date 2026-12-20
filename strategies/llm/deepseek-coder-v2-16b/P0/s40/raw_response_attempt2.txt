@@ -1,0 +1,37 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        # Append actions to history
+        self.history.append(self.last_move)
+        opponent.history.append(opponent.last_move)
+        
+        # If opponent's history is longer, use the last move of the opponent
+        if len(opponent.history) > len(self.history):
+            return opponent.last_move
+        
+        # If both histories are the same length, use TitForTat strategy
+        if len(self.history) > 0:
+            if self.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        
+        # If no history, cooperate as the first move
+        return axelrod.Action.C
+```
+
+Explanation:
+1. The strategy class `LLMStrategy` inherits from `axelrod.Player`.
+2. The `strategy` method initializes the `history` attribute if it doesn't exist.
+3. It appends the last move of the player and the opponent to their respective histories.
+4. If the opponent's history is longer, it uses the opponent's last move.
+5. If the histories are the same length, it follows a TitForTat strategy, cooperating if the opponent cooperated last, otherwise defecting.
+6. If there's no history, it cooperates as the first move.

@@ -1,0 +1,38 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+===============================================
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        """Tournament strategy that mixes cooperation and defection based on past history."""
+        history_length = 100  # Number of rounds to consider for historical analysis
+        action_history = list(zip(self.history[-history_length:], opponent.history[-history_length:]))
+        
+        # Calculate the number of cooperative and defective actions from both sides
+        coops = [(action, opponent_action) for action, opponent_action in action_history if action == ax.Action.C and opponent_action == ax.Action.C] + \
+               [(opponent_action, action) for action, opponent_action in action_history if action == ax.Action.C and opponent_action == ax.Action.D]
+        defects = [(action, opponent_action) for action, opponent_action in action_history if action == ax.Action.D and opponent_action == ax.Action.C] + \
+                  [(opponent_action, action) for action, opponent_action in action_history if action == ax.Action.D and opponent_action == ax.Action.D]
+        
+        # Calculate the probability of cooperation based on past history
+        coop_prob = len(coops) / (len(coops) + len(defects) + 0.001)  # Add 0.001 to avoid division by zero
+        
+        # Apply mistake probability
+        mistake_prob = 0.05
+        
+        # Generate random number for action choice
+        random_number = random.random()
+        
+        # Choose action based on historical analysis and random choice
+        if random_number < mistake_prob:
+            return random.choice([ax.Action.C, ax.Action.D])
+        elif coop_prob > 0.5:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+This strategy combines historical analysis with a random choice to provide a robust and adaptable approach to the Iterated Prisoner's Dilemma. It considers the past actions of both players over a window of 100 rounds, then uses this analysis to inform its choice between cooperation and defection. The strategy also takes into account the possibility of mistakes, allowing for some degree of unpredictability.

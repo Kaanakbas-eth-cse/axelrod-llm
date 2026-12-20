@@ -1,0 +1,31 @@
+This code implements a Tit for Tat strategy with a random opening move. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+        else:
+            return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D
+```
+
+
+**Explanation:**
+
+* The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, allowing it to participate in the tournament. 
+* The `strategy` method determines the player's action (C or D) based on the opponent's past actions and a random opening move.
+* If it's the first round, the player randomly chooses either C or D with a 50% probability. Otherwise, it mirrors the opponent's previous action (cooperation if the opponent cooperated, defection if the opponent defected).
+
+
+**Key Points:**
+
+* **Tit for Tat:** This strategy is a classic in game theory. It starts with cooperation and then mirrors the opponent's previous action. This encourages cooperation as it rewards cooperative behavior and punishes defection.
+* **Random Opening:** The random opening move introduces some unpredictability, preventing opponents from immediately exploiting the strategy.
+
+
+
+Let me know if you'd like to explore other strategies!

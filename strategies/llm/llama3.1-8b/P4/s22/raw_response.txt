@@ -1,0 +1,24 @@
+**Strategy Description:** Tit for Tat with Random Variation
+===========================================================
+
+**Code:**
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # if this is the first round
+            return SHARE
+        last_my_move = my_moves[-1]
+        last_their_move = their_moves[-1]
+        if last_their_move == SHARE and last_my_move == SHARE:
+            return SHARE
+        elif last_their_move == SHARE:
+            return random.choice([SHARE, KEEP])
+        elif last_my_move == SHARE:
+            return KEEP
+        else:
+            return last_my_move
+```
+**Explanation:** This strategy is an adaptation of Tit for Tat. In the first round, the trader always chooses SHARE. If the other player chose SHARE in the previous round, the trader also chooses SHARE. If the other player chose KEEP in the previous round, the trader will choose KEEP in the next round, unless it's randomly chosen to be SHARE with probability 0.5.

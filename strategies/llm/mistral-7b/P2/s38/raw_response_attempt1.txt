@@ -1,0 +1,17 @@
+ Here's a simple LLMStrategy in Python that prioritizes mutual cooperation, inspired by Tit-for-Tat strategy but with a slight twist to be more forgiving towards opponents who sometimes defect. The strategy will consider the average cooperation score of the opponent over the past 5 rounds and defect only when the average is below 0.7.
+
+```python
+from axelrod import Player, Action
+import numpy as np
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        history_length = 5
+        cooperation_avg = np.mean(opponent.history[-history_length:])
+        if cooperation_avg < 0.7:
+            return Action.D
+        else:
+            return Action.C
+```
+
+This strategy aims to encourage cooperation with other cooperative opponents and only defect when the opponent shows significant lack of cooperation. It should work well in an iterated Prisoner's Dilemma tournament where players value mutual cooperation.

@@ -1,0 +1,18 @@
+This strategy follows a "Grim Trigger" approach. 
+
+It cooperates at the beginning and continues to cooperate if the opponent also cooperates. However, if the opponent defects even once, the strategy defects forever after. This strategy aims to punish defection and encourage repeated cooperation.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        return axelrod.Action.C 
+```
+

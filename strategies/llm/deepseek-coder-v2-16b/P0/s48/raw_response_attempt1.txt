@@ -1,0 +1,14 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        opponent_actions = opponent.history
+        if sum(opponent_actions) / len(opponent_actions) > 0.5:
+            return axelrod.Action.D  # Defect if opponent has defected more than half the time
+        return axelrod.Action.C  # Otherwise, cooperate
+```
+
+This strategy class, LLMStrategy, inherits from `axelrod.Player` and implements a basic strategy based on the opponent's history. It cooperates on the first move and defects if the opponent has defected more than half the time in the history. This is a simple implementation that tries to react to the opponent's previous actions.

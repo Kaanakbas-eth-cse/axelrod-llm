@@ -1,0 +1,26 @@
+ Here's a simple tit-for-tat strategy, which is a common strategy in iterated prisoner's dilemma games. This strategy cooperates on the first move and then mimics the opponent's last move.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        if not opponent_history:
+            return Action.C
+
+        my_last_move = self.history[-1] if self.history else None
+        their_last_move = opponent_history[-1]
+
+        if my_last_move == their_last_move:
+            return my_last_move
+        else:
+            return Action.C if their_last_move == Action.D else Action.D
+```
+
+This strategy starts by cooperating, and then it continues cooperating if the opponent cooperates in the previous round, and defects if the opponent defected in the previous round. This is a popular and effective strategy for iterated prisoner's dilemma games.

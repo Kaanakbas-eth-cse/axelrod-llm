@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        self_cooperations, opponent_cooperations = sum(map(self.count_actions, [self.history, opponent.history])), sum(map(self.count_actions, [self.history, opponent.history]), [0])
+
+        if self_cooperations > opponent_cooperations:
+            response = (1 - self._random.random()) if self_cooperations > len(self.history) else Action.C
+        elif self_cooperations < opponent_cooperations:
+            response = (1 - self._random.random()) if opponent_cooperations > len(opponent.history) else Action.D
+        else:
+            response = Action.C
+
+        return response
+
+    @staticmethod
+    def count_actions(history):
+        return sum(1 for action in history if action == Action.C)
+```
+
+This code defines the LLMStrategy that cooperates more when it has cooperated more in its history compared to the opponent. If the number of cooperations is the same, it will cooperate. The `count_actions` static method is used to count the number of cooperations in a history list.

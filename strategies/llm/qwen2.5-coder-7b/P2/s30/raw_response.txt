@@ -1,0 +1,45 @@
+### Explanation:
+To develop a strategy that values mutual cooperation in an iterated Prisoner's Dilemma tournament, we can design a class `LLMStrategy` that inherits from `axelrod.Player`. The strategy will use a probabilistic approach to decide whether to cooperate or defect. The probability of cooperating will be higher if the opponent has historically cooperated more often, and lower if the opponent has historically defected more often. This approach encourages cooperation while also being able to respond to defection.
+
+### Python Code:
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "LLM Strategy"
+    classifier = {
+        'memory_depth': float('inf'),  # The memory grows with the history
+        'stochastic': True,
+        'makes_use_of': [],
+        'long_run_time': False,
+        'inspects_source': False,
+        'manipulates_source': False,
+        'manipulates_state': False,
+    }
+
+    def strategy(self, opponent):
+        if not self.history:  # First move: always cooperate
+            return axelrod.Action.C
+        
+        # Calculate the ratio of cooperation to defection for the opponent
+        num_cooperations = opponent.history.count(axelrod.Action.C)
+        num_defections = opponent.history.count(axelrod.Action.D)
+        total_moves = len(opponent.history)
+        cooperation_ratio = num_cooperations / total_moves if total_moves > 0 else 0.5
+        
+        # Use the cooperation ratio to determine the probability of cooperating
+        prob_cooperate = cooperation_ratio
+        
+        # Generate a random number to decide the action
+        if self._random.random() < prob_cooperate:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+### Explanation of the Code:
+1. **Class Definition**: The `LLMStrategy` class inherits from `axelrod.Player`.
+2. **Classifier**: The classifier dictionary provides metadata about the strategy, indicating it has infinite memory depth, uses randomness, and does not manipulate the source code or state.
+3. **First Move**: Always cooperate on the first move to break any potential cycles.
+4. **Probability Calculation**: Calculate the ratio of the opponent's cooperation to defection based on their history.
+5. **Random Decision**: Use the calculated cooperation ratio to determine the probability of cooperating. If a random number generated from `self._random.random()` is less than this probability, the player cooperates; otherwise, they defect. This approach ensures that the strategy is responsive to the opponent's behavior while also encouraging mutual cooperation.

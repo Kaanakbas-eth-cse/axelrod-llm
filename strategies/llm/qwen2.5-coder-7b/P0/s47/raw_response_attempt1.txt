@@ -1,0 +1,25 @@
+In the iterated Prisoner's Dilemma, a successful strategy often relies on balancing cooperation and defection based on past interactions. The following strategy uses a probabilistic approach where the likelihood of cooperating decreases as the opponent defects more frequently. This strategy, named `ConditionalCooperate`, aims to exploit the opponent's tendencies while maintaining the possibility of mutual cooperation.
+
+```python
+import axelrod as axl
+import random
+
+class ConditionalCooperate(axl.Player):
+    name = "ConditionalCooperate"
+    
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C  # Start by cooperating
+        else:
+            # Calculate the defect rate of the opponent
+            defect_rate = sum(1 for action in opponent.history if action == axl.Action.D) / len(opponent.history)
+            # Probability of cooperating decreases as the defect rate increases
+            if defect_rate > 0.5:
+                probability = 0.1  # Higher chance of defecting when opponent defects more
+            else:
+                probability = 0.9  # Higher chance of cooperating when opponent cooperates more
+            # Make a random decision based on the calculated probability
+            return axl.Action.C if random.random() < probability else axl.Action.D
+```
+
+This strategy begins by cooperating to build trust and then adjusts its behavior based on the opponent's past actions, aiming to maximize its payoff while being adaptable to different playing styles.

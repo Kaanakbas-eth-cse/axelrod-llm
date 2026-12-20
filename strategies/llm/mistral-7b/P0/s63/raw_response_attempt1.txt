@@ -1,0 +1,18 @@
+ Here is a Python code for a strategy called "Random Cooperation" which cooperates with probability `p` in each round. This strategy will cooperate more often when `p` is closer to 1.
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "RandomCooperation"
+    version = (1, "Simple Random Cooperation")
+
+    def __init__(self, p=0.5):
+        self.p = p
+
+    def strategy(self, opponent):
+        return Action.C if self._random.random() < self.p else Action.D
+```
+
+In this code, `RandomCooperation` is a strategy that cooperates with a probability defined by the `p` parameter. The `strategy` method randomly chooses between cooperating (`Action.C`) and defecting (`Action.D`) based on the defined probability. The strategy's behavior is customizable by adjusting the `p` value.

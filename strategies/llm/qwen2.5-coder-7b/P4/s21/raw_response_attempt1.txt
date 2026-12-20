@@ -1,0 +1,37 @@
+From the given scenario, it's clear that the game involves repeated interactions where choices made in previous rounds can affect the payoff in future rounds. A successful strategy should take into account both the opponent's past choices and its own past choices to make informed decisions. Below is a Python code block that implements a strategy based on a simple model of the opponent's behavior. The strategy is as follows:
+
+1. If the opponent has shared more than 50% of the time, the player will share in the next round.
+2. If the opponent has kept more than 50% of the time, the player will keep in the next round.
+3. If the opponent's behavior is uncertain (neither shares nor keeps more than 50% of the time), the player will randomly choose between share and keep.
+
+This strategy aims to exploit the opponent's predictable or random behavior based on their past actions.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.shared_count = 0
+        self.keep_count = 0
+        self.total_rounds = 0
+
+    def decide(self, my_moves, their_moves):
+        self.total_rounds += 1
+        if len(their_moves) > 0:
+            if their_moves[-1] == SHARE:
+                self.shared_count += 1
+            elif their_moves[-1] == KEEP:
+                self.keep_count += 1
+        
+        if self.shared_count / self.total_rounds > 0.5:
+            return SHARE
+        elif self.keep_count / self.total_rounds > 0.5:
+            return KEEP
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This strategy uses a simple ratio of shared and kept actions to predict the opponent's likely choice in the next round. If the opponent seems to be sharing or keeping more frequently, the player adjusts its strategy accordingly. Otherwise, it defaults to a random choice, which serves as a fallback to explore any unexpected patterns or randomness in the opponent's behavior.

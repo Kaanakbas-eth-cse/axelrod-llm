@@ -1,0 +1,33 @@
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Get our last 5 actions and the opponent's last 5 actions
+        our_history = self.history[-5:]
+        opponent_history = opponent.history[-5:]
+        
+        # If we've made a mistake, switch to the other action next time
+        for i in range(1, len(our_history)):
+            if our_history[i] == opponent_history[i-1] and random.random() < 0.05:
+                our_history[i] = opponent_history[i-1]
+        
+        # Switch between D and C based on the average number of defects and cooperations
+        avg_defect = sum([1 for a in our_history if a == ax.Action.D]) / len(our_history)
+        avg_cooperate = sum([1 for a in our_history if a == ax.Action.C]) / len(our_history)
+        
+        if avg_defect > 0.5:
+            # If the opponent cooperated last round, defect this round
+            if opponent_history[-1] == ax.Action.C:
+                return ax.Action.D
+            else:
+                return ax.Action.C
+        else:
+            # If the opponent defected last round, cooperate this round
+            if opponent_history[-1] == ax.Action.D:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+```
+
+This revised version of the strategy follows the contract, specifically avoiding the `append` operation in the `history_mutation` block.

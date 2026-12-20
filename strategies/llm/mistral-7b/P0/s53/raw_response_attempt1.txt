@@ -1,0 +1,19 @@
+ Here's a simple LLMStrategy that implements the Tit-For-Tat strategy for the iterated Prisoner's Dilemma. This strategy cooperates initially and then mirrors the opponent's previous move in the following rounds.
+
+```python
+from axelrod import Action, Player
+import math, random, copy
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1"
+
+    def strategy(self, opponent):
+        self.history.append(self.action)
+        if not self.history or self.history[-1] == Action.C:
+            return Action.C
+        else:
+            return self.history[-1]
+```
+
+This Tit-For-Tat strategy begins by cooperating in the first round and subsequently responds with the same action as its opponent in the previous round. This simulates a cooperative relationship where each player responds to their opponent's defections with defections of their own, but returns to cooperation once the opponent resumes cooperating.

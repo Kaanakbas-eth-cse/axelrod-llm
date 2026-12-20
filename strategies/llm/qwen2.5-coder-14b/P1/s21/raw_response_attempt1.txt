@@ -1,0 +1,15 @@
+```python
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if len(self.history) == 1:
+            return axelrod.Action.D if opponent.history[-1] == axelrod.Action.C else axelrod.Action.C
+        if self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        if self._random.random() < 0.5:
+            return axelrod.Action.C
+        return axelrod.Action.D
+```
+
+This strategy begins by cooperating in the first round, defecting if the opponent cooperates in the second round, and then randomly choosing between cooperation and defection based on a 50% chance for the subsequent rounds. This approach tries to balance cooperation to gain points when possible and defection to avoid giving away points when necessary.

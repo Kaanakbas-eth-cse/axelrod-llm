@@ -1,0 +1,39 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        self.history.append(self.action)
+        opponent.history.append(opponent.action)
+        
+        # If opponent has a history, make a decision based on it
+        if len(opponent.history) > 0:
+            # Calculate the probability of cooperating based on the opponent's history
+            cooperate_prob = 0.5  # Initial probability of cooperating
+            if len(opponent.history) > 10:  # Consider more history if available
+                last_actions = opponent.history[-10:]
+                if last_actions.count('C') / len(last_actions) > 0.6:  # If opponent has cooperated more than 60% of the time
+                    cooperate_prob = 0.8  # Increase the probability of cooperating
+                elif last_actions.count('C') / len(last_actions) < 0.4:  # If opponent has cooperated less than 40% of the time
+                    cooperate_prob = 0.2  # Decrease the probability of cooperating
+            
+            # Make a decision based on the calculated probability
+            if self._random.random() < cooperate_prob:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            # If no history, choose randomly
+            if self._random.random() < 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. The strategy method calculates the probability of cooperating based on the opponent's history, making a decision based on this probability and some random factor. If there's no history, it chooses actions randomly. The strategy adjusts the cooperation probability based on the opponent's recent actions, favoring cooperation if the opponent has cooperated more frequently recently and defecting if the opponent has defected more frequently.

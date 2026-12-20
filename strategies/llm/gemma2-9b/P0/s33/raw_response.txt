@@ -1,0 +1,33 @@
+This code implements a simple strategy for the iterated prisoner's dilemma. It starts by cooperating and then switches to defecting if the opponent has ever defected. This is a common strategy known as "tit for tat".
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()  
+
+    def strategy(self, opponent):
+        if len(self.history) == 0 or opponent.history[0] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+
+
+
+**Explanation:**
+
+1. **`LLMStrategy(axelrod.Player)`:** We define a class `LLMStrategy` that inherits from `axelrod.Player`. This allows us to use the framework provided by Axelrod for iterated game playing.
+
+2. **`strategy(self, opponent)`:**  This method is called for each round of the game. It takes the opponent's history as input and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+
+3. **Logic:** The strategy checks if it's the first round (`len(self.history) == 0`) or if the opponent has cooperated in the first round (`opponent.history[0] == axelrod.Action.C`). If either of these conditions is true, the strategy chooses to cooperate. Otherwise, it chooses to defect based on the opponent's previous actions.
+
+
+
+
+Let me know if you have any other questions or would like to explore other strategies!

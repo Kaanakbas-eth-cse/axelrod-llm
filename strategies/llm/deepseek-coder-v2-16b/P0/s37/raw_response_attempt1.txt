@@ -1,0 +1,19 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        opponent_history = opponent.history
+        if len(opponent_history) >= 2:
+            # Check the last two moves
+            last_two_moves = opponent_history[-2:]
+            if last_two_moves == [axelrod.Action.C, axelrod.Action.C]:
+                return axelrod.Action.C  # Cooperate if opponent cooperated the last two times
+            if last_two_moves == [axelrod.Action.D, axelrod.Action.D]:
+                return axelrod.Action.D  # Defect if opponent defected the last two times
+        return axelrod.Action.C  # Cooperate otherwise
+```
+
+This strategy follows a simple rule based on the opponent's last two moves. If the opponent cooperates twice in a row, this strategy will cooperate; if the opponent defects twice in a row, this strategy will defect. If the opponent's behavior does not fit these patterns, it cooperates to start. This strategy does not learn from its own history or the opponent's history, only reacting based on the most recent two moves.

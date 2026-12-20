@@ -1,0 +1,18 @@
+ Here's a revised version that adheres to the given contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if sum(my_moves) > sum(their_moves):
+            return SHARE
+        elif sum(their_moves) > sum(my_moves):
+            return KEEP
+        else:
+            # Randomly choose between SHARE and KEEP when past moves are equal
+            random_number = self.rng.random()
+            return SHARE if random_number < 0.5 else KEEP
+```
+
+This strategy chooses to SHARE when the total number of SHARES in the past moves by the strategy and the opponent is greater than the total number of KEEPs. It chooses to KEEP when the total number of KEEPs is greater. When the total number of SHARES and KEEPs are equal, the strategy randomly decides between SHARE and KEEP. The strategy does not rely on any external imports, files, or network connections as per the contract.

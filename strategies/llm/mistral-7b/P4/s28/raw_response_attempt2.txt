@@ -1,0 +1,17 @@
+ Here is a corrected version of the strategy, removing the forbidden import of `copy`:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            similarity = math.count(my_moves[-1] == their_moves[-1]) / max(len(my_moves), len(their_moves))
+            if similarity > 0.5:
+                return KEEP
+        return SHARE
+```
+
+This strategy makes the player alternately SHARE and KEEP. However, if the last choices of both players in the previous rounds are the same, the player will switch to KEEP for the next round, to exploit the other player. Otherwise, the player continues with SHARE.

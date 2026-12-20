@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent is a copy of this strategy, cooperate
+        if isinstance(opponent, LLMStrategy):
+            return axelrod.Action.C
+        # Otherwise, use a probabilistic decision based on the opponent's history
+        if len(opponent.history) == 0:
+            return axelrod.Action.C  # Cooperate on the first move if opponent has no history
+        opponent_defect_ratio = opponent.history.count(axelrod.Action.D) / len(opponent.history)
+        if self._random.random() < opponent_defect_ratio:
+            return axelrod.Action.D  # Defect with a probability proportional to the opponent's defect ratio
+        else:
+            return axelrod.Action.C  # Cooperate otherwise
+```
+
+This strategy, `LLMStrategy`, inherits from `axelrod.Player` and implements the `strategy` method. It cooperates on the first move or if the opponent is a copy of itself. For subsequent moves, it cooperates with a probability inversely proportional to the opponent's defect ratio, using the opponent's history to make this decision.

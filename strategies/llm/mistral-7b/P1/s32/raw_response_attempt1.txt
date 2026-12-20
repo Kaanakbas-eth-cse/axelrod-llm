@@ -1,0 +1,46 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        if self.number_of_games < 200:  # Adjust the threshold based on game length
+            if self.number_of_games < 50:
+                # Start cooperative to build trust
+                return Action.C
+
+            # Use the Tit for Tat strategy for the first half of the game
+            if self.number_of_games <= 100:
+                if opponent.history[-1] == Action.C:
+                    return Action.C
+                else:
+                    return Action.D
+
+            # Switch to the Greedy Tit for Tat strategy for the second half
+            if self.number_of_games <= 150:
+                if len(opponent.history) > 50 and opponent.history[-50:].count(Action.C) > len(opponent.history) // 2:
+                    # If the opponent has cooperated more than half the time, continue cooperating
+                    return Action.C
+                else:
+                    return Action.D
+
+            # For the last 50 rounds, cooperate with opponents who cooperated in the last 50 rounds
+            if len(opponent.history) >= 100:
+                if set(opponent.history[-100:]) & {Action.C}:
+                    return Action.C
+                else:
+                    return Action.D
+
+        # If this is a copy of the strategy, cooperate to mimic behavior
+        if self.is_first_move and self.is_opponent_clone:
+            return Action.C
+        else:
+            # Otherwise, use randomness to make decisions
+            return Action(bool(math.floor(self._random.random())))
+```
+
+This code defines a Python class called LLMStrategy that represents a player in the iterated prisoner's dilemma tournament. The LLM strategy starts by cooperating initially, then switches to a Tit for Tat strategy for the first half of the game. After that, it adapts to the Greedy Tit for Tat strategy, considering the opponent's past actions. For the last 50 rounds, it cooperates with opponents who have cooperated in the last 50 rounds. If it is a copy of the strategy, it cooperates to mimic its behavior. Lastly, it uses randomness to make decisions when the opponent is unknown or when the strategy is first-move or a clone.

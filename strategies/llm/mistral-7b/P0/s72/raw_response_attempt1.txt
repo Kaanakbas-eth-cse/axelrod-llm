@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Action, Player
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        cooperation_threshold = 0.6
+        my_cooperation_rate = sum(self.history[-100:]) / 100
+        opponent_cooperation_rate = sum(opponent.history[-100:]) / 100
+
+        # Cooperate more if both players have cooperated frequently in the past 100 rounds
+        if my_cooperation_rate > cooperation_threshold and opponent_cooperation_rate > cooperation_threshold:
+            return Action.C
+
+        # Defect if opponent has cooperated but not me
+        if opponent_cooperation_rate > cooperation_threshold and my_cooperation_rate <= cooperation_threshold:
+            return Action.D
+
+        # Randomly decide between cooperation and defection otherwise
+        if random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a strategy called LLM Strategy for the iterated Prisoner's Dilemma game. The strategy calculates the cooperation rates for both the player and the opponent in the past 100 rounds. If both players have cooperated frequently, the strategy chooses to cooperate. If the opponent has cooperated but not the player, the strategy chooses to defect. Otherwise, it randomly decides between cooperation and defection. The strategy makes use of the random generator provided by Axelrod and complies with the contract.

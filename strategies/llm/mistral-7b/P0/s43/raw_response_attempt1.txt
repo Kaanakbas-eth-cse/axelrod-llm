@@ -1,0 +1,21 @@
+ Here is a simple Tit-for-Tat strategy in Python that follows the given contract:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ # Initiate cooperation, then follow the Tit-for-Tat strategy
+ if len(self.history) == 0:
+ return Action.C
+
+ if len(self.history) > 1 and self.history[-1] == opponent.history[-1]:
+ return self.history[-2]
+ else:
+ return Action.D
+```
+
+The Tit-for-Tat strategy starts with cooperation and responds to the opponent's previous action. If the opponent cooperates, the strategy cooperates back. If the opponent defects, the strategy defects in the following round. This simple strategy aims to encourage cooperation by following the opponent's moves, but it punishes defection with defection in the next round.

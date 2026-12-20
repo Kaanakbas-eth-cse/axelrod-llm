@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_length = 100  # consider the last 100 moves
+ my_cooperative_moves = sum(1 for action in self.history[-history_length:] if action == Action.C)
+ opponent_cooperative_moves = sum(1 for action in opponent.history[-history_length:] if action == Action.C)
+
+ # Cooperate more when my cooperative moves are more than the opponent's
+ if my_cooperative_moves > opponent_cooperative_moves:
+ cooperative_probability = 0.8
+ else:
+ cooperative_probability = 0.6
+
+ # Decide on action based on randomness and cooperative probability
+ if self._random.random() < cooperative_probability:
+ return Action.C
+ else:
+ return Action.D
+```
+
+The strategy named LLMStrategy follows the contract requirements. It uses the last 100 moves from the self.history and opponent.history lists to calculate the number of cooperative moves by each player. The strategy decides to cooperate more when the number of cooperative moves by the current player is greater than the opponent's. The cooperative probability is set to 0.8 if the current player has more cooperative moves, and to 0.6 if the opponent has more cooperative moves. The decision on the action is made based on randomness and the calculated cooperative probability. The strategy uses the provided self._random object for randomness.

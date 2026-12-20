@@ -1,0 +1,27 @@
+This strategy implements a simple Tit for Tat approach with a 5% chance of randomizing the first action. 
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C if self._random.random() < 0.05 else axelrod.Action.D
+        return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D
+``` 
+
+
+
+**Explanation:**
+
+*   **`LLMStrategy(axelrod.Player)`:** Defines the class `LLMStrategy` inheriting from `axelrod.Player`, as required.
+*   **`strategy(self, opponent)`:** This method implements the core logic of the strategy. It takes the `opponent`'s history as input and returns `axelrod.Action.C` or `axelrod.Action.D`.
+*   **Random Initialization:** The strategy starts with a 5% chance of randomly choosing either C or D on the first move (`if len(self.history) == 0:`).
+*   **Tit for Tat:** After the initial move, the strategy follows a "tit for tat" rule: if the opponent cooperated in the previous round, it cooperates; otherwise, it defects (`return axelrod.Action.C if opponent.history[-1] == axelrod.Action.C else axelrod.Action.D`).
+
+
+
+
+Let me know if you have any other questions about this strategy or need further clarification on the code.

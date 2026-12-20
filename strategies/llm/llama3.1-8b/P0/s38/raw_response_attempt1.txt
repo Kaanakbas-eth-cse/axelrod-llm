@@ -1,0 +1,34 @@
+**Prisoner's Dilemma Strategy**
+================================
+
+This strategy, `TitForTatWithMemory`, is a modified version of Tit For Tat. It starts by cooperating, but if the opponent defects in the previous round, it defects in the next round. If the opponent cooperated in the previous round, it cooperates again. It also keeps track of the longest sequence of mutual cooperation.
+
+```python
+import axelrod
+
+class TitForTatWithMemory(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.history = []
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first round
+
+        prev_opponent = opponent.history[-1]
+        prev_me = self.history[-1]
+
+        if prev_opponent == axelrod.Action.D and prev_me == axelrod.Action.C:
+            return axelrod.Action.D  # Defect if opponent defected and I cooperated
+        elif prev_opponent == axelrod.Action.C and prev_me == axelrod.Action.D:
+            return axelrod.Action.C  # Cooperate if opponent cooperated and I defected
+
+        # Keep track of the longest sequence of mutual cooperation
+        if prev_opponent == axelrod.Action.C and prev_me == axelrod.Action.C:
+            self.history.append(prev_opponent)
+            return axelrod.Action.C
+        elif prev_opponent == axelrod.Action.D and prev_me == axelrod.Action.D:
+            self.history.append(prev_opponent)
+            return axelrod.Action.D
+```
+Note that the `history` list keeps track of the opponent's last action and my last action.

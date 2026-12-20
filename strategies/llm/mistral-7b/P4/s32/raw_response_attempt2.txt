@@ -1,0 +1,29 @@
+ I'm sorry for the confusion in my previous response. Here is a corrected version of the code that follows the contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Define a threshold for choosing SHARE or KEEP
+        threshold = 0.5
+
+        # Count the number of times SHARE was chosen by both participants
+        mutual_share_count = sum(map(lambda x: 1 if (x == SHARE and (x-1) == SHARE) else 0, my_moves[-200:]))
+
+        # Count the number of times KEEP was chosen by both participants
+        mutual_keep_count = sum(map(lambda x: 1 if (x == KEEP and (x-1) == KEEP) else 0, their_moves[-200:]))
+
+        # Calculate the ratio of mutual SHARE and mutual KEEP occurrences
+        ratio = mutual_share_count / (mutual_share_count + mutual_keep_count)
+
+        # If the ratio is greater than the threshold, choose SHARE, otherwise choose KEEP
+        return SHARE if ratio > threshold else KEEP
+```
+
+This strategy counts the number of times both participants chose SHARE or KEEP in the past 200 moves and decides based on the ratio of these counts. If the ratio is greater than 0.5, the strategy chooses SHARE; otherwise, it chooses KEEP. This strategy avoids the TypeError from the previous response by using the `map` function and ensuring that the subscripts are integers instead of floats.

@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Action, Player
+import math, random, copy
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        if len(history) > 200:
+            history = history[-200:]
+
+        cooperative_moves = sum(1 for move in history if move == Action.C)
+        opponent_cooperative_ratio = cooperative_moves / len(history) if history else 0
+
+        # Cooperate if opponent cooperates more than 75% of the time in the last 200 moves.
+        if opponent_cooperative_ratio > 0.75:
+            return Action.C
+        else:
+            # Otherwise, defect.
+            return Action.D
+```
+
+This Python code defines the LLM strategy for the iterated prisoner's dilemma game. The LLM strategy cooperates if the opponent cooperates more than 75% of the time in the last 200 moves. Otherwise, it defects. The strategy uses the player's history and the opponent's history and relies on the provided _random generator for any necessary randomness.

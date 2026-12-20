@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy using Axelrod's Framework**
+
+We will implement a simple tit-for-tat strategy with a small probability of defection after a cooperative opponent.
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            # If no history, cooperate
+            return ax.Action.C
+        else:
+            # Tit-for-tat with small probability of defection after cooperation
+            last_opponent = self.history[-1][1]
+            if last_opponent == ax.Action.D:
+                # If opponent defected, defect
+                return ax.Action.D
+            elif self.history[-1][0] == ax.Action.C and random.random() < 0.1:
+                # If opponent cooperated and random < 0.1, defect
+                return ax.Action.D
+            else:
+                # Otherwise, cooperate
+                return ax.Action.C
+```
+This strategy starts by cooperating, then mimics the opponent's previous action. With a small probability (0.1), it will defect after the opponent cooperated. This approach balances retaliation against opponents who defect with cooperation in the hope of receiving cooperation in return.

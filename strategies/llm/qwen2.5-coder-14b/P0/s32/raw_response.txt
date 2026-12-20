@@ -1,0 +1,23 @@
+In the iterated prisoner's dilemma, a strategy that balances exploration and exploitation can be effective. Tit for Tat is a well-known strategy that cooperates initially and then mirrors the opponent's previous move. This approach tends to foster cooperation while deterring defection. By extending Tit for Tat with occasional exploration, we can adapt to different opponents more effectively. The following strategy implements this idea:
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        else:
+            # Mirror the opponent's last move
+            last_move = opponent.history[-1]
+            if self._random.random() < 0.05:
+                # 5% chance to explore and defect
+                return axelrod.Action.D
+            else:
+                return last_move
+
+    def __repr__(self):
+        return "LLMStrategy"
+```
+
+This strategy starts by cooperating and then mirrors the opponent's last move in most cases. There is a 5% chance to defect randomly, which helps in exploring and potentially gaining an advantage against certain opponents.

@@ -1,0 +1,22 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+This strategy, named "TFT", uses Tit-for-Tat with forgiveness. It starts by cooperating, and from then on it mirrors the opponent's previous action, except if the opponent defected in the previous round, in which case it cooperates.
+
+```python
+import axelrod as ax
+import random
+
+class TFT(ax.Player):
+    def __init__(self):
+        self.has_defected = False
+
+    def strategy(self, opponent):
+        if not self.has_defected:
+            self.has_defected = opponent.history and opponent.history[-1] == ax.D
+            return ax.C if self.has_defected else ax.D
+        else:
+            return ax.D if opponent.history and opponent.history[-1] == ax.D else ax.C
+```
+
+This strategy starts by cooperating and mirroring the opponent's last action. However, if the opponent defected last round, it immediately switches to defecting, unless the opponent then cooperates, in which case it switches back to cooperating. This way, the strategy always tries to cooperate if the opponent cooperates, and vice versa.

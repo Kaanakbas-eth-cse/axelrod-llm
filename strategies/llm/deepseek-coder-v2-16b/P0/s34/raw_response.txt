@@ -1,0 +1,22 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Cooperate on the first move
+        opponent_last_move = opponent.history[-1]
+        if opponent_last_move == axelrod.Action.C:
+            if random.random() < 0.9:  # 90% chance to cooperate
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D  # 10% chance to defect
+        else:
+            if random.random() < 0.8:  # 80% chance to defect
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C  # 20% chance to cooperate
+```
+
+This strategy is a modified Tit For Tat approach. It starts by cooperating (C) and then follows a Tit For Tat pattern, where it defects (D) if the opponent defected last round, and cooperates if the opponent cooperated last round. The decision to cooperate or defect is influenced by random chance, with higher probabilities for cooperation when the opponent cooperates and higher probabilities for defection when the opponent defects. The exact probabilities are set to be different from the Tit For Tat pattern, to introduce some unpredictability.

@@ -1,0 +1,25 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Description**: This strategy, called "Tit-for-Tat with Forgiveness", starts by cooperating and then mirrors the opponent's previous move. However, if the opponent has defected twice in a row, it switches to defecting until the opponent starts cooperating again.
+
+```python
+import axelrod as ax
+import random
+
+class TitForTatForgiving(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 2:
+            return ax.Action.C
+        else:
+            prev_opponent_move = opponent.history[-1]
+            if prev_opponent_move == ax.Action.C:
+                return ax.Action.C
+            else:
+                forgiveness = self._random.random()
+                if forgiveness < 0.2:  # 20% chance of forgiving
+                    return ax.Action.C
+                else:
+                    return ax.Action.D
+```
+Note that this strategy uses a simple forgiveness mechanism to avoid indefinitely retaliating against an opponent who defects but eventually cooperates. The probability of forgiveness is set to 20% in this implementation, but it can be adjusted as needed.

@@ -1,0 +1,28 @@
+ ```python
+from axelrod import Player, Action
+import random
+import math
+
+class LLMStrategy(Player):
+    name = 'LLM'
+
+    def strategy(self, opponent):
+        if not opponent.history or len(opponent.history) <= 1:
+            return Action.C
+
+        # Count the number of C actions by self and opponent
+        self_C_count, opp_C_count = sum(1 for action in self.history if action == Action.C), sum(1 for action in opponent.history if action == Action.C)
+
+        # If both have chosen C equally often, cooperate
+        if math.isclose(self_C_count, opp_C_count, rel_tol=0.01):
+            return Action.C
+
+        # If opponent has cooperated more, defect
+        if opp_C_count > self_C_count:
+            return Action.D
+
+        # Otherwise, cooperate
+        return Action.C
+```
+
+This code defines the LLM strategy for the iterated prisoner's dilemma game. The strategy cooperates in the initial round, and thereafter chooses to cooperate or defect based on the history of actions by both the player and the opponent. The strategy counts the number of cooperative actions by both players, and cooperates when both have chosen C equally often. If the opponent has cooperated more than the player, the player defects. In all other cases, the player cooperates. The strategy does not raise any errors and adheres to the given contract.

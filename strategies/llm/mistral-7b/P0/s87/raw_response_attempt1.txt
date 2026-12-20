@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ rounds_played = len(self.history) // 200 + 1
+
+ if rounds_played <= 1:
+ return Action.C
+
+ opponent_cooperation = sum([1 for action in opponent.history[-200:] if action == Action.C])
+ my_cooperation = sum([1 for action in self.history[-200:] if action == Action.C])
+
+ if opponent_cooperation >= my_cooperation:
+ return Action.C if self._random.random() <= math.exp(-rounds_played * 0.01 * (opponent_cooperation - my_cooperation)) else Action.D
+ else:
+ return Action.D if self._random.random() <= math.exp(-rounds_played * 0.01 * (my_cooperation - opponent_cooperation)) else Action.C
+```
+
+This code defines an LLMStrategy that cooperates at the beginning of the game, then adjusts its cooperation rate based on the opponent's past actions. The cooperation rate decreases if the opponent cooperates more, and increases if the opponent cooperates less. The adjustment is exponential and becomes less sensitive as the game progresses. The adjustment is also random, introducing an element of uncertainty to the strategy. The strategy utilizes the provided _random generator and does not access any other attribute or method of the opponent.

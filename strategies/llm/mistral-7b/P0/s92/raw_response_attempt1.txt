@@ -1,0 +1,48 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def weighted_random(choices, weights):
+            total = sum(weights)
+            r = self._random.random() * total
+            for i, w in enumerate(weights):
+                if r < w:
+                    return choices[i]
+                r -= w
+
+        history = self.history + opponent.history
+        own_choices = [action for action in history if self.actions[action] == 1]
+        opp_choices = [action for action in history if opponent.actions[action] == 1]
+
+        if len(own_choices) == len(opp_choices) == 0:
+            # If neither player has chosen yet, cooperate
+            return Action.C
+
+        own_coop = len(own_choices)
+        opp_coop = len(opp_choices)
+
+        payoffs = {
+            (Action.C, Action.C): (3, 3),
+            (Action.C, Action.D): (0, 5),
+            (Action.D, Action.C): (5, 0),
+            (Action.D, Action.D): (1, 1)
+        }
+
+        own_scores = [payoffs[(own_action, Action.D)] for own_action in own_choices]
+        opp_scores = [payoffs[(Action.D, opp_action)] for opp_action in opp_choices]
+
+        own_aver_score = sum(own_scores) / own_coop if own_coop > 0 else 0
+        opp_aver_score = sum(opp_scores) / opp_coop if opp_coop > 0 else 0
+
+        prob_coop = 1 - math.exp(-self._random.random() * (own_aver_score - opp_aver_score))
+
+        return weighted_random([Action.C, Action.D], [prob_coop, 1 - prob_coop])
+```
+
+This code defines a Player named "LLM" that implements the LLM strategy for the iterated Prisoner's Dilemma. The strategy uses a weighted random approach to decide between cooperating or defecting based on the average payoff from past interactions. If neither player has made a choice yet, the strategy will cooperate to begin with. The strategy takes into account the history of actions from both players to determine the average payoffs. The probability of cooperating is based on the difference between own and opponent's average payoffs. If the difference is positive, the strategy tends to cooperate, and if the difference is negative, the strategy tends to defect. The weighted random function uses the given random generator to make the choices.

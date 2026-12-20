@@ -1,0 +1,14 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent has not yet defected, cooperate
+        if not 'D' in [action for action in opponent.history]:
+            return axelrod.Action.C
+        # If the opponent has defected, defect as well
+        return axelrod.Action.D
+```
+
+This strategy always cooperates on the first move unless the opponent has defected on all previous moves. This is based on the assumption that the opponent will cooperate on the first move if possible, as cooperating yields better long-term results in the iterated prisoner's dilemma.

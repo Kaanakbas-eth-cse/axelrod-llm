@@ -1,0 +1,32 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ rounds_played = len(self.history) // 200 + 1
+ reciprocal_rounds = 200 / rounds_played
+
+ if rounds_played <= 10:
+ return Action.C
+
+ past_cooperation = sum(1 for action in self.history if action == Action.C)
+ past_defection = sum(1 for action in self.history if action == Action.D)
+
+ opponents_cooperation = sum(1 for action in opponent.history if action == Action.C)
+ opponents_defection = sum(1 for action in opponent.history if action == Action.D)
+
+ average_cooperation = (past_cooperation + opponents_cooperation) / (2 * rounds_played)
+ average_defection = (past_defection + opponents_defection) / (2 * rounds_played)
+
+ if average_cooperation > average_defection:
+ return Action.C
+
+ if self._random.random() < math.exp(reciprocal_rounds * (3 - 2 * average_defection)):
+ return Action.C
+
+ return Action.D
+```
+
+This code defines a strategy named LLMStrategy that participates in the iterated prisoner's dilemma game. The strategy considers the number of rounds played and the past actions of both the player and the opponent. It first cooperates for the first 10 rounds. After that, it calculates the average cooperation and defection rates for both players based on their past actions. If the average cooperation rate is higher than the average defection rate, it chooses to cooperate. Additionally, if the exponentially weighted probability of cooperating exceeds a certain threshold (based on the number of rounds played), it also chooses to cooperate. Otherwise, it defects. The strategy uses the given _random generator for randomness.

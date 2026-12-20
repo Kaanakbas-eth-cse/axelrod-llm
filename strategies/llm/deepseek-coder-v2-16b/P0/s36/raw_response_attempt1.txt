@@ -1,0 +1,20 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(opponent, 'history'):
+            return axelrod.Action.C  # Cooperate on the first move if opponent has no history
+        if len(self.history) < 5:
+            return axelrod.Action.C  # Cooperate in the first 5 rounds
+        if len(self.history) == 5:
+            # Check opponent's history for cooperativeness
+            if sum(opponent.history) / len(opponent.history) > 0.5:
+                return axelrod.Action.C  # Cooperate if opponent has cooperated more than 50%
+        if self._random.random() < 0.1:
+            return axelrod.Action.C  # Cooperate with a 10% chance
+        return axelrod.Action.D  # Defect most of the time
+```
+
+This strategy class, `LLMStrategy`, starts by cooperating on the first move regardless of the opponent's history. In the first 5 rounds, it continues to cooperate, regardless of the opponent's actions. After 5 rounds, if the opponent has a history of cooperating more than 50% of the time, LLMStrategy will cooperate; otherwise, it will defect. Additionally, there's a 10% chance for cooperation, adding a random element to the strategy.

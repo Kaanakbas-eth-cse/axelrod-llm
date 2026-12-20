@@ -1,0 +1,18 @@
+**Prisoner's Dilemma Strategy using Axelrod's Library**
+======================================================
+
+Here is the Python code for a simple LLMStrategy that cooperates if the opponent has cooperated in the last 10 rounds, and defects otherwise.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history[-10:] == [ax.Action.C] * 10:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+This strategy uses a simple heuristic based on the opponent's recent behavior. If the opponent has cooperated in all the last 10 rounds, the strategy will cooperate. Otherwise, it will defect. Note that this is a very simple strategy and you may want to explore more complex ones to achieve better results.

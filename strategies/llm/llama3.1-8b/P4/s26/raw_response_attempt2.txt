@@ -1,0 +1,27 @@
+**Explanation**: We will implement a strategy for the repeated exchange game using a weighted random choice. The weights will be based on the relative payoffs between sharing and keeping.
+
+**Code**:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        my_share = my_moves.count(SHARE)
+        their_share = their_moves.count(SHARE)
+        their_kept = their_moves.count(KEEP)
+
+        # weight for sharing based on relative payoff and probability of meeting again
+        share_weight = (6 + (my_share - their_share) * 3) / (8 + (their_kept * 2))
+        keep_weight = 1 - share_weight
+
+        # choose sharing with probability based on weight
+        if self.rng.random() < share_weight:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This strategy uses the weighted random choice to decide between sharing and keeping. The weights are based on the relative payoffs and the number of times each player has shared or kept in the past.

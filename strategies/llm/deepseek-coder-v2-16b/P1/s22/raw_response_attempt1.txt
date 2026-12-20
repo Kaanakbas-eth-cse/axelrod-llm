@@ -1,0 +1,36 @@
+ Here's the implementation of the strategy class `LLMStrategy` inheriting from `axelrod.Player`:
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            return axl.Action.C
+        if random.random() < 0.1:  # With a small probability, do a random action
+            return axl.Action.C if random.random() < 0.5 else axl.Action.D
+        opponent_history = opponent.history
+        if len(opponent_history) < 2:
+            return axl.Action.C
+        last_actions = opponent_history[-2:]
+        if last_actions == [axl.Action.C, axl.Action.C]:
+            return axl.Action.C
+        elif last_actions == [axl.Action.C, axl.Action.D]:
+            return axl.Action.D
+        elif last_actions == [axl.Action.D, axl.Action.C]:
+            return axl.Action.D
+        else:  # last_actions == [axl.Action.D, axl.Action.D]
+            return axl.Action.C
+```
+
+### Explanation:
+1. **Initialization**: The strategy starts by checking if `self.history` is available. If not, it means it's the first round, so it cooperates (`axl.Action.C`).
+2. **Randomness**: With a small probability (0.1), the strategy takes a completely random action (either cooperate or defect) based on another random coin flip.
+3. **Opponent's History**: If it's not the first round, it looks at the last two actions of the opponent.
+4. **Action Decision**:
+   - If the opponent's last two actions were both cooperate (`[axl.Action.C, axl.Action.C]`), it cooperates.
+   - If the opponent's last two actions were `[axl.Action.C, axl.Action.D]` or `[axl.Action.D, axl.Action.C]`, it defects based on the last action.
+   - If the opponent's last two actions were both defect (`[axl.Action.D, axl.Action.D]`), it cooperates.
+
+This strategy is a simple implementation based on the last two actions of the opponent, with a small probability of making a random decision to avoid overly predictable patterns.

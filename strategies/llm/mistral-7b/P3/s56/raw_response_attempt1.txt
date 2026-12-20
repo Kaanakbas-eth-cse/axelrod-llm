@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ # Calculate the frequency of cooperation and defection
+ cooperation_frequency = sum(1 for a in history if a == Action.C) / len(history)
+ defection_frequency = 1 - cooperation_frequency
+
+ # Choose cooperation if the opponent cooperates more often than defecting
+ if defection_frequency > cooperation_frequency:
+ return Action.D
+ else:
+ # Otherwise, choose defection with a small probability to account for potential mistakes
+ return Action.C if self._random.random() < 0.05 else Action.D
+```
+
+This code defines a strategy called LLMStrategy that plays in the iterated prisoner's dilemma game. The strategy calculates the frequency of cooperation and defection based on the history of actions, and chooses cooperation if the opponent cooperates more often than defecting. In order to account for potential mistakes, the strategy defects with a small probability (0.05) when the opponent has defected more frequently. The strategy is written in compliance with the provided contract, using the provided axelrod library and self._random generator.

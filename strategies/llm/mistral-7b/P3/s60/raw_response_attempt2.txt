@@ -1,0 +1,30 @@
+ Here is a corrected version of the strategy, using only the allowed imports:
+
+```python
+from __future__ import print_function
+import random
+import axelrod as axl
+
+class LLMStrategy(axl.ActionGenerator):
+    """Logical Legacy (LLM) strategy for the Prisoner's Dilemma."""
+
+    name = "LLM-Py"
+    version = (1, "beta")
+
+    def strategy(self, opponent):
+        """Returns 'C' or 'D' for each round."""
+        history = self.history + opponent.history
+        num_rounds = len(history)
+        if num_rounds == 0:
+            return axl.Action.C
+
+        cooperative_games = sum([1 for r in history if r == axl.Action.C])
+        num_opponents = sum([1 for r in history if r == opponent])
+
+        # If the majority of the games were cooperative, and a majority of the opponents
+        # cooperated, defect, otherwise cooperate.
+        return (axl.Action.D if cooperative_games > num_rounds/2 and num_opponents > num_rounds/2
+                else axl.Action.C)
+```
+
+This LLM strategy uses the player's history (the past actions of both players) to determine whether to cooperate or defect. If a majority of games were cooperative and a majority of opponents cooperated, it defects, otherwise it cooperates.

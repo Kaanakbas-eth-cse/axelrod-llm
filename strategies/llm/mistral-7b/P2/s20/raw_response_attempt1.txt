@@ -1,0 +1,32 @@
+ Here's a Python strategy for the Iterated Prisoner's Dilemma that prioritizes cooperation. The strategy is based on Tit-for-Tat, but with a small probability of random defection to avoid being exploited by uncooperative opponents.
+
+```python
+from axelrod import Action, Player, OPPONENT, history
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        self_history = [action for _, action in self.history]
+        opponent_history = [action for _, action in opponent.history]
+
+        if len(self_history) < 200 or len(opponent_history) < 200:
+            return Action.C
+
+        # Check if opponent is cooperative and the strategy is being cooperative most of the time
+        if sum(1 for action in opponent_history[-100:] if action == Action.C) > 80 and \
+           sum(1 for action in self_history[-100:] if action == Action.C) > 80:
+            return Action.C
+
+        # Check if opponent has recently defected
+        if any(action == Action.D for action in opponent_history[-100:-100]):
+            return Action.D
+
+        # Defect with a small probability to avoid being exploited
+        if self._random.random() < 0.1:
+            return Action.D
+
+        return Action.C
+```
+
+This strategy checks the opponent's and the strategy's cooperative behavior in the last 100 moves. If both have been cooperative most of the time, the strategy cooperates. If the opponent has recently defected or the strategy defects with a small probability, it defects. If none of the conditions are met, the strategy cooperates.

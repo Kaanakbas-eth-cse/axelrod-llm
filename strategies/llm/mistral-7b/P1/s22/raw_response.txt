@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+        your_previous_actions = self.history[-history_length:]
+        opponent_previous_actions = opponent.history[-history_length:]
+
+        my_defect_count = sum(action == Action.D for action in your_previous_actions)
+        opponent_defect_count = sum(action == Action.D for action in opponent_previous_actions)
+
+        # Cooperate if both players have defected less than a third of the time
+        if my_defect_count < history_length // 3 and opponent_defect_count < history_length // 3:
+            return Action.C
+        else:
+            # Defect otherwise
+            return Action.D
+```
+This code block defines a class named `LLMStrategy` that inherits from the `axelrod.Player` class. The class has a single method named `strategy` which takes an opponent as input and returns an `axelrod.Action` of either `C` (cooperate) or `D` (defect). The strategy uses the history of both players to determine whether to cooperate or defect, following the given contract.

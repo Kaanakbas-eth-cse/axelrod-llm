@@ -1,0 +1,23 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=============================================
+
+This code implements a simple strategy for the iterated prisoner's dilemma, a tit-for-tat strategy that cooperates initially and then mirrors the opponent's previous action.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return ax.Action.C
+        else:
+            last_opponent = opponent.history[-1]
+            if last_opponent == ax.Action.C:
+                return ax.Action.C
+            elif last_opponent == ax.Action.D and len(opponent.history) > 1 and opponent.history[-2] == ax.Action.C:
+                return ax.Action.D
+            else:
+                return ax.Action.C
+```
+
+Note that the strategy is based on the opponent's past actions, mirroring their previous cooperation, but defecting if the opponent defected after a previous round of cooperation.

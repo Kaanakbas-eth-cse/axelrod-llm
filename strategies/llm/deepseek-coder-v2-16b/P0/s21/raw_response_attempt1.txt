@@ -1,0 +1,29 @@
+ Here's the Python code block for the strategy class `LLMStrategy` that inherits from `axelrod.Player` and implements the strategy method:
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If there's no history, default to cooperate
+        if not self.history or not opponent.history:
+            return axelrod.Action.C
+
+        # If the opponent's history is too short, default to cooperate
+        if len(opponent.history) < 5:
+            return axelrod.Action.C
+
+        # Calculate the average payoff of the opponent over the last 5 rounds
+        last_rounds = self.history[-5:]
+        opponent_payoffs = [self.payoff(action, opponent_action) for action, opponent_action in zip(last_rounds, opponent.history[-5:])]
+        average_payoff = sum(opponent_payoffs) / len(opponent_payoffs)
+
+        # If the average payoff is high enough, defect, otherwise cooperate
+        if average_payoff > 3.5:  # Arbitrary threshold, you can adjust this value based on tournament results
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+This strategy uses the last 5 rounds of the opponent's history to calculate the average payoff. If the average payoff is above a certain threshold (3.5 in this case), it defects; otherwise, it cooperates. Adjust the threshold based on the results of the tournament to optimize the strategy.

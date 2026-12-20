@@ -1,0 +1,40 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, rng=random.Random()):
+        self.rng = rng
+
+    def decide(self, my_moves, their_moves):
+        my_choices = [move == SHARE for move in my_moves]
+        their_choices = [move == SHARE for move in their_moves]
+
+        # Keep track of the frequency of SHARE/SHARE, SHARE/KEEP, and KEEP/SHARE outcomes
+        ss_count, sk_count, ks_count = 0, 0, 0
+        for i in range(len(my_moves) - 1):
+            if my_choices[i] and my_choices[i + 1] and their_choices[i]:
+                ss_count += 1
+            elif my_choices[i] and not my_choices[i + 1] and their_choices[i]:
+                sk_count += 1
+            elif not my_choices[i] and my_choices[i + 1] and their_choices[i]:
+                ks_count += 1
+
+        # Compute the average payoff for each possible outcome
+        avg_payoffs = {
+            ('SS', 'SS'): ss_count / (len(my_moves) - 1),
+            ('SS', 'SK'): sk_count / (len(my_moves) - 1),
+            ('SK', 'SS'): ks_count / (len(my_moves) - 1),
+            ('SK', 'SK'): 2 * ((len(my_moves) - 1) - ss_count - sk_count - ks_count) / (len(my_moves) - 1)
+        }
+
+        # Choose the strategy with the highest average payoff
+        best_payoff, best_outcome = max(avg_payoffs.items())
+        if best_outcome[0] == 'SS':
+            return SHARE
+        elif best_outcome[0] == 'SK':
+            return KEEP
+```
+
+This Python code defines a strategy named MyTrader that uses the history of past choices to determine whether to SHARE or KEEP in each round. The strategy keeps track of the frequencies of different outcomes (SHARE/SHARE, SHARE/KEEP, and KEEP/SHARE) and calculates the average payoff for each outcome. The strategy then selects the strategy with the highest average payoff as its choice for the current round.

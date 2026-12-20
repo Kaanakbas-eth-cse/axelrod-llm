@@ -1,0 +1,25 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        # Cooperate initially, then adjust strategy based on opponent's moves
+        if not self.number_of_rounds:
+            return Action.C
+
+        # Compute opponent's average action based on their past moves
+        average_opponent = sum(opponent.history) / len(opponent.history)
+
+        # Defect if opponent defects too much or cooperates too little
+        if average_opponent < 0.2 or average_opponent > 0.8:
+            return Action.D
+
+        # Cooperate in all other cases
+        return Action.C
+```
+
+This code defines a simple LLM (Lee, Lee, and Marsland) strategy, which is a tit-for-tat strategy with some minor modifications. The strategy cooperates initially and adjusts its behavior based on the opponent's past moves. If the opponent defects too much or cooperates too little, the strategy defects. In all other cases, it cooperates. The strategy uses the given _random generator to make decisions when necessary.

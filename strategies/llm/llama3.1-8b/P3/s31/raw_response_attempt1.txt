@@ -1,0 +1,33 @@
+**Iterated Prisoner's Dilemma Strategy**
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player` and implements a strategy for the iterated prisoner's dilemma tournament.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history[-1] == ax.Action.C and self.history[-1] == opponent.history[-1]:
+            return ax.Action.C
+        elif self.history[-1] == ax.Action.C and self.history[-1] == opponent.history[-1]:
+            return ax.Action.C
+        elif len(opponent.history) > len(self.history):
+            return ax.Action.C
+        elif self.history.count(ax.Action.D) > opponent.history.count(ax.Action.D):
+            return ax.Action.D
+        elif self.history.count(ax.Action.D) < opponent.history.count(ax.Action.D):
+            return ax.Action.C
+        elif random.random() < 0.5:
+            return ax.Action.C
+        else:
+            return ax.Action.D
+```
+
+This strategy works as follows:
+
+- If the last two actions were the same, cooperate.
+- If there are more than two actions and the last action was cooperate, cooperate.
+- If the opponent's history is longer, cooperate.
+- If the number of defects in the player's history is greater than the opponent's, defect.
+- If the number of defects in the player's history is less than the opponent's, cooperate.
+- Otherwise, flip a coin and cooperate or defect with 50% chance.

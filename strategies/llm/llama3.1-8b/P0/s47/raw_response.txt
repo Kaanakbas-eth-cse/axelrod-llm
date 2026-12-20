@@ -1,0 +1,28 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=====================================================
+
+**Strategy Overview**
+-------------------
+
+This strategy is a simple, adaptive version of Tit-for-Tat, where it starts by cooperating and then mirrors the opponent's previous action.
+
+**Python Code**
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            # Start by cooperating
+            return ax.Action.C
+        else:
+            # Mirror the opponent's previous action
+            if opponent.history[-1] == ax.Action.C:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+```
+**Explanation**
+---------------
+
+The strategy starts by cooperating, as Tit-for-Tat does. Then, it mirrors the opponent's previous action, which is a common approach in iterated prisoner's dilemma tournaments. This strategy will cooperate if the opponent has cooperated in the previous round, and defect if the opponent has defected.

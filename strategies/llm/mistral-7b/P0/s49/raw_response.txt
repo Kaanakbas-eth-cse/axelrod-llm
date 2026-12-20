@@ -1,0 +1,19 @@
+ Here's a simple LLMStrategy based on the Tit-for-Tat strategy in the Iterated Prisoner's Dilemma game. The strategy starts by cooperating, but defects if the opponent ever defects.
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        last_move = self.history[-1] if self.history else None
+        if last_move is None or last_move == Action.C:
+            return Action.C
+        else:
+            return Action.D
+```
+
+In this code, `LLMStrategy` is a Python class that inherits from the `axelrod.Player` class. The `strategy` method defines the strategy to be used in the game. The strategy first checks the last move in the `self.history` list, which contains all the moves that have been played so far in the game. If the last move was cooperation (Action.C), the strategy cooperates again. If the last move was defection (Action.D) or if there has been no move yet, the strategy defects.

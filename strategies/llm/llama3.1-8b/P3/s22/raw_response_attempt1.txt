@@ -1,0 +1,42 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Description**
+-----------------------
+
+The provided strategy is a simple adaptive approach, attempting to balance cooperation and defection based on past interactions. It assumes that cooperation is more beneficial when both players have a history of cooperation, while defection is more profitable when at least one of the players has defected in the past. The strategy also takes into account the possibility of random mistakes.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.C:
+            # High probability of cooperation when both players have cooperated in the last round
+            if self._random.random() < 0.8:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        elif (self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.C) or \
+             (self.history[-1] == axelrod.Action.C and opponent.history[-1] == axelrod.Action.D):
+            # High probability of defection when one player has defected and the other cooperated
+            if self._random.random() < 0.6:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.D and opponent.history[-1] == axelrod.Action.D:
+            # High probability of defection when both players have defected in the last round
+            if self._random.random() < 0.4:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            # Randomly choose an action with a moderate probability of cooperation
+            if self._random.random() < 0.5:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+Note that the strategy uses the `_random` attribute to generate random numbers, which is provided by the Axelrod library. This strategy will adapt to the opponent's behavior over time, attempting to find a balance between cooperation and defection.

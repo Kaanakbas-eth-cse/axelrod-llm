@@ -1,0 +1,22 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+A simple tit-for-tat strategy that cooperates on the first move and mirrors the opponent's previous move thereafter.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            # Cooperate on the first move
+            return ax.Action.C
+        else:
+            # Mirror the opponent's previous move
+            if opponent.history[-1] == ax.Action.C:
+                return ax.Action.C
+            else:
+                return ax.Action.D
+```
+
+This strategy will cooperate on the first move and then mirror the opponent's previous move, effectively playing a simple tit-for-tat. This is a reasonable strategy for a general-purpose opponent, as it is easy to understand and implement, and can adapt to the opponent's behavior.

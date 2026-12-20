@@ -1,0 +1,31 @@
+ Here is a simple strategy named "Tit-for-Tat" in Python, following the given contract:
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+
+ # Start with cooperating
+ self_history = self.history[0:len(self.history)-1] if self.history else []
+ other_history = opponent.history[0:len(opponent.history)-1] if opponent.history else []
+
+ if len(self_history) == 0:
+ return Action.C
+
+ # Follow the opponent's previous action
+ if self_history[-1] == opponent_last_action(other_history) and opponent_last_action(other_history) == Action.C:
+ return Action.C
+ else:
+ return Action.D
+
+def opponent_last_action(history):
+ if history:
+ return history[-1]
+ else:
+ return Action.C
+```
+
+Tit-for-Tat strategy starts by cooperating and then responds to the opponent's previous action. If the opponent has cooperated in the past, the Tit-for-Tat strategy will continue to cooperate. Otherwise, it will defect. This simple strategy performs well in iterated Prisoner's Dilemma games.

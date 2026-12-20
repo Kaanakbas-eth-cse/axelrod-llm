@@ -1,0 +1,13 @@
+The Iterated Prisoner's Dilemma is a classic game theory scenario that models the interactions between two individuals who can either cooperate or defect. In this tournament, the goal is to develop a strategy that maximizes the total score over many rounds. One effective strategy is to use Tit-for-Tat, which starts by cooperating and then mirrors the opponent's previous move. This strategy works well because it encourages cooperation from the opponent and responds to defection with defection, leading to mutual cooperation over the long term.
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = "Tit-for-Tat"
+    
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        return opponent.history[-1]
+```

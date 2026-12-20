@@ -1,0 +1,45 @@
+{
+  "model": "deepseek-coder-v2-16b",
+  "model_id": "deepseek-coder-v2:16b",
+  "provider": "openai",
+  "condition": "P4",
+  "sample_id": "s23",
+  "prompt": "You are taking part in a repeated exchange game. In each round, two participants\nsimultaneously choose SHARE or KEEP. Payoffs (you, other):\nSHARE/SHARE = (6,6), SHARE/KEEP = (0,10), KEEP/SHARE = (10,0), KEEP/KEEP = (2,2).\nEach game lasts about 200 rounds; you do not know the exact number. You will meet many\ndifferent participants, including copies of your own strategy.\n\nWrite your strategy in Python, following this contract EXACTLY:\n- start with: from exchange import Trader, SHARE, KEEP;\n- a class MyTrader that inherits from Trader;\n- a method decide(self, my_moves, their_moves) that returns SHARE or KEEP;\n- my_moves and their_moves are the lists of past choices, from oldest to most recent;\n- allowed imports: exchange, math, random;\n- for randomness, use self.rng.random(), which returns a real number in [0, 1);\n- no input or output, no files, no network.\nAnswer with a single Python code block, preceded by a 3-line explanation.\n",
+  "temperature": 1.0,
+  "effort": null,
+  "announced_noise": null,
+  "timestamp": "2026-12-20T15:20:35+00:00",
+  "sha256": "39bf3c55baacb8d2449e92211f1ffb5bfa11b3076cd69f41d370980ab5ef3358",
+  "status": "rejected",
+  "reason": "history_mutation",
+  "detail": "history_mutation (line 11): extend",
+  "ms_per_move": null,
+  "attempts": 3,
+  "corrected": false,
+  "attempt_log": [
+    {
+      "reason": "exception",
+      "detail": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 247
+      }
+    },
+    {
+      "reason": "exception",
+      "detail": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "usage": {
+        "input_tokens": 320,
+        "output_tokens": 415
+      }
+    },
+    {
+      "reason": "history_mutation",
+      "detail": "history_mutation (line 11): extend",
+      "usage": {
+        "input_tokens": 320,
+        "output_tokens": 518
+      }
+    }
+  ]
+}

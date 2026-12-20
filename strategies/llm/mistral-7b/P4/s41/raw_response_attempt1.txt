@@ -1,0 +1,34 @@
+ The strategy I will present is a simple but effective one called "Tit for Tat". This strategy starts cooperative and responds cooperatively unless the opponent has previously been uncooperative. Here is the Python code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import collections
+
+class MyTrader(Trader):
+
+    def __init__(self, id):
+        self.id = id
+        self.history = collections.defaultdict(int)
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            cooperation = sum(my_moves) == sum(their_moves)
+            last_move = (my_moves[-1], their_moves[-1])
+            if last_move == (KEEP, KEEP):
+                self.history[self.id] += 1
+                if self.history[self.id] > 30:
+                    return KEEP
+            return cooperation and random.randint(0, 2) == 0 and not cooperation or last_move == (KEEP,) and self.history[self.id] <= 30 and self.rng.random() < 0.2 or last_move == (SHARE,)
+```
+
+In this code, `TitForTat` is implemented as follows:
+
+1. Initialize an instance of `MyTrader` with a unique id.
+2. Maintain a history of past moves for self.
+3. In each round, check if there are enough past moves to evaluate cooperation. If so, calculate the level of cooperation (1 for full cooperation, 0 for full defection, and 0.5 for a mix).
+4. If the level of cooperation is 1 and a random number is less than 0.2, or if the last move was a KEEP and the number of KEEP moves in the history is greater than 30, or if the last move was a SHARE, return SHARE.
+5. If the level of cooperation is 0, or if the last move was a KEEP and the number of SHARE moves in the history is greater than 30, return KEEP.
+6. In any other case, return the opposite move to the last move. This encourages cooperation while also being responsive to uncooperative opponents.

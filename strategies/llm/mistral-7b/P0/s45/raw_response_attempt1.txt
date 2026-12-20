@@ -1,0 +1,19 @@
+ Here's an example of a simple LLMStrategy in Python for the iterated prisoner's dilemma tournament. The strategy named "Tit For Tat" adopts cooperative behavior for the first move and thereafter matches the opponent's last action.
+
+```python
+from axelrod import Player, Action
+import random, itertools
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history += [opponent.last_action()]
+        if len(self.history) == 1:
+            return Action.C
+        else:
+            return self.history[-1]
+```
+
+This strategy starts by cooperating in the first round and, from the second round onwards, it mimics the opponent's last action (either cooperating or defecting). It uses the `opponent.last_action()` method to get the opponent's previous action and stores the opponent's history using `self.history += [opponent.last_action()]` to ensure it keeps track of its own history as well.

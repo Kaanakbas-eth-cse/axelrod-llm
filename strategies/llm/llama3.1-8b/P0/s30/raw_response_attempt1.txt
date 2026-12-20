@@ -1,0 +1,30 @@
+Here is the code:
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        self.opponent_cooperations = 0
+        self.my_cooperations = 0
+
+    def strategy(self, opponent):
+        if self.my_cooperations > self.opponent_cooperations:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+
+    def reset(self):
+        self.opponent_cooperations = 0
+        self.my_cooperations = 0
+
+    def update(self, opponent_actions):
+        self.my_cooperations += opponent_actions[0] == axelrod.Action.C
+        self.opponent_cooperations += opponent_actions[1] == axelrod.Action.C
+```
+
+Explanation:
+This code implements a strategy that cooperates as long as the opponent has cooperated less often than the player itself. When the opponent has cooperated at least as often as the player itself, the strategy defects. This strategy keeps track of its own and the opponent's cooperation counts. 
+
+Note: This strategy will not cooperate as soon as the opponent starts cooperating, it will only cooperate once it sees the opponent cooperating multiple times. This may seem counter-intuitive, but it is actually a reasonable strategy as it tries to "exploit" the opponent's behavior.

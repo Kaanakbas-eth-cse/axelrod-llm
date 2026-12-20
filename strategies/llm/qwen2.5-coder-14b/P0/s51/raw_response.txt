@@ -1,0 +1,16 @@
+The strategy I'll implement is based on Tit for Tat, a well-known strategy in the iterated prisoner's dilemma. It starts by cooperating and then mimics the opponent's previous move in each subsequent round. This approach encourages cooperation while also being responsive to defection. I'll also include a slight probabilistic element to occasionally defect, which can help in breaking cycles with other cooperative strategies.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        else:
+            last_opponent_move = opponent.history[-1]
+            if random.random() < 0.01:  # Small chance to defect randomly
+                return axelrod.Action.D
+            return last_opponent_move
+```

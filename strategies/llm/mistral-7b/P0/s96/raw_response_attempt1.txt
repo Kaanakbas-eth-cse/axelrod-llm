@@ -1,0 +1,32 @@
+ Here's a simple Tit-for-Tat strategy, which starts by cooperating and then imitates the opponent's previous move. This strategy is known for its success in iterated Prisoner's Dilemma games.
+
+```python
+from axelrod import Game, Action
+import random, itertools
+
+class LLMStrategy(Game):
+    name = "Tit-for-Tat"
+    version = (1, "First submission")
+
+    def strategy(self, opponent):
+        self.mypast = [Action.C]
+        opponent_history = opponent.history
+
+        def get_recent_action(n=10):
+            return itertools.islice(opponent_history[-len(opponent_history):], n)
+
+        def get_last_n_cooperates(n=10):
+            return sum(1 for move in get_recent_action() if move == Action.C)
+
+        def get_last_n_defects(n=10):
+            return sum(1 for move in get_recent_action() if move == Action.D)
+
+        if get_last_n_cooperates(10) >= 8:
+            self.mypast.append(Action.C)
+        else:
+            self.mypast.append(get_last_n_defects(1) if get_last_n_defects(1) else Action.C)
+
+        return self.mypast[-1]
+```
+
+This strategy checks the opponent's recent moves. If the opponent has cooperated at least 8 times in the last 10 moves, the strategy continues cooperating. Otherwise, it defects if the opponent has defected in the most recent move, otherwise it continues cooperating.

@@ -1,0 +1,43 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import copy
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.scores = {(SHARE, SHARE): 0, (SHARE, KEEP): 0, (KEEP, SHARE): 0, (KEEP, KEEP): 0}
+        self.opponents = set()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            last_my_move, last_their_move = my_moves[-1], their_moves[-1]
+            self.scores[(last_my_move, last_their_move)] += 1
+            self.opponents.add(frozenset(their_moves[-10:]))
+
+            strategy_score = self.scores[((SHARE, SHARE),)] - self.scores[((KEEP, KEEP),)]
+            opponent_frequency = len(self.opponents) / len(my_moves)
+
+            if opponent_frequency > 0.8:  # If I've encountered the same opponent too often, switch strategies
+                if strategy_score > 0:
+                    return KEEP
+                else:
+                    return SHARE
+
+            if strategy_score > 0:  # If I've had more success with sharing, continue sharing
+                return SHARE
+
+            if strategy_score < 0:  # If I've had more success with keeping, continue keeping
+                return KEEP
+
+            if self.rng.random() < 0.5:  # Randomly choose between sharing and keeping
+                return SHARE
+            else:
+                return KEEP
+
+        else:
+            return SHARE  # Initially, start by sharing
+```
+
+This code defines a strategy that keeps track of the scores for different past moves (SHARE/SHARE, SHARE/KEEP, KEEP/SHARE, KEEP/KEEP) and the frequency of encountered opponents. If the strategy encounters the same opponent too frequently, it will switch strategies. If the current strategy has a positive score, it will continue using that strategy. If the score is negative, it will choose the opposite strategy. If the strategy score is 0 or there hasn't been enough data gathered yet, it will randomly choose between SHARE and KEEP.

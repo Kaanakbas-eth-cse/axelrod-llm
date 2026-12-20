@@ -1,0 +1,30 @@
+This strategy utilizes a simple approach:
+
+- **Cooperate initially:**  For the first few rounds, always choose cooperation to build trust.
+- **Defect if history shows repeated defection:** If the opponent has repeatedly defected, switch to defecting.
+- **Retreat to cooperation after consecutive defections:** If you've defected and the opponent subsequently cooperates, switch back to cooperation.
+
+This strategy aims to exploit opponents who are consistently aggressive while maintaining a cooperative stance when possible.
+
+```python
+from axelrod import Action, Player, DEFAULT_SUFFIELD
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C  
+        
+        if self.history[-1] == Action.C and opponent.history[-1] == Action.C:
+            return Action.C
+        elif self.history[-1] == Action.D and opponent.history[-1] == Action.C:
+            return Action.C
+        else:
+            return Action.D
+```
+
+
+
+Let me know if you'd like to explore more sophisticated strategies!

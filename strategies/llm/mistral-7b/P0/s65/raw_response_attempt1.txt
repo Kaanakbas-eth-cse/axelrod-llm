@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ # Start with cooperation for the first 20 rounds
+ if len(self.history) <= 200:
+ if len(self.history) <= 20:
+ return Action.C
+
+ # Use the tit-for-tat strategy, which mimics cooperation but retaliates with defection after being defected against
+ if self.history[-1] == opponent.history[-1] == Action.C:
+ return Action.C
+ elif self.history[-1] != opponent.history[-1]:
+ if opponent.history[-2] == Action.D:
+ return Action.D
+
+ # If still unsure, cooperate more often if the opponent has cooperated more in the past
+ cooperations = sum(1 for action in self.history[-200:] if action == Action.C)
+ opponent_cooperations = sum(1 for action in opponent.history[-200:] if action == Action.C)
+ cooperation_rate = cooperations / 200 if cooperations > 0 else 0
+ opponent_cooperation_rate = opponent_cooperations / 200 if opponent_cooperations > 0 else 0
+
+ # Choose cooperation more frequently if the opponent has cooperated more often in the past
+ return Action.C if (cooperation_rate > opponent_cooperation_rate) * (1 + math.sin(math.pi * cooperation_rate / opponent_cooperation_rate)) > self._random.random() else Action.D
+```
+
+This code defines a Python class `LLMStrategy` that inherits from the `axelrod.Player` class. The strategy uses a combination of cooperation and tit-for-tat, and takes into account the past actions of both the player and its opponent. It cooperates for the first 20 rounds, and afterwards it chooses to cooperate or defect based on the past actions and cooperation rates of both the player and the opponent, as well as a random factor to introduce some unpredictability.

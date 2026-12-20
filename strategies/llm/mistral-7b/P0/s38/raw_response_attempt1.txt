@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ rounds_played = len(self.history) // 200
+
+ if rounds_played == 0:
+ return Action.C  # start with cooperation
+
+ if self.wins == opponent.wins:
+ return Action.C if random.random() < 0.8 else Action.D  # keep cooperating or defect based on a 80% probability
+
+ if self.wins > opponent.wins:
+ return Action.C if random.random() < 0.6 else Action.D  # keep winning if possible, cooperate if random
+
+ return Action.D  # defect to catch up
+```
+
+This Python code block defines a strategy named LLMStrategy that inherits from the axelrod.Player class. The strategy takes an opponent as input and decides whether to cooperate (Action.C) or defect (Action.D) based on the number of rounds played and the current game state.
+
+At the start of the game, the strategy chooses to cooperate (Line 10). After some games have been played, the strategy compares its current wins with the opponent's wins. If the number of wins is equal, the strategy cooperates 80% of the time and defects 20% of the time (Lines 17-21). If the strategy has a higher number of wins, it tries to maintain its advantage by cooperating 60% of the time and defecting 40% of the time (Lines 25-29). If the opponent has more wins, the strategy defects to try and catch up (Line 33). The strategy uses a random number generator provided by axelrod for making decisions based on probability.

@@ -1,0 +1,30 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ previous_opponent_actions = [action for round_, action in opponent.history]
+ previous_my_actions = [action for round_, action in self.history]
+
+ if len(previous_opponent_actions) < 100:
+ return Action.C
+
+ if len(previous_opponent_actions) >= 100:
+ if len(previous_my_actions) < 100:
+ if sum(previous_opponent_actions[-100:]) >= 80:
+ return Action.D
+
+ if len(previous_my_actions) >= 100:
+ if sum(previous_opponent_actions[-100:]) < 60:
+ return Action.C
+
+ if random.uniform(0, 1) < 0.2:
+ return Action.D
+
+ return Action.C
+```
+
+This code defines a player strategy named LLMStrategy that follows the specified contract. The strategy uses the opponent's previous 100 actions to determine whether to cooperate (C) or defect (D). If the opponent has played less than 100 rounds, the player cooperates. Otherwise, if the player has played less than 100 rounds and the opponent has cooperated more than 80% of the time, the player defects. If the player has played at least 100 rounds and the opponent has cooperated less than 60% of the time, the player cooperates. Additionally, the player has a 20% chance of defecting at any given round, independent of the opponent's past actions.

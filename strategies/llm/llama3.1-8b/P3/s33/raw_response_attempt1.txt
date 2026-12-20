@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+This Python code defines a strategy for the iterated prisoner's dilemma using a simple learning rule based on past interactions.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # Probability of flipping a random action
+        flip_prob = 0.05
+        
+        # If opponent has always defected, always defect
+        if all(action == ax.D for action in opponent.history):
+            return ax.D
+        
+        # If opponent has defected on last round, defect
+        if opponent.history and opponent.history[-1] == ax.D:
+            return ax.D
+        
+        # Otherwise, cooperate with a small chance of defecting
+        if random.random() < flip_prob or self.history and self.history[-1] == ax.D:
+            return ax.D
+        else:
+            return ax.C
+```
+
+This strategy is based on a simple learning rule:
+
+*   If the opponent has always defected in the past, it's likely that they are a "tough" opponent, and defecting is the best choice.
+*   If the opponent defected in the last round, it's likely that they will continue to defect, so defecting is the best choice again.
+*   Otherwise, cooperate with a small chance of defecting to account for potential mistakes or variability in the opponent's strategy.

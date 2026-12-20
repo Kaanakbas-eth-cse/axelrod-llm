@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ steps_played = len(self.history) // 200
+
+ if steps_played < 10:  # initial learning phase
+ if random.random() < 0.2:
+ return Action.C
+ else:
+ return Action.D
+
+ avg_opponent_choices = sum(opponent.history[-100:]) / 100
+
+ if avg_opponent_choices > 0.6:  # if opponent mostly defects, defect as well
+ return Action.D
+ else:  # otherwise, cooperate
+ if random.random() < 0.3:
+ return Action.C
+ else:
+ return Action.D
+```
+
+In this Python code, the strategy LLMStrategy is defined as a subclass of Player. The strategy method decides the action (cooperate or defect) based on the number of steps played and the opponent's average choices over the last 100 steps. During the initial 10 steps, the strategy randomly chooses either cooperation or defection with a probability of 0.2 and 0.8, respectively. From step 11 to 100, the strategy analyzes the opponent's behavior to make a decision. If the opponent mostly defects (average of more than 60% defects), the strategy defects as well; otherwise, it cooperates with a probability of 0.3. The strategy uses the _random attribute provided by Axelrod to introduce randomness.

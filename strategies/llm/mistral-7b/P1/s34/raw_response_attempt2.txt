@@ -1,0 +1,21 @@
+ Here's a corrected version of the LLMStrategy that should follow the contract. The strategy uses a simple tit-for-tat approach, where the player starts by cooperating, but defects if the opponent defected in the past.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    def __init__(self, _id):
+        super().__init__(_id)
+        self.history = []
+
+    def strategy(self, opponent):
+        # Check if history is empty or opponent has defected in the past
+        if len(self.history) > 0 and (self.history[-1] != Action.C and opponent.history[-1] != Action.C):
+            return Action.D
+        return Action.C
+```
+
+This strategy first checks if there is any history. If there is and the last action in the history was not cooperation (either by the player or the opponent), it defects. Otherwise, it cooperates. This should eliminate the IndexError.

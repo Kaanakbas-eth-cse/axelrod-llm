@@ -1,0 +1,20 @@
+**Iterated Prisoner's Dilemma Strategy using Axelrod's Player Class**
+===========================================================
+
+Below is the Python code for a player strategy that values mutual cooperation.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if opponent cooperated last turn
+        if opponent.history[-1] == axelrod.Action.C:
+            # If opponent cooperated, I also cooperate
+            return axelrod.Action.C
+        else:
+            # If opponent did not cooperate, I also defect
+            return axelrod.Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method is the core of the strategy. It checks the opponent's last move and returns `C` (cooperate) if the opponent cooperated last turn, and `D` (defect) otherwise. This is a simple tit-for-tat strategy, but since it always mirrors the opponent's last action, it prioritizes mutual cooperation.

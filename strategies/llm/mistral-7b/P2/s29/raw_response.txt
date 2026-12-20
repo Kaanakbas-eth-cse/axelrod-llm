@@ -1,0 +1,30 @@
+ Here is a Python code for the LLMStrategy that cooperates most of the time and occasionally defects to punish opponents who have previously defected:
+
+```python
+from axelrod import Player, Action
+import random
+import math
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = self.history[1:] if self.history else []
+        opponent_history = opponent.history[1:] if opponent.history else []
+
+        def punishment_threshold(n):
+            return math.ceil(n * 0.3)
+
+        punishment_threshold_length = punishment_threshold(len(self_history) + len(opponent_history))
+
+        mutual_cooperation = any(x == y == Action.C for x, y in zip(self_history[-punishment_threshold_length:], opponent_history[-punishment_threshold_length:]))
+
+        if mutual_cooperation:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a new Player called LLMStrategy that cooperates most of the time. The strategy method checks the history of actions for mutual cooperation. If there is mutual cooperation in the last 30% of the total history, it cooperates; otherwise, it defects to punish the opponent for previous defections. The punishment threshold dynamically adjusts based on the total history length.

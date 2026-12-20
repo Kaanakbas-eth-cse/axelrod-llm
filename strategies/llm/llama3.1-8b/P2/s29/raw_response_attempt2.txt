@@ -1,0 +1,32 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**Mutual Cooperation via Cautious Tit-for-Tat**
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def __init__(self, name):
+        super(LLMStrategy, self).__init__(name)
+        self.history = []
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            # First move, cooperate randomly
+            return ax.Action.C if self._random.random() < 0.5 else ax.Action.D
+        else:
+            # Cautious Tit-for-Tat with mutual cooperation bias
+            last_opponent_move = opponent.history[-1]
+            if self.history[-1] == ax.Action.C and last_opponent_move == ax.Action.C:
+                # If both cooperated, cooperate again
+                return ax.Action.C
+            elif last_opponent_move == ax.Action.D:
+                # If opponent defected, defect to punish
+                return ax.Action.D
+            else:
+                # Otherwise, cooperate to promote mutual cooperation
+                return ax.Action.C
+```
+
+This strategy combines the principles of Tit-for-Tat (response to the opponent's last move) with a bias towards mutual cooperation. If the opponent cooperated in the previous round and you cooperated as well, you will cooperate again. If the opponent defected, you will defect to punish. Otherwise, you will cooperate to promote mutual cooperation.

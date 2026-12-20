@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def cooperation_rate(history):
+            cooperation_count = sum(1 for action in history if action == Action.C)
+            return cooperation_count / len(history)
+
+        my_cooperation_rate = cooperation_rate(self.history)
+        opponent_cooperation_rate = cooperation_rate(opponent.history)
+
+        # Cooperate more if the opponent has cooperated more than me
+        if opponent_cooperation_rate > my_cooperation_rate:
+            return Action.C
+
+        # Otherwise, defect unless there is a long history of cooperation, in which case also cooperate
+        if len(self.history) > 100 and my_cooperation_rate > 0.8:
+            return Action.C
+
+        return Action.D
+```
+
+This code defines a strategy named LLM for the iterated prisoner's dilemma game. The strategy will cooperate if the opponent has cooperated more than it has, or if the player's own history shows a significant cooperation rate (>80% over 100 actions) and the history is long enough. Otherwise, it will defect. The strategy uses the given randomness generator and does not access any other attribute or method of the opponent.

@@ -1,0 +1,22 @@
+This code defines a strategy for the iterated prisoner's dilemma that starts by cooperating and then switches to defecting if the opponent has ever defected. 
+
+```python
+from axelrod import Action, Player
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+      if any(opp in (Action.D) for opp in opponent.history):
+        return Action.D
+      else:
+        return Action.C 
+```
+
+**Explanation:**
+
+*   The code defines a class called `LLMStrategy` that inherits from the `axelrod.Player` class. This is necessary to participate in the tournament.
+*   The `strategy` method takes the opponent's history as input and returns either `Action.C` (cooperate) or `Action.D` (defect).
+*   The strategy checks if the opponent has ever defected by iterating through the opponent's history. If the opponent has defected, the strategy defects in the current round. Otherwise, the strategy cooperates.
+
+
+
+
+Let me know if you have any other questions about the code!

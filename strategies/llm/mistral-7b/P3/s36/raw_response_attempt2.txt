@@ -1,0 +1,38 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Use a 200-length list to store past actions
+        self_history = [self.history[-1]] * 200
+        opp_history = [opponent.history[-1]] * 200
+
+        # Calculate the score of each past action pair
+        scores = []
+        for i in range(200):
+            score = 0
+            if self_history[i] == Action.C and opp_history[i] == Action.C:
+                score = 3
+            elif self_history[i] == Action.C and opp_history[i] == Action.D:
+                score = 0
+            elif self_history[i] == Action.D and opp_history[i] == Action.C:
+                score = 5
+            elif self_history[i] == Action.D and opp_history[i] == Action.D:
+                score = 1
+
+        # Calculate the average score and the probability of cooperating
+        avg_score = sum(scores) / 200
+        cooperate_prob = 1 if avg_score >= 2.5 else 0.5
+
+        # Account for the possibility of a mistake in action selection
+        if self._random.random() < cooperate_prob * 0.95 + (1 - cooperate_prob) * 0.05:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a new strategy called LLM, which stores the past 200 actions of both the player and the opponent to calculate the average score of each action pair. The strategy then determines the probability of cooperating based on the average score, accounting for the possibility of a mistake in action selection.

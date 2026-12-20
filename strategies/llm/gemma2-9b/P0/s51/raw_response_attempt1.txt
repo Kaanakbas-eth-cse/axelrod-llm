@@ -1,0 +1,17 @@
+This code implements a simple strategy for the iterated prisoner's dilemma tournament. It starts by cooperating and then switches to defecting if the opponent has previously defected. 
+
+```python
+from axelrod import Player, Action,  
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0 or opponent.history[-1] == Action.C:
+            return Action.C
+        else:
+            return Action.D
+``` 
+
+This strategy is based on the idea of reciprocity. It assumes that if the opponent cooperates, the player will also cooperate. However, if the opponent defects, the player will defect in return. This strategy is often referred to as "tit-for-tat".

@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        if not self.history or len(self.history) < 5:
+            return Action.C
+
+        cooperative_rounds = sum(1 for round_action in self.history[-5:] if round_action == Action.C)
+        opponent_cooperative = sum(1 for round_action in opponent.history[-5:] if round_action == Action.C)
+
+        if cooperative_rounds == 5:
+            return Action.C
+        if opponent_cooperative == 5 and self._random.random() > 0.5:
+            return Action.D
+        return Action.C
+```
+
+This code defines a new class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method compares the number of cooperative actions in the last 5 rounds for both the player and the opponent. If the player has cooperated for all 5 rounds, they will also cooperate. If the opponent has cooperated for all 5 rounds and the random number generated is greater than 0.5, the player will defect. Otherwise, the player will cooperate. The strategy utilizes the provided `random` generator to introduce some randomness.

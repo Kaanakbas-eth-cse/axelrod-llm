@@ -1,0 +1,26 @@
+ Here's a simple strategy named "Random Cooperative" that cooperates most of the time and defects occasionally. It's based on a probability of 0.8 to cooperate and 0.2 to defect.
+
+```python
+from axelrod import Player, Action
+import math, random, time
+
+class LLMStrategy(Player):
+
+    name = "Random Cooperative"
+    version = (1, "Random Cooperative")
+
+    def strategy(self, opponent):
+        cooperate_probability = 0.8
+        action = Action.C
+
+        # Adjust for the 5% chance of action being flipped by mistake
+        adjustment = math.floor(self._random.random() * 20)
+        if adjustment > 19:
+            action = Action.D
+        elif self._random.random() < cooperate_probability:
+            action = Action.C
+
+        return action
+```
+
+In this code, `Random Cooperative` is a strategy that inherits from the `axelrod.Player` class. The `strategy` method is responsible for determining the action to be taken, either cooperate (`Action.C`) or defect (`Action.D`), based on a given opponent. It adjusts for the 5% chance of action being flipped by mistake and uses a probability of 0.8 to cooperate and 0.2 to defect.

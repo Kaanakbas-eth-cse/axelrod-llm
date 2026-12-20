@@ -1,0 +1,16 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_wins_more = sum(1 for a, b in zip(self.history, opponent.history) if a == Action.C and b == Action.D) > sum(1 for a, b in zip(self.history, opponent.history) if a == Action.D and b == Action.C)
+        return Action.C if self_wins_more or self.random() < 0.5 else Action.D
+```
+
+This Python code block defines a class named `LLMStrategy` which inherits from the `axelrod.Player` class. The `LLMStrategy` represents a player in the iterated prisoner's dilemma game. The `strategy` method of the class takes an opponent as input and returns either `Action.C` (cooperate) or `Action.D` (defect). The strategy is based on keeping track of the number of times the self player wins against the opponent, assuming that the self player defects and the opponent cooperates is more than the opposite situation. Additionally, it randomly defects with a probability of 0.5 if the number of wins is equal. The strategy utilizes the `self._random.random()` function provided by Axelrod to introduce randomness.

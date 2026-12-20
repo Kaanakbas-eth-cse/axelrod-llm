@@ -1,0 +1,25 @@
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    name = 'LLMStrategy'
+    classifier = {
+        'memory_depth': 200,
+        'stochastic': False,
+        'makes_use_of': set(),
+        'long_run_time': False,
+        'manipulates_state': False,
+        'manipulates_opponent': False,
+    }
+
+    def strategy(self, opponent):
+        # Cooperate on the first move
+        if not self.history:
+            return axl.Action.C
+        # Defect if the opponent has cooperated more than 50% of the time
+        if sum(opponent.history) / len(opponent.history) > 0.5:
+            return axl.Action.D
+        # Otherwise, cooperate
+        return axl.Action.C
+```
+This strategy cooperates on the first move and defects if the opponent has cooperated more than 50% of the time up to that point.

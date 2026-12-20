@@ -1,0 +1,35 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**Strategy Name:** TitForTwoTats
+
+**Strategy Description:** A variant of Tit for Tat that also cooperates for two turns to try to catch other cooperators.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.coop_last_two = 0
+
+    def strategy(self, opponent):
+        if self.coop_last_two == 2:
+            if self._random.random() < 0.1:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        elif opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+
+        self.coop_last_two = 0
+        if opponent.history[-1] == axelrod.Action.C:
+            self.coop_last_two += 1
+        if self.history[-1] == axelrod.Action.C:
+            self.coop_last_two += 1
+```
+
+This strategy works by keeping track of the last two actions it took and the last two actions its opponent took. If it has cooperated twice in a row, it cooperates with a 90% probability and defects with a 10% probability. If its opponent cooperated last turn, it cooperates. Otherwise, it defects.

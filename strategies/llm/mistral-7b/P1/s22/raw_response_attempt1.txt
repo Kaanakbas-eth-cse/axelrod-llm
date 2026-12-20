@@ -1,0 +1,23 @@
+ Here's a Python strategy named LLMStrategy that uses a Tit-for-Tat approach for the iterated Prisoner's Dilemma tournament. It cooperates initially and responds to the opponent's previous actions:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if len(self.history) == 0:
+ return Action.C
+
+ if len(self.history) >= len(opponent.history) + 1:
+ last_move_opponent = opponent.history[-1]
+
+ if last_move_opponent == Action.C:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This strategy is named LLMStrategy (Long Lookback Memory Strategy). It cooperates initially, then it remembers the opponent's last move. If the opponent cooperated, the strategy will cooperate as well. Otherwise, it will defect. The strategy uses the self._random.random() method to handle any randomness required.

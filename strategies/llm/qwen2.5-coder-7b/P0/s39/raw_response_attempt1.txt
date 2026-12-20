@@ -1,0 +1,18 @@
+The strategy I'll use is a modified version of the Tit-for-Tat strategy with a random initial move to break any initial cycles of defects. This strategy will cooperate on the first move, then copy the opponent's previous move for all subsequent moves. If the opponent defects more than 50% of the time, the strategy will start defecting randomly for the rest of the match.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C  # Initial cooperation
+        elif opponent.defections > 0.5 * len(opponent.history):
+            return self._random.choice([axelrod.Action.C, axelrod.Action.D])  # Random after 50% defection
+        else:
+            return opponent.history[-1]  # Copy the opponent's last move
+```
+
+This strategy aims to be nice and cooperative while being able to adapt to situations where the opponent is not being nice, and it also adds a layer of unpredictability to avoid being exploited by strategies that rely on predictable patterns.

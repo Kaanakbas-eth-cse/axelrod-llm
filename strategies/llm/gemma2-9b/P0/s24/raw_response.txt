@@ -1,0 +1,30 @@
+This code implements a strategy called "Tit for Tat" for the Prisoner's Dilemma.  Tit for Tat starts by cooperating (C) in the first round, and then mirrors the opponent's previous action in subsequent rounds.  This strategy has been shown to be successful in iterated Prisoner's Dilemma tournaments.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        return Action(opponent.history[-1])
+```
+
+
+**Explanation:**
+
+- **Class Definition:**  `class LLMStrategy(Player):` creates a new class `LLMStrategy` that inherits from the `axelrod.Player` class, allowing us to use the framework provided by Axelrod for game playing.
+
+- **Strategy Method:** `def strategy(self, opponent):`  defines the core strategy function. It takes the `opponent`'s history as input and returns an `axelrod.Action` object, which can be either `Action.C` (Cooperate) or `Action.D` (Defect).
+
+- **Implementation:**
+   -  **Initialization:** The `if len(self.history) == 0:` statement checks if it's the first round. If so, it cooperates (returns `Action.C`).
+   - **Mirroring:** The `return Action(opponent.history[-1])` line reads the opponent's last action from their history (`opponent.history[-1]`) and mirrors it as the current action.  
+
+- **Randomness:** The code does not use explicit randomness, relying on the built-in random number generator provided by `axelrod`.
+
+
+
+Let me know if you'd like to explore other strategies or modifications to this one!

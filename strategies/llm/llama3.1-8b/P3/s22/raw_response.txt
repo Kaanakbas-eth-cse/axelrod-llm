@@ -1,0 +1,14 @@
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if self.history and opponent.history and len(opponent.history) > len(self.history):
+            return ax.Action.C
+        elif self.history and len(self.history) >= 10:
+            return ax.Action.D if self._random.random() < 0.5 else ax.Action.C
+        else:
+            return ax.Action.C
+```
+
+This strategy chooses the action randomly with equal probability, but if an opponent is encountered more times than the current player, the player defects. If the player's own history is at least 10 actions long, the player chooses an action with probability 0.5 of defecting.

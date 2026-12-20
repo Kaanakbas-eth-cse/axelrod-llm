@@ -1,0 +1,34 @@
+The Iterated Prisoner's Dilemma (IPD) is a classic model in game theory used to understand the evolution of cooperation and defection. In each round, two players choose to either Cooperate (C) or Defect (D). The payoffs depend on the choices made by both players in each round and the payoffs are as follows: (C, C) gives both players 3, (C, D) gives 0 to the player who defects and 5 to the player who cooperates, (D, C) gives 5 to the player who defects and 0 to the player who cooperates, and (D, D) gives both players 1. In this tournament, the strategy should aim to maximize the overall payoff over many rounds.
+
+Here's a Python strategy that uses a combination of Tit-For-Tat and Randomness to balance cooperation and defection, ensuring a competitive edge:
+
+```python
+import axelrod as axl
+import math
+
+class LLMStrategy(axl.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperation_prob = 0.5  # Initial probability of cooperating
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C  # Start with Cooperate
+
+        # Update cooperation probability based on opponent's recent behavior
+        recent_opponent_cooperations = opponent.history.count(axl.Action.C) / len(opponent.history)
+        self.cooperation_prob = (1 - self.cooperation_prob) * 0.1 + 0.9 * recent_opponent_cooperations
+
+        # Randomly decide to cooperate or defect based on the updated probability
+        return axl.Action.C if self._random.random() < self.cooperation_prob else axl.Action.D
+```
+
+### Explanation:
+1. **Class Definition**: The `LLMStrategy` class inherits from `axl.Player`.
+2. **Initialization**: The `__init__` method initializes the strategy with an initial cooperation probability of 0.5.
+3. **Strategy Method**:
+   - If the opponent has no history (i.e., it's the first round), the strategy starts with a Cooperate.
+   - The cooperation probability is updated based on the opponent's recent behavior. If the opponent cooperates more frequently, the probability of cooperating increases.
+   - The `strategy` method then randomly decides to cooperate or defect based on the updated cooperation probability.
+
+This strategy leverages the opponent's previous behavior to adjust its own behavior, aiming to maximize the long-term payoff while being flexible enough to adapt to different opponents.

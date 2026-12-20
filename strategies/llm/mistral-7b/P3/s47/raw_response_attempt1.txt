@@ -1,0 +1,31 @@
+ Here's a simple implementation of the LLMStrategy in the Axelrod format for the Iterated Prisoner's Dilemma tournament. This strategy follows the Tit for Tat rule with a slight modification to account for the possibility of random errors:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+import numpy as np
+
+class LLMStrategy(Player):
+    def __init__(self, determinism=1):
+        super().__init__(determinism=determinism)
+        self.history = []
+
+    def strategy(self, opponent):
+        # Save history
+        self.history += [self.action, opponent.action]
+
+        # Check if the opponent is a copy of my strategy
+        if np.all(np.array(self.history) == np.array(opponent.history)):
+            return Action.C
+
+        # Tit for Tat with a slight modification to account for the possibility of random errors
+        if self.history[-2] == Action.C and opponent.history[-1] == Action.C:
+            return Action.C
+        elif self._random.random() < 0.05 and (self.history[-2] == Action.D or opponent.history[-1] == Action.D):
+            return Action.C  # Cooperate in 5% of cases where there's an error
+        else:
+            return Action.D
+```
+
+This strategy, named LLM (Leonard's Leapfrog Mimic), starts by saving the history of actions in each round. It then checks if the opponent is a copy of the player's strategy by comparing their histories. If this is the case, it cooperates to emulate the prisoner's dilemma iterated tit-for-tat strategy. Lastly, it uses a Tit-for-Tat approach, but with a slight modification: if the opponent made a mistake and cooperated when they should have defected or defected when they should have cooperated, the player will cooperate in 5% of the cases.

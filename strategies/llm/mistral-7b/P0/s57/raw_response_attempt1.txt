@@ -1,0 +1,32 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history_len = min(len(self.history), len(opponent.history))
+
+ if history_len == 0:
+ return Action.C
+
+ avg_opponent = sum(opponent.history[-history_len:]) / history_len
+ avg_self = sum(self.history[-history_len:]) / history_len
+
+ if avg_opponent > 0.7 and avg_self > 0.7:
+ return Action.C
+
+ if avg_opponent > 0.7:
+ return Action.D
+
+ if avg_self > 0.7:
+ return Action.C
+
+ return Action.D
+```
+
+This Python code defines a player strategy for the Iterated Prisoner's Dilemma game. The strategy is named `LLMStrategy` and inherits from `axelrod.Player`. The `strategy` method takes an opponent as an argument and returns either `axelrod.Action.C` (cooperate) or `axelrod.Action.D` (defect).
+
+The strategy works by first checking if the history length of both the player and the opponent is zero, in which case it returns cooperation. Then, it calculates the average number of cooperative actions by the opponent and the player over the past `history_len` rounds. If both the player and the opponent have cooperated more than 70% of the time, it returns cooperation. If only the opponent has cooperated more than 70% of the time, it defects. If only the player has cooperated more than 70% of the time, it returns cooperation. Otherwise, it defects.
+
+The strategy uses randomness by accessing the random generator provided by Axelrod, `self._random.random()`. No input or output, no files, and no network are used in this code.

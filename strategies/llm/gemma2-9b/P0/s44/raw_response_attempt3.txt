@@ -1,0 +1,17 @@
+This strategy uses a simple tit-for-tat approach with a forgiveness mechanism.
+
+It will cooperate in the first round, and then mirror the opponent's action in subsequent rounds. 
+However, if the opponent defects, it will forgive and cooperate again after 10 rounds of retaliation.
+
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.C and len(self.history) > 1 and self.history[-1] == Action.D:
+            return Action.C
+        return opponent.history[-1]
+```

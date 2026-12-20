@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy**
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player` and implements a strategy to play the iterated prisoner's dilemma.
+
+```python
+import axelrod as ax
+import random
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            # First round, play randomly
+            return ax.Action.random()
+
+        # Count past cooperative and defective actions
+        coop_count = sum(1 for a in opponent.history if a == ax.Action.C)
+        defect_count = len(opponent.history) - coop_count
+
+        # Calculate the "cooperation factor"
+        cf = coop_count / len(opponent.history)
+
+        # Play cooperatively with high cooperation factor opponents
+        if cf > 0.6 and self._random.random() < 0.8:
+            return ax.Action.C
+
+        # Play defectively if opponent has defected before
+        if ax.Action.D in opponent.history:
+            return ax.Action.D
+
+        # Play cooperatively otherwise
+        return ax.Action.C
+```
+
+Note: The cooperation factor threshold of 0.6 and the probability of cooperation are chosen arbitrarily and may be adjusted based on further analysis.

@@ -1,0 +1,37 @@
+ The strategy chosen is a mix of Tit-for-Tat and Nice Tit-for-Tat, where the agent starts cooperative but gradually becomes less forgiving over time. This strategy aims to build trust with cooperative partners while also protecting itself against uncooperative ones.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        self.id = id
+        self.rng = np.random.RandomState(id)
+        self.partner_history = []
+        self.forgiveness_counter = 10
+        self.cooperation_probability = 0.6
+
+    def decide(self, my_moves, their_moves):
+        self.partner_history = their_moves
+
+        if len(their_moves) >= self.forgiveness_counter:
+            forgiven = False
+            for move in their_moves[-self.forgiveness_counter:]:
+                if move == SHARE:
+                    forgiven = True
+                    break
+            self.forgiveness_counter -= 1
+
+        if forgiven:
+            return self.cooperate_with_probability(self.cooperation_probability)
+        else:
+            return KEEP
+
+    def cooperate_with_probability(self, probability):
+        return SHARE if self.rng.random() < probability else KEEP
+```
+
+This code defines a class called MyTrader that follows the contract requirements. The decide method checks the past moves of the partner and decides whether to cooperate based on forgiveness and cooperation probability. If the partner has been cooperative in the recent past, the strategy forgives them and cooperates with a certain probability. As the number of forgiveness counter decreases, the strategy becomes less forgiving towards uncooperative partners. The cooperation probability can be adjusted to change the level of forgiveness.

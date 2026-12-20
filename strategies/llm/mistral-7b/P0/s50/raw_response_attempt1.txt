@@ -1,0 +1,29 @@
+ Here is a simple strategy called Tit-for-Tat that follows the contract. This strategy cooperates on the first move and then mirrors the opponent's previous move.
+
+```python
+from axelrod import Player, Action
+import random, copy
+
+class LLMStrategy(Player):
+    name = "TitForTat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        if not self.number_of_rounds:
+            return Action.C
+
+        if not self.history:
+            return Action.C
+
+        my_last_action = self.history[-1]
+        opponent_last_action = opponent.history[-1]
+
+        return my_last_action if my_last_action == opponent_last_action else Action.D
+```
+
+In this code:
+1. The strategy is defined as a class `LLMStrategy` that inherits from `axelrod.Player`.
+2. The `strategy(self, opponent)` method returns either `Action.C` (cooperate) or `Action.D` (defect) based on the history of actions between the two players.
+3. If it's the first round, the strategy will cooperate (`Action.C`).
+4. The strategy mirrors the opponent's previous move. This means it will cooperate if the opponent cooperated in the previous round, and it will defect if the opponent defected in the previous round.
+5. It also takes into account the first round when there is no history available, ensuring the strategy cooperates in the first round.

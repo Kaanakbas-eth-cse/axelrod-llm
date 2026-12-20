@@ -1,0 +1,44 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        self_actions = self.history[-50:]
+        opponent_actions = opponent.history[-50:]
+
+        # Count the number of times each action was played in the past 50 moves
+        self_counts = {Action.C: 0, Action.D: 0}
+        opponent_counts = {Action.C: 0, Action.D: 0}
+        for action in self_actions:
+            self_counts[action] += 1
+        for action in opponent_actions:
+            opponent_counts[action] += 1
+
+        # Calculate the probability of each action based on the past 50 moves
+        self_probs = {Action.C: self_counts[Action.C] / len(self_actions),
+                       Action.D: self_counts[Action.D] / len(self_actions)}
+        opponent_probs = {Action.C: opponent_counts[Action.C] / len(opponent_actions),
+                          Action.D: opponent_counts[Action.D] / len(opponent_actions)}
+
+        # Use the opponent's past actions to adjust the probabilities
+        opponent_action = opponent_actions[-1]
+        if opponent_action == self_actions[-1]:  # Opponent cooperated
+            adjusted_probs = {Action.C: (1 - self._random.random()) * self_probs[Action.C] + self._random.random() * opponent_probs[Action.C],
+                               Action.D: (1 - self._random.random()) * self_probs[Action.D] + self._random.random() * opponent_probs[Action.D]}
+        else:  # Opponent defected
+            adjusted_probs = {Action.C: (1 - self._random.random()) * self_probs[Action.C] + self._random.random() * (1 - opponent_probs[Action.D]),
+                               Action.D: (1 - self._random.random()) * self_probs[Action.D] + self._random.random() * (1 - opponent_probs[Action.C])}
+
+        # Randomly choose between cooperating and defecting based on the adjusted probabilities
+        if adjusted_probs[Action.C] > adjusted_probs[Action.D] or self._random.random() < adjusted_probs[Action.C]:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a simple learning strategy for the iterated prisoner's dilemma game. The strategy keeps track of the past 50 moves for both the opponent and itself, calculates the probabilities of each action being played, and then adjusts those probabilities based on the opponent's past actions. In each round, the strategy decides whether to cooperate or defect based on the adjusted probabilities, with a slight random element added to avoid always choosing the same action. The strategy uses the given random generator for any required randomness.

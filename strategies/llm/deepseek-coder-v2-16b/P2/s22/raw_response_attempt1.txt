@@ -1,0 +1,24 @@
+ Here's the implementation of the strategy class `LLMStrategy` inheriting from `axelrod.Player`:
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent's history is empty, default to cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Calculate the opponent's average score
+        opponent_score = sum(opponent.history)
+        
+        # If opponent's average score is low, defect to encourage cooperation
+        if opponent_score / len(opponent.history) < 1.5:
+            return axelrod.Action.D
+        
+        # Otherwise, cooperate
+        return axelrod.Action.C
+```
+
+This strategy starts by cooperating if the opponent's history is empty. If the opponent's average score (sum of actions) divided by the number of rounds is less than 1.5, it defects to try and encourage mutual cooperation in future rounds. Otherwise, it cooperates. This approach aims to value mutual cooperation by encouraging cooperative behavior when the opponent's history suggests a low tendency to cooperate.

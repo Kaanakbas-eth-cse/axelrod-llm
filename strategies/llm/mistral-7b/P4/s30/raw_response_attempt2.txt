@@ -1,0 +1,40 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, rng):
+        self.rng = rng
+
+    def decide(self, my_moves, their_moves):
+        # Keep a score to evaluate the current situation
+        score = 0
+        # Count the number of times we have played SHARE and KEEP respectively
+        my_shares = sum(1 for move in my_moves if move == SHARE)
+        my_keeps = sum(1 for move in my_moves if move == KEEP)
+        # Count the number of times our opponent has played SHARE and KEEP respectively
+        their_shares = sum(1 for move in their_moves if move == SHARE)
+        their_keeps = sum(1 for move in their_moves if move == KEEP)
+
+        # If we have played more SHARE than KEEP, and our opponent has played more KEEP than SHARE, we have an advantage
+        advantage = (my_shares > my_keeps) and (their_shares < their_keeps)
+
+        # If we are ahead, play KEEP to maximize our gains. If not, play SHARE to encourage our opponent to KEEP
+        if advantage:
+            score += math.inf
+        else:
+            score -= math.inf
+
+        # Use a random number to break ties
+        if score == math.inf:
+            return KEEP
+        elif score == -math.inf:
+            return SHARE
+        elif self.rng.random() < 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This Python code implements a strategy for the repeated exchange game that chooses either SHARE or KEEP based on the current situation. The strategy keeps a score that evaluates the current situation by considering the number of times each participant has chosen SHARE or KEEP in the past. If the strategy has played more SHARE than KEEP, and the opponent has played more KEEP than SHARE, it has an advantage. In this case, the strategy chooses to KEEP to maximize its gains. Otherwise, it chooses SHARE to encourage the opponent to KEEP. A random number is used to break ties.

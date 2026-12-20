@@ -1,0 +1,19 @@
+This strategy implements a simple tit-for-tat approach with a slight variation: it remembers the opponent's last action and chooses cooperation if it was cooperation, otherwise it defects. This encourages cooperation early on but can retaliate against defection.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.C:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D 
+``` 
+
+
+Let me know if you have any other questions.

@@ -1,0 +1,29 @@
+The Iterated Prisoner's Dilemma (IPD) tournament involves two players making a series of decisions to either cooperate (C) or defect (D). The goal is to maximize the total score based on the payoffs for each round and the overall number of rounds.
+
+For this strategy, I'll use a combination of Tit-for-Tat and Grim Trigger to adapt to the opponent's behavior while ensuring mutual cooperation when possible. This approach aims to maximize the total score by avoiding immediate exploitation while allowing for long-term cooperation.
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    name = "LLMStrategy"
+    classifier = {
+        "memory_depth": float("inf"),  # Tit-for-Tat remembers previous actions
+        "stochastic": False,
+        "inspects_opponent": False,
+        "long_run_time": False,
+        "manipulates_state": False,
+        "manipulates_opponent": False,
+    }
+
+    def strategy(self, opponent: axl.Player) -> axl.Action:
+        if not opponent.history:  # First move, cooperate
+            return axl.Action.C
+        elif opponent.history[-1] == axl.Action.D:  # Opponent defected, defect
+            return axl.Action.D
+        else:  # Opponent cooperated, cooperate
+            return axl.Action.C
+```
+
+This strategy always cooperates on the first move and then mimics the opponent's previous action. This is a simple yet effective way to handle the IPD, as it tries to maintain cooperation as long as the opponent is cooperating. If the opponent defects at any point, the strategy will also defect, as defecting is the dominant strategy in a single round of the IPD.

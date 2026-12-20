@@ -1,0 +1,20 @@
+ Here's a simple Tit-for-Tat strategy, where the player starts by SHARING and then mimics the opponent's previous move in the subsequent rounds. This strategy encourages cooperation in the beginning but retaliates if the opponent switches to KEEP.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Start by sharing and then mimic the opponent's previous move
+        if not my_moves or not their_moves:
+            return SHARE
+        else:
+            # Mimic the opponent's previous move
+            return their_moves[-1] if their_moves[-1] in (SHARE, KEEP) else SHARE
+```
+
+This strategy may lead to more cooperation as it is forgiving and responds positively when the opponent switches back to SHARING after keeping. However, it may not be the optimal solution for every game scenario.

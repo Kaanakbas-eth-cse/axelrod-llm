@@ -1,0 +1,14 @@
+The provided contract requires inheriting from `axelrod.Player` and using `axelrod.Action.C` and `.D` for actions.
+
+```python
+from axelrod import Player, Action, C, D
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        return Action.D if self.history[-1] == Action.C and opponent.history[-1] == Action.C else Action.C
+```
+
+
+Let me know if you'd like to explore different strategies or modifications to this one!

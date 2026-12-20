@@ -1,0 +1,20 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        my_actions, opponent_actions = zip(*[self.history, opponent.history])
+        cooperate_ratio = sum(1 for a, o in zip(my_actions, opponent_actions) if a == o == Action.C) / len(my_actions)
+
+        if cooperate_ratio > 0.6:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This code defines a strategy named "LLM" that cooperates if the opponent has cooperated more than 60% of the time, and defects otherwise. The strategy reads past actions from self.history and opponent.history and uses the provided self._random to determine a random number for decision-making.

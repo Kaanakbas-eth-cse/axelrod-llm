@@ -1,0 +1,23 @@
+This strategy employs a tit-for-tat approach with a forgiving twist. 
+
+It starts by cooperating and then mirrors the opponent's previous action. However, if the opponent defects repeatedly, it allows for a grace period of up to 5 defections before switching to defection permanently. This strategy balances the immediate benefits of cooperation with the need to defend against exploitation.
+
+```python
+from axelrod import Action, Player, DEFAULT
+import math, random
+
+class LLMStrategy(Player):
+  def strategy(self, opponent):
+    if len(self.history) == 0:
+      return Action.C
+    else:
+      last_opponent_action = opponent.history[-1]
+      my_last_action = self.history[-1]
+      if last_opponent_action == Action.C:
+        return Action.C
+      elif last_opponent_action == Action.D:
+        if my_last_action == Action.D and len([opponent.history[i] for i in range(len(opponent.history)-5, len(opponent.history)) if opponent.history[i] == Action.D]) >= 5:
+          return Action.D
+        else:
+          return Action.C
+```

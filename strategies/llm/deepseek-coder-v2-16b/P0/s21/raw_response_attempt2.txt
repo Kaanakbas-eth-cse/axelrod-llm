@@ -1,0 +1,19 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent is a copy of this strategy, use tit-for-tat
+        if isinstance(opponent, LLMStrategy):
+            if len(opponent.history) > 0:
+                return opponent.history[-1]
+        
+        # For other opponents, use tit-for-tat as well
+        if len(opponent.history) > 0:
+            return opponent.history[-1]
+        
+        # If no history, cooperate
+        return axelrod.Action.C
+```
+This strategy uses tit-for-tat when possible, which means it cooperates if the opponent has cooperated in the previous round. If the opponent is a copy of this strategy, it continues to cooperate based on the opponent's last action. If there is no history, it cooperates by default.

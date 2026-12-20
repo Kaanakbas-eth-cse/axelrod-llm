@@ -1,0 +1,27 @@
+ Here's a simple Tit-for-Tat strategy implementation for the iterated Prisoner's Dilemma in Python:
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+
+ if len(self.history) == 0:
+ return Action.C  # start by cooperating
+
+ prev_opp_action = self.history[-1][1]  # get the last action of the opponent
+ prev_self_action = self.history[-1][0]  # get the last action of self
+
+ if prev_opp_action == Action.C and prev_self_action == Action.C:
+ return Action.C  # cooperate if both have cooperated in the last round
+
+ if prev_opp_action == Action.D:
+ return Action.D  # defect if the opponent has defected in the last round
+
+ return Action.C  # otherwise, cooperate
+```
+
+This Tit-for-Tat strategy starts by cooperating and then mirrors the last action of the opponent in each round. If both players have cooperated in the last round, the strategy continues to cooperate. If the opponent has defected, the strategy will defect as well.

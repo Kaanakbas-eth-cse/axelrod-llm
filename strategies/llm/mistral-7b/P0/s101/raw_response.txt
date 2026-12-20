@@ -1,0 +1,26 @@
+ Here's a simple LLMStrategy implementation for the iterated Prisoner's Dilemma tournament that uses a tit-for-tat approach. The strategy starts by cooperating and then copies the opponent's last move.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        # Start by cooperating and then follow the opponent's last move
+        if not self.history or len(self.history) < 2:
+            return Action.C
+
+        # Remember the last 10 moves of the opponent
+        opponent_moves = opponent.history[-10:]
+
+        # If the opponent has only cooperated in the last 10 moves, cooperate
+        if all(move == Action.C for move in opponent_moves):
+            return Action.C
+        else:
+            # Otherwise defect
+            return Action.D
+```
+
+This code defines a class LLMStrategy that inherits from Player. The strategy method determines the action to take (cooperate or defect) based on the opponent's last 10 moves. If the opponent has only cooperated, the strategy will cooperate as well. Otherwise, it will defect. The strategy starts by cooperating in the first round.

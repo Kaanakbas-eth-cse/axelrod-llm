@@ -1,0 +1,11 @@
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        for action in opponent.history:
+            if action == axelrod.Action.D:
+                return axelrod.Action.D
+        return axelrod.Action.C

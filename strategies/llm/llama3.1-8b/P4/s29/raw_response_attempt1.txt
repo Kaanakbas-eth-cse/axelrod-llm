@@ -1,0 +1,36 @@
+**Repeated Exchange Game Strategy**
+====================================
+
+This code defines a Trader class that implements a strategy for the repeated exchange game.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # Calculate the score for each choice type
+        share_score = my_moves.count(SHARE)
+        keep_score = my_moves.count(KEEP)
+
+        # If there are no past choices, make a random decision
+        if share_score + keep_score == 0:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+
+        # If they have kept more often, decide to share
+        if their_moves.count(KEEP) > their_moves.count(SHARE):
+            return SHARE
+
+        # If they have shared more often, decide to keep
+        if their_moves.count(SHARE) > their_moves.count(KEEP):
+            return KEEP
+
+        # If the score is tied, decide based on your own past choices
+        if share_score == keep_score:
+            return SHARE if my_moves.count(SHARE) > my_moves.count(KEEP) else KEEP
+
+        # If all else fails, keep
+        return KEEP
+```
+
+Note that this strategy is a simple adaptation to the repeated exchange game. It is based on the idea of imitating the other player's behavior and adapting to changes in their behavior. In a real-world scenario, a more sophisticated strategy would be needed to adapt to changing conditions and uncertainty.

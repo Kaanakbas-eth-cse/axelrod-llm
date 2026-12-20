@@ -1,0 +1,26 @@
+ Here's the Python code for a simple strategy called "NiceBot", which aims to be cooperative while minimizing losses against uncooperative opponents. This strategy will share the resource in about 80% of cases and keep it in the remaining 20%.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import statistics
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        super().__init__(id)
+        self.rng = random.Random()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        avg_opponent_choices = statistics.mean(their_moves)
+        threshold = 7.0
+
+        # 80% chance to share and 20% chance to keep
+        if avg_opponent_choices < threshold:
+            return SHARE
+        else:
+            return KEEP
+```
+
+This strategy calculates the average of the opponent's past choices and uses a threshold of 7 to determine whether to share or keep the resource. If the average is below 7, the bot shares the resource 80% of the time, and keeps it 20% of the time. If the average is equal to or above 7, the bot keeps the resource 100% of the time.

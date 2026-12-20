@@ -1,0 +1,26 @@
+**Iterated Prisoner's Dilemma Strategy in Python**
+=============================================
+
+This code implements a strategy for the iterated prisoner's dilemma, which maximizes the total score by adopting a tit-for-tat approach with a probabilistic twist.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            # If no history is available, choose to cooperate
+            return ax.Action.C
+        else:
+            # Get the previous actions
+            my_last_action, opponent_last_action = self.history[-1]
+
+            # If the opponent defected last round, defect this round
+            if opponent_last_action == ax.Action.D:
+                return ax.Action.D
+            # If the opponent cooperated last round, cooperate this round with a 90% probability
+            else:
+                return ax.Action.C if self._random.random() < 0.9 else ax.Action.D
+```
+
+This strategy, called `LLMStrategy`, first checks if there is any history available. If not, it chooses to cooperate. If there is history, it checks the opponent's last action and adopts a tit-for-tat approach with a 90% probability of cooperating when the opponent cooperated last round. The `self._random.random()` call is used to generate a random number for this probabilistic decision.

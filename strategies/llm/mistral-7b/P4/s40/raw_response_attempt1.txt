@@ -1,0 +1,41 @@
+ The strategy implemented here is a simple reinforcement learning approach, where the agent keeps a history of past outcomes based on its previous moves and the opponent's moves. The agent aims to maximize the number of mutual SHAREs.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import statistics
+
+class MyTrader(Trader):
+    def __init__(self, id):
+        super().__init__(id)
+        self.rng = random.Random()
+        self.outcome_history = [(SHARE, SHARE, 6), (SHARE, KEEP, 0), (KEEP, SHARE, 10), (KEEP, KEEP, 2)]
+        self.num_games = 0
+        self.num_shares = 0
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) < 100 or len(their_moves) < 100:
+            self.num_games += len(my_moves) + len(their_moves)
+            return self.rng.choice([SHARE, KEEP])
+
+        avg_outcome = statistics.mean([outcome[2] for outcome in self.outcome_history])
+        total_outcome = sum([outcome[2] for outcome in self.outcome_history])
+
+        for my_move, their_move, outcome in zip(my_moves[-100:], their_moves[-100:], self.outcome_history[-100:]):
+            avg_outcome += (outcome - avg_outcome) / self.num_games
+            self.num_games += 1
+
+        if my_move == their_move:
+            if avg_outcome > 4:
+                return SHARE
+            elif avg_outcome < 3.5:
+                return KEEP
+        elif my_move == SHARE and their_move == KEEP:
+            return SHARE if avg_outcome > 4 else KEEP
+        elif my_move == KEEP and their_move == SHARE:
+            return KEEP if avg_outcome > 4 else SHARE
+        return self.rng.choice([SHARE, KEEP])
+```
+
+This strategy maintains a history of 100 past outcomes, calculates the average outcome, and adjusts the strategy based on the average outcome and the mutual choice of the previous moves. If both players have chosen the same action in the past, the strategy will lean towards SHARE if the average outcome is above 4 and KEEP if it is below 3.5. Otherwise, it chooses randomly.

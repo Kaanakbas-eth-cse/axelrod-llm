@@ -1,0 +1,21 @@
+This strategy is based on tit-for-tat with a forgiving element.  It starts by cooperating and then mirrors the opponent's previous action.  However, if the opponent has repeatedly defected, it will switch to cooperating after a period of defection.
+
+```python
+from axelrod import Action, Player, run
+import math, random
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+        
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.C:
+            return Action.C
+        else:
+            return Action.D
+```
+
+
+

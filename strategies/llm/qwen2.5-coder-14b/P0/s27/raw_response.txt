@@ -1,0 +1,26 @@
+The following strategy is based on a modified version of the Tit for Tat strategy, which is a popular approach in the iterated prisoner's dilemma. This strategy starts by cooperating and then mirrors the opponent's last move. Additionally, it includes a random exploration factor to occasionally break the pattern and defect, which can help in the long run by disrupting cycles of mutual cooperation that could lead to exploitation. The exploration rate decreases over time to reduce the likelihood of random defections as the match progresses, focusing more on retaliation against defections.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    name = "LLMStrategy"
+    
+    def __init__(self):
+        super().__init__()
+        self.exploration_rate = 1.0  # Initial exploration rate
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axelrod.Action.C  # Start by cooperating
+        
+        # Update exploration rate (decreasing over time)
+        self.exploration_rate = max(0.05, self.exploration_rate - 0.005)
+        
+        # Random exploration with probability equal to exploration_rate
+        if self._random.random() < self.exploration_rate:
+            return axelrod.Action.D
+        
+        # Mirror opponent's last move
+        return opponent.history[-1]
+```

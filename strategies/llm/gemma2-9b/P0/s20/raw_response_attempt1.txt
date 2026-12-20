@@ -1,0 +1,21 @@
+This strategy is a simple variant of the Tit for Tat strategy.
+
+It cooperates in the first round, then mirrors the opponent's previous action in subsequent rounds. 
+
+This encourages cooperation and punishes defection.
+
+
+```python
+from axelrod import Action, Player, Strategy
+from math import ceil
+
+class LLMStrategy(Strategy):
+    def __init__(self):
+        super().__init__()
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        else:
+            return Action(opponent.history[-1]) 
+```

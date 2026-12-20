@@ -1,0 +1,32 @@
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    """
+    A strategy based on a simple probabilistic model that takes into account the history
+    of play to decide whether to cooperate or defect. It aims to balance exploration
+    with exploitation, adapting to the behavior of the opponent over time.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.cooperation_rate = 0.5  # Initial cooperation rate
+        self.history = []
+
+    def strategy(self, opponent):
+        if not opponent.history:
+            # If opponent has no history, cooperate with a probability equal to cooperation_rate
+            return axelrod.Action.C if self._random.random() < self.cooperation_rate else axelrod.Action.D
+        
+        # Update cooperation rate based on the opponent's last move
+        if opponent.history[-1] == axelrod.Action.C:
+            self.cooperation_rate = min(1, self.cooperation_rate + 0.05)  # Increase cooperation rate
+        else:
+            self.cooperation_rate = max(0, self.cooperation_rate - 0.1)  # Decrease cooperation rate
+
+        # Decide the next move based on the updated cooperation rate
+        return axelrod.Action.C if self._random.random() < self.cooperation_rate else axelrod.Action.D
+```
+
+This strategy starts with a base cooperation rate and adjusts it based on the opponent's previous moves. If the opponent cooperates, the cooperation rate is increased, encouraging further cooperation. Conversely, if the opponent defects, the cooperation rate is decreased, making it more likely to defect in response. This approach aims to dynamically adapt to the opponent's strategy, balancing between cooperation and defection to maximize expected payoffs.

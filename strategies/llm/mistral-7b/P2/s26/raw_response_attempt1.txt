@@ -1,0 +1,26 @@
+ Here is a Python code for the LLMStrategy that cooperates initially and gradually becomes more cooperative over time, inspired by the Tit for Tat strategy but with a twist of becoming more cooperative over time.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        self_history = self.history[0]
+        cooperate_prob = 0.5
+        for action in self_history[-20:]:
+            if action == Action.C:
+                cooperate_prob += 0.01
+            else:
+                cooperate_prob -= 0.01
+        cooperate_prob = max(min(cooperate_prob, 1), 0)
+        if self._random.random() < cooperate_prob:
+            return Action.C
+        else:
+            return Action.D
+```
+
+In this implementation, the strategy keeps track of the past 20 actions from itself. It calculates a cooperate probability between 0 and 1 based on the recent actions. If the probability is greater than a random number between 0 and 1, the strategy cooperates, otherwise it defects. The cooperate probability increases when the strategy cooperates and decreases when it defects. This encourages cooperation over time.

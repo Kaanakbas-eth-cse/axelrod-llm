@@ -1,0 +1,36 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Description**
+
+This strategy, `LLMStrategy`, prioritizes mutual cooperation in the Iterated Prisoner's Dilemma. It uses a simple heuristic to balance cooperation and defection based on past interactions.
+
+**Python Implementation**
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        # If opponent has always cooperated, we should too
+        if len(opponent.history) > 0 and opponent.history[-1] == ax.Action.C:
+            return ax.Action.C
+
+        # If opponent has never cooperated, we defect
+        if len(opponent.history) == 0 or opponent.history[-1] != ax.Action.C:
+            return ax.Action.D
+
+        # Otherwise, flip our previous action
+        if self.history:
+            return ax.Action.C if self.history[-1] == ax.Action.C else ax.Action.D
+        else:
+            # If no previous actions, cooperate
+            return ax.Action.C
+```
+This implementation meets the contract by:
+
+* Inheriting from `ax.Player`
+* Defining a `strategy` method that takes an `opponent` as input
+* Using only `self.history` and `opponent.history` for decision-making
+* Following the allowed imports and randomness methods
+
+Note: The strategy uses a simple heuristic to balance cooperation and defection, prioritizing mutual cooperation.

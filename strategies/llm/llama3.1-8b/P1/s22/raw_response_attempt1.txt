@@ -1,0 +1,31 @@
+**Iterated Prisoner's Dilemma Strategy**
+=====================================
+
+**Strategy Description**
+-----------------------
+
+The provided strategy is a simple adaptive approach, named `LLMStrategy`, designed to perform well in an iterated prisoner's dilemma tournament. It balances cooperation and defection based on the opponent's past actions.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return ax.Action.C  # If opponent has no history, cooperate
+
+        opponent_cooperate_count = sum(1 for a in opponent.history if a == ax.Action.C)
+        opponent_defect_count = len(opponent.history) - opponent_cooperate_count
+
+        if opponent_defect_count == 0:
+            # Opponent has cooperated every time, cooperate
+            return ax.Action.C
+        elif opponent_cooperate_count > opponent_defect_count:
+            # Opponent cooperates more often than defects, cooperate
+            return ax.Action.C
+        else:
+            # Opponent defects more often than cooperates, defect
+            return ax.Action.D
+```
+
+Note that the provided strategy uses the `ax.Action.C` and `ax.Action.D` constants to represent cooperation and defection, respectively. The `ax` module is assumed to be the Axelrod library, which is used to interact with the prisoner's dilemma environment.

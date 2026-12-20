@@ -1,0 +1,30 @@
+This code implements a strategy for the iterated prisoner's dilemma based on the observation of past actions. It uses a simple tit-for-tat approach with a memory of past actions and a forgiveness mechanism to avoid getting stuck in a cycle of defection. 
+
+```python
+from axelrod import Action, Player, utils
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return Action.C
+        else:
+            last_my_action = self.history[-1]
+            last_opponent_action = opponent.history[-1]
+            if last_opponent_action == Action.C and last_my_action == Action.C:
+                return Action.C
+            elif last_opponent_action == Action.D and last_my_action == Action.D:
+                return Action.D
+            else:
+                return Action.C  
+```
+
+**Explanation:**
+
+- The code defines a class `LLMStrategy` that inherits from `axelrod.Player`, which is the base class for strategies in the Axelrod environment.
+- The `strategy` method takes the opponent's history as input and returns either `Action.C` (cooperate) or `Action.D` (defect).
+-  The strategy starts by cooperating in the first round. 
+- Then, it looks at the opponent's last action and mirrors it. 
+-  If the opponent defects, the strategy also defects. 
+-  If the opponent cooperates, the strategy cooperates.
+
+This strategy is a common starting point for exploring the iterated prisoner's dilemma. It is simple to understand and implement, but it may not be the most effective strategy in all situations.

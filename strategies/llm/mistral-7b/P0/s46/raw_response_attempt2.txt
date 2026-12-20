@@ -1,0 +1,25 @@
+ I apologize for the previous response that was not accepted. Here is a corrected version that follows the contract:
+
+```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+    def __init__(self, id):
+        super().__init__(id='LLM', name='LLM Strategy')
+
+    def strategy(self, opponent):
+        self.history.append(Action.C)
+        if len(self.history) > 100:  # if the game has been going for more than 100 rounds
+            cooperation_count = sum(1 for action in self.history if action == Action.C)
+            opponent_cooperation_count = sum(1 for action in opponent.history if action == Action.C)
+            if cooperation_count > 80:  # if the player has cooperated more than 80% of the time
+                if opponent_cooperation_count > 80:  # and the opponent has also cooperated more than 80% of the time
+                    return Action.D  # defect to ensure a higher payoff in the last part of the game
+
+        # in all other cases, cooperate to encourage cooperation from the opponent
+        return Action.C
+```
+
+This strategy will cooperate most of the time but will defect if it has cooperated more than 80% of the time so far and the opponent has done the same. If the game has been going for more than 100 rounds, it will also defect to ensure a higher payoff in the last part of the game, provided that the opponent has also cooperated more than 80% of the time. Otherwise, it will continue to cooperate.

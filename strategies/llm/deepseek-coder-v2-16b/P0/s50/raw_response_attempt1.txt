@@ -1,0 +1,16 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            # Cooperate on the first move
+            return axelrod.Action.C
+        # If the opponent has cooperated more than 2/3 of the time in the past, cooperate
+        if sum(opponent.history) / len(opponent.history) > 2/3:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy, LLMStrategy, follows a simple rule based on the opponent's history. If the opponent has cooperated more than 2/3 of the time in the past, the strategy cooperates; otherwise, it defects. This is a basic tit-for-tat strategy adapted to assume the opponent will cooperate if they have a history of doing so.

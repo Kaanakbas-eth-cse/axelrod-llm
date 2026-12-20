@@ -1,0 +1,24 @@
+ Here's a Python code block that implements the LLM strategy, which aims to cooperate as much as possible. The strategy checks if the opponent is consistently cooperative or defective, and responds accordingly.
+
+```python
+from axelrod import Player, Action
+import math
+import random
+import statistics
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        cooperative_avg = statistics.mean(opponent.history[-100:] if opponent.history else [])
+        if 0.8 <= cooperative_avg < 1.0:
+            return Action.C
+        elif 0.2 <= cooperative_avg < 0.8:
+            return Action.D
+        else:
+            return random.choice([Action.C, Action.D])
+```
+
+This strategy defines an LLM Player that cooperates when the opponent's average action is close to 1.0 (completely cooperative) and defects when it is close to 0.0 (completely defective). When the opponent's average action cannot be reliably categorized, the strategy makes a random decision. The strategy checks the opponent's history in the last 100 moves for determining the average action.

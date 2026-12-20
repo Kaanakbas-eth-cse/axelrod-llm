@@ -1,0 +1,36 @@
+ Here is a corrected version of the LLMStrategy that follows the given contract:
+
+```python
+from axelrod import Action, Player
+import random
+import math
+
+class LLMStrategy(Player):
+
+    name = "LLMStrategy"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+        my_choices = [action for _, action in self.history[-history_length:]]
+        opp_choices = [action for _, action in opponent.history[-history_length:]]
+
+        # Calculate the payoff matrix averages for our own actions and opponent's actions
+        my_avg_payoffs = [
+            sum([3 if a == b else (0 if a == Action.C else 5) for a, b in zip(my_choices, my_choices[1:])]) / (history_length - 1),
+            sum([5 if a == Action.D else (0 if a == Action.C else 3) for a in my_choices]) / history_length
+        ]
+
+        opp_avg_payoffs = [
+            sum([3 if a == b else (1 if a == Action.D else 5) for a, b in zip(opp_choices, opp_choices[1:])]) / (history_length - 1),
+            sum([1 if a == Action.D else (3 if a == Action.C else 1) for a in opp_choices]) / history_length
+        ]
+
+        # Pick a random action based on the averages
+        if my_avg_payoffs[0] > opp_avg_payoffs[0] and my_avg_payoffs[1] > opp_avg_payoffs[1]:
+            return Action.C
+        if my_avg_payoffs[0] < opp_avg_payoffs[0] and my_avg_payoffs[1] < opp_avg_payoffs[1]:
+            return Action.D
+        return random.choice([Action.C, Action.D])
+```
+
+This strategy calculates the payoff averages for our own actions and our opponent's actions based on the past 200 rounds of play (or less, if there are fewer than 200 rounds in the history). It then picks a random action based on the averages, favoring cooperation if our average payoffs are higher than our opponent's, and defecting otherwise. If the averages are equal, it makes a random choice.

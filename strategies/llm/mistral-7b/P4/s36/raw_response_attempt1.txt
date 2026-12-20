@@ -1,0 +1,27 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+
+class MyTrader(Trader):
+    def __init__(self, name='MyTrader', id=0):
+        super().__init__(name, id)
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        my_score, other_score = self.payoffs[my_moves[-1]] [their_moves[-1]]
+        average_my_score = sum(my_score for my_moves_, _ in zip(my_moves[:-100], my_moves[-100:])) / 100
+        average_other_score = sum(other_score for _, their_moves_ in zip(my_moves, their_moves[:-100])) / 100
+
+        if my_score > average_my_score and other_score < average_other_score:
+            return SHARE
+        elif my_score < average_my_score and other_score > average_other_score:
+            return KEEP
+        else:
+            if self.rng.random() < 0.5:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This Python code defines a simple strategy named MyTrader that chooses to SHARE if the average score from the last 100 moves indicates that the opponent is more likely to keep than share, and the user is more likely to share than keep. Otherwise, it chooses KEEP. Additionally, with a 50% probability, it chooses SHARE when the payoff history is ambiguous.

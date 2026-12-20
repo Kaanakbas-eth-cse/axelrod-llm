@@ -1,0 +1,22 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If this is the first round or the other player has always chosen SHARE
+        if not my_moves or all(move == SHARE for move in their_moves):
+            return SHARE
+        # If the other player has chosen SHARE on the previous round, choose SHARE
+        elif their_moves[-1] == SHARE:
+            return SHARE
+        # If the other player has chosen KEEP on the previous round, choose SHARE if the random number is less than 0.5
+        elif their_moves[-1] == KEEP:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+This code defines a trader class `MyTrader` that inherits from the base `Trader` class provided by the exchange. The `decide` method uses a simple rule based on the previous moves of both the player and the opponent. If it's the first round or if the opponent has consistently chosen `SHARE` in the past, it chooses `SHARE`. If the opponent chose `SHARE` last round, it also chooses `SHARE`. If the opponent chose `KEEP` last round, it chooses `SHARE` with a 50% probability, allowing for some variability in strategy. This strategy does not have a strong theoretical foundation but tries to exploit potential cooperativeness in the early rounds or when the opponent seems cooperative.

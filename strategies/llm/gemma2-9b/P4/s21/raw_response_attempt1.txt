@@ -1,0 +1,18 @@
+This strategy implements a simple tit-for-tat approach with a small random component. It starts by sharing in the first round and then mirrors the opponent's previous move. A small probability of random deviation is introduced to avoid predictable patterns. 
+
+```python
+from exchange import Trader, SHARE, KEEP;
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if len(their_moves) == 0:
+            return SHARE
+        last_their_move = their_moves[-1]
+        if self.rng.random() < 0.01:
+            return KEEP if last_their_move == SHARE else SHARE
+        return SHARE if last_their_move == SHARE else KEEP 
+``` 
+
+
+
+Let me know if you'd like to explore other strategies or have any further questions.

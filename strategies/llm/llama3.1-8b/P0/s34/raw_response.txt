@@ -1,0 +1,29 @@
+**Iterated Prisoner's Dilemma Strategy: Randomised Tit-for-Tat with Forgiveness**
+=============================================
+
+This is a Python implementation of a strategy for the Iterated Prisoner's Dilemma, following the specified contract.
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        history = self.history + [ax.Action.C, ax.Action.D]  # Add the last two actions
+        last_opponent_action = opponent.history[-1] if opponent.history else None
+
+        if last_opponent_action == ax.Action.D:  # If opponent defected last round
+            # With probability 0.2, forgive and cooperate
+            if self._random.random() < 0.2:
+                return ax.Action.C
+            # Otherwise, defect
+            return ax.Action.D
+
+        # If opponent cooperated last round or this is the first round
+        # With probability 0.8, cooperate
+        if self._random.random() < 0.8:
+            return ax.Action.C
+        # Otherwise, defect
+        return ax.Action.D
+```
+
+This strategy combines elements of Tit-for-Tat (retaliating against defection) with randomised cooperation. It always cooperates in the first round, and then imitates the opponent's previous action with a 80% probability. If the opponent defected in the previous round, there is a 20% chance of forgiving and cooperating, otherwise the player defects.

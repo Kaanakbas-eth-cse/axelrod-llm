@@ -1,0 +1,30 @@
+**Iterated Prisoner's Dilemma Strategy using Evolutionary Principles**
+===========================================================
+
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        """
+        Choose C (cooperate) or D (defect) based on the opponent's history.
+        
+        We maintain a simple strategy based on the opponent's past behavior, 
+        with a probability of flipping our action by mistake (0.05).
+        
+        :param opponent: ax.Player instance
+        :return: ax.Action instance
+        """
+        self.history.append(ax.Action.C)  # Update our own history
+        if self.history[-1] == ax.Action.C:
+            # If our last action was C, cooperate with the opponent
+            return ax.Action.C
+        else:
+            # If our last action was D, defect with a probability of 0.05
+            if self._random.random() < 0.05:
+                return ax.Action.C  # Flip the action by mistake
+            else:
+                return ax.Action.D
+```
+
+Note: This strategy is very basic and will not perform well in an actual tournament. It's a simple demonstration of how to write a strategy in the required format.

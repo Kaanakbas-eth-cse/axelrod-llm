@@ -1,0 +1,19 @@
+In this game, the optimal strategy is to share in the first round and then copy the opponent's previous move from the second round onwards. This strategy takes advantage of the higher rewards when both players share and exploits the higher rewards when copying the opponent's successful move. Here's the implementation of the MyTrader class following the provided contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.round = 0
+
+    def decide(self, my_moves, their_moves):
+        self.round += 1
+        if self.round == 1:
+            return SHARE
+        else:
+            return their_moves[-1]
+```
+
+This strategy ensures that in the first round, the trader starts by sharing to potentially get a high reward if the opponent also shares. From the second round onward, the trader copies the opponent's previous move, which maximizes the chances of getting the higher reward based on the opponent's behavior in previous rounds.

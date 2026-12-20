@@ -1,0 +1,19 @@
+In the iterated prisoner's dilemma, the goal is to maximize your total payoff over multiple rounds of cooperation and defection with different opponents. A successful strategy should balance between cooperation to gain mutual benefits and defection to avoid being exploited. Here, we implement a Tit-for-Tat strategy, a well-known approach that starts with cooperation and then mirrors the opponent's previous move. This strategy is simple yet effective in promoting cooperation and retaliating against defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.opponent_history = []
+
+    def strategy(self, opponent):
+        if not self.opponent_history:
+            return axelrod.Action.C  # Cooperate on the first move
+        else:
+            last_opponent_action = self.opponent_history[-1]
+            return last_opponent_action  # Mirror the opponent's last action
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method implements the Tit-for-Tat logic: it starts by cooperating and then copies the opponent's last action in subsequent rounds. This approach encourages mutual cooperation while providing a mechanism to respond to defection.

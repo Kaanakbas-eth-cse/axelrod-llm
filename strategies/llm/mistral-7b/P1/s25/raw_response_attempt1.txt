@@ -1,0 +1,27 @@
+ Here is a simple strategy named "RandomCooperate" that cooperates most of the time but also has a small chance to defect to avoid getting taken advantage of by defecting opponents.
+
+```python
+from axelrod import Player, Action
+import math, random, time
+
+class LLMStrategy(Player):
+
+    name = "RandomCooperate"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate most of the time, with a 10% chance to defect
+        cooperation_threshold = 0.9
+        num_rounds = int(len(self.history) / 200) * 200
+        if num_rounds < 1:
+            num_rounds = 1
+
+        if self.history and self.history[-num_rounds:][::-1].count(Action.C) >= cooperation_threshold * num_rounds:
+            return Action.C
+        elif random.random() < 0.1:
+            return Action.D
+        else:
+            return Action.C
+```
+
+This strategy keeps track of the number of rounds it has been playing and checks if the number of cooperative actions it has taken exceeds a certain threshold. If it does, it will continue cooperating. Otherwise, it has a 10% chance to defect to avoid getting taken advantage of by defecting opponents. It also handles the case where the number of rounds played is less than 200 by limiting the history lookup to the available history length.

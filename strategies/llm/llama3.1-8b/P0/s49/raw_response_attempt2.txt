@@ -1,0 +1,24 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+Here is a simple strategy that cooperates with the opponent if the opponent has cooperated in the last round, and defects otherwise. If the opponent has always defected, the strategy switches to defecting.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            # If no history, cooperate with probability 0.5
+            return axelrod.Action.C if self._random.random() < 0.5 else axelrod.Action.D
+        else:
+            # If last action was cooperate, cooperate again
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            # If last action was defect, defect in response
+            else:
+                return axelrod.Action.D
+```
+
+This strategy is simple and follows the contract. It uses the `self._random.random()` function to introduce randomness, as required. The strategy is also as described in the explanation.

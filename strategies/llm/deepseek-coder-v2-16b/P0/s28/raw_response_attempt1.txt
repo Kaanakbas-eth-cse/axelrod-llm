@@ -1,0 +1,22 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        self.history.append(self.random.choice([axelrod.Action.C, axelrod.Action.D]))
+        if len(self.history) < 2:
+            return self.history[-1]
+        if self.history[-1] == axelrod.Action.C and self.history[-2] == axelrod.Action.C:
+            return axelrod.Action.C
+        elif self.history[-1] == axelrod.Action.C and self.history[-2] == axelrod.Action.D:
+            return axelrod.Action.D
+        elif self.history[-1] == axelrod.Action.D and self.history[-2] == axelrod.Action.C:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.D
+```
+
+This strategy is based on the iterated prisoner's dilemma. The class `LLMStrategy` inherits from `axelrod.Player` and uses a simple rule to decide its actions: it cooperates if the last two actions were both cooperations, otherwise it defects. This is a basic tit-for-tat strategy, which cooperates if the opponent cooperated last, and defects if the opponent has defected in the past.

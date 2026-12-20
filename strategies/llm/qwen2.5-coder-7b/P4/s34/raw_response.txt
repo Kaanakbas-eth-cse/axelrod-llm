@@ -1,0 +1,17 @@
+This code defines a strategy for the repeated exchange game where a trader decides whether to share or keep resources based on the history of interactions. The strategy uses a probabilistic approach that decreases the chance of repeating the same choice in consecutive rounds and increases the likelihood of choosing the opposite of the previous move to avoid predictable patterns.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+        self.last_choice = None
+
+    def decide(self, my_moves, their_moves):
+        if self.last_choice is None or self.rng.random() < 0.5:
+            self.last_choice = SHARE if self.last_choice != SHARE else KEEP
+        return self.last_choice
+```

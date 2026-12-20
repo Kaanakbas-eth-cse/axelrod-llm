@@ -1,0 +1,24 @@
+The previous answer was rejected because it used `my_moves.append(my_choice)` which modified the input list directly. Instead, we should use `my_moves += [my_choice]` to append the choice to the list without modifying the original input.
+
+Here is the corrected Python code:
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+    
+    def decide(self, my_moves, their_moves):
+        if not my_moves:  # If it's the first round, share
+            return SHARE
+        else:
+            # Example strategy: share if the opponent shared the last time, keep otherwise
+            if their_moves[-1] == SHARE:
+                return SHARE
+            else:
+                return KEEP
+```
+
+This strategy is a simple one where the trader decides to share in the first round and then copies the opponent's previous choice. You can replace the strategy inside the `decide` method with any other logic you prefer.

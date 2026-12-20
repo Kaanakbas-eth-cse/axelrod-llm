@@ -1,0 +1,23 @@
+ ```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+ if len(history) == 0:
+ return Action.C  # start cooperatively
+
+ coop_count = sum(action == Action.C for action in history)
+ defect_count = sum(action == Action.D for action in history)
+
+ ratio = coop_count / (coop_count + defect_count)
+
+ if ratio > 0.33:  # if more than 1/3 of previous actions were cooperative
+ return Action.C
+ else:
+ return Action.D  # defect
+```
+
+This code defines a player strategy called LLMStrategy that cooperates initially but adjusts its strategy based on the number of cooperative and defective actions in the history of the game. If more than 1/3 of the previous actions were cooperative, it continues to cooperate; otherwise, it defects. The strategy uses the provided `_random` generator to handle any randomness requirements.

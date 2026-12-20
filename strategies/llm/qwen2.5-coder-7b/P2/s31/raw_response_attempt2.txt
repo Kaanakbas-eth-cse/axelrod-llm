@@ -1,0 +1,15 @@
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Cooperate on the first move
+        if not self.history:
+            return axelrod.Action.C
+        # Defect if the opponent has defected more than 50% of the time
+        if sum(opponent.history) < 0.5 * len(opponent.history):
+            return axelrod.Action.D
+        # Otherwise, cooperate
+        return axelrod.Action.C
+```
+This strategy cooperates on the first move and then cooperates unless the opponent has defected more than half the time, at which point it defects. This simple strategy aims to promote mutual cooperation while also being able to defend against exploitation by defectors.

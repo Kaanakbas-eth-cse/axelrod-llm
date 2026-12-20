@@ -1,0 +1,50 @@
+ Here's a simple LLMStrategy for the iterated prisoner's dilemma that uses Tit-for-Tat strategy with a small randomness for variety and avoiding getting trapped indefinitely in a defect cycle with a defective opponent.
+
+```python
+from axelrod import Player, Action
+import math, random, time
+
+class LLMStrategy(Player):
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def __init__(self, debug=False):
+        super().__init__(debug=debug)
+        self.past_opp_moves = []
+        self.past_self_moves = []
+        self.defect_counter = 0
+        self.cooperate_counter = 0
+
+    def strategy(self, opponent):
+        self.past_opp_moves.append(opponent.last_action())
+        self.past_self_moves.append(self.last_action())
+
+        # Check if opponent always defects
+        if all(moves == [Action.D] for moves in self.past_opp_moves[-20:]):
+            return Action.D
+
+        # Check if opponent always cooperates
+        if all(moves == [Action.C] for moves in self.past_opp_moves[-20:]):
+            return Action.C
+
+        # Check if opponent defected more than cooperated in the last 20 moves
+        if sum(moves == Action.D for moves in self.past_opp_moves[-20:]) > sum(moves == Action.C for moves in self.past_opp_moves[-20:]):
+            return Action.D
+
+        # Check if the strategy has been defecting more than cooperating
+        if self.defect_counter > self.cooperate_counter:
+            self.defect_counter = 0
+            return Action.C
+
+        # Add a random factor to break symmetry
+        random_factor = math.floor(self._random.random() * 10)
+        if random_factor == 0:
+            self.defect_counter += 1
+            self.cooperate_counter = 0
+        else:
+            self.cooperate_counter += 1
+
+        return Action.C if self.cooperate_counter > self.defect_counter else Action.D
+```
+
+This strategy checks the past moves of the opponent to determine whether to cooperate or defect. If the opponent has always defected, it also defects. If the opponent has always cooperated, it cooperates. If the opponent has defected more than cooperated in the last 20 moves, it also defects. The strategy also keeps a counter for the number of times it has cooperated and defected, and randomly breaks the symmetry if the counters are equal.

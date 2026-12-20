@@ -1,0 +1,25 @@
+This is a strategy class for an iterated prisoner's dilemma tournament. It randomly decides whether to cooperate or defect, based on the opponent's past actions.
+```
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        my_history = self.history
+        opponent_history = opponent.history
+        if len(my_history) > 200:  # if history is longer than a match
+            return Action.D
+        else:
+            opponent_past_c = len([turn for turn in opponent_history if turn == Action.C]) / len(opponent_history)
+            if my_history[-1] == Action.D:
+                return Action.D
+            elif my_history[-1] == Action.C and random.random() < 0.9:
+                return Action.D
+            elif opponent_past_c > 0.5:
+                return Action.C
+            elif random.random() < 0.3:
+                return Action.C
+            else:
+                return Action.D
+```
+I corrected the code to use the correct names for actions (AXELROD_ACTIONS defines the names as C = 0, D = 1). I also corrected the logic for randomly choosing to cooperate or defect, based on the opponent's past actions and my own history.

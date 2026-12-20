@@ -1,0 +1,12 @@
+```python
+import axelrod as ax
+
+class LLMStrategy(ax.Player):
+    def strategy(self, opponent):
+        if opponent.history[-1] == ax.Action.D: 
+            return ax.Action.C
+        else: 
+            return ax.Action.D if self._random.random() < 0.7 else ax.Action.C
+```
+
+Here is a simple strategy based on the previous answer. This strategy cooperates with the opponent with a probability of 0.7 (or more) only when the opponent has just defected.

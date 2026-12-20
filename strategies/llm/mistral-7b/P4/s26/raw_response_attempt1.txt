@@ -1,0 +1,31 @@
+ The strategy I will implement is a mix of random choices and a tendency to match the opponent's previous move, to encourage cooperation. This approach aims to encourage SHARE decisions while maintaining some level of unpredictability.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import math
+import random
+import numpy as np
+
+class MyTrader(Trader):
+    def __init__(self, id_):
+        self.id = id_
+        self.rng = np.random.RandomState(id_)
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) == 0 or len(their_moves) == 0:
+            return random.choice([SHARE, KEEP])
+
+        weight = 0.8
+        my_avg = np.mean(my_moves[-100:] == SHARE)
+        their_avg = np.mean(their_moves[-100:] == SHARE)
+
+        # Bias towards matching the opponent's move, but with some randomness
+        match_prob = weight * (my_avg + their_avg) / 2 + (1 - weight) * self.rng.random()
+
+        if match_prob > 0.5:
+            return SHARE
+        else:
+            return KEEP
+```
+
+In this code, the `MyTrader` class inherits from the `Trader` class provided by the exchange module. The `decide` method takes two lists of past moves, my_moves and their_moves, and returns either SHARE or KEEP based on an average of the past 100 moves and some randomness. The weight parameter can be adjusted to balance the importance of the average and randomness.

@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate on the first round, then mimic the opponent's previous move
+        if self.number_of_rounds <= 1:
+            return Action.C
+
+        last_move = self.history[-1][-1] if self.number_of_rounds > 1 else Action.C
+        if last_move == opponent.history[-1][-1]:
+            # If opponent has been cooperating, continue to cooperate
+            return Action.C
+        else:
+            # If opponent has been defecting, defect to exploit
+            return Action.D
+```
+
+This code defines a simple strategy called "LLM" that cooperates on the first round and subsequently mimics the opponent's previous move. If the opponent has been cooperating, the strategy continues to cooperate. If the opponent has been defecting, the strategy defects to exploit the opponent. The strategy uses Python classes and the axelrod library, and it generates random numbers using the provided _random generator.

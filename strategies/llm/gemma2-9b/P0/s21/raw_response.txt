@@ -1,0 +1,25 @@
+This Python code defines a strategy for the Iterated Prisoner's Dilemma tournament. It uses a simple "tit for tat" approach, cooperating initially and then mirroring the opponent's previous move in subsequent rounds. 
+
+```python
+from axelrod import Player, Action
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        return Action(self.history[-1] == opponent.history[-1])
+```
+
+This strategy is a classic and effective approach to the iterated prisoner's dilemma. 
+
+
+**Explanation:**
+
+- **`LLMStrategy` inherits from `axelrod.Player`:** This makes it a valid strategy in the Axelrod framework.
+- **`strategy(self, opponent)`:** This method determines the action to take (C or D) based on the history of interactions.
+- **`return Action(self.history[-1] == opponent.history[-1])`:**  This logic implements "tit for tat":
+    - If the opponent's last move matches the player's last move, cooperate (C).
+    - Otherwise, defect (D).
+
+
+

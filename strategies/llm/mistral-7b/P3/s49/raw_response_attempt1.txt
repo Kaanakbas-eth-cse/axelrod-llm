@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+
+        def averages(actions):
+            return sum(actions) / len(actions)
+
+        self_actions = [action for round_, action in self.history[-history_length:] if round_ % 2 == 0]
+        opponent_actions = [action for round_, action in opponent.history[-history_length:] if round_ % 2 == 1]
+
+        self_coop = averages(1 for action in self_actions if action == Action.C)
+        opponent_defect = averages(1 for action in opponent_actions if action == Action.D)
+
+        if self_coop > 0.5 and opponent_defect > 0.5:
+            return Action.C
+
+        return Action.D
+```
+
+This code defines a Player named LLM Strategy for the Iterated Prisoner's Dilemma tournament. In the strategy method, the strategy calculates the average cooperative actions of itself and the opponent over the last half of the game history. If both the self_coop and opponent_defect averages are greater than 0.5, the strategy will choose to cooperate. Otherwise, it will defect. The strategy uses randomness provided by the generator `self._random.random()` provided by Axelrod.

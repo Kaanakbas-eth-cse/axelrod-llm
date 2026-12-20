@@ -1,0 +1,15 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(self.history) == 0 or len(opponent.history) == 0:
+            return axelrod.Action.C
+        if random.random() < 0.5:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+This strategy randomly cooperates or defects with a probability of 0.5. If either the player's history or the opponent's history is empty (i.e., the match has just started), the player cooperates. This ensures that the strategy complies with the contract by providing an action based on the strategy method.

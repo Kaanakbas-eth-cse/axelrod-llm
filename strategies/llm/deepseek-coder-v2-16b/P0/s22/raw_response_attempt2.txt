@@ -1,0 +1,24 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        if not hasattr(opponent, 'history'):
+            opponent.history = []
+        
+        # Check if opponent is a copy of self
+        if len(set(id(self) for _ in range(100))) < 50:
+            # If so, defect as the opponent would
+            return axelrod.Action.D
+        
+        # Otherwise, cooperate if the opponent has cooperated at least once
+        if any(opponent_action == axelrod.Action.C for opponent_action in opponent.history):
+            return axelrod.Action.C
+        
+        # If no cooperation from opponent, defect
+        return axelrod.Action.D
+```
+
+This code defines a strategy class `LLMStrategy` that inherits from `axelrod.Player`. It uses a simple heuristic to decide whether to cooperate or defect based on the opponent's history. If the opponent has cooperated at least once, it cooperates; otherwise, it defects. This strategy assumes that the tournament environment includes copies of itself, and it defects against them.

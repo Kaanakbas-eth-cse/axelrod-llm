@@ -1,0 +1,18 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the ratio of mutual cooperation to total interactions exceeds 2/3
+        cooperation_count = sum([1 for action in self.history + opponent.history if action == Action.C and self in [player for _, action, player in zip(self.history, self.history, opponent.history)]])
+        total_interactions = len(self.history) + len(opponent.history)
+        cooperation_ratio = cooperation_count / total_interactions if total_interactions > 0 else 0
+        return Action.C if cooperation_ratio > 2/3 else Action.D
+```
+
+This code defines a Player named LLM Strategy. The strategy method calculates the ratio of mutual cooperative interactions to the total number of interactions with an opponent. If the ratio exceeds 2/3, the strategy will cooperate; otherwise, it will defect. The strategy uses the provided random number generator from Axelrod.

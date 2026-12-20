@@ -1,0 +1,30 @@
+**Explanation**: This strategy will use a combination of Tit-For-Tat and a random choice strategy. It starts by cooperating and then imitates the opponent's last action from the previous round. If the opponent defects more than cooperates over the first 10 rounds, it will start to randomize its responses.
+
+**Python Code**:
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    name = "LLMStrategy"
+    classifier = {
+        'memory_depth': 1,  # We only need to remember one round
+        'stochastic': True,
+        'makes_use_of': ['opponent_history'],
+        'long_run_time': False,
+        'manipulates_state': False,
+        'manipulates_sequence': False,
+    }
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C
+        if self.last_round(opponent) == (axl.Action.C, axl.Action.C):
+            return axl.Action.C
+        elif self.last_round(opponent) == (axl.Action.D, axl.Action.D):
+            return axl.Action.D
+        elif opponent.history.count(axl.Action.D) > opponent.history.count(axl.Action.C) and len(opponent.history) > 10:
+            return self._random.choice([axl.Action.C, axl.Action.D])
+        else:
+            return opponent.history[-1]
+```

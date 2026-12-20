@@ -1,0 +1,15 @@
+The strategy implemented here is a form of Tit for Tat, a classic strategy in game theory that involves cooperation and retaliation. It starts with a generous approach by sharing initially, then mirrors the opponent's previous move. This strategy encourages cooperation while also providing a mechanism for retaliating against defection, which helps in maintaining a cooperative relationship over time.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        # If there are no previous moves, start by sharing
+        if not their_moves:
+            return SHARE
+        # Otherwise, mimic the last move of the opponent
+        return their_moves[-1]
+```
+
+This code ensures that the trader begins by sharing, which can build trust, and then reacts to the opponent's behavior by either continuing to share or retaliating with a keep, depending on what the opponent last did.

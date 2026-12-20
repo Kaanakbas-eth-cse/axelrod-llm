@@ -1,0 +1,22 @@
+ Here is a Python code that implements a strategy named "RandomLLMStrategy" for the iterated Prisoner's Dilemma tournament. This strategy randomly chooses between cooperating (C) and defecting (D) in each round.
+
+```python
+from axelrod import Action, Player
+import random
+
+class RandomLLMStrategy(Player):
+    """
+    A random strategy for the Iterated Prisoner's Dilemma tournament.
+    """
+
+    name = "RandomLLMStrategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        """
+        Returns either Action.C or Action.D, randomly.
+        """
+        return Action.C if self._random.random() > 0.5 else Action.D
+```
+
+This strategy utilizes the `Action` and `Player` classes from the `axelrod` library, and the `random` module for generating random numbers. The strategy chooses to cooperate with a probability of 0.5 in each round.

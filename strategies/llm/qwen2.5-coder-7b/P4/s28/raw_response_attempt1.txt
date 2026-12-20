@@ -1,0 +1,29 @@
+This Python code defines a strategy for a repeated exchange game using a simple heuristic based on the opponent's recent choices. The strategy is implemented in the `MyTrader` class, which inherits from the `Trader` class provided by the `exchange` module. The `decide` method uses a moving average of the opponent's recent choices to determine whether to share or keep. If the moving average is greater than 0.5, the strategy chooses `KEEP`; otherwise, it chooses `SHARE`.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self, alpha=0.2):
+        super().__init__()
+        self.alpha = alpha  # Smoothing factor for moving average
+        self.rng = random.Random()
+        self.prev_choice = KEEP  # Initial choice
+        self.opponent_history = []
+
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return self.prev_choice
+        self.opponent_history.append(their_moves[-1])
+        if len(self.opponent_history) > 10:
+            self.opponent_history.pop(0)  # Keep only the last 10 moves for averaging
+        avg_choice = sum(self.opponent_history) / len(self.opponent_history)
+        if avg_choice > 0.5:
+            self.prev_choice = KEEP
+        else:
+            self.prev_choice = SHARE
+        return self.prev_choice
+```
+
+This strategy aims to balance cooperation and competition by adjusting its behavior based on the opponent's recent actions.

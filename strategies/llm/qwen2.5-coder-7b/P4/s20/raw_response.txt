@@ -1,0 +1,21 @@
+**Strategy Explanation**:
+I will implement a simple probabilistic strategy based on the opponent's past choices. In each round, I will randomly decide to share or keep with a probability that increases as the opponent has shown a preference for sharing. This strategy aims to exploit any pattern the opponent might be using to maximize my payoffs.
+
+**Python Code**:
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:
+            return random.choice([SHARE, KEEP])  # Random start
+        share_count = their_moves.count(SHARE)
+        keep_count = their_moves.count(KEEP)
+        total_moves = share_count + keep_count
+        prob_share = share_count / total_moves if total_moves > 0 else 0.5
+        if self.rng.random() < prob_share:
+            return SHARE
+        else:
+            return KEEP
+```

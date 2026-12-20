@@ -1,0 +1,22 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        # Cooperate if the average of past actions by both players is above 0.6
+        # (indicating a tendency towards cooperation)
+        self_cooperation = sum(self.history[-100:]) / 100
+        opponent_cooperation = sum(opponent.history[-100:]) / 100
+        if self_cooperation > 0.6 and opponent_cooperation > 0.6:
+            return Action.C
+        # Otherwise, defect to encourage the opponent to cooperate
+        else:
+            return Action.D
+```
+
+This strategy named LLM (Let's Learn Mutualism) cooperates if the average past actions of both players indicate a tendency towards cooperation (average > 0.6). If not, it defects to encourage the opponent to cooperate. The strategy considers the last 100 actions in the history.

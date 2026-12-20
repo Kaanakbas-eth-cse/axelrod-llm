@@ -1,0 +1,17 @@
+The strategy implemented is a Tit for Tat variant that incorporates elements of Tit for Two Tats and probabilistic defection to balance exploration and exploitation. It starts by cooperating and then mirrors the opponent's last action. If the opponent defects consecutively, it defects once in retaliation. Additionally, there's a small probability of random defection to avoid predictable patterns. This approach aims to build cooperation while maintaining a deterrent against persistent defection.
+
+```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return axelrod.Action.C
+        if opponent.history[-1] == axelrod.Action.D:
+            if len(opponent.history) > 1 and opponent.history[-2] == axelrod.Action.D:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.D if random.random() < 0.05 else axelrod.Action.C
+        return axelrod.Action.C
+```

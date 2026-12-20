@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_history = sum(self.history, [Action.C])[-200:]
+        opponent_history = sum(opponent.history, [Action.C])[-200:]
+
+        self_coop_count = sum(action == Action.C for action in self_history)
+        opponent_coop_count = sum(action == Action.C for action in opponent_history)
+
+        own_action = Action.C
+        if random.random() < math.exp(
+                (4 * (opponent_coop_count - self_coop_count)) / len(self_history)
+        ):
+            own_action = Action.D
+
+        return own_action
+```
+
+This Python code defines a strategy called "LLM" that adapts its actions based on the number of cooperative actions taken by itself and the opponent in the past 200 moves. It uses the exponential function to weigh the difference in cooperative counts and chooses the action (C for cooperate, D for defect) based on the result. The strategy also uses the randomness generator provided by Axelrod.

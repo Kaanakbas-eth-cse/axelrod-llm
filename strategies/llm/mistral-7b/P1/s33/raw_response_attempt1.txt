@@ -1,0 +1,23 @@
+ Here's a Python code block that implements the Tit for Tat strategy for the iterated Prisoner's Dilemma game, using the provided requirements:
+
+```python
+from axelrod import Player, Action, GameAI, DETERMINISTIC
+from math import ceil
+
+class LLMStrategy(Player):
+
+ def __init__(self, id, name='Tit for Tat', version='0.1'):
+ super().__init__(id, name, version)
+
+ def strategy(self, opponent):
+ if not self.history or not opponent.history:
+ return Action.C  # Initial cooperative move
+
+ past_moves = max(len(self.history), len(opponent.history)) - 1
+ if self.history[-(past_moves+1)] == opponent.history[-(past_moves+1)] == Action.C:
+ return Action.C  # Reciprocate cooperative moves
+
+ return Action.D  # Defect if the opponent defected in the last move
+```
+
+This code block defines the Tit for Tat strategy for the iterated Prisoner's Dilemma game, inheriting from the Axelrod's Player class. The strategy will cooperate in the initial move and reciprocate the opponent's previous move in the following rounds. If the opponent has defected in the last move, the Tit for Tat player will also defect. The strategy does not require any randomness and reads only the history of past actions for both the player and the opponent.

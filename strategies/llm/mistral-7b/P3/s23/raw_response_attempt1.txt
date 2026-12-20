@@ -1,0 +1,28 @@
+ Here is a Python code for a strategy called "RandomStrategy" which cooperates with a probability of 0.7 and defects with a probability of 0.3. The strategy is influenced by the history of actions with a slight bias towards the most recent actions.
+
+```python
+from axelrod import Action, Player
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "RandomStrategy"
+
+    def strategy(self, opponent):
+        history_len = min(len(self.history), len(opponent.history))
+        self_actions = [action for _, action in self.history[-history_len:]]
+        opp_actions = [action for _, action in opponent.history[-history_len:]]
+
+        # Bias towards recent actions
+        cooperation_prob = 0.7 + 0.3 * (sum(1 for action in self_actions if action == Action.C) / history_len)
+        cooperation_prob = min(1, max(0, cooperation_prob))
+
+        # Introduce randomness and mistake possibility
+        random_num = self._random.random()
+        if random_num < cooperation_prob:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy starts with a base cooperation probability of 0.7 and increases it slightly for each cooperative action made by the agent in the recent past. The strategy also takes into account the opponent's actions but assigns equal weight to each of the opponent's actions in the history, which may not be the optimal way to handle the opponent's actions.

@@ -1,0 +1,22 @@
+ ```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If opponent is a copy of self, use TitForTat
+        if isinstance(opponent, LLMStrategy):
+            if len(opponent.history) == 0:
+                return axelrod.Action.C
+            else:
+                if opponent.history[-1] == axelrod.Action.C:
+                    return axelrod.Action.C
+                else:
+                    return axelrod.Action.D
+        # Otherwise, use TitForTat for the first 10 rounds, then defect
+        elif len(opponent.history) < 10:
+            return axelrod.Action.C
+        else:
+            return opponent.history[-1]
+```
+
+This strategy first checks if the opponent is a copy of itself (LLMStrategy). If so, it uses TitForTat, cooperating if the opponent has cooperated in the previous round and defecting otherwise. If the opponent is not a copy of itself, it uses TitForTat for the first 10 rounds and then defects.

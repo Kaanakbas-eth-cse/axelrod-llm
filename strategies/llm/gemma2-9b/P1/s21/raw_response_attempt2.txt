@@ -1,0 +1,33 @@
+This strategy uses a simple Tit for Tat approach with a small probability of random defection. 
+
+```python
+from axelrod import Action, Player, utils
+
+class LLMStrategy(Player):
+    def __init__(self):
+        super().__init__()
+        self.last_action = Action.C
+        self._random = utils.get_player_random(self) 
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return Action.C
+        if opponent.history[-1] == Action.C:
+            return Action.C
+        elif opponent.history[-1] == Action.D:
+            return Action.D
+        else:
+            return Action.C if self._random.random() < 0.05 else Action.D
+```
+
+**Explanation:**
+
+
+
+1. **Class Inheritance:** We define `LLMStrategy` as a subclass of `axelrod.Player` to comply with the contract.
+2. **`strategy` Method:** This method takes the opponent's history as input and returns either `Action.C` (Cooperate) or `Action.D` (Defect) based on the defined logic.
+3. **Initialization:** The `__init__` method sets up the `last_action` variable to `Action.C` initially and obtains a random number generator from `axelrod.utils` for controlled randomness.
+
+
+
+Let me know if you have any more questions or would like to explore other strategic approaches!

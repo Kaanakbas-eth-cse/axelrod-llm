@@ -1,0 +1,19 @@
+This strategy uses a combination of cooperation, defection, and random actions based on the opponent's past behavior and the current round number. It tends to cooperate more in the beginning and end of the match, and defects more frequently in the middle, with a small chance of random actions to avoid being predictable.
+
+```python
+import axelrod as axl
+import math
+import random
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not self.history or not opponent.history:
+            return axl.Action.C
+        round_number = len(self.history)
+        if round_number < 50 or round_number > 150:
+            return axl.Action.C
+        opponent_cooperate_rate = sum(opponent.history) / len(opponent.history)
+        if self._random.random() < 0.05:
+            return self._random.choice([axl.Action.C, axl.Action.D])
+        return axl.Action.D if opponent_cooperate_rate < 0.3 else axl.Action.C
+```

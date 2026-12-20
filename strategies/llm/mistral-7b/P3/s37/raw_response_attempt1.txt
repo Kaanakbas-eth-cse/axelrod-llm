@@ -1,0 +1,28 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ # Calculate the frequency of cooperative actions
+ cooperative_frequency = sum([action == Action.C for action in history]) / len(history)
+
+ # Calculate the average payoff for cooperative and defective actions
+ average_payoff_coop = sum([1 if action == (Action.C, Action.C) else 0
+ for action in zip(history, history[1:])]) / (len(history) - 1)
+ average_payoff_defect = sum([1 if action == (Action.D, Action.C) else 0
+ for action in zip(history, history[1:])]) / (len(history) - 1)
+
+ # If the opponent has cooperated more than defected, cooperate
+ # If the average payoff for cooperative actions is greater than or equal to the average payoff for defective actions, cooperate
+ if cooperative_frequency > 0.5 and average_payoff_coop >= average_payoff_defect:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This Python code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The `strategy` method calculates the frequency of cooperative actions and the average payoff for both cooperative and defective actions based on the history of actions. If the opponent has cooperated more than defected and the average payoff for cooperative actions is greater than or equal to the average payoff for defective actions, the strategy cooperates (chooses `Action.C`); otherwise, it defects (chooses `Action.D`). The code utilizes the provided randomness generator `self._random.random()` to handle any necessary randomness.

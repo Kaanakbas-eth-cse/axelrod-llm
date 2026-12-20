@@ -1,0 +1,48 @@
+ Here is a corrected version of the LLMStrategy, which is a simple tit-for-tat strategy for the iterated Prisoner's Dilemma game:
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+    """
+    LLM strategy: "Let's Make a Deal" strategy by Robert Axelrod.
+    """
+
+    def __init__(self, identifier=None, name='LLM Strategy'):
+        super().__init__(identifier=identifier, name=name)
+        self.last_opponent_action = None
+
+    def strategy(self, opponent):
+        """
+        Decides the action based on the last move of the opponent.
+        """
+
+        # Cooperate on the first move
+        if len(self.history) < 1:
+            return Action.C
+
+        # If opponent cooperated last time, cooperate this time
+        if self.last_opponent_action == Action.C:
+            return Action.C
+
+        # If opponent defected last time, defect this time
+        elif self.last_opponent_action == Action.D:
+            return Action.D
+
+        # If opponent has not moved yet (first time the opponent moves),
+        # defect because there's no history of cooperation
+        else:
+            return Action.D
+
+    def update(self):
+        """
+        Update last_opponent_action after the game finishes or a new move is made.
+        """
+        if self.history[-1][0] == Action.D:
+            self.last_opponent_action = self.history[-1][0]
+        else:
+            self.last_opponent_action = self.history[-2][0]
+```
+
+This strategy implements the LLM (Let's Make a Deal) strategy, where the strategy cooperates on the first move and then defects if the opponent defected in the previous round, otherwise it cooperates again. If the opponent has not moved yet, it will defect on the first move they make.

@@ -1,0 +1,45 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM Strategy"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history_length = len(self.history) + len(opponent.history)
+        my_mistakes = sum(1 for action in self.history[-history_length:] if random.random() < 0.05)
+        opponent_mistakes = sum(1 for action in opponent.history[-history_length:] if action != opponent.moves[-1] and random.random() < 0.05)
+
+        if len(self.history) > 0 and len(opponent.history) > 0:
+            last_action = self.history[-1]
+            opponent_last_action = opponent.history[-1]
+        else:
+            last_action = Action.C
+            opponent_last_action = Action.C
+
+        if my_mistakes == 0 and opponent_mistakes == 0:
+            if last_action == opponent_last_action:
+                if last_action == Action.C:
+                    return Action.C
+                else:
+                    return Action.D
+            else:
+                if last_action == Action.C:
+                    if opponent_last_action == Action.C:
+                        return Action.D
+                    else:
+                        return Action.C
+                else:
+                    if opponent_last_action == Action.C:
+                        return Action.C
+                    else:
+                        return Action.D
+        elif my_mistakes > opponent_mistakes:
+            return Action.D
+        else:
+            return Action.C
+```
+
+This Python code defines a simple iterated prisoner's dilemma strategy named "LLM Strategy." The strategy uses its own and the opponent's past actions to make decisions. It also takes into account possible mistakes due to randomness in the environment. The strategy can cooperate or defect based on the opponent's actions and the number of mistakes each player has made so far.

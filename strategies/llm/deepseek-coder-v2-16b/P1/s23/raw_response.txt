@@ -1,0 +1,17 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # Check if opponent is a copy of this strategy
+        if len(set(opponent.history)) == 1 and opponent.history[0] == axelrod.Action.C:
+            return axelrod.Action.C
+        # If opponent's history is mostly cooperating, cooperate
+        if sum(opponent.history) / len(opponent.history) > 0.5:
+            return axelrod.Action.C
+        # Otherwise, defect
+        return axelrod.Action.D
+```
+
+This strategy checks if the opponent is a copy of itself by comparing the history of actions. If the opponent's history is constant and cooperative, it cooperates. Otherwise, it defects. This strategy uses randomness through `self._random.random()` for any random decision-making if needed, but in this case, it is not explicitly used for decision-making.

@@ -1,0 +1,38 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        moves = [a for a, _ in history if a == Action.C or a == Action.D]
+        n = len(moves)
+        if n == 0:
+            return Action.C
+        self_cooperate = sum([1 for a in moves if a == Action.C])
+        opponent_cooperate = sum([1 for a in moves if a == Action.C and a != self.last_action])
+        my_payoffs = {
+            Action.C: {Action.C: 3, Action.D: 0},
+            Action.D: {Action.C: 5, Action.D: 1}
+        }
+        max_payoff = max((my_payoffs[action][opponent_action] for action, opponent_action in my_payoffs.items()), key=math.floor)
+        best_action = max_payoff[0] if max_payoff[1] > 2 else Action.C
+        if self._random.random() < 0.05:
+            best_action = best_action if self.random_flip() else best_action.opponent
+        if self_cooperate > opponent_cooperate:
+            return best_action
+        elif self_cooperate < opponent_cooperate:
+            return best_action.opponent
+        else:
+            return self.last_action
+
+    def random_flip(self):
+        return self._random.random() < 0.1
+```
+
+This Python code block defines the LLM strategy for the iterated prisoner's dilemma game. The strategy keeps track of the past actions between the player and its opponent and decides whether to cooperate (C) or defect (D) based on the history. If there are no past actions, it defaults to cooperation. It also accounts for the possibility of a mistake in action selection due to randomness.

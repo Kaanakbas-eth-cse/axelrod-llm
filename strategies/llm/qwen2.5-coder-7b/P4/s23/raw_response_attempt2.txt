@@ -1,0 +1,44 @@
+This problem requires a strategy for a repeated exchange game where two participants choose between sharing or keeping a resource. The strategy should consider past interactions to make decisions. Below is a Python code block that defines a class `MyTrader` inheriting from `Trader` and implementing the `decide` method. The strategy used is based on the number of rounds played and the outcomes of previous interactions.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.round = 0
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        self.round += 1
+        self.history.append((my_moves[-1] if my_moves else None, their_moves[-1] if their_moves else None))
+
+        # Initial phase: random decisions
+        if self.round < 100:
+            return self.rng.choice([SHARE, KEEP])
+
+        # Analyze past interactions to make decisions
+        share_count = sum(1 for _, move in self.history if move == SHARE)
+        keep_count = sum(1 for _, move in self.history if move == KEEP)
+
+        if share_count > keep_count:
+            return KEEP
+        elif share_count < keep_count:
+            return SHARE
+        else:
+            return self.rng.choice([SHARE, KEEP])
+```
+
+This strategy works as follows:
+1. **Initialization**: The `__init__` method initializes the random number generator, round counter, and history list.
+2. **Decision Making**:
+   - For the first 100 rounds, the strategy makes random decisions to gather initial data.
+   - After 100 rounds, the strategy analyzes the past interactions:
+     - It counts the number of times the opponent chose `SHARE` and `KEEP`.
+     - Based on the counts, it decides whether to `KEEP` or `SHARE`:
+       - If the opponent chose `SHARE` more often, it chooses `KEEP` to exploit the opponent.
+       - If the opponent chose `KEEP` more often, it chooses `SHARE` to exploit the opponent.
+       - If the counts are equal, it makes a random decision.
+
+This strategy aims to exploit past patterns in the opponent's behavior to maximize its payoff.

@@ -1,0 +1,28 @@
+ Here is a simple strategy named "RandomCooperator" that cooperates most of the time and defects randomly a small percentage. This strategy tries to mimic human-like behavior by not always defecting, which could potentially lead to more cooperation and higher scores in the long run.
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+    name = "RandomCooperator"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        cooperate_percentage = 0.8  # Cooperate most of the time
+        history_length = 200  # assuming the tournament lasts 200 rounds
+
+        self_history = self.history[-history_length:]
+        opponent_history = opponent.history[-history_length:]
+
+        cooperation_count = sum(action == Action.C for action in self_history)
+        opponent_cooperation_count = sum(action == Action.C for action in opponent_history)
+
+        if self._random.random() < cooperate_percentage or opponent_cooperation_count < cooperation_count:
+            return Action.C
+        else:
+            return Action.D
+```
+
+This strategy counts the number of cooperative actions the opponent and self have made in the last 200 rounds, and randomly decides to cooperate 80% of the time. If the opponent has cooperated less than the player, the player is more likely to cooperate. This can encourage opponents to cooperate back as they perceive the player as more cooperative.

@@ -1,0 +1,28 @@
+ ```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Use a simple frequency-based strategy, favoring SHARE over KEEP
+        my_share_count, my_keep_count = sum(my_moves == SHARE), sum(my_moves == KEEP)
+        their_share_count, their_keep_count = sum(their_moves == SHARE), sum(their_moves == KEEP)
+
+        # If the opponent has chosen KEEP more often than SHARE, choose SHARE
+        if their_keep_count > their_share_count:
+            return SHARE
+
+        # If our own choices have been more often SHARE than KEEP, choose KEEP
+        if my_share_count > my_keep_count:
+            return KEEP
+
+        # Otherwise, choose SHARE with a slight randomness factor
+        if self.rng.random() < 0.1:
+            return KEEP
+        else:
+            return SHARE
+```
+
+In this solution, I've implemented a simple frequency-based strategy that favors SHARE over KEEP. The strategy takes into account both the past choices of the opponent and our own choices. Additionally, a slight randomness factor has been added to avoid getting stuck in repetitive behavior.

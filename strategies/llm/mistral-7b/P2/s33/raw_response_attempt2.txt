@@ -1,0 +1,28 @@
+ Here's a Python code for the LLMStrategy that values mutual cooperation, following the given contract:
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ cooperate_threshold = 0.6  # adjustable cooperation threshold
+
+ history_length = min(len(self.history), len(opponent.history))
+
+ # count cooperative moves in the recent history
+ self_cooperative_count = sum(1 for _ in range(history_length) if self.history[-_] == Action.C)
+ opponent_cooperative_count = sum(1 for _ in range(history_length) if opponent.history[-_] == Action.C)
+
+ # calculate the probability of cooperating based on the cooperation rate
+ cooperation_probability = math.exp(-cooperate_threshold * (self_cooperative_count - opponent_cooperative_count))
+
+ # use a random number to decide the action with the calculated probability
+ if self._random.random() < cooperation_probability:
+ return Action.C
+ else:
+ return Action.D
+```
+
+In this strategy, the cooperation_threshold determines the desired cooperation rate between opponents. The cooperation probability is calculated based on the cooperation rates of the recent history, and a random number is used to decide whether to cooperate or defect. A higher cooperation_threshold means a more aggressive cooperation strategy, leaning towards defection when the opponent cooperates more.

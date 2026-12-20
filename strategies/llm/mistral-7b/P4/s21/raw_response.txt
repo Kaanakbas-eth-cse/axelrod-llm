@@ -1,0 +1,32 @@
+ Here's a corrected version that follows the given contract:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # If the opponent's previous move was SHARE, I will SHARE as well
+        if SHARE in their_moves[-1:]:
+            return SHARE
+
+        # If the opponent has kept more than they have shared, they are more likely to KEEP
+        if sum([1 if move == KEEP else 0 for move in their_moves]) > sum([1 if move == SHARE else 0 for move in their_moves]):
+            return KEEP
+
+        # If the opponent has kept less than me, they are more likely to SHARE
+        if sum([1 if move == KEEP else 0 for move in my_moves]) > sum([1 if move == KEEP else 0 for move in their_moves]):
+            return SHARE
+
+        # In all other cases, I randomly decide between SHARE and KEEP
+        return KEEP if self.rng.random() > 0.5 else SHARE
+```
+
+This strategy behaves as follows:
+1. If the opponent's last move was SHARE, the strategy will also choose SHARE.
+2. If the opponent has kept more times than they have shared, the strategy is more likely to keep.
+3. If the strategy has kept more times than the opponent, the strategy is more likely to share.
+4. In all other cases, the strategy randomly chooses between SHARE and KEEP.

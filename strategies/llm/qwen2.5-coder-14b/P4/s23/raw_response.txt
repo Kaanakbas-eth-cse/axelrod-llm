@@ -1,0 +1,13 @@
+In this game, the goal is to maximize the payoff by strategically deciding whether to SHARE or KEEP resources with the other participant. The game is iterated multiple times, and understanding the history of choices can provide insights into the opponent's strategy. My strategy is to initially SHARE to encourage cooperation. If the opponent defects (KEEP), I switch to KEEP for the remainder of the game to avoid being exploited. This approach is a variation of the well-known Tit for Tat strategy, which has been successful in repeated prisoner's dilemma games.
+
+```python
+from exchange import Trader, SHARE, KEEP
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves:  # If it's the first round
+            return SHARE
+        if their_moves[-1] == KEEP:  # If the opponent defected in the last round
+            return KEEP
+        return SHARE  # Otherwise, keep sharing
+```

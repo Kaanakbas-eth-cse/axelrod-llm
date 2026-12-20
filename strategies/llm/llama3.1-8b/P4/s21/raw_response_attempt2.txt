@@ -1,0 +1,18 @@
+**Strategy: Simple Tit-For-Tat with Randomness**
+-----------------------------------------------
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def decide(self, my_moves, their_moves):
+        if not their_moves or their_moves[-1] == SHARE:
+            return SHARE
+        else:
+            return SHARE if self.rng.random() < 0.5 else KEEP
+```
+
+Explanation:
+
+This strategy is a variation of Tit-For-Tat. When the opponent's last move is SHARE, it also plays SHARE to cooperate. If the opponent's last move was KEEP, it chooses between SHARE and KEEP randomly, with a 50% chance. This encourages cooperation while also allowing some random behavior to avoid being exploited by a single, aggressive player.

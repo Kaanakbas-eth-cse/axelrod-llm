@@ -1,0 +1,15 @@
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        else:
+            recent_opponent_move = opponent.history[-1]
+            if recent_opponent_move == axelrod.Action.C:
+                return axelrod.Action.C if self._random.random() > 0.2 else axelrod.Action.D
+            else:
+                return axelrod.Action.D if self._random.random() > 0.1 else axelrod.Action.C
+```
+Explanation: This strategy starts by cooperating in the first round. It then adjusts its response based on the opponent's previous move, using a modified version of the "Tit for Tat" strategy. The probability of defecting after the opponent cooperates is slightly higher than 50%, while the probability of cooperating after the opponent defects is slightly lower than 50%. This introduces some randomness while maintaining a basic level of cooperation and tit-for-tat behavior.

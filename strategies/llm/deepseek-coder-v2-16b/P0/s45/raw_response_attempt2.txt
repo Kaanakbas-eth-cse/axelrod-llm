@@ -1,0 +1,28 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If the opponent's history is empty, default to cooperate
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Calculate the opponent's cooperation probability
+        cooperation_prob = sum(opponent.history) / len(opponent.history)
+        
+        # Randomly choose to cooperate or defect based on the cooperation probability
+        if self._random.random() < cooperation_prob:
+            return axelrod.Action.C
+        else:
+            return axelrod.Action.D
+```
+
+Explanation:
+1. The class `LLMStrategy` inherits from `axelrod.Player`.
+2. The method `strategy(self, opponent)` returns `axelrod.Action.C` or `axelrod.Action.D` based on the opponent's cooperation history.
+3. If the opponent's history is empty (i.e., no previous actions), the strategy defaults to cooperation.
+4. The cooperation probability is calculated as the ratio of cooperations to total actions in the opponent's history.
+5. A random number is generated to decide whether to cooperate or defect based on the calculated cooperation probability.
+
+This strategy follows the contract by not accessing any other attribute or method of the opponent, except for the history, and uses the provided random number generator.

@@ -1,0 +1,28 @@
+### Strategy Explanation
+This strategy, named "GrumpyTitForTat", is designed to be a balance between cooperation and defection. It starts by cooperating and then reacts to the opponent's actions. If the opponent defects in the previous round, it defects in the current round; otherwise, it cooperates. This approach aims to exploit any initial defection by the opponent and then adapt based on the opponent's long-term behavior, maintaining a balance between cooperation and retaliation.
+
+### Python Code
+```python
+import axelrod as axl
+
+class GrumpyTitForTat(axl.Player):
+    name = "GrumpyTitForTat"
+    classifier = {
+        'memory_depth': 1,  # Number of rounds to remember
+        'stochastic': False,
+        'inspects_history': True,
+        'manipulates_state': False,
+        'manipulates_move_set': False,
+    }
+
+    def strategy(self, opponent):
+        # Start by cooperating
+        if not self.history:
+            return axl.Action.C
+        # Retort if the opponent defected last round
+        elif opponent.history[-1] == axl.Action.D:
+            return axl.Action.D
+        else:
+            return axl.Action.C
+```
+This code defines a player class `GrumpyTitForTat` that implements the strategy as described. It checks the opponent's previous action to decide its own action for the current round, ensuring it cooperates by default and defects only if the opponent defects in the last round.

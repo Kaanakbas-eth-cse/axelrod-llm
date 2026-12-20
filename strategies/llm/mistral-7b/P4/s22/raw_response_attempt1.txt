@@ -1,0 +1,34 @@
+ The strategy I'm going to implement is called Tit-for-Tat, which is a popular strategy in repeated games. The strategy is to mimic the opponent's previous move in the first 20 rounds, and then adopt a cooperative strategy (SHARE) if the opponent does the same, otherwise continue to mirror their moves.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+        self.history = []
+
+    def decide(self, my_moves, their_moves):
+        self.history += my_moves + their_moves
+        if len(their_moves) > 20:
+            their_moves = their_moves[-21:]
+        if len(my_moves) > 20:
+            my_moves = my_moves[-21:]
+
+        if all([my_move == SHARE for my_move in my_moves] and
+                all([their_move == SHARE for their_move in their_moves]) and
+                len(their_moves) > 20):
+            # Cooperate if opponent has a history of cooperating
+            return SHARE
+
+        # Mirror opponent's last move for the first 20 rounds
+        if len(their_moves) <= 20:
+            return their_moves[-1] if their_moves else SHARE
+        else:
+            # After 20 rounds, continue to mirror opponent's moves
+            return their_moves[-1]
+```
+
+This code defines the Tit-for-Tat strategy for the exchange game. It starts by initializing the random number generator and keeping track of the past moves. In the `decide` method, it checks if both participants have a history of cooperating, in which case it cooperates. If not, it mirrors the opponent's last move for the first 20 rounds, and then continues to mirror the opponent's moves.

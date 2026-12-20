@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if len(self.history) < 50:
+ return Action.C  # Cooperate until we have enough data
+
+ avg_self_coop = sum(action == Action.C for action in self.history[-50:]) / 50
+ avg_opp_coop = sum(opponent.history[-50:].count(Action.C)) / 50
+
+ if avg_self_coop > 0.8 and avg_opp_coop > 0.8:
+ return Action.D  # Defect when both players have cooperated often
+
+ if avg_self_coop > 0.6 and avg_opp_coop < 0.4:
+ return Action.D  # Defect when opponent has defected often and we have cooperated often
+
+ if avg_opp_coop > 0.6 and avg_self_coop < 0.4:
+ return Action.C  # Cooperate when opponent has cooperated often and we have defected often
+
+ return Action.C  # Cooperate by default
+```
+
+This code defines a simple LLM (Limited Forgiveness and Memory) strategy for the iterated prisoner's dilemma game. The strategy analyzes the past actions of both itself and its opponent and decides whether to cooperate or defect. If both players have cooperated often, it defects to exploit the opponent. If the opponent has defected often but the strategy has cooperated, it also defects to punish the opponent. If the opponent has cooperated often while the strategy has defected, it cooperates to take advantage of the opponent's cooperation. By default, it cooperates. The strategy uses the provided _random generator and reads the history of past actions.

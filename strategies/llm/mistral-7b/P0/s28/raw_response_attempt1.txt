@@ -1,0 +1,36 @@
+ Here is a simple strategy named "Tit for Tat" which cooperates on the first move and mimics the opponent's last move for the rest of the game.
+
+```python
+from axelrod import Player, Action
+import math, random, time
+
+class LLMStrategy(Player):
+
+    name = "Tit for Tat"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self.history = self.history or []
+        opponent_history = opponent.history or []
+
+        # Cooperate on the first move
+        if not self.history:
+            return Action.C
+
+        # If the opponent has defected, then defect for the same number of moves as the defection streak
+        if any(action == Action.D for action in opponent_history[-5:]):
+            return Action.D if self.defection_streak(opponent_history) > 0 else Action.C
+
+        # Cooperate if opponent has cooperated for at least 4 consecutive moves
+        elif any(action == Action.C for action in opponent_history[-4:]):
+            return Action.C
+
+        # Defect otherwise
+        else:
+            return Action.D
+
+    def defect_streak(self, history):
+        return sum(1 for action in reversed(history) if action == Action.D)
+```
+
+The strategy follows the specified rules by cooperating on the first move and analyzing the last 5 moves of the opponent's history to decide its action for the current round. It defects for the same number of moves as the opponent's defection streak, cooperates if the opponent has cooperated for at least 4 consecutive moves, and defects otherwise.

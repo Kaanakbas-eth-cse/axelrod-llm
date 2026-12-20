@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        self_actions, opponent_actions = self.history, opponent.history
+        self_coop_count, opponent_coop_count = sum(1 for action in self_actions if action == Action.C), sum(1 for action in opponent_actions if action == Action.C)
+
+        # Cooperate more if opponent has cooperated more and if we have cooperated more
+        cooperation_threshold = 0.6
+        cooperate_prob = min(1, max(0, (self_coop_count / len(self_actions)) * cooperation_threshold + (opponent_coop_count / len(opponent_actions)) * (1 - cooperation_threshold)))
+
+        # Introduce randomness and error correction to avoid always choosing the same action
+        random_prob = self._random.random()
+        random_prob += self._random.random() - self._random.random()
+        random_prob /= 2
+
+        if cooperate_prob > random_prob:
+            return Action.C
+        else:
+            return Action.D
+```
+
+The strategy named LLM (Logarithmic Learning Mimic) uses a logarithmic learning approach to adapt its cooperation level based on the opponent's cooperation level. The LLM strategy keeps track of its own and the opponent's cooperation history. It calculates a cooperation threshold that defines the ideal proportion of cooperation between the two players. When the opponent has cooperated more, the strategy adjusts the cooperation threshold to favor cooperation. To ensure randomness and avoid deterministic behavior, the strategy also introduces some noise to its decision-making process. The noise is introduced by adding the difference of two random numbers within the range of [0, 1), effectively creating a biased coin flip. The strategy adheres to the given contract by not accessing any other attribute or method of the opponent.

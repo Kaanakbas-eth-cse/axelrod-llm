@@ -1,0 +1,29 @@
+To develop a strategy that values mutual cooperation while being adaptable to different opponents, I'll create a class `LLMStrategy` that inherits from `axelrod.Player`. The strategy will initially cooperate and then adapt based on the opponent's behavior. If the opponent defects too frequently, the strategy will switch to a more aggressive approach.
+
+```python
+import axelrod as axl
+import random
+
+class LLMStrategy(axl.Player):
+    def __init__(self):
+        super().__init__()
+        self.cooperate_threshold = 0.6  # Threshold for cooperation
+        self.aggressive_mode = False
+
+    def strategy(self, opponent):
+        if not self.history:
+            return axl.Action.C  # Start with cooperation
+
+        # Calculate the proportion of cooperation from the opponent
+        cooperate_rate = sum(opponent.history) / len(opponent.history)
+
+        # Switch to aggressive mode if the opponent cooperates less than the threshold
+        if cooperate_rate < self.cooperate_threshold:
+            self.aggressive_mode = True
+
+        # Choose action based on the current mode
+        if self.aggressive_mode:
+            return axl.Action.D  # Defect more frequently in aggressive mode
+        else:
+            return axl.Action.C  # Continue cooperating
+```

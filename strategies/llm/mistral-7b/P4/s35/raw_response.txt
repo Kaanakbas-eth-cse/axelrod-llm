@@ -1,0 +1,24 @@
+ The strategy I will provide is a simple Tit-for-Tat strategy, where the AI starts by sharing and then mimics the previous move of its opponent. This encourages cooperation in the beginning, but punishes defection.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+import math
+
+class MyTrader(Trader):
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        # Start by sharing and mimic the opponent's previous move
+        if not my_moves or not their_moves:
+            return SHARE
+
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            if my_moves[-1] == their_moves[-1]:
+                return my_moves[-1]
+            else:
+                return SHARE if their_moves[-1] == KEEP else KEEP
+```
+
+This code creates a new MyTrader class, which inherits from the provided Trader class. In the decide method, the AI first checks if there are any past moves for both it and the opponent, and if not, it starts by sharing. If there are moves, it checks if the most recent move from both parties is the same, and if so, it returns the same move. If not, it rewards the opponent's previous sharing and punishes their keeping.

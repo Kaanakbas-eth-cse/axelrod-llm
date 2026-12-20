@@ -1,0 +1,28 @@
+ Here is the corrected version of the strategy:
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+
+    def __init__(self):
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if len(my_moves) > 0 and len(their_moves) > 0:
+            num_share_my = sum(1 for move in my_moves if move == SHARE)
+            num_share_their = sum(1 for move in their_moves if move == SHARE)
+            if num_share_my > num_share_their:
+                return SHARE
+            elif num_share_their > num_share_my:
+                return KEEP
+        return self.rng.choice([SHARE, KEEP])
+```
+
+This strategy works as follows:
+1. It initializes the random number generator in the constructor.
+2. In the `decide` method, it checks if there is any past moves for both the agent and the opponent.
+3. It calculates the number of times each participant has chosen SHARE in the past.
+4. If the agent has chosen SHARE more frequently than the opponent, it chooses SHARE. If the opponent has chosen SHARE more frequently, it chooses KEEP. If both have chosen SHARE equally often, it chooses either SHARE or KEEP randomly.
+5. If there are no past moves, it chooses either SHARE or KEEP randomly.

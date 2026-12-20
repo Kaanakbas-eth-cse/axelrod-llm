@@ -1,0 +1,38 @@
+ Here is a simple Tit-for-Tat strategy for the iterated Prisoner's Dilemma, implemented in Python as requested:
+
+```python
+from axelrod import Player, Action
+import random, math
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ # Initialize a counter for the number of defects by the opponent
+ opponent_defects = 0
+
+ # Initialize a variable to keep track of the strategy's previous action
+ previous_action = None
+
+ # Iterate through the history
+ for action in self.history[-200:]:
+
+ if action == Action.D:
+ # If the strategy defected in the previous round, match the opponent's action
+ if previous_action is not None:
+ return previous_action
+
+ # If the opponent defected, increment the counter and remember the current action
+ if action == opponent.history[-1]:
+ opponent_defects += 1
+ previous_action = action
+
+ # If the opponent has defected more than us, defect
+ elif opponent_defects > len(self.history) // 2:
+ return Action.D
+
+ # Otherwise, cooperate
+ else:
+ return Action.C
+```
+
+This Tit-for-Tat strategy cooperates in the first round and thereafter defects if the opponent has defected more times than it has cooperated. It also keeps track of its own previous action to respond tit-for-tat in case of repeated defections by the opponent.

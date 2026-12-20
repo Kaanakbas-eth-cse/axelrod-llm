@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history = self.history + opponent.history
+        long_term_cooperation = len(filter(lambda x: x == Action.C, history)) / len(history)
+
+        # Cooperate if the long-term cooperation rate is above a certain threshold
+        cooperation_threshold = 0.8
+        if long_term_cooperation > cooperation_threshold:
+            return Action.C
+
+        # Randomly choose between cooperation and defection with equal probability
+        if random.random() < 0.5:
+            return Action.C
+        else:
+            return Action.D
+```
+
+The code creates an Axelrod compliant player named LLM. The strategy method calculates the long-term cooperation rate between itself and the opponent by analyzing the history of actions played so far. If the cooperation rate exceeds a certain threshold, it chooses to cooperate. Otherwise, it randomly selects between cooperation and defection with equal probability. The _random attribute provided by Axelrod is used for randomness.

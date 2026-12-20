@@ -1,0 +1,28 @@
+This Python code implements a strategy for the iterated prisoner's dilemma that combines cooperation with a simple retaliation mechanism. 
+
+It starts by cooperating in the beginning to build trust. If the opponent defects, the strategy retaliates by defecting for the next several rounds before returning to cooperation.  This aims to encourage cooperative behavior while still defending against exploitation.
+
+```python
+import axelrod
+import math
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.history = []
+
+    def strategy(self, opponent):
+        if len(self.history) == 0:
+            return axelrod.Action.C
+        
+        # Simple retaliation mechanism
+        if opponent.history[-1] == axelrod.Action.D:
+            return axelrod.Action.D
+        else:
+            return axelrod.Action.C
+```
+
+
+
+

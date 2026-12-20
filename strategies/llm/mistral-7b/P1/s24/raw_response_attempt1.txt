@@ -1,0 +1,29 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+    name = "LLM"
+    version = "1.0"
+
+    def strategy(self, opponent):
+        def cooperate_probability(rounds):
+            return math.exp(-1.5 * (rounds - 100))
+
+        def cooperate_decision(history):
+            return cooperate_probability(len(history)) > self._random.random()
+
+        if not history:
+            return Action.C
+
+        if all(opp_action == Action.D for opp_action in opponent.history[-200:-1]) or \
+           all(opp_action == Action.C for opp_action in opponent.history[-200:-1]):
+            return Action.D
+
+        if cooperate_decision(self.history) and cooperate_decision(opponent.history):
+            return Action.C
+        return Action.D
+```
+
+This code defines a Player named LLMStrategy that cooperates with a probability decreasing exponentially with the number of rounds. It takes into account the opponent's past 200 actions to make a decision. If the opponent has only defected in the last 200 rounds or has only cooperated in the last 200 rounds, the strategy will defect as well. If both the player and opponent have a high probability of cooperating, the player will also choose to cooperate. Otherwise, the player will defect.

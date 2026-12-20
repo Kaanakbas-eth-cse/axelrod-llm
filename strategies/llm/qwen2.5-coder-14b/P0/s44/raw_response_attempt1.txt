@@ -1,0 +1,15 @@
+The strategy implemented below is a form of "Tit for Tat" with a probabilistic element to introduce randomness. It starts by cooperating and then mirrors the opponent's last move, with a small probability of defecting to avoid getting trapped in a cycle of defections. This approach encourages cooperation while maintaining a safeguard against exploitation. The use of the provided random number generator ensures that the randomness is controlled and reproducible within the tournament's constraints.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not self.history:
+            return axelrod.Action.C
+        if self._random.random() < 0.05:
+            return axelrod.Action.D
+        return opponent.history[-1]
+```
+
+This strategy aims to balance cooperation and defection, providing a robust approach to the iterated prisoner's dilemma.

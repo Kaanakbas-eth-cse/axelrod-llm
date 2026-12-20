@@ -1,0 +1,53 @@
+ Here's a corrected version of the LLMStrategy that uses the provided contract:
+
+```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ if not self.history or not opponent.history:
+ return Action.C  # cooperate in the first round with no history
+
+ def avg(self, lst):
+ return sum(lst) / len(lst) if lst else 0
+
+ def score(self):
+ return sum(action == Action.C for action in self.history)
+
+ def current_round(self):
+ return len(self.history)
+
+ def my_score_ratio(self):
+ return self.score() / self.current_round() if self.current_round() else 0
+
+ def opponent_score_ratio(self):
+ return self.opponent.score() / self.opponent.current_round() if self.opponent.current_round() else 0
+
+ def get_ratio_diff(self):
+ return abs(self.my_score_ratio() - self.opponent_score_ratio())
+
+ def get_avg_opponent_action(self):
+ return self.avg([action for round_, action in opponent.history if round_ < self.current_round()])
+
+ def get_round_to_defect(self):
+ return math.ceil(self.get_ratio_diff() / (self.get_avg_opponent_action() + 0.1))
+
+ def defect_threshold(self):
+ return int(self.current_round() * 0.2)
+
+ def strategy(self, opponent):
+ if self.get_round_to_defect() <= self.current_round():
+ return Action.D
+
+ if self.current_round() <= self.defect_threshold():
+ return Action.C
+
+ if self.my_score_ratio() < self.opponent_score_ratio():
+ return Action.D
+
+ return Action.C
+```
+
+This LLMStrategy implements a Tit-for-Tat style strategy, but with some additional elements to improve its performance. It maintains a score ratio, which is the total score divided by the current round number. If the opponent's score ratio is higher, it defects; otherwise, it cooperates. In the first 20% of the game, it always cooperates. Additionally, it uses a round-to-defect variable that, when the current round is greater than or equal to it, the strategy defects.

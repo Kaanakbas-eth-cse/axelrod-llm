@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math, random, copy
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ if len(history) < 200:
+ flipped_actions = [action if random.random() > 0.95 else Action.opponent(action)
+ for action in history]
+
+ past_choices = [action for round_ in flipped_actions[::-1] for round_ in (range(200) if len(history) >= 200 else range(len(history))) if round_ % 100 == 0 for action in round_]
+
+ if past_choices.count(Action.C) > past_choices.count(Action.D):
+ return Action.C
+ else:
+ return Action.D
+```
+
+This Python code block defines a class `LLMStrategy` that implements the strategy for the iterated prisoner's dilemma tournament. The strategy uses the class `Player` provided by Axelrod and the `strategy` method to determine the action to play against the opponent.
+
+The strategy keeps track of the past actions played in the game using the `history` attribute. In each round, it calculates the flipped actions considering the probability of mistake given by the generator provided by Axelrod.
+
+Then, the strategy looks at the past choices made by the opponent and itself, every 100 rounds, for the last 200 rounds. If the number of cooperative choices is greater than the number of defective choices, it returns `Action.C` (cooperate). Otherwise, it returns `Action.D` (defect).

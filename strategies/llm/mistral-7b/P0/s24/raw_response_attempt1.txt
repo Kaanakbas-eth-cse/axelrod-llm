@@ -1,0 +1,18 @@
+ Here is a Python code for a strategy named "RandomLLM" that cooperates with a probability of 0.8 in the iterated prisoner's dilemma game. The strategy uses Axelrod's library and a random number generator provided by the library.
+
+```python
+from axelrod import Player, Action
+import random
+
+class RandomLLM(Player):
+
+    name = 'RandomLLM'
+    version = '1.0'
+
+    def strategy(self, opponent):
+        cooperate_prob = 0.8
+        decision = 'C' if self._random.random() < cooperate_prob else 'D'
+        return Action(decision)
+```
+
+In this code, the `RandomLLM` class inherits from Axelrod's `Player` class. The `strategy` method decides whether to cooperate (C) or defect (D) based on a randomly generated number and a predefined cooperation probability of 0.8. The `Action` class is from the Axelrod library and is used to represent the chosen action (C or D). The random number generator is provided by Axelrod and is accessed via `self._random.random()`.

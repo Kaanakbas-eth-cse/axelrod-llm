@@ -1,0 +1,24 @@
+ ```python
+from axelrod import Player, Action
+import math, random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ rounds_played = len(self.history) // 200
+
+ if rounds_played == 0:
+ return Action.C
+
+ past_opponent_actions = [action for _, action in opponent.history]
+
+ if len(past_opponent_actions) > 90 and past_opponent_actions.count(Action.C) > 75:
+ return Action.C
+
+ if self._random.random() < math.exp(-0.2 * rounds_played):
+ return Action.D
+
+ return Action.C
+```
+
+This Python code defines a strategy called LLMStrategy that follows the provided contract. The strategy chooses to cooperate (Action.C) most of the time, but with a probability that decreases over time as the number of rounds played increases. If the opponent has played mostly cooperative moves in the past 90% of the game, the strategy will also cooperate. The strategy uses a randomly generated number to introduce some unpredictability.

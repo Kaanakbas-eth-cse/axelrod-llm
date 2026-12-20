@@ -1,0 +1,36 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ rounds_played = len(self.history) // 200 + 1
+ probability_error = 0.05
+
+ if rounds_played == 1:
+ return Action.C
+
+ # Adaptive strategy that considers both past actions and error probability
+ past_actions = self.history[-200:] + opponent.history[-200:]
+ my_actions = [action for action in past_actions if self.number in action]
+ opponent_actions = past_actions - my_actions
+
+ coop_scores = [(score[self.number], action) for action, score in enumerate(self.scores) if action in my_actions]
+ def_scores = [(score[opponent.number], action) for action, score in enumerate(self.scores) if action in opponent_actions]
+
+ max_coop, _ = max(coop_scores, key=lambda x: x[0])
+ max_def, _ = max(def_scores, key=lambda x: x[0])
+
+ if max_coop > max_def and self._random.random() > probability_error:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This code defines an adaptive strategy called LLMStrategy that inherits from the Player class provided by the Axelrod library. The strategy uses the past 200 rounds of both the player and its opponent to decide whether to cooperate or defect.
+
+It first checks if it's the first round, in which case it always cooperates. In subsequent rounds, it analyzes the past actions and scores of both the player and the opponent.
+
+The strategy computes the maximum score for cooperation and defection, and then determines whether to cooperate based on these scores and the error probability provided. If the maximum cooperation score is greater than the maximum defection score, and the random number generated is greater than the error probability, the strategy chooses to cooperate. Otherwise, it defects.

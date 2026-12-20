@@ -1,0 +1,33 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ history = self.history + opponent.history
+
+ # Calculate the proportion of cooperative actions in the combined history
+ cooperative_proportion = sum(action == Action.C for action in history) / len(history)
+
+ # If the opponent has mostly cooperated, cooperate
+ # If the opponent has mostly defected, defect
+ # If the opponent's actions are approximately even, defect with a small probability
+ # This simulates the possibility of mistakes
+
+ if cooperative_proportion > 0.6:
+ return Action.C
+
+ if cooperative_proportion < 0.4:
+ return Action.D
+
+ # If the opponent's actions are approximately even, there is a small chance of cooperating
+ if 0.4 <= cooperative_proportion <= 0.6:
+ if self._random.random() < 0.05:
+ return Action.C
+
+ return Action.D
+```
+
+This code defines a class `LLMStrategy` that inherits from `axelrod.Player`. The strategy is implemented in the `strategy` method, which takes an opponent as an argument. It calculates the proportion of cooperative actions in the combined history of the player and the opponent, and returns `Action.C` if the opponent has mostly cooperated, `Action.D` if the opponent has mostly defected, and `Action.C` with a small probability if the opponent's actions are approximately even. The small probability of cooperating in the third case simulates the possibility of mistakes. The strategy uses the random number generator provided by Axelrod.

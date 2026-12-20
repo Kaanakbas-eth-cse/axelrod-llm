@@ -1,0 +1,20 @@
+**Iterated Prisoner's Dilemma Strategy**
+======================================
+
+**Strategy Description:** A basic strategy that cooperates if the opponent cooperated in the previous round and defectors are encountered.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if len(opponent.history) < 2:
+            return axelrod.Action.C
+        else:
+            if opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```
+
+This strategy is based on the observation that if an opponent cooperated in the previous round, it is likely that they will cooperate again. If an opponent defected, the strategy assumes they are a defector and will continue to defect. This strategy is simple to implement and may not be optimal, but it can still achieve a high score in the iterated prisoner's dilemma.

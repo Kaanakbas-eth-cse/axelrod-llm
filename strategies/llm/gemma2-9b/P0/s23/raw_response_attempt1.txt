@@ -1,0 +1,25 @@
+This code implements a strategy for the iterated prisoner's dilemma based on reciprocity. It starts by cooperating and then mirrors the opponent's actions in subsequent rounds. This encourages cooperation and punishes defection.
+
+```python
+from axelrod import Player, Action, C, D
+
+class LLMStrategy(Player):
+  def strategy(self, opponent):
+    if len(self.history) == 0:
+      return C
+    previous_opponent = opponent.history[-1]
+    if previous_opponent == C:
+      return C
+    else:
+      return D 
+```
+
+ **Explanation:**
+
+1. **Inheritance:** The code defines a class `LLMStrategy` that inherits from `axelrod.Player`. This means it inherits all the functionality of a standard Axelrod player.
+2. **`strategy` Method:** The core logic of the strategy is implemented in the `strategy` method. This method takes the opponent's history as input and returns either `C` (Cooperate) or `D` (Defect).
+3. **Reciprocity:** The strategy starts by cooperating in the first round. After that, it checks the opponent's last action. If the opponent cooperated, it cooperates in return. Otherwise, it defects, punishing the opponent's previous defection. This simple reciprocity rule encourages cooperation and discourages defection in the long run. 
+
+
+
+Let me know if you have any other questions.

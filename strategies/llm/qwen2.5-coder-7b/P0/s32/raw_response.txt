@@ -1,0 +1,18 @@
+The Iterated Prisoner's Dilemma is a classic example in game theory where two players must decide whether to cooperate or defect repeatedly. The optimal strategy in this game can vary depending on the nature of the opponents and the number of rounds. In this scenario, a simple yet effective strategy is Tit-for-Tat, where a player cooperates on the first move and then mirrors the opponent's previous move in subsequent rounds.
+
+Here's a Python code block implementing the Tit-for-Tat strategy in a class called `LLMStrategy`:
+
+```python
+import axelrod as axl
+
+class LLMStrategy(axl.Player):
+    def strategy(self, opponent):
+        if not opponent.history:
+            return axl.Action.C
+        return opponent.history[-1]
+```
+
+This strategy follows the rules specified:
+- It inherits from `axelrod.Player`.
+- The `strategy` method returns `axl.Action.C` (cooperate) if the opponent's history is empty (first move of the game).
+- For subsequent moves, it returns the last action taken by the opponent (`D` if the opponent defected, `C` if the opponent cooperated).

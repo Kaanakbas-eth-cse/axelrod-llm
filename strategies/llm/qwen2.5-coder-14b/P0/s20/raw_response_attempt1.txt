@@ -1,0 +1,28 @@
+This code defines a strategy for the iterated prisoner's dilemma tournament by creating a class `LLMStrategy` that inherits from `axelrod.Player`. The strategy is designed to be cooperative initially and then adapt based on the opponent's behavior. If the opponent defects more than it cooperates, the player defects in response. If the opponent's defection rate drops below a threshold, the player returns to cooperation. This approach aims to encourage cooperation while also being defensive against defection.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.threshold = 0.3  # Defection rate threshold for switching from cooperate to defect
+
+    def strategy(self, opponent):
+        if not self.history:  # First move, always cooperate
+            return axelrod.Action.C
+
+        # Calculate the defection rate of the opponent
+        opponent_defections = sum(1 for move in opponent.history if move == axelrod.Action.D)
+        defection_rate = opponent_defections / len(opponent.history)
+
+        # Switch strategy based on opponent's defection rate
+        if defection_rate > self.threshold:
+            return axelrod.Action.D  # Defect if opponent defects too often
+        else:
+            return axelrod.Action.C  # Cooperate otherwise
+
+    def reset(self):
+        super().reset()
+        self.threshold = 0.3  # Reset threshold on reset
+```

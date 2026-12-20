@@ -1,0 +1,39 @@
+This code implements a strategy for the iterated Prisoner's Dilemma that starts by cooperating and then switches to defection if the opponent has ever defected. This is a common strategy known as "tit-for-tat" with a memory of one move.
+
+```python
+from axelrod import Action, Player, copy
+import random
+
+class LLMStrategy(Player):
+    def strategy(self, opponent):
+        if len(opponent.history) == 0:
+            return Action.C
+        return Action.C if opponent.history[-1] == Action.C else Action.D
+```
+
+
+Let me break down the code:
+
+1. **Imports:**
+   - `axelrod`: This provides the necessary classes and functions to interact with the Prisoner's Dilemma framework.
+   - `random`: This is used for generating random numbers, which we'll use to implement the strategy.
+
+2. **LLMStrategy Class:**
+   - This class inherits from `axelrod.Player`, which means it will be treated as a player in the tournament.
+   - The `strategy(self, opponent)` method is where you define your player's behavior. It takes the `opponent` player's history as input.
+
+3. **Strategy Logic:**
+   - The code checks if the opponent has made any moves before (`len(opponent.history) == 0`). If not, it cooperates (`Action.C`) assuming the opponent is also new.
+   - Otherwise, it looks at the opponent's last move (`opponent.history[-1]`) and responds accordingly:
+     - If the opponent cooperated, it also cooperates (`Action.C`).
+     - If the opponent defected, it defects (`Action.D`).
+
+
+
+**Key Points:**
+
+- **Memory:** This strategy has a "memory" of one move, meaning it remembers the opponent's last action and reacts accordingly.
+
+- **Tit-for-Tat:** This is a well-known strategy in game theory. It promotes cooperation while also punishing defection.
+
+- **Simple but Effective:**  The code is simple to understand and implement, but it can be surprisingly effective in iterated Prisoner's Dilemma scenarios.

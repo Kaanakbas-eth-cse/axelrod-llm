@@ -1,0 +1,26 @@
+ ```python
+import axelrod
+import random
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        if not hasattr(self, 'history'):
+            self.history = []
+        
+        # If opponent's history is empty, cooperate to start
+        if not opponent.history:
+            return axelrod.Action.C
+        
+        # Check opponent's last action
+        if opponent.history[-1] == axelrod.Action.C:
+            # If opponent cooperated last round, cooperate with probability 0.9
+            if self._random.random() < 0.9:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+        else:
+            # If opponent defected last round, always defect
+            return axelrod.Action.D
+```
+
+This strategy, LLMStrategy, inherits from `axelrod.Player` and implements a basic strategy based on the opponent's last action. If the opponent has not cooperated in the past, it will always defect. If the opponent has cooperated in the past, it will cooperate 90% of the time, and defect 10% of the time. This is a simple probabilistic strategy that aims to exploit cooperators while minimizing harm to defectors, which is a common approach in iterated prisoner's dilemma games.

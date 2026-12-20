@@ -1,0 +1,27 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+    name = "LLM"
+
+    def strategy(self, opponent):
+        history_length = min(len(self.history), len(opponent.history))
+
+        def frequency(seq, action):
+            return sum(1 for action_ in seq if action_ == action) / history_length
+
+        if frequency(self.history, Action.C) > frequency(opponent.history, Action.D):
+            return Action.C
+
+        if frequency(self.history, Action.D) > frequency(opponent.history, Action.C):
+            return Action.D
+
+        # If both players have cooperated or defected at similar rates,
+        # randomly choose between cooperation and defection.
+        if math.isclose(frequency(self.history, Action.C), frequency(opponent.history, Action.D)):
+            return Action(self._random.random() < 0.5)
+```
+
+This Python code defines an iterated prisoner's dilemma strategy called LLM that inherits from the Axelrod Player class. The `strategy` method determines the action (cooperate or defect) based on the history of actions of both the player and the opponent. The strategy looks at the frequency of each action in the history and decides accordingly. If the player has cooperated more than the opponent has defected, it cooperates. If the opponent has defected more than the player has cooperated, it defects. If both players have cooperated or defected at similar rates, it randomly chooses between cooperation and defection. The randomness is generated using the random number generator provided by Axelrod.

@@ -1,0 +1,29 @@
+```
+A strategy for the Iterated Prisoner's Dilemma tournament.
+- A simple Tit for Tat strategy with a probability to flip actions.
+```
+
+```python
+import random
+
+class LLMStrategy(axelrod.Player):
+    def __init__(self):
+        super().__init__()
+        self.flip_probability = 0.05
+        self.history = []
+
+    def strategy(self, opponent):
+        last_opponent = opponent.history[-1]
+        if random.random() < self.flip_probability:
+            if last_opponent == axelrod.Action.C:
+                return axelrod.Action.D
+            else:
+                return axelrod.Action.C
+        else:
+            if len(opponent.history) == 0:
+                return axelrod.Action.C
+            elif opponent.history[-1] == axelrod.Action.C:
+                return axelrod.Action.C
+            else:
+                return axelrod.Action.D
+```

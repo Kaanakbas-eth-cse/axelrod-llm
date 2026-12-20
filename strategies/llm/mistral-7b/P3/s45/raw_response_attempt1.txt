@@ -1,0 +1,26 @@
+ ```python
+from axelrod import Player, Action
+import math
+import random
+
+class LLMStrategy(Player):
+
+ def strategy(self, opponent):
+ rounds_played = len(self.history) // 200 + 1
+ previous_moves = self.history[-rounds_played:] + opponent.history[-rounds_played:]
+
+ # Calculate the proportion of cooperative moves
+ cooperation_count = sum(action == Action.C for action in previous_moves)
+ cooperation_probability = cooperation_count / len(previous_moves)
+
+ # Adjust for mistakes
+ adjusted_cooperation_probability = (1 - 0.05) * cooperation_probability
+
+ # Cooperate if the probability of cooperation is above a threshold, otherwise defect
+ if adjusted_cooperation_probability > 0.6:
+ return Action.C
+ else:
+ return Action.D
+```
+
+This code defines a player strategy for the iterated prisoner's dilemma game. The strategy is implemented in a class called LLMStrategy that inherits from the Player class provided by Axelrod. The strategy method calculates the proportion of cooperative moves from the last 200 rounds played, taking into account potential mistakes in the opponent's actions. It then adjusts the calculated cooperation probability to account for those mistakes, and cooperates if the adjusted probability is greater than 0.6, otherwise it defects.

@@ -1,0 +1,34 @@
+**Iterated Prisoner's Dilemma Strategy: Tit for Tat with Forgiveness**
+==============================================================
+
+**Strategy:** We implement a Tit for Tat strategy with forgiveness. This means that we initially cooperate with the opponent, and then imitate their previous action. If the opponent defects after we have cooperated, we will forgive and cooperate again.
+
+```python
+import axelrod
+
+class LLMStrategy(axelrod.Player):
+    def strategy(self, opponent):
+        # If we have a history with this opponent, we will follow the strategy
+        if len(self.history) > 0:
+            my_last_move = self.history[-1]
+            opponent_last_move = opponent.history[-1]
+            if my_last_move == axelrod.Action.C:
+                # If opponent defected after we cooperated, forgive and cooperate
+                if opponent_last_move == axelrod.Action.D and self.history[-2] == axelrod.Action.C:
+                    return axelrod.Action.C
+                # If opponent cooperated after we cooperated, imitate
+                elif opponent_last_move == axelrod.Action.C and self.history[-2] == axelrod.Action.C:
+                    return axelrod.Action.C
+                # If opponent defected after we defected, imitate
+                elif opponent_last_move == axelrod.Action.D and self.history[-2] == axelrod.Action.D:
+                    return axelrod.Action.D
+                # If opponent cooperated after we defected, imitate
+                elif opponent_last_move == axelrod.Action.C and self.history[-2] == axelrod.Action.D:
+                    return axelrod.Action.C
+            # If we defected, imitate the opponent's last move
+            else:
+                return opponent.history[-1]
+        # If we have no history with this opponent, start with cooperation
+        else:
+            return axelrod.Action.C
+```

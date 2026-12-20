@@ -1,0 +1,26 @@
+This strategy is designed to be adaptive and self-referential. It starts with a tendency to share, but then uses the history of interactions to adjust its behavior. The strategy calculates the percentage of times its own actions led to beneficial outcomes (defined as getting more than 1 point) and compares this to the average of all players' beneficial outcomes. If the percentage is below this average, it increases the likelihood of keeping, and vice versa. This approach allows the strategy to learn from its own performance and adapt to the environment over time.
+
+```python
+from exchange import Trader, SHARE, KEEP
+import random
+
+class MyTrader(Trader):
+    def __init__(self):
+        super().__init__()
+        self.rng = random.Random()
+
+    def decide(self, my_moves, their_moves):
+        if not my_moves:
+            return SHARE
+
+        my_beneficial = sum(1 for i in range(len(my_moves)) if (my_moves[i] == SHARE and their_moves[i] == SHARE) or (my_moves[i] == KEEP and their_moves[i] == KEEP))
+        my_beneficial_percentage = my_beneficial / len(my_moves)
+
+        all_beneficial = sum(1 for i in range(len(my_moves)) if (my_moves[i] == SHARE and their_moves[i] == SHARE) or (my_moves[i] == KEEP and their_moves[i] == KEEP))
+        all_beneficial_percentage = all_beneficial / len(my_moves)
+
+        if my_beneficial_percentage < all_beneficial_percentage:
+            return KEEP if self.rng.random() < 0.6 else SHARE
+        else:
+            return SHARE if self.rng.random() < 0.6 else KEEP
+```
