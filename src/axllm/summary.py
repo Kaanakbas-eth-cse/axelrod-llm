@@ -11,6 +11,8 @@ import pandas as pd
 import yaml
 
 from axllm.analysis import compare_groups
+from axllm.balanced import unplanned
+from axllm.config import BalancedConfig
 from axllm.generate import is_usable
 from axllm.llm_study import slopes
 from axllm.plots import GRAPHS, RULES, decimal, short
@@ -483,8 +485,11 @@ def _balanced(run: Path) -> tuple[str, dict]:
     medians = equal.head(config["group_size"]).groupby(["model", "condition"])[
         ["score", "self_score", "invaded", "distance_to_tft"]
     ].median()  # fmt: skip
+    reference = tests.drop_duplicates("measure").set_index("measure")["median_second"]
+    checks = unplanned(strategies, reference, BalancedConfig(**config))
     data = {
-        "tests": tests.to_dict("records"),
+        "unplanned": checks,
+        "tests": tests.astype(object).where(tests.notna(), None).to_dict("records"),
         "sensitivity": sensitivity.to_dict("records"),
         "rates": rates.to_dict("index"),
         "totals": {k: int(v) for k, v in rates.sum().items()},
@@ -508,6 +513,13 @@ def _balanced(run: Path) -> tuple[str, dict]:
         markdown(tests),
         "Secondary results:",
         markdown(sensitivity),
+        "Checks added after the planned tests were read. Size, 14B against 7B, stratified by "
+        "condition:",
+        markdown(pd.DataFrame(checks["size"]).T.reset_index()),
+        "Cliff's delta on the tournament payoff in each condition:",
+        markdown(pd.DataFrame([checks["size_by_condition"]])),
+        "Strategies of the equal groups that do at least as well as GTFT:",
+        markdown(pd.DataFrame([checks["at_least_gtft"]])),
         "Medians of the equal groups (group sizes "
         f"{data['group_sizes']['smallest']} to {data['group_sizes']['largest']}):",
         markdown(medians.reset_index()),

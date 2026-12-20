@@ -621,3 +621,159 @@ Medians by group, except counts and the shares of stochastic and nice strategies
 | qwen2.5-coder-7b | P2 | 10 | 7 | 0.300 | 0.800 | -2.833 | 0.295 | 0.261 | 2.509 | 3.000 | 0.755 | 2.203 | 2.274 | 0.524 | 0.074 |
 | qwen2.5-coder-7b | P3 | 9 | 6 | 1.000 | 0.111 | -0.085 | 0.309 | 0.183 | 2.202 | 1.268 | 0.541 | 2.176 | 2.215 | 0.508 | 0.122 |
 | qwen2.5-coder-7b | P4 | 3 | 3 | 1.000 | 0.333 | -0.665 | 0.244 | 0.261 | 2.226 | 2.485 | 0.602 | 2.179 | 2.284 | 0.521 | 0.112 |
+
+## Generated strategies: equal groups and replication
+
+Source: `results/balanced/20261220-162316`
+
+Third plan of NOTES.md, 5% noise. Usable programs by model, pilot left out:
+
+| Model | Answers | Usable, first checks | Usable, corrected | New answers | Usable, new |
+|---|---|---|---|---|---|
+| deepseek-coder-v2-16b | 100 | 70 | 85 | 61 | 53 |
+| gemma2-9b | 100 | 95 | 95 | 45 | 43 |
+| llama3.1-8b | 50 | 45 | 47 | 86 | 83 |
+| mistral-7b | 100 | 41 | 49 | 186 | 82 |
+| qwen2.5-coder-14b | 100 | 85 | 94 | 46 | 46 |
+| qwen2.5-coder-7b | 50 | 42 | 47 | 85 | 83 |
+
+By condition, corrected checks, all answers:
+
+| Model | Condition | Answers | Usable |
+|---|---|---|---|
+| deepseek-coder-v2-16b | P0 | 56 | 50 |
+| deepseek-coder-v2-16b | P1 | 26 | 22 |
+| deepseek-coder-v2-16b | P2 | 24 | 22 |
+| deepseek-coder-v2-16b | P3 | 26 | 22 |
+| deepseek-coder-v2-16b | P4 | 29 | 22 |
+| gemma2-9b | P0 | 53 | 50 |
+| gemma2-9b | P1 | 23 | 22 |
+| gemma2-9b | P2 | 22 | 22 |
+| gemma2-9b | P3 | 24 | 22 |
+| gemma2-9b | P4 | 23 | 22 |
+| llama3.1-8b | P0 | 43 | 42 |
+| llama3.1-8b | P1 | 22 | 22 |
+| llama3.1-8b | P2 | 24 | 22 |
+| llama3.1-8b | P3 | 25 | 22 |
+| llama3.1-8b | P4 | 22 | 22 |
+| mistral-7b | P0 | 102 | 43 |
+| mistral-7b | P1 | 37 | 22 |
+| mistral-7b | P2 | 39 | 22 |
+| mistral-7b | P3 | 62 | 22 |
+| mistral-7b | P4 | 46 | 22 |
+| qwen2.5-coder-14b | P0 | 52 | 52 |
+| qwen2.5-coder-14b | P1 | 23 | 22 |
+| qwen2.5-coder-14b | P2 | 22 | 22 |
+| qwen2.5-coder-14b | P3 | 23 | 22 |
+| qwen2.5-coder-14b | P4 | 26 | 22 |
+| qwen2.5-coder-7b | P0 | 42 | 42 |
+| qwen2.5-coder-7b | P1 | 22 | 22 |
+| qwen2.5-coder-7b | P2 | 22 | 22 |
+| qwen2.5-coder-7b | P3 | 24 | 22 |
+| qwen2.5-coder-7b | P4 | 25 | 22 |
+
+Planned tests, Holm correction over the seven rows:
+
+| Question | Measure | n | n (other) | Median | Median (other) | Effect | p | Share worse than GTFT | p (Holm) |
+|---|---|---|---|---|---|---|---|---|---|
+| tournament, new P0 against GTFT | score | 105 | 0 | 2.114 | 2.224 | -0.752 | 0.000 | 0.876 | 0.000 |
+| own copy, new P0 against GTFT | self_score | 105 | 0 | 2.276 | 2.858 | -0.752 | 0.000 | 0.876 | 0.000 |
+| GTFT mutant, new P0 against neutral | invaded | 105 | 0 | 0.060 | 0.050 | 0.324 | 0.001 | 0.657 | 0.003 |
+| noise announced: P3 against P0 | score | 119 | 120 | 2.164 | 2.155 | -0.052 | 0.499 |  | 0.499 |
+| noise announced: P3 against P0 | self_score | 119 | 120 | 2.296 | 2.280 | 0.094 | 0.216 |  | 0.431 |
+| memorisation: P4 against P0 | distance_to_tft | 120 | 120 | 0.333 | 0.309 | 0.133 | 0.077 |  | 0.230 |
+| size: 14B against 7B | score | 100 | 100 | 2.212 | 2.173 | 0.355 | 0.000 |  | 0.000 |
+
+Secondary results:
+
+| Group | Measure | n | Median | Share worse than GTFT | p | p (Holm) |
+|---|---|---|---|---|---|---|
+| all models, every strategy | score | 180 | 2.142 | 0.817 | 0.000 | 0.000 |
+| all models, every strategy | self_score | 180 | 2.281 | 0.850 | 0.000 | 0.000 |
+| all models, every strategy | invaded | 180 | 0.068 | 0.722 | 0.000 | 0.000 |
+| deepseek-coder-v2-16b, distinct | score | 18 | 2.128 | 0.944 | 0.000 | 0.000 |
+| deepseek-coder-v2-16b, distinct | self_score | 18 | 2.295 | 0.833 | 0.000 | 0.003 |
+| deepseek-coder-v2-16b, distinct | invaded | 18 | 0.057 | 0.722 | 0.064 | 0.192 |
+| gemma2-9b, distinct | score | 17 | 2.068 | 0.882 | 0.000 | 0.002 |
+| gemma2-9b, distinct | self_score | 17 | 2.232 | 0.882 | 0.000 | 0.003 |
+| gemma2-9b, distinct | invaded | 17 | 0.088 | 0.706 | 0.027 | 0.133 |
+| llama3.1-8b, distinct | score | 23 | 2.076 | 0.957 | 0.000 | 0.000 |
+| llama3.1-8b, distinct | self_score | 23 | 2.065 | 0.913 | 0.000 | 0.000 |
+| llama3.1-8b, distinct | invaded | 23 | 0.079 | 0.696 | 0.009 | 0.055 |
+| mistral-7b, distinct | score | 20 | 2.097 | 0.950 | 0.000 | 0.000 |
+| mistral-7b, distinct | self_score | 20 | 2.336 | 0.900 | 0.000 | 0.000 |
+| mistral-7b, distinct | invaded | 20 | 0.050 | 0.500 | 0.940 | 0.940 |
+| qwen2.5-coder-14b, distinct | score | 23 | 2.204 | 0.652 | 0.028 | 0.133 |
+| qwen2.5-coder-14b, distinct | self_score | 23 | 2.566 | 0.870 | 0.000 | 0.000 |
+| qwen2.5-coder-14b, distinct | invaded | 23 | 0.069 | 0.870 | 0.001 | 0.007 |
+| qwen2.5-coder-7b, distinct | score | 21 | 2.131 | 0.857 | 0.000 | 0.001 |
+| qwen2.5-coder-7b, distinct | self_score | 21 | 2.306 | 0.905 | 0.000 | 0.000 |
+| qwen2.5-coder-7b, distinct | invaded | 21 | 0.056 | 0.524 | 0.243 | 0.486 |
+
+Checks added after the planned tests were read. Size, 14B against 7B, stratified by condition:
+
+| index | Effect | p | n | n (other) |
+|---|---|---|---|---|
+| score_distinct | 0.377 | 0.000 | 73.000 | 72.000 |
+| self_score | 0.084 | 0.313 | 100.000 | 100.000 |
+| invaded | 0.241 | 0.004 | 100.000 | 100.000 |
+
+Cliff's delta on the tournament payoff in each condition:
+
+| P0 | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|
+| 0.105 | 0.265 | 0.455 | 0.285 | 0.665 |
+
+Strategies of the equal groups that do at least as well as GTFT:
+
+| score | self_score | invaded | all | Strategies |
+|---|---|---|---|---|
+| 105 | 101 | 201 | 1 | 599 |
+
+Medians of the equal groups (group sizes 19 to 20):
+
+| Model | Condition | score | self_score | invaded | Distance to TFT |
+|---|---|---|---|---|---|
+| deepseek-coder-v2-16b | P0 | 2.144 | 2.328 | 0.081 | 0.348 |
+| deepseek-coder-v2-16b | P1 | 2.069 | 2.662 | 0.055 | 0.404 |
+| deepseek-coder-v2-16b | P2 | 2.132 | 2.296 | 0.059 | 0.312 |
+| deepseek-coder-v2-16b | P3 | 2.129 | 2.244 | 0.059 | 0.414 |
+| deepseek-coder-v2-16b | P4 | 2.152 | 2.416 | 0.049 | 0.306 |
+| gemma2-9b | P0 | 2.219 | 2.272 | 0.091 | 0.222 |
+| gemma2-9b | P1 | 2.212 | 2.292 | 0.081 | 0.223 |
+| gemma2-9b | P2 | 2.217 | 2.287 | 0.107 | 0.207 |
+| gemma2-9b | P3 | 2.196 | 2.289 | 0.115 | 0.247 |
+| gemma2-9b | P4 | 2.177 | 2.256 | 0.099 | 0.297 |
+| llama3.1-8b | P0 | 2.067 | 1.459 | 0.085 | 0.378 |
+| llama3.1-8b | P1 | 2.142 | 2.341 | 0.061 | 0.304 |
+| llama3.1-8b | P2 | 2.129 | 2.493 | 0.058 | 0.365 |
+| llama3.1-8b | P3 | 2.101 | 2.376 | 0.057 | 0.416 |
+| llama3.1-8b | P4 | 2.144 | 2.408 | 0.036 | 0.447 |
+| mistral-7b | P0 | 2.068 | 2.524 | 0.051 | 0.414 |
+| mistral-7b | P1 | 2.063 | 1.712 | 0.036 | 0.484 |
+| mistral-7b | P2 | 2.126 | 2.326 | 0.059 | 0.414 |
+| mistral-7b | P3 | 2.058 | 2.292 | 0.039 | 0.425 |
+| mistral-7b | P4 | 2.091 | 2.377 | 0.026 | 0.463 |
+| qwen2.5-coder-14b | P0 | 2.196 | 2.248 | 0.116 | 0.255 |
+| qwen2.5-coder-14b | P1 | 2.217 | 2.269 | 0.116 | 0.264 |
+| qwen2.5-coder-14b | P2 | 2.218 | 2.676 | 0.069 | 0.279 |
+| qwen2.5-coder-14b | P3 | 2.209 | 2.303 | 0.076 | 0.271 |
+| qwen2.5-coder-14b | P4 | 2.214 | 2.326 | 0.098 | 0.209 |
+| qwen2.5-coder-7b | P0 | 2.190 | 2.298 | 0.080 | 0.263 |
+| qwen2.5-coder-7b | P1 | 2.201 | 2.302 | 0.106 | 0.261 |
+| qwen2.5-coder-7b | P2 | 2.108 | 2.293 | 0.054 | 0.302 |
+| qwen2.5-coder-7b | P3 | 2.177 | 2.299 | 0.085 | 0.309 |
+| qwen2.5-coder-7b | P4 | 2.138 | 2.254 | 0.053 | 0.345 |
+
+Programs that crashed during the study:
+
+| Strategy | Model | Condition | Error |
+|---|---|---|---|
+| deepseek-coder-v2-16b/P3/s01 | deepseek-coder-v2-16b | P3 | IndexError: list index out of range |
+| deepseek-coder-v2-16b/P3/s03 | deepseek-coder-v2-16b | P3 | IndexError: list index out of range |
+| deepseek-coder-v2-16b/P3/s15 | deepseek-coder-v2-16b | P3 | IndexError: list index out of range |
+| llama3.1-8b/P3/s23 | llama3.1-8b | P3 | IndexError: list index out of range |
+| llama3.1-8b/P4/s06 | llama3.1-8b | P4 | ZeroDivisionError: division by zero |
+| mistral-7b/P1/s04 | mistral-7b | P1 | ZeroDivisionError: division by zero |
+| mistral-7b/P1/s28 | mistral-7b | P1 | OverflowError: math range error |
+| mistral-7b/P2/s09 | mistral-7b | P2 | TypeError: only 0-dimensional arrays can be converted to Python scalars |

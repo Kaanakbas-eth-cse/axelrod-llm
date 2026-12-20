@@ -152,6 +152,10 @@ still judged on the programs that run. The rate of usable programs is reported b
 
 The result of test 3 is reported whatever it is. No further sample will be drawn for it.
 
+**Outcome** (added on 20 December 2026, after the analysis). Every group was filled before the cap.
+Tests 1 to 3 are reproduced, test 3 with a small effect. Tests 4 to 6 show nothing. Test 7 (size)
+is positive. The checks in `axllm.balanced.unplanned` were written after reading these results.
+
 ## Positioning
 
 - The literature search was redone on 19 December 2026 with a written protocol
@@ -171,8 +175,11 @@ The result of test 3 is reported whatever it is. No further sample will be drawn
 - Twenty strategies per model and condition (ten in the pilot) only reveal large effects. No
   equivalence test was planned, so "no detectable effect" does not mean "no effect".
 - Pooled tests treat strategies from one model as independent. Many behave alike.
-- Strategies rejected by the checks are missing from the comparisons, very unevenly: Gemma 2 keeps
-  95 of 100, Mistral 41, and the disguised game 2 of 20 for Mistral and none for DeepSeek.
+- Programs that do not run are missing from the comparisons. In the second sample Gemma 2 keeps 95
+  of 100, Mistral 41 (49 with the corrected checks). Equal groups give each model the same weight
+  but do not remove this selection.
+- The result on the GTFT mutant is an average over models. Only Qwen 14B shows it on its own.
+- The size effect rests on one pair of models and partly on strategies already analysed.
 - GTFT's own payoffs, the reference of tests 1 and 2, are estimates treated as exact.
 - The reference set is a choice, and ranks depend strongly on it.
 

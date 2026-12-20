@@ -189,3 +189,27 @@ Two analyses were added afterwards and are marked as such in the article. The fi
 distinct behaviour once, because many programs are the same strategy; the result on the GTFT
 mutant weakens. The second asks whether the three levels agree. They mostly do without noise,
 hardly at 5%, and no program matches GTFT at all three.
+
+### 16. Corrected checks, equal groups, literature
+
+Three weaknesses were left: very unequal rates of valid programs, a result on the GTFT mutant
+that weakened when each behaviour was counted once, and a quick literature search.
+
+The 128 rejected programs were read. Two causes were faults of the checks: the history class
+lacks three methods of a list, and a generator without a seed was refused. Once corrected, 41
+programs are accepted, 15 of them from DeepSeek in the disguised game. A third plan was committed
+before any new answer (`9976583`).
+
+The literature search was done again with fixed queries on OpenAlex and arXiv (387 records). One
+sentence of the introduction was wrong about the effect of noise in an earlier study and was
+corrected. The protocol and its gaps are in `article/literature_search.md`.
+
+Generation took about ten hours: 509 answers, 390 usable. It stopped once, when Windows Update
+restarted the computer at night. The answers already written were intact, one empty folder was
+removed and the command resumed. Every group was filled; Mistral needed 186 answers.
+
+The analysis took 11 minutes. The result on the mutant is reproduced on new answers (corrected
+p = 0.003), with a small effect that only one model shows on its own. The size test, which showed
+nothing in the second sample, is now positive. As this was unexpected, three checks were added:
+it survives counting each behaviour once, it does not extend to the payoff against a copy, and
+the larger model resists the mutant less well. They are marked as unplanned in the article.

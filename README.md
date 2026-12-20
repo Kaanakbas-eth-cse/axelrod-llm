@@ -5,8 +5,8 @@ repository measures how those strategies cope with noise and whether they surviv
 networks, using classical strategies as a baseline.
 
 **Status.** The baseline on fourteen classical strategies is complete. An exploratory
-study of 600 answers from six small open models has been evaluated: a pilot, then a second
-sample whose analysis plan was committed before it was generated. This is a working paper, not
+study of 1,109 answers from six small open models has been evaluated: a pilot, then two samples
+whose analysis plans were committed before they were generated. This is a working paper, not
 peer reviewed. Author: Kaan Akbas, student in Computational Science and Engineering, ETH Zürich.
 
 - [article/article.pdf](article/article.pdf): working paper
@@ -34,8 +34,17 @@ against a copy, and resistance to a generous mutant.
 - With the neutral prompt, strategies fall below generous Tit for Tat at all three levels.
 - At 5% noise, 50 of the 374 match it in the tournament, 51 against a copy, 102 against the
   mutant, and none at all three. The levels do not rank strategies alike.
-- Announcing the noise, disguising the game and doubling the size of the model have no
-  detectable effect.
+- Announcing the noise and disguising the game have no detectable effect.
+
+Third sample, 509 new answers, after correcting two faults of our own checks and filling every
+group to 19 or 20 strategies.
+
+- The three differences with generous Tit for Tat are reproduced when each distinct behaviour is
+  counted once. The one for the mutant is small (median probability 0.060 against 0.05, corrected
+  p = 0.003) and does not appear in every model.
+- Qwen2.5-Coder 14B beats its 7B version in the tournament, but not against its own copy, and its
+  strategies resist the mutant less well.
+- Programs that run remain rare for some models: 95 of 100 for Gemma 2, 49 of 100 for Mistral.
 
 A pilot of 100 answers from two of these models came first. It showed that the measure planned at
 the start, the loss of payoff under noise, was a poor one. Nothing here says how larger models
@@ -63,11 +72,11 @@ python article/build.py         # the PDF, whose numbers come from article/numbe
 ```
 
 On a 22-thread laptop the four baseline experiments take about seven minutes and the study of
-generated strategies, from the cached answers, about fifty. The controls take 5 to 15
+generated strategies, from the stored programs, about an hour. The controls take 5 to 15
 minutes, most of it spent in axelrod's own Moran process. Single steps:
 
 ```
-python -m axllm run e2                                          # controls, e1, e2, e3, e4 or llm
+python -m axllm run e2                                          # controls, e1, e2, e3, e4, llm or balanced
 python -m axllm run e4 --config configs/experiments/e4_networks.yaml
 python -m axllm figures
 ```
@@ -89,6 +98,7 @@ ollama pull gemma2:9b
 ollama pull deepseek-coder-v2:16b
 python -m axllm generate --dry-run      # number of calls, nothing is sent
 python -m axllm generate
+python -m axllm top-up                  # third sample: fills the groups
 ```
 
 Paid APIs also work: put the model identifiers and prices in `configs/models.yaml`, copy

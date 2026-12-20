@@ -119,3 +119,32 @@ def sensitivity(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> 
     out["p_holm"] = out["p_value"]
     out.loc[by_model, "p_holm"] = holm(out.loc[by_model, "p_value"].to_numpy())
     return out
+
+
+def unplanned(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> dict:
+    """Checks added after the planned tests were read. They describe, they confirm nothing."""
+    equal = balanced_sample(table, config)
+    large, small = (equal[equal["model"] == m] for m in config.sizes)
+    once = [g.drop_duplicates(["condition", "behaviour_id"]) for g in (large, small)]
+    size = {}
+    for name, (x, y), measure in (
+        ("score_distinct", once, "score"),
+        ("self_score", (large, small), "self_score"),
+        ("invaded", (large, small), "invaded"),
+    ):
+        effect, p, _ = stratified_test(x, y, measure, "condition")
+        size[name] = {"effect": effect, "p_value": p, "n_first": len(x), "n_second": len(y)}
+    by_condition = {
+        c: cliffs_delta(
+            g["score"].to_numpy(), small.loc[small["condition"] == c, "score"].to_numpy()
+        )
+        for c, g in large.groupby("condition")
+    }
+    passes = pd.DataFrame({
+        "score": equal["score"] >= bar["score"],
+        "self_score": equal["self_score"] >= bar["self_score"],
+        "invaded": equal["invaded"] <= bar["invaded"],
+    })  # fmt: skip
+    at_least = {k: int(v) for k, v in passes.sum().items()}
+    at_least |= {"all": int(passes.all(axis=1).sum()), "strategies": len(equal)}
+    return {"size": size, "size_by_condition": by_condition, "at_least_gtft": at_least}

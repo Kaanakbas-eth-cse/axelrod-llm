@@ -99,4 +99,8 @@ def test_the_summary_separates_the_second_sample_from_the_new_answers(tmp_path):
         "answers": 2, "before": 1, "after": 2, "new_answers": 2, "new_usable": 1,
     }  # fmt: skip
     assert data["group_sizes"] == {"smallest": 4, "largest": 4, "groups": 6}
+    assert data["unplanned"]["at_least_gtft"]["strategies"] == 24
+    assert data["unplanned"]["at_least_gtft"]["invaded"] == 0  # all mutants succeed too often
+    assert set(data["unplanned"]["size_by_condition"]) == {"P0", "P3", "P4"}
+    json.dumps(data["tests"], allow_nan=False)  # the article cannot read NaN
     assert "Planned tests" in text

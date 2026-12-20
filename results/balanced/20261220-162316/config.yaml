@@ -1,0 +1,50 @@
+name: balanced
+llm_root: strategies/llm
+results_root: results
+classical: null
+turns: 200
+noise:
+- 0.05
+jobs: -2
+repetitions: 20
+population: 20
+moran_repetitions: 1000
+payoff_repetitions: 50
+networks:
+  name: balanced
+  llm_root: null
+  results_root: results
+  classical:
+  - TitForTat
+  - GTFT
+  - WinStayLoseShift
+  - Grudger
+  - Defector
+  - Cooperator
+  turns: 200
+  noise: []
+  jobs: -2
+  payoff_repetitions: 50
+  nodes: 900
+  graphs: []
+  betas:
+  - 0.1
+  - 1.0
+  - 10.0
+  imitation: true
+  sum_graphs: []
+  mutation: 0.0
+  repetitions: 30
+  generations: 500
+  invaders: 25
+pilot:
+  qwen2.5-coder-7b: 10
+  llama3.1-8b: 10
+max_index: 150
+rechecked: true
+first_index: 20
+fresh_size: 30
+group_size: 20
+sizes:
+- qwen2.5-coder-14b
+- qwen2.5-coder-7b
