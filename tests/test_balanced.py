@@ -8,6 +8,7 @@ from axllm.balanced import (
     balanced_sample,
     fresh_sample,
     primary_tests,
+    repeated_behaviours,
     sensitivity,
     stratified_test,
 )
@@ -52,6 +53,15 @@ def test_primary_tests_count_each_behaviour_once():
     assert tests.loc[2, "share_worse"] == 1
 
 
+def test_repeated_behaviours_are_grouped_and_compared():
+    table = _table().assign(nearest="GTFT", distance=0.1)
+    table.loc[table["index"] >= 20, "behaviour_id"] %= 4
+    out = repeated_behaviours(table, CONFIG)
+    assert (out["programs"], out["distinct"], out["unique"]) == (10, 4, 0)
+    assert out["in_several_models"] == 4
+    assert out["groups"][0]["invaded_min"] < out["groups"][0]["invaded_max"]
+
+
 def test_stratified_test_ignores_differences_between_strata():
     # Stratum b is higher and more frequent in x, but nothing differs inside a stratum.
     rng = np.random.default_rng(2)
@@ -92,6 +102,9 @@ def test_the_summary_separates_the_second_sample_from_the_new_answers(tmp_path):
     tables = {"tests": primary_tests(table, BAR, CONFIG), "strategies": table,
               "sensitivity": sensitivity(table, BAR, CONFIG),
               "failures": pd.DataFrame(columns=["strategy", "error"])}  # fmt: skip
+    names = [f"{m}/{c}/s{k}" for m, c, k in table[["model", "condition", "index"]].to_numpy()]
+    tables["strategies"] = table.assign(strategy=names)
+    tables["behaviour"] = pd.DataFrame({"strategy": names, "nearest": "GTFT", "distance": 0.1})
     for name, content in tables.items():
         content.to_csv(run / f"{name}.csv", index=False)
     text, data = _balanced(run)
@@ -102,5 +115,8 @@ def test_the_summary_separates_the_second_sample_from_the_new_answers(tmp_path):
     assert data["unplanned"]["at_least_gtft"]["strategies"] == 24
     assert data["unplanned"]["at_least_gtft"]["invaded"] == 0  # all mutants succeed too often
     assert set(data["unplanned"]["size_by_condition"]) == {"P0", "P3", "P4"}
+    assert data["proximity"]["nearest"] == {"GTFT": 24}
+    assert data["repeats"]["programs"] == data["repeats"]["distinct"] == 10
+    assert set(data["by_model"]["mutant_p_without"]) == {"large", "small"}
     json.dumps(data["tests"], allow_nan=False)  # the article cannot read NaN
     assert "Planned tests" in text

@@ -11,7 +11,7 @@ import pandas as pd
 import yaml
 
 from axllm.analysis import compare_groups
-from axllm.balanced import unplanned
+from axllm.balanced import by_model, proximity, repeated_behaviours, unplanned
 from axllm.config import BalancedConfig
 from axllm.generate import is_usable
 from axllm.llm_study import slopes
@@ -486,9 +486,17 @@ def _balanced(run: Path) -> tuple[str, dict]:
         ["score", "self_score", "invaded", "distance_to_tft"]
     ].median()  # fmt: skip
     reference = tests.drop_duplicates("measure").set_index("measure")["median_second"]
-    checks = unplanned(strategies, reference, BalancedConfig(**config))
+    plan = BalancedConfig(**config)
+    checks = unplanned(strategies, reference, plan)
+    behaviour = pd.read_csv(run / "behaviour.csv")[["strategy", "nearest", "distance"]]
+    described = strategies.merge(behaviour, on="strategy")
+    repeats, nearest = repeated_behaviours(described, plan), proximity(described, plan)
+    models = by_model(described, reference, plan)
     data = {
         "unplanned": checks,
+        "repeats": repeats,
+        "by_model": models,
+        "proximity": nearest,
         "tests": tests.astype(object).where(tests.notna(), None).to_dict("records"),
         "sensitivity": sensitivity.to_dict("records"),
         "rates": rates.to_dict("index"),
@@ -520,6 +528,20 @@ def _balanced(run: Path) -> tuple[str, dict]:
         markdown(pd.DataFrame([checks["size_by_condition"]])),
         "Strategies of the equal groups that do at least as well as GTFT:",
         markdown(pd.DataFrame([checks["at_least_gtft"]])),
+        f"New P0 strategies: {repeats['programs']} programs, {repeats['distinct']} distinct "
+        f"behaviours, {repeats['unique']} of them written once. Largest groups:",
+        markdown(pd.DataFrame(repeats["groups"])),
+        "GTFT mutant, mean of each behaviour instead of its first program: median "
+        f"{repeats['mutant_group_mean']['median']:.3f}, "
+        f"p = {repeats['mutant_group_mean']['p_value']:.4f}.",
+        "Test on the GTFT mutant with one model left out, uncorrected p:",
+        markdown(pd.Series(models["mutant_p_without"], name="p").rename_axis("without")
+                 .reset_index()),
+        "Medians of the new P0 strategies, 95% interval when models are resampled:",
+        markdown(pd.DataFrame(models["median_interval"], index=["low", "high"]).T.reset_index()),
+        "Nearest reference strategy, by moves played, equal groups:",
+        markdown(pd.Series(nearest["nearest"], name="programs").rename_axis("reference")
+                 .reset_index()),
         "Medians of the equal groups (group sizes "
         f"{data['group_sizes']['smallest']} to {data['group_sizes']['largest']}):",
         markdown(medians.reset_index()),

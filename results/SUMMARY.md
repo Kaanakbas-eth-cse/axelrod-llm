@@ -730,6 +730,54 @@ Strategies of the equal groups that do at least as well as GTFT:
 |---|---|---|---|---|
 | 105 | 101 | 201 | 1 | 599 |
 
+New P0 strategies: 180 programs, 105 distinct behaviours, 84 of them written once. Largest groups:
+
+| Nearest | Distance | programs | models | self_score_min | self_score_max | invaded_min | invaded_max |
+|---|---|---|---|---|---|---|---|
+| TitForTat | 0.000 | 22 | 5 | 2.231 | 2.322 | 0.076 | 0.154 |
+| Cooperator | 0.000 | 19 | 3 | 2.244 | 2.953 | 0.009 | 0.074 |
+| ZDGTFT2 | 0.081 | 9 | 3 | 2.225 | 2.334 | 0.097 | 0.134 |
+
+GTFT mutant, mean of each behaviour instead of its first program: median 0.060, p = 0.0007.
+
+Test on the GTFT mutant with one model left out, uncorrected p:
+
+| without | p |
+|---|---|
+| deepseek-coder-v2-16b | 0.004 |
+| gemma2-9b | 0.004 |
+| llama3.1-8b | 0.006 |
+| mistral-7b | 0.000 |
+| qwen2.5-coder-14b | 0.017 |
+| qwen2.5-coder-7b | 0.000 |
+
+Medians of the new P0 strategies, 95% interval when models are resampled:
+
+| index | low | high |
+|---|---|---|
+| score | 2.076 | 2.173 |
+| self_score | 2.175 | 2.505 |
+| invaded | 0.053 | 0.079 |
+
+Nearest reference strategy, by moves played, equal groups:
+
+| reference | programs |
+|---|---|
+| ZDGTFT2 | 167 |
+| Cooperator | 118 |
+| TitForTat | 89 |
+| Defector | 70 |
+| Grudger | 42 |
+| TitFor2Tats | 40 |
+| Alternator | 18 |
+| Random | 16 |
+| ZDExtort2 | 12 |
+| SuspiciousTitForTat | 9 |
+| GTFT | 8 |
+| WinStayLoseShift | 7 |
+| Prober | 2 |
+| Gradual | 1 |
+
 Medians of the equal groups (group sizes 19 to 20):
 
 | Model | Condition | score | self_score | invaded | Distance to TFT |

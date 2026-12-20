@@ -156,6 +156,19 @@ The result of test 3 is reported whatever it is. No further sample will be drawn
 Tests 1 to 3 are reproduced, test 3 with a small effect. Tests 4 to 6 show nothing. Test 7 (size)
 is positive. The checks in `axllm.balanced.unplanned` were written after reading these results.
 
+## Analyses added after a review (20 December 2026)
+
+None of these was planned. They are in `axllm.balanced` and marked as later checks in the article.
+
+- `by_model`: the test on the mutant without each model in turn, and an interval obtained by
+  resampling models. Six clusters are few, so the interval is probably too narrow.
+- `repeated_behaviours`: size of the groups of programs with the same moves. A behaviour is defined
+  without noise, so a group can contain programs that differ once there is noise.
+- `proximity`: nearest reference by moves. It contradicts an earlier sentence of the article, which
+  said that the programs resemble TFT more than GTFT. That is true of payoffs, not of moves.
+- "Evolutionary robustness" was replaced by "resistance to a generous mutant" for the generated
+  strategies, since one mutant, one population size and one noise level were tested.
+
 ## Positioning
 
 - The literature search was redone on 19 December 2026 with a written protocol

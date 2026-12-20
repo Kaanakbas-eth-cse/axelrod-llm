@@ -18,7 +18,7 @@ peer reviewed. Author: Kaan Akbas, student in Computational Science and Engineer
 
 ![Tournament payoff, payoff against a copy, and fixation under noise](figures/tournament_evolution.png)
 
-Under noise, tournament rank and evolutionary robustness come apart. With 10% errors, Tit
+Under noise, tournament rank and resistance to invasion come apart. With 10% errors, Tit
 for Tat is second in the round robin and its generous variant tenth. Yet Tit for Tat earns
 far less against its own copies, and selection favours generous mutants against it, not the
 reverse. The order of the two in a tournament depends on who else takes part.
@@ -28,8 +28,9 @@ reverse. The order of the two in a tournament depends on who else takes part.
 ![The three levels at 5% noise for the generated strategies](figures/llm_levels.png)
 
 Second sample, 374 strategies from Qwen2.5-Coder 7B and 14B, Llama 3.1 8B, Mistral 7B, Gemma 2 9B
-and DeepSeek-Coder-V2 16B. Robustness is judged at three levels: payoff in the tournament, payoff
-against a copy, and resistance to a generous mutant.
+and DeepSeek-Coder-V2 16B. Each is judged at three levels: payoff in the tournament, payoff against
+a copy, and resistance to one generous mutant. The last is a narrow test, not evolutionary
+robustness in general.
 
 - With the neutral prompt, strategies fall below generous Tit for Tat at all three levels.
 - At 5% noise, 50 of the 374 match it in the tournament, 51 against a copy, 102 against the
@@ -41,7 +42,10 @@ group to 19 or 20 strategies.
 
 - The three differences with generous Tit for Tat are reproduced when each distinct behaviour is
   counted once. The one for the mutant is small (median probability 0.060 against 0.05, corrected
-  p = 0.003) and does not appear in every model.
+  p = 0.003), and only one model of six shows it on its own.
+- The 180 new programs contain 105 distinct behaviours. Exact Tit for Tat was written 22 times.
+- Their payoffs are close to those of Tit for Tat, but their moves are not: it is the nearest
+  reference for 89 programs of 599.
 - Qwen2.5-Coder 14B beats its 7B version in the tournament, but not against its own copy, and its
   strategies resist the mutant less well.
 - Programs that run remain rare for some models: 95 of 100 for Gemma 2, 49 of 100 for Mistral.

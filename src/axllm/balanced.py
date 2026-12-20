@@ -148,3 +148,71 @@ def unplanned(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> di
     at_least = {k: int(v) for k, v in passes.sum().items()}
     at_least |= {"all": int(passes.all(axis=1).sum()), "strategies": len(equal)}
     return {"size": size, "size_by_condition": by_condition, "at_least_gtft": at_least}
+
+
+def repeated_behaviours(table: pd.DataFrame, config: BalancedConfig) -> dict:
+    """How often the new P0 strategies repeat one another, and what counting them once changes.
+
+    Two programs share a behaviour when they play the same moves against the probes, without
+    noise. ``groups`` shows how far such programs still differ once there is noise.
+    """
+    fresh = fresh_sample(table, config)
+    sizes = fresh["behaviour_id"].value_counts()
+    groups = []
+    for behaviour in sizes.index[:3]:
+        group = fresh[fresh["behaviour_id"] == behaviour]
+        row = {"nearest": group["nearest"].iloc[0], "distance": group["distance"].iloc[0],
+               "programs": len(group), "models": group["model"].nunique()}  # fmt: skip
+        for measure in ("self_score", "invaded"):
+            row[f"{measure}_min"], row[f"{measure}_max"] = group[measure].agg(["min", "max"])
+        groups.append(row)
+    mean = fresh.groupby("behaviour_id")["invaded"].mean()
+    return {
+        "programs": len(fresh),
+        "distinct": len(sizes),
+        "unique": int((sizes == 1).sum()),
+        "in_several_models": int((fresh.groupby("behaviour_id")["model"].nunique() > 1).sum()),
+        "groups": groups,
+        "mutant_group_mean": {
+            "median": float(mean.median()),
+            "p_value": float(wilcoxon(mean - 1 / 20).pvalue),
+        },
+    }
+
+
+def by_model(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> dict:
+    """How much the pooled result on new P0 strategies depends on the six models drawn.
+
+    The interval resamples models, then behaviours inside each model. Six models are few for
+    such a bootstrap, so the interval is probably too narrow.
+    """
+    fresh = fresh_sample(table, config)
+    once = fresh.drop_duplicates("behaviour_id")
+    without = {}
+    for model in sorted(fresh["model"].unique()):
+        gap = once.loc[once["model"] != model, "invaded"] - bar["invaded"]
+        without[model] = float(wilcoxon(gap).pvalue)
+    rng = np.random.default_rng(0)
+    own = fresh.drop_duplicates(["model", "behaviour_id"])
+    groups = [g for _, g in own.groupby("model")]
+    intervals = {}
+    for measure in ("score", "self_score", "invaded"):
+        values = [g[measure].to_numpy() for g in groups]
+        medians = []
+        for _ in range(5_000):
+            drawn = [values[k] for k in rng.integers(0, len(values), len(values))]
+            medians.append(np.median(np.concatenate([rng.choice(v, len(v)) for v in drawn])))
+        intervals[measure] = np.percentile(medians, [2.5, 97.5]).tolist()
+    return {"mutant_p_without": without, "median_interval": intervals}
+
+
+def proximity(table: pd.DataFrame, config: BalancedConfig) -> dict:
+    """Nearest reference strategy of each program of the equal groups, by moves played."""
+    equal = balanced_sample(table, config)
+    return {
+        "programs": len(equal),
+        "nearest": {k: int(v) for k, v in equal["nearest"].value_counts().items()},
+        "exact_tft": int((equal["distance_to_tft"] == 0).sum()),
+        "median_distance_to_tft": float(equal["distance_to_tft"].median()),
+        "median_distance_to_nearest": float(equal["distance"].median()),
+    }

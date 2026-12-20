@@ -213,3 +213,16 @@ p = 0.003), with a small effect that only one model shows on its own. The size t
 nothing in the second sample, is now positive. As this was unexpected, three checks were added:
 it survives counting each behaviour once, it does not extend to the payoff against a copy, and
 the larger model resists the mutant less well. They are marked as unplanned in the article.
+
+### 17. Second review
+
+A second review asked for a narrower definition of robustness, results by model beside the pooled
+ones, a shorter abstract, more on repeated programs, and a discussion of generalisation.
+
+Checking its remark on Tit for Tat showed that the article claimed too much: payoffs are close to
+those of TFT, but by moves it is the nearest reference for only 89 programs of 599. The conclusion
+was corrected. Reading programs counted as one behaviour showed another limit: four of those that
+play like Cooperator in fact repeat their own last move, which only shows when errors occur.
+
+The title now says "resistance to invasion". Every reference was compared again with Crossref or
+arXiv, and the introduction separates models that play from models that write strategies.

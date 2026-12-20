@@ -28,15 +28,27 @@ varies the noise level for such strategies.
 | Willis et al. 2025 (arXiv 2501.16173) | code, 2 models | 0 and 10% | none, Moran, 12 agents | repaired by hand or replaced |
 | Zúñiga Bolívar 2026 (arXiv 2605.29874) | code, 4 models | 0 and 10% | none, Moran, 12 agents | regenerated |
 | Zúñiga Bolívar 2026 (arXiv 2608.10262) | code, 4 models, one converter | 0 and 10% | none, Moran, 12 agents | regenerated |
-| Sistla and Kleiman-Weiner 2025 | code that reads the opponent's code | not looked up | not looked up | not looked up |
+| Sistla and Kleiman-Weiner 2025 | code that reads the opponent's code | none found | none, replicator dynamics | no count found |
 | Han et al. 2025 | the model, move by move | not looked up | networks | does not apply |
 | Sampani et al. 2026 (arXiv 2610.32726) | the model, move by move | none | line, cycle, star, up to 20 agents | does not apply |
-| Ferraz de Arruda et al. 2026 (arXiv 2606.30454) | the model, move by move | not looked up | networks of a human experiment | does not apply |
+| Ferraz de Arruda et al. 2026 (arXiv 2606.30454) | the model, move by move | no action errors; random agents added | networks of a human experiment | does not apply |
 | This paper | code, 6 small open models | 0, 1, 2, 5 and 10% | 6 networks, 900 nodes | counted and reported |
 
 The first three studies draw strategies by attitude (aggressive, cooperative, neutral) and ask
 which attitude wins. We judge each program on its own, against generous Tit for Tat. The results
 are therefore not directly comparable, although both point to a weakness under noise.
+
+## Second check, 20 December 2026
+
+- Title, year, volume and pages of all 29 entries were compared again with Crossref and arXiv. No
+  error was found, and none of the five arXiv preprints lists a published version.
+- The abstracts behind each sentence of the introduction were read again. The introduction now
+  separates models that play each move from models that write a strategy in advance. In Willis et
+  al. and Zúñiga Bolívar the strategy is first written in words, then converted to code.
+- "Noise favours aggressive strategies" became "noise generally makes aggressive outcomes more
+  frequent": in Willis et al. one of the conditions shown goes the other way.
+- The full texts of Sistla and Kleiman-Weiner and of Ferraz de Arruda et al. were searched for
+  noise and structure (table above).
 
 ## Limits
 
