@@ -462,6 +462,6 @@ None of this establishes evolutionary robustness, or its absence, in a general s
 
 The code, configurations, results and log of the work are in the repository that accompanies this paper. The command `python -m axllm all` reproduces the experiments and figures.
 
-The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author has read and approved the final version and is solely responsible for its content. The raw model answers are included in the repository to allow independent checking.
+The code was written by Claude (Anthropic) from the author's specification. Claude also prepared the first version of this text. The author directed the work and its revision: extending the study to six models and twenty strategies per condition, having the drafts critically reviewed, and requiring corrections on important points, among them the unequal groups, the replication of the result on the mutant, the literature search and the definition of robustness. Claude carried out these corrections. The author has read and approved the final version and is solely responsible for its content. The raw model answers are included in the repository to allow independent checking.
 
 #bibliography("references.bib", title: "References", style: "ieee")
