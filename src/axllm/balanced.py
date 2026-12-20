@@ -6,7 +6,8 @@ payoff against the references, the payoff against a copy and the fixation of a G
 
 import numpy as np
 import pandas as pd
-from scipy.stats import wilcoxon
+from scipy.optimize import brentq
+from scipy.stats import binomtest, wilcoxon
 
 from axllm.analysis import cliffs_delta, holm
 from axllm.config import BalancedConfig
@@ -216,3 +217,57 @@ def proximity(table: pd.DataFrame, config: BalancedConfig) -> dict:
         "median_distance_to_tft": float(equal["distance_to_tft"].median()),
         "median_distance_to_nearest": float(equal["distance"].median()),
     }
+
+
+MEASURES = ("score", "self_score", "invaded")
+
+
+def model_level(table: pd.DataFrame, bar: pd.Series, config: BalancedConfig) -> dict:
+    """Each model on its own: gap to the reference, with a bootstrap interval for the median.
+
+    The interval resamples the distinct behaviours of one model. It describes this model under
+    this prompt and says nothing about other models.
+    """
+    out = {}
+    for model, group in fresh_sample(table, config).groupby("model"):
+        once = group.drop_duplicates("behaviour_id")
+        rng = np.random.default_rng(0)
+        draws = rng.integers(0, len(once), (10_000, len(once)))
+        out[model] = {"programs": len(group), "distinct": len(once)}
+        for measure in MEASURES:
+            values = once[measure].to_numpy()
+            low, high = np.percentile(np.median(values[draws], axis=1), [2.5, 97.5])
+            middle = float(np.median(values))
+            out[model][measure] = {
+                "median": middle, "low": float(low), "high": float(high),
+                "gap": middle - float(bar[measure]),
+            }  # fmt: skip
+    return out
+
+
+def yields(table: pd.DataFrame, bar: pd.Series, answers: int = 20) -> dict:
+    """Out of the first answers of each model, how many give a program that runs, then one that
+    does at least as well as GTFT. Every answer counts, those that do not run included."""
+    out = {}
+    for model, part in table[table["index"] < answers].groupby("model"):
+        total = answers * table["condition"].nunique()
+        result = binomtest(len(part), total).proportion_ci(method="wilson")
+        out[model] = {
+            "answers": total, "usable": len(part), "low": result.low, "high": result.high,
+            "score": int((part["score"] >= bar["score"]).sum()),
+            "self_score": int((part["self_score"] >= bar["self_score"]).sum()),
+            "invaded": int((part["invaded"] <= bar["invaded"]).sum()),
+        }  # fmt: skip
+    return out
+
+
+def fixation_scale(value: float, population: int = 20, runs: int = 1000) -> dict:
+    """What a fixation probability means: the constant advantage that would give it, and the
+    standard error of one estimate."""
+
+    def fixation(r: float) -> float:
+        return (1 - 1 / r) / (1 - r**-population)
+
+    r = brentq(lambda x: fixation(x) - value, 1 + 1e-9, 3)
+    neutral = 1 / population
+    return {"advantage": float(r - 1), "standard_error": (neutral * (1 - neutral) / runs) ** 0.5}

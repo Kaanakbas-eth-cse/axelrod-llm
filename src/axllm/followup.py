@@ -72,12 +72,11 @@ def run_probes(config: ProbesConfig) -> dict[str, pd.DataFrame]:
     rows = []
     for a, b in combinations(chosen, 2):
         if groups["original"][a] == groups["original"][b]:
-            moves = (more[a] != more[b]).mean(axis=1)
-            rows += [
-                [groups["original"][a], specs[a].id, specs[b].id, o, e, k, gap]
-                for (o, e, k), gap in zip(probes, moves, strict=True)
-            ]
-    columns = ["original", "first", "second", "opponent", "noise", "number", "different_moves"]
+            differ = more[a] != more[b]
+            for kind, part in ((0.0, differ[quiet]), (config.noise_level, differ[~quiet])):
+                rows.append([groups["original"][a], specs[a].id, specs[b].id, kind, len(part),
+                             int(part.any(axis=1).sum()), part.mean()])  # fmt: skip
+    columns = ["original", "first", "second", "noise", "matches", "different", "share_of_moves"]
     return {
         "groups": groups,
         "pairs": pd.DataFrame(rows, columns=columns),
