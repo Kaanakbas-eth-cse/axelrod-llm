@@ -178,6 +178,10 @@ is positive. The checks in `axllm.balanced.unplanned` were written after reading
 - Programs that do not run are missing from the comparisons. In the second sample Gemma 2 keeps 95
   of 100, Mistral 41 (49 with the corrected checks). Equal groups give each model the same weight
   but do not remove this selection.
+- The 155 Mistral programs still rejected after the third sample were listed by cause to look for
+  another fault of the checks: 86 crash, 22 have invalid syntax (18 of them because the raw answer
+  itself has no indentation inside functions), and 47 fail for other reasons, mostly a rule of
+  the prompt. None was found to be our fault.
 - The result on the GTFT mutant is an average over models. Only Qwen 14B shows it on its own.
 - The size effect rests on one pair of models and partly on strategies already analysed.
 - GTFT's own payoffs, the reference of tests 1 and 2, are estimates treated as exact.
