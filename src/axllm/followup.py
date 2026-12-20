@@ -38,6 +38,14 @@ def extended_vector(spec: Spec, probes: list[tuple[str, float, int]]) -> np.ndar
     return np.array(rows)
 
 
+def _vectors(spec: Spec, probes: list[tuple[str, float, int]]) -> tuple:
+    """Moves against the old and the new probes, or the error of a program that crashes."""
+    try:
+        return probe_vector(spec), extended_vector(spec, probes), ""
+    except Exception as error:  # generated code may raise anything
+        return None, None, f"{type(error).__name__}: {error}"
+
+
 def label(vectors: list[np.ndarray]) -> np.ndarray:
     return pd.factorize(pd.Series([v.tobytes() for v in vectors]))[0]
 
@@ -46,9 +54,10 @@ def run_probes(config: ProbesConfig) -> dict[str, pd.DataFrame]:
     """Regroup the programs with more probes, and compare pairs that shared a behaviour."""
     specs = llm_specs(config.llm_root, config.max_index, config.rechecked)
     probes = probe_list(config)
-    jobs = Parallel(n_jobs=config.jobs)
-    first = jobs(delayed(probe_vector)(s) for s in specs)
-    more = jobs(delayed(extended_vector)(s, probes) for s in specs)
+    played = Parallel(n_jobs=config.jobs)(delayed(_vectors)(s, probes) for s in specs)
+    crashes = [(s.id, error) for s, (_, _, error) in zip(specs, played, strict=True) if error]
+    specs = [s for s, (_, _, error) in zip(specs, played, strict=True) if not error]
+    first, more = zip(*[(a, b) for a, b, error in played if not error], strict=True)
     quiet = np.array([noise == 0 for _, noise, _ in probes])
     groups = pd.DataFrame({
         "strategy": [s.id for s in specs],
@@ -69,7 +78,11 @@ def run_probes(config: ProbesConfig) -> dict[str, pd.DataFrame]:
                 for (o, e, k), gap in zip(probes, moves, strict=True)
             ]
     columns = ["original", "first", "second", "opponent", "noise", "number", "different_moves"]
-    return {"groups": groups, "pairs": pd.DataFrame(rows, columns=columns)}
+    return {
+        "groups": groups,
+        "pairs": pd.DataFrame(rows, columns=columns),
+        "crashes": pd.DataFrame(crashes, columns=["strategy", "error"]),
+    }
 
 
 def _follow(net, names, payoffs, noise, graph, rule, scenario, checkpoints) -> list[dict]:
