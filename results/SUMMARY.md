@@ -672,6 +672,42 @@ By condition, corrected checks, all answers:
 | qwen2.5-coder-7b | P3 | 24 | 22 |
 | qwen2.5-coder-7b | P4 | 25 | 22 |
 
+First 100 answers of each model, corrected checks: programs that run (95% Wilson interval), then programs that do at least as well as GTFT:
+
+| index | answers | usable | low | high | score | self_score | invaded |
+|---|---|---|---|---|---|---|---|
+| deepseek-coder-v2-16b | 100.000 | 82.000 | 0.733 | 0.883 | 8.000 | 19.000 | 32.000 |
+| gemma2-9b | 100.000 | 95.000 | 0.888 | 0.978 | 29.000 | 9.000 | 22.000 |
+| llama3.1-8b | 100.000 | 95.000 | 0.888 | 0.978 | 7.000 | 20.000 | 40.000 |
+| mistral-7b | 100.000 | 47.000 | 0.375 | 0.567 | 3.000 | 9.000 | 24.000 |
+| qwen2.5-coder-14b | 100.000 | 94.000 | 0.875 | 0.972 | 32.000 | 10.000 | 9.000 |
+| qwen2.5-coder-7b | 100.000 | 93.000 | 0.863 | 0.966 | 22.000 | 10.000 | 20.000 |
+
+Each model on its own, new P0 strategies, each behaviour once: median, 95% bootstrap interval, gap to GTFT or to the neutral value:
+
+| Model | Measure | Distinct | Median | low | high | gap |
+|---|---|---|---|---|---|---|
+| deepseek-coder-v2-16b | score | 18 | 2.128 | 2.080 | 2.186 | -0.096 |
+| deepseek-coder-v2-16b | self_score | 18 | 2.295 | 2.190 | 2.653 | -0.563 |
+| deepseek-coder-v2-16b | invaded | 18 | 0.057 | 0.043 | 0.105 | 0.007 |
+| gemma2-9b | score | 17 | 2.068 | 2.061 | 2.196 | -0.156 |
+| gemma2-9b | self_score | 17 | 2.232 | 1.738 | 2.281 | -0.626 |
+| gemma2-9b | invaded | 17 | 0.088 | 0.049 | 0.107 | 0.038 |
+| llama3.1-8b | score | 23 | 2.076 | 2.049 | 2.140 | -0.148 |
+| llama3.1-8b | self_score | 23 | 2.065 | 1.304 | 2.225 | -0.793 |
+| llama3.1-8b | invaded | 23 | 0.079 | 0.056 | 0.117 | 0.029 |
+| mistral-7b | score | 20 | 2.097 | 2.062 | 2.161 | -0.127 |
+| mistral-7b | self_score | 20 | 2.336 | 2.014 | 2.524 | -0.522 |
+| mistral-7b | invaded | 20 | 0.050 | 0.018 | 0.068 | 0.000 |
+| qwen2.5-coder-14b | score | 23 | 2.204 | 2.166 | 2.234 | -0.019 |
+| qwen2.5-coder-14b | self_score | 23 | 2.566 | 2.284 | 2.764 | -0.292 |
+| qwen2.5-coder-14b | invaded | 23 | 0.069 | 0.057 | 0.081 | 0.019 |
+| qwen2.5-coder-7b | score | 21 | 2.131 | 2.057 | 2.179 | -0.093 |
+| qwen2.5-coder-7b | self_score | 21 | 2.306 | 1.975 | 2.614 | -0.552 |
+| qwen2.5-coder-7b | invaded | 21 | 0.056 | 0.045 | 0.074 | 0.006 |
+
+Of 105 behaviours, 37 yield to the GTFT mutant more often than 1/20 and 23 less often (binomial tests, Holm).
+
 Planned tests, Holm correction over the seven rows:
 
 | Question | Measure | n | n (other) | Median | Median (other) | Effect | p | Share worse than GTFT | p (Holm) |
@@ -825,3 +861,304 @@ Programs that crashed during the study:
 | mistral-7b/P1/s04 | mistral-7b | P1 | ZeroDivisionError: division by zero |
 | mistral-7b/P1/s28 | mistral-7b | P1 | OverflowError: math range error |
 | mistral-7b/P2/s09 | mistral-7b | P2 | TypeError: only 0-dimensional arrays can be converted to Python scalars |
+
+## Follow-up: more probes
+
+Source: `results/probes/20261220-205919`
+
+478 pairs of new P0 programs share a behaviour. In a new match they differ with frequency 0.0002 without noise and 0.223 at 5% noise. Behaviours when the old probes are used, then the new ones without noise, then all; median takeover by GTFT and Wilcoxon p:
+
+| index | Count | Median | p |
+|---|---|---|---|
+| original | 105 | 0.060 | 0.001 |
+| quiet | 106 | 0.060 | 0.001 |
+| all | 114 | 0.059 | 0.002 |
+
+## Follow-up: longer network runs
+
+Source: `results/long/20261220-205252`
+
+Mixed populations under the Fermi rule, share of runs settled and cooperation:
+
+| ε | Graph | Rule | settled_500 | settled_2500 | settled_5000 | cooperation_500 | cooperation_2500 | cooperation_5000 |
+|---|---|---|---|---|---|---|---|---|
+| 0.000 | von_neumann | imitation | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| 0.000 | von_neumann | fermi_0.1 | 0.000 | 0.460 | 0.800 | 0.988 | 1.000 | 1.000 |
+| 0.000 | von_neumann | fermi_1 | 0.000 | 0.400 | 0.820 | 1.000 | 1.000 | 1.000 |
+| 0.000 | von_neumann | fermi_10 | 0.000 | 0.440 | 0.700 | 1.000 | 1.000 | 1.000 |
+| 0.000 | moore | imitation | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.000 | moore | fermi_0.1 | 0.000 | 0.520 | 0.880 | 0.995 | 1.000 | 1.000 |
+| 0.000 | moore | fermi_1 | 0.020 | 0.640 | 0.940 | 1.000 | 1.000 | 1.000 |
+| 0.000 | moore | fermi_10 | 0.000 | 0.440 | 0.880 | 1.000 | 1.000 | 1.000 |
+| 0.000 | small_world_0.01 | imitation | 1.000 | 1.000 | 1.000 | 0.997 | 0.997 | 0.997 |
+| 0.000 | small_world_0.01 | fermi_0.1 | 0.000 | 0.020 | 0.120 | 0.899 | 0.998 | 1.000 |
+| 0.000 | small_world_0.01 | fermi_1 | 0.000 | 0.020 | 0.020 | 1.000 | 1.000 | 1.000 |
+| 0.000 | small_world_0.01 | fermi_10 | 0.000 | 0.000 | 0.080 | 1.000 | 1.000 | 1.000 |
+| 0.000 | small_world_0.1 | imitation | 1.000 | 1.000 | 1.000 | 0.998 | 0.998 | 0.998 |
+| 0.000 | small_world_0.1 | fermi_0.1 | 0.000 | 0.320 | 0.800 | 0.987 | 1.000 | 1.000 |
+| 0.000 | small_world_0.1 | fermi_1 | 0.000 | 0.440 | 0.780 | 1.000 | 1.000 | 1.000 |
+| 0.000 | small_world_0.1 | fermi_10 | 0.000 | 0.400 | 0.840 | 1.000 | 1.000 | 1.000 |
+| 0.000 | scale_free | imitation | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.000 | scale_free | fermi_0.1 | 0.400 | 1.000 | 1.000 | 0.977 | 0.980 | 0.980 |
+| 0.000 | scale_free | fermi_1 | 0.200 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.000 | scale_free | fermi_10 | 0.320 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.000 | complete | imitation | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.000 | complete | fermi_0.1 | 0.040 | 0.860 | 1.000 | 0.980 | 0.980 | 0.980 |
+| 0.000 | complete | fermi_1 | 0.000 | 0.820 | 0.980 | 1.000 | 1.000 | 1.000 |
+| 0.000 | complete | fermi_10 | 0.060 | 0.880 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.010 | von_neumann | imitation | 0.040 | 0.040 | 0.040 | 0.883 | 0.883 | 0.883 |
+| 0.010 | von_neumann | fermi_0.1 | 0.000 | 0.680 | 0.940 | 0.702 | 0.872 | 0.871 |
+| 0.010 | von_neumann | fermi_1 | 0.400 | 1.000 | 1.000 | 0.734 | 0.870 | 0.870 |
+| 0.010 | von_neumann | fermi_10 | 0.600 | 0.980 | 1.000 | 0.453 | 0.333 | 0.333 |
+| 0.010 | moore | imitation | 0.240 | 0.260 | 0.260 | 0.940 | 0.940 | 0.940 |
+| 0.010 | moore | fermi_0.1 | 0.020 | 1.000 | 1.000 | 0.739 | 0.889 | 0.889 |
+| 0.010 | moore | fermi_1 | 0.840 | 1.000 | 1.000 | 0.822 | 0.843 | 0.843 |
+| 0.010 | moore | fermi_10 | 0.820 | 1.000 | 1.000 | 0.305 | 0.289 | 0.289 |
+| 0.010 | small_world_0.01 | imitation | 0.000 | 0.000 | 0.000 | 0.926 | 0.925 | 0.926 |
+| 0.010 | small_world_0.01 | fermi_0.1 | 0.000 | 0.000 | 0.180 | 0.582 | 0.772 | 0.881 |
+| 0.010 | small_world_0.01 | fermi_1 | 0.000 | 0.460 | 0.880 | 0.906 | 0.916 | 0.950 |
+| 0.010 | small_world_0.01 | fermi_10 | 0.040 | 0.960 | 1.000 | 0.723 | 0.287 | 0.281 |
+| 0.010 | small_world_0.1 | imitation | 0.020 | 0.020 | 0.020 | 0.892 | 0.892 | 0.892 |
+| 0.010 | small_world_0.1 | fermi_0.1 | 0.000 | 0.720 | 1.000 | 0.726 | 0.787 | 0.795 |
+| 0.010 | small_world_0.1 | fermi_1 | 0.200 | 1.000 | 1.000 | 0.773 | 0.870 | 0.870 |
+| 0.010 | small_world_0.1 | fermi_10 | 0.380 | 0.980 | 1.000 | 0.307 | 0.263 | 0.263 |
+| 0.010 | scale_free | imitation | 0.000 | 0.000 | 0.000 | 0.876 | 0.876 | 0.876 |
+| 0.010 | scale_free | fermi_0.1 | 0.460 | 1.000 | 1.000 | 0.630 | 0.675 | 0.675 |
+| 0.010 | scale_free | fermi_1 | 1.000 | 1.000 | 1.000 | 0.879 | 0.879 | 0.879 |
+| 0.010 | scale_free | fermi_10 | 1.000 | 1.000 | 1.000 | 0.286 | 0.286 | 0.286 |
+| 0.010 | complete | imitation | 1.000 | 1.000 | 1.000 | 0.971 | 0.971 | 0.971 |
+| 0.010 | complete | fermi_0.1 | 0.280 | 1.000 | 1.000 | 0.753 | 0.771 | 0.771 |
+| 0.010 | complete | fermi_1 | 1.000 | 1.000 | 1.000 | 0.865 | 0.865 | 0.865 |
+| 0.010 | complete | fermi_10 | 1.000 | 1.000 | 1.000 | 0.649 | 0.649 | 0.649 |
+| 0.050 | von_neumann | imitation | 0.800 | 0.800 | 0.800 | 0.757 | 0.757 | 0.757 |
+| 0.050 | von_neumann | fermi_0.1 | 0.000 | 0.820 | 1.000 | 0.465 | 0.644 | 0.651 |
+| 0.050 | von_neumann | fermi_1 | 0.440 | 1.000 | 1.000 | 0.582 | 0.793 | 0.793 |
+| 0.050 | von_neumann | fermi_10 | 0.660 | 1.000 | 1.000 | 0.705 | 0.737 | 0.737 |
+| 0.050 | moore | imitation | 0.880 | 0.880 | 0.880 | 0.850 | 0.851 | 0.850 |
+| 0.050 | moore | fermi_0.1 | 0.020 | 0.960 | 1.000 | 0.557 | 0.736 | 0.748 |
+| 0.050 | moore | fermi_1 | 0.680 | 1.000 | 1.000 | 0.596 | 0.682 | 0.682 |
+| 0.050 | moore | fermi_10 | 0.860 | 1.000 | 1.000 | 0.406 | 0.393 | 0.393 |
+| 0.050 | small_world_0.01 | imitation | 0.060 | 0.060 | 0.060 | 0.817 | 0.816 | 0.817 |
+| 0.050 | small_world_0.01 | fermi_0.1 | 0.000 | 0.020 | 0.240 | 0.466 | 0.578 | 0.631 |
+| 0.050 | small_world_0.01 | fermi_1 | 0.000 | 0.580 | 0.960 | 0.757 | 0.682 | 0.788 |
+| 0.050 | small_world_0.01 | fermi_10 | 0.060 | 1.000 | 1.000 | 0.399 | 0.161 | 0.161 |
+| 0.050 | small_world_0.1 | imitation | 0.160 | 0.160 | 0.160 | 0.756 | 0.755 | 0.756 |
+| 0.050 | small_world_0.1 | fermi_0.1 | 0.000 | 0.780 | 1.000 | 0.472 | 0.678 | 0.684 |
+| 0.050 | small_world_0.1 | fermi_1 | 0.380 | 1.000 | 1.000 | 0.523 | 0.693 | 0.693 |
+| 0.050 | small_world_0.1 | fermi_10 | 0.900 | 1.000 | 1.000 | 0.199 | 0.196 | 0.196 |
+| 0.050 | scale_free | imitation | 0.200 | 0.200 | 0.200 | 0.773 | 0.773 | 0.773 |
+| 0.050 | scale_free | fermi_0.1 | 0.420 | 1.000 | 1.000 | 0.445 | 0.478 | 0.478 |
+| 0.050 | scale_free | fermi_1 | 1.000 | 1.000 | 1.000 | 0.729 | 0.729 | 0.729 |
+| 0.050 | scale_free | fermi_10 | 1.000 | 1.000 | 1.000 | 0.159 | 0.159 | 0.159 |
+| 0.050 | complete | imitation | 1.000 | 1.000 | 1.000 | 0.049 | 0.049 | 0.049 |
+| 0.050 | complete | fermi_0.1 | 0.320 | 0.960 | 1.000 | 0.556 | 0.593 | 0.593 |
+| 0.050 | complete | fermi_1 | 1.000 | 1.000 | 1.000 | 0.879 | 0.879 | 0.879 |
+| 0.050 | complete | fermi_10 | 1.000 | 1.000 | 1.000 | 0.880 | 0.880 | 0.880 |
+
+Shares with noise and β of 1 or 10:
+
+| ε | Graph | Rule | Strategy | share_500 | share_2500 | share_5000 |
+|---|---|---|---|---|---|---|
+| 0.010 | von_neumann | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | von_neumann | fermi_1 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.010 | von_neumann | fermi_1 | GTFT | 0.217 | 0.360 | 0.360 |
+| 0.010 | von_neumann | fermi_1 | Grudger | 0.316 | 0.140 | 0.140 |
+| 0.010 | von_neumann | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | von_neumann | fermi_1 | WinStayLoseShift | 0.467 | 0.500 | 0.500 |
+| 0.010 | von_neumann | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | von_neumann | fermi_10 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.010 | von_neumann | fermi_10 | GTFT | 0.132 | 0.040 | 0.040 |
+| 0.010 | von_neumann | fermi_10 | Grudger | 0.717 | 0.900 | 0.900 |
+| 0.010 | von_neumann | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | von_neumann | fermi_10 | WinStayLoseShift | 0.152 | 0.060 | 0.060 |
+| 0.010 | moore | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | moore | fermi_1 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.010 | moore | fermi_1 | GTFT | 0.086 | 0.120 | 0.120 |
+| 0.010 | moore | fermi_1 | Grudger | 0.203 | 0.180 | 0.180 |
+| 0.010 | moore | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | moore | fermi_1 | WinStayLoseShift | 0.710 | 0.700 | 0.700 |
+| 0.010 | moore | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | moore | fermi_10 | Defector | 0.103 | 0.120 | 0.120 |
+| 0.010 | moore | fermi_10 | GTFT | 0.000 | 0.000 | 0.000 |
+| 0.010 | moore | fermi_10 | Grudger | 0.797 | 0.800 | 0.800 |
+| 0.010 | moore | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | moore | fermi_10 | WinStayLoseShift | 0.100 | 0.080 | 0.080 |
+| 0.010 | small_world_0.01 | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.01 | fermi_1 | Defector | 0.008 | 0.000 | 0.000 |
+| 0.010 | small_world_0.01 | fermi_1 | GTFT | 0.512 | 0.294 | 0.258 |
+| 0.010 | small_world_0.01 | fermi_1 | Grudger | 0.066 | 0.073 | 0.028 |
+| 0.010 | small_world_0.01 | fermi_1 | TitForTat | 0.006 | 0.000 | 0.000 |
+| 0.010 | small_world_0.01 | fermi_1 | WinStayLoseShift | 0.407 | 0.633 | 0.714 |
+| 0.010 | small_world_0.01 | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.01 | fermi_10 | Defector | 0.024 | 0.038 | 0.040 |
+| 0.010 | small_world_0.01 | fermi_10 | GTFT | 0.005 | 0.000 | 0.000 |
+| 0.010 | small_world_0.01 | fermi_10 | Grudger | 0.312 | 0.914 | 0.920 |
+| 0.010 | small_world_0.01 | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.01 | fermi_10 | WinStayLoseShift | 0.659 | 0.048 | 0.040 |
+| 0.010 | small_world_0.1 | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_1 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_1 | GTFT | 0.226 | 0.340 | 0.340 |
+| 0.010 | small_world_0.1 | fermi_1 | Grudger | 0.259 | 0.140 | 0.140 |
+| 0.010 | small_world_0.1 | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_1 | WinStayLoseShift | 0.515 | 0.520 | 0.520 |
+| 0.010 | small_world_0.1 | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_10 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_10 | GTFT | 0.012 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_10 | Grudger | 0.932 | 0.999 | 1.000 |
+| 0.010 | small_world_0.1 | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | small_world_0.1 | fermi_10 | WinStayLoseShift | 0.056 | 0.001 | 0.000 |
+| 0.010 | scale_free | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | scale_free | fermi_1 | Defector | 0.020 | 0.020 | 0.020 |
+| 0.010 | scale_free | fermi_1 | GTFT | 0.360 | 0.360 | 0.360 |
+| 0.010 | scale_free | fermi_1 | Grudger | 0.100 | 0.100 | 0.100 |
+| 0.010 | scale_free | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | scale_free | fermi_1 | WinStayLoseShift | 0.520 | 0.520 | 0.520 |
+| 0.010 | scale_free | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | scale_free | fermi_10 | Defector | 0.020 | 0.020 | 0.020 |
+| 0.010 | scale_free | fermi_10 | GTFT | 0.000 | 0.000 | 0.000 |
+| 0.010 | scale_free | fermi_10 | Grudger | 0.940 | 0.940 | 0.940 |
+| 0.010 | scale_free | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | scale_free | fermi_10 | WinStayLoseShift | 0.040 | 0.040 | 0.040 |
+| 0.010 | complete | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | complete | fermi_1 | Defector | 0.020 | 0.020 | 0.020 |
+| 0.010 | complete | fermi_1 | GTFT | 0.300 | 0.300 | 0.300 |
+| 0.010 | complete | fermi_1 | Grudger | 0.120 | 0.120 | 0.120 |
+| 0.010 | complete | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | complete | fermi_1 | WinStayLoseShift | 0.560 | 0.560 | 0.560 |
+| 0.010 | complete | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.010 | complete | fermi_10 | Defector | 0.040 | 0.040 | 0.040 |
+| 0.010 | complete | fermi_10 | GTFT | 0.080 | 0.080 | 0.080 |
+| 0.010 | complete | fermi_10 | Grudger | 0.400 | 0.400 | 0.400 |
+| 0.010 | complete | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.010 | complete | fermi_10 | WinStayLoseShift | 0.480 | 0.480 | 0.480 |
+| 0.050 | von_neumann | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | von_neumann | fermi_1 | Defector | 0.077 | 0.020 | 0.020 |
+| 0.050 | von_neumann | fermi_1 | GTFT | 0.213 | 0.480 | 0.480 |
+| 0.050 | von_neumann | fermi_1 | Grudger | 0.268 | 0.080 | 0.080 |
+| 0.050 | von_neumann | fermi_1 | TitForTat | 0.013 | 0.000 | 0.000 |
+| 0.050 | von_neumann | fermi_1 | WinStayLoseShift | 0.429 | 0.420 | 0.420 |
+| 0.050 | von_neumann | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | von_neumann | fermi_10 | Defector | 0.025 | 0.040 | 0.040 |
+| 0.050 | von_neumann | fermi_10 | GTFT | 0.676 | 0.780 | 0.780 |
+| 0.050 | von_neumann | fermi_10 | Grudger | 0.184 | 0.140 | 0.140 |
+| 0.050 | von_neumann | fermi_10 | TitForTat | 0.004 | 0.000 | 0.000 |
+| 0.050 | von_neumann | fermi_10 | WinStayLoseShift | 0.112 | 0.040 | 0.040 |
+| 0.050 | moore | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | moore | fermi_1 | Defector | 0.121 | 0.060 | 0.060 |
+| 0.050 | moore | fermi_1 | GTFT | 0.231 | 0.340 | 0.340 |
+| 0.050 | moore | fermi_1 | Grudger | 0.213 | 0.180 | 0.180 |
+| 0.050 | moore | fermi_1 | TitForTat | 0.001 | 0.000 | 0.000 |
+| 0.050 | moore | fermi_1 | WinStayLoseShift | 0.434 | 0.420 | 0.420 |
+| 0.050 | moore | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | moore | fermi_10 | Defector | 0.072 | 0.060 | 0.060 |
+| 0.050 | moore | fermi_10 | GTFT | 0.298 | 0.300 | 0.300 |
+| 0.050 | moore | fermi_10 | Grudger | 0.523 | 0.560 | 0.560 |
+| 0.050 | moore | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | moore | fermi_10 | WinStayLoseShift | 0.106 | 0.080 | 0.080 |
+| 0.050 | small_world_0.01 | fermi_1 | Cooperator | 0.003 | 0.000 | 0.000 |
+| 0.050 | small_world_0.01 | fermi_1 | Defector | 0.041 | 0.109 | 0.044 |
+| 0.050 | small_world_0.01 | fermi_1 | GTFT | 0.460 | 0.348 | 0.475 |
+| 0.050 | small_world_0.01 | fermi_1 | Grudger | 0.065 | 0.121 | 0.061 |
+| 0.050 | small_world_0.01 | fermi_1 | TitForTat | 0.074 | 0.009 | 0.000 |
+| 0.050 | small_world_0.01 | fermi_1 | WinStayLoseShift | 0.356 | 0.413 | 0.420 |
+| 0.050 | small_world_0.01 | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | small_world_0.01 | fermi_10 | Defector | 0.071 | 0.060 | 0.060 |
+| 0.050 | small_world_0.01 | fermi_10 | GTFT | 0.010 | 0.040 | 0.040 |
+| 0.050 | small_world_0.01 | fermi_10 | Grudger | 0.530 | 0.860 | 0.860 |
+| 0.050 | small_world_0.01 | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | small_world_0.01 | fermi_10 | WinStayLoseShift | 0.389 | 0.040 | 0.040 |
+| 0.050 | small_world_0.1 | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | small_world_0.1 | fermi_1 | Defector | 0.075 | 0.040 | 0.040 |
+| 0.050 | small_world_0.1 | fermi_1 | GTFT | 0.206 | 0.400 | 0.400 |
+| 0.050 | small_world_0.1 | fermi_1 | Grudger | 0.340 | 0.180 | 0.180 |
+| 0.050 | small_world_0.1 | fermi_1 | TitForTat | 0.036 | 0.020 | 0.020 |
+| 0.050 | small_world_0.1 | fermi_1 | WinStayLoseShift | 0.343 | 0.360 | 0.360 |
+| 0.050 | small_world_0.1 | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | small_world_0.1 | fermi_10 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.050 | small_world_0.1 | fermi_10 | GTFT | 0.119 | 0.120 | 0.120 |
+| 0.050 | small_world_0.1 | fermi_10 | Grudger | 0.874 | 0.880 | 0.880 |
+| 0.050 | small_world_0.1 | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | small_world_0.1 | fermi_10 | WinStayLoseShift | 0.007 | 0.000 | 0.000 |
+| 0.050 | scale_free | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | scale_free | fermi_1 | Defector | 0.060 | 0.060 | 0.060 |
+| 0.050 | scale_free | fermi_1 | GTFT | 0.380 | 0.380 | 0.380 |
+| 0.050 | scale_free | fermi_1 | Grudger | 0.120 | 0.120 | 0.120 |
+| 0.050 | scale_free | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | scale_free | fermi_1 | WinStayLoseShift | 0.440 | 0.440 | 0.440 |
+| 0.050 | scale_free | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | scale_free | fermi_10 | Defector | 0.100 | 0.100 | 0.100 |
+| 0.050 | scale_free | fermi_10 | GTFT | 0.040 | 0.040 | 0.040 |
+| 0.050 | scale_free | fermi_10 | Grudger | 0.820 | 0.820 | 0.820 |
+| 0.050 | scale_free | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | scale_free | fermi_10 | WinStayLoseShift | 0.040 | 0.040 | 0.040 |
+| 0.050 | complete | fermi_1 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_1 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_1 | GTFT | 0.920 | 0.920 | 0.920 |
+| 0.050 | complete | fermi_1 | Grudger | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_1 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_1 | WinStayLoseShift | 0.080 | 0.080 | 0.080 |
+| 0.050 | complete | fermi_10 | Cooperator | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_10 | Defector | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_10 | GTFT | 1.000 | 1.000 | 1.000 |
+| 0.050 | complete | fermi_10 | Grudger | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_10 | TitForTat | 0.000 | 0.000 | 0.000 |
+| 0.050 | complete | fermi_10 | WinStayLoseShift | 0.000 | 0.000 | 0.000 |
+
+Invasions whose final share moves by more than 0.1 after 500 generations:
+
+| ε | Graph | Rule | Invader | resident | share_500 | share_2500 | share_5000 |
+|---|---|---|---|---|---|---|---|
+| 0.000 | von_neumann | fermi_0.1 | GTFT | Defector | 0.071 | 0.240 | 0.240 |
+| 0.000 | von_neumann | fermi_0.1 | Defector | WinStayLoseShift | 0.178 | 0.440 | 0.440 |
+| 0.000 | moore | fermi_0.1 | Defector | WinStayLoseShift | 0.151 | 0.360 | 0.360 |
+| 0.000 | small_world_0.01 | fermi_0.1 | TitForTat | Defector | 0.220 | 0.919 | 0.940 |
+| 0.000 | small_world_0.01 | fermi_0.1 | GTFT | Defector | 0.044 | 0.122 | 0.225 |
+| 0.000 | small_world_0.01 | fermi_0.1 | Grudger | Defector | 0.228 | 0.891 | 0.900 |
+| 0.000 | small_world_0.01 | fermi_0.1 | Defector | WinStayLoseShift | 0.060 | 0.195 | 0.358 |
+| 0.000 | small_world_0.01 | fermi_0.1 | Defector | Cooperator | 0.436 | 1.000 | 1.000 |
+| 0.000 | small_world_0.01 | fermi_1 | GTFT | Defector | 0.548 | 0.980 | 0.980 |
+| 0.000 | small_world_0.01 | fermi_1 | Defector | WinStayLoseShift | 0.500 | 1.000 | 1.000 |
+| 0.000 | small_world_0.01 | fermi_10 | Defector | WinStayLoseShift | 0.218 | 0.821 | 0.992 |
+| 0.000 | small_world_0.1 | fermi_0.1 | GTFT | Defector | 0.067 | 0.192 | 0.200 |
+| 0.000 | small_world_0.1 | fermi_0.1 | Defector | WinStayLoseShift | 0.123 | 0.380 | 0.380 |
+| 0.000 | small_world_0.1 | fermi_10 | Defector | WinStayLoseShift | 0.863 | 0.999 | 1.000 |
+| 0.010 | von_neumann | fermi_0.1 | Grudger | Defector | 0.193 | 0.420 | 0.420 |
+| 0.010 | von_neumann | fermi_0.1 | Defector | WinStayLoseShift | 0.171 | 0.400 | 0.400 |
+| 0.010 | moore | fermi_0.1 | Grudger | Defector | 0.248 | 0.480 | 0.480 |
+| 0.010 | moore | fermi_0.1 | Defector | WinStayLoseShift | 0.201 | 0.380 | 0.380 |
+| 0.010 | moore | fermi_10 | Defector | WinStayLoseShift | 0.846 | 0.965 | 0.997 |
+| 0.010 | small_world_0.01 | fermi_0.1 | TitForTat | Defector | 0.104 | 0.694 | 0.780 |
+| 0.010 | small_world_0.01 | fermi_0.1 | GTFT | Defector | 0.053 | 0.125 | 0.187 |
+| 0.010 | small_world_0.01 | fermi_0.1 | Grudger | Defector | 0.067 | 0.236 | 0.359 |
+| 0.010 | small_world_0.01 | fermi_0.1 | Defector | WinStayLoseShift | 0.041 | 0.174 | 0.306 |
+| 0.010 | small_world_0.01 | fermi_0.1 | Defector | Cooperator | 0.386 | 0.980 | 0.980 |
+| 0.010 | small_world_0.01 | fermi_1 | GTFT | Defector | 0.348 | 0.999 | 1.000 |
+| 0.010 | small_world_0.01 | fermi_1 | Grudger | Defector | 0.678 | 1.000 | 1.000 |
+| 0.010 | small_world_0.01 | fermi_1 | Defector | WinStayLoseShift | 0.516 | 0.980 | 0.980 |
+| 0.010 | small_world_0.01 | fermi_10 | Defector | WinStayLoseShift | 0.271 | 0.926 | 1.000 |
+| 0.010 | small_world_0.1 | fermi_0.1 | TitForTat | Defector | 0.683 | 0.800 | 0.800 |
+| 0.010 | small_world_0.1 | fermi_0.1 | Grudger | Defector | 0.171 | 0.420 | 0.420 |
+| 0.010 | small_world_0.1 | fermi_0.1 | Defector | WinStayLoseShift | 0.116 | 0.360 | 0.360 |
+| 0.050 | von_neumann | fermi_0.1 | TitForTat | Defector | 0.412 | 0.620 | 0.620 |
+| 0.050 | von_neumann | fermi_0.1 | Defector | WinStayLoseShift | 0.202 | 0.500 | 0.500 |
+| 0.050 | von_neumann | fermi_1 | Grudger | Defector | 0.601 | 0.780 | 0.780 |
+| 0.050 | moore | fermi_0.1 | TitForTat | Defector | 0.452 | 0.580 | 0.580 |
+| 0.050 | moore | fermi_0.1 | Defector | WinStayLoseShift | 0.271 | 0.480 | 0.480 |
+| 0.050 | small_world_0.01 | fermi_0.1 | TitForTat | Defector | 0.099 | 0.490 | 0.654 |
+| 0.050 | small_world_0.01 | fermi_0.1 | Defector | WinStayLoseShift | 0.078 | 0.394 | 0.559 |
+| 0.050 | small_world_0.01 | fermi_0.1 | Defector | Cooperator | 0.396 | 1.000 | 1.000 |
+| 0.050 | small_world_0.01 | fermi_1 | GTFT | Defector | 0.110 | 0.637 | 0.700 |
+| 0.050 | small_world_0.01 | fermi_1 | Grudger | Defector | 0.118 | 0.679 | 0.760 |
+| 0.050 | small_world_0.01 | fermi_1 | Defector | WinStayLoseShift | 0.739 | 1.000 | 1.000 |
+| 0.050 | small_world_0.01 | fermi_10 | Defector | WinStayLoseShift | 0.650 | 1.000 | 1.000 |
+| 0.050 | small_world_0.1 | fermi_0.1 | TitForTat | Defector | 0.417 | 0.620 | 0.620 |
+| 0.050 | small_world_0.1 | fermi_0.1 | Defector | WinStayLoseShift | 0.260 | 0.580 | 0.580 |
+| 0.050 | small_world_0.1 | fermi_1 | GTFT | Defector | 0.215 | 0.340 | 0.340 |
+| 0.050 | small_world_0.1 | fermi_1 | Grudger | Defector | 0.458 | 0.680 | 0.680 |
+
+Share of P0 programs that hold more than half of a Defector population:
+
+| index | 500 | 2500 | 5000 | settled_500 | programs |
+|---|---|---|---|---|---|
+| complete | 0.080 | 0.080 | 0.080 | 0.989 | 87.000 |
+| moore | 0.678 | 0.678 | 0.678 | 0.992 | 87.000 |

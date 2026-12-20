@@ -271,3 +271,12 @@ def fixation_scale(value: float, population: int = 20, runs: int = 1000) -> dict
     r = brentq(lambda x: fixation(x) - value, 1 + 1e-9, 3)
     neutral = 1 / population
     return {"advantage": float(r - 1), "standard_error": (neutral * (1 - neutral) / runs) ** 0.5}
+
+
+def single_strategies(table: pd.DataFrame, config: BalancedConfig, runs: int = 1000) -> dict:
+    """Behaviours whose own fixation probability differs from 1/20, Holm correction over all."""
+    once = fresh_sample(table, config).drop_duplicates("behaviour_id")["invaded"]
+    p = [binomtest(round(x * runs), runs, 1 / 20).pvalue for x in once]
+    clear = holm(np.array(p)) < 0.05
+    return {"weaker": int((clear & (once > 1 / 20)).sum()),
+            "stronger": int((clear & (once < 1 / 20)).sum()), "behaviours": len(once)}  # fmt: skip

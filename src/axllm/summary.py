@@ -9,9 +9,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
+from scipy.stats import wilcoxon
 
 from axllm.analysis import compare_groups
-from axllm.balanced import by_model, proximity, repeated_behaviours, unplanned
+from axllm.balanced import (
+    MEASURES,
+    by_model,
+    fixation_scale,
+    fresh_sample,
+    model_level,
+    proximity,
+    repeated_behaviours,
+    single_strategies,
+    unplanned,
+    yields,
+)
 from axllm.config import BalancedConfig
 from axllm.generate import is_usable
 from axllm.llm_study import slopes
@@ -492,10 +504,20 @@ def _balanced(run: Path) -> tuple[str, dict]:
     described = strategies.merge(behaviour, on="strategy")
     repeats, nearest = repeated_behaviours(described, plan), proximity(described, plan)
     models = by_model(described, reference, plan)
+    levels, output = model_level(strategies, reference, plan), yields(strategies, reference)
+    level_rows = [
+        {"model": m, "measure": k, "distinct": v["distinct"], **v[k]}
+        for m, v in levels.items() for k in MEASURES
+    ]  # fmt: skip
+    singles = single_strategies(strategies, plan)
     data = {
         "unplanned": checks,
         "repeats": repeats,
         "by_model": models,
+        "model_level": levels,
+        "yields": output,
+        "scale": fixation_scale(float(tests["median_first"][2])),
+        "single": singles,
         "proximity": nearest,
         "tests": tests.astype(object).where(tests.notna(), None).to_dict("records"),
         "sensitivity": sensitivity.to_dict("records"),
@@ -517,6 +539,14 @@ def _balanced(run: Path) -> tuple[str, dict]:
         markdown(usable.reset_index()),
         "By condition, corrected checks, all answers:",
         markdown(cells.rename(columns={"size": "Answers", "sum": "Usable"})),
+        "First 100 answers of each model, corrected checks: programs that run (95% Wilson "
+        "interval), then programs that do at least as well as GTFT:",
+        markdown(pd.DataFrame(output).T.reset_index()),
+        "Each model on its own, new P0 strategies, each behaviour once: median, 95% bootstrap "
+        "interval, gap to GTFT or to the neutral value:",
+        markdown(pd.DataFrame(level_rows)),
+        f"Of {singles['behaviours']} behaviours, {singles['weaker']} yield to the GTFT mutant more "
+        f"often than 1/20 and {singles['stronger']} less often (binomial tests, Holm).",
         "Planned tests, Holm correction over the seven rows:",
         markdown(tests),
         "Secondary results:",
@@ -551,6 +581,97 @@ def _balanced(run: Path) -> tuple[str, dict]:
     return text, data
 
 
+def _probes(run: Path) -> tuple[str, dict]:
+    """Do behaviours defined without noise hold in new matches?"""
+    groups, pairs, crashes = (pd.read_csv(run / f"{f}.csv") for f in ("groups", "pairs", "crashes"))
+    balanced = latest_run("balanced", run.parent.parent)
+    plan = BalancedConfig(
+        **yaml.safe_load((balanced / "config.yaml").read_text(encoding="utf-8"))
+    )  # fmt: skip
+    fresh = fresh_sample(pd.read_csv(balanced / "strategies.csv"), plan).merge(
+        groups, on="strategy"
+    )
+    pairs = pairs[pairs["first"].isin(fresh["strategy"]) & pairs["second"].isin(fresh["strategy"])]
+    kinds = {"quiet": pairs[pairs["noise"] == 0], "noisy": pairs[pairs["noise"] > 0]}
+    data: dict = {
+        "programs": len(fresh),
+        "pairs": len(kinds["quiet"]),
+        "matches": {k: int(v["matches"].iloc[0]) for k, v in kinds.items()},
+        "different": {
+            k: float(v["different"].sum() / v["matches"].sum()) for k, v in kinds.items()
+        },
+        "groups_that_split": int((fresh.groupby("original")["all"].nunique() > 1).sum()),
+        "crashes": len(crashes),
+        "behaviours": {},
+    }  # fmt: skip
+    for name in ("original", "quiet", "all"):
+        once = fresh.drop_duplicates(name)["invaded"]
+        data["behaviours"][name] = {
+            "count": len(once), "median": float(once.median()),
+            "p_value": float(wilcoxon(once - 1 / 20).pvalue),
+            "models": {m: float(g.drop_duplicates(name)["invaded"].median())
+                       for m, g in fresh.groupby("model")},
+        }  # fmt: skip
+    table = pd.DataFrame(data["behaviours"]).T.drop(columns="models").reset_index()
+    return (
+        f"{data['pairs']} pairs of new P0 programs share a behaviour. In a new match they differ "
+        f"with frequency {data['different']['quiet']:.4f} without noise and "
+        f"{data['different']['noisy']:.3f} at 5% noise. Behaviours when the old probes are used, "
+        "then the new ones without noise, then all; median takeover by GTFT and Wilcoxon p:\n\n"
+        + markdown(table)
+    ), data
+
+
+def _long(run: Path) -> tuple[str, dict]:
+    """Network runs of 5000 generations."""
+    classical, generated = pd.read_csv(run / "classical.csv"), pd.read_csv(run / "generated.csv")
+    mix = classical[classical["scenario"] == "mix"]
+    strong = mix[mix["rule"].isin(["fermi_1", "fermi_10"]) & (mix["noise"] > 0)]
+    once = strong.drop_duplicates(["noise", "graph", "rule"])
+    invasion = classical[
+        (classical["scenario"] == "invasion") & (classical["strategy"] == classical["invader"])
+    ]
+    moved = invasion[(invasion["share_5000"] - invasion["share_500"]).abs() > 0.1]
+    steps = (500, 2500, 5000)
+    data = {
+        "settled": {g: float(once[f"settled_{g}"].mean()) for g in steps},
+        "least_settled": float(once["settled_5000"].min()),
+        "mix": {
+            f"{r.noise:g}/{r.graph}/{r.rule}/{r.strategy}": {
+                g: getattr(r, f"share_{g}") for g in steps
+            }
+            for r in strong.itertuples()
+        },
+        "cooperation": {
+            f"{r.noise:g}/{r.graph}/{r.rule}": {g: getattr(r, f"cooperation_{g}") for g in steps}
+            for r in once.itertuples()
+        },
+        "invasions": {
+            rule: {"moved": int((moved["rule"] == rule).sum()), "of": len(part)}
+            for rule, part in invasion.groupby("rule")
+        },
+        "generated": {
+            graph: {g: float((part[f"share_{g}"] > 0.5).mean()) for g in steps}
+            | {"settled_500": float(part["settled_500"].mean()), "programs": len(part)}
+            for graph, part in generated.groupby("graph")
+        },
+    }
+    columns = ["noise", "graph", "rule", "strategy", *[f"share_{g}" for g in steps]]
+    settled = ["noise", "graph", "rule", *[f"settled_{g}" for g in steps],
+               *[f"cooperation_{g}" for g in steps]]  # fmt: skip
+    return "\n\n".join([
+        "Mixed populations under the Fermi rule, share of runs settled and cooperation:",
+        markdown(mix.drop_duplicates(["noise", "graph", "rule"])[settled]),
+        "Shares with noise and β of 1 or 10:",
+        markdown(strong[columns]),
+        "Invasions whose final share moves by more than 0.1 after 500 generations:",
+        markdown(moved[["noise", "graph", "rule", "invader", "resident",
+                        *[f"share_{g}" for g in steps]]]),
+        "Share of P0 programs that hold more than half of a Defector population:",
+        markdown(pd.DataFrame(data["generated"]).T.reset_index()),
+    ]), data  # fmt: skip
+
+
 SECTIONS = {
     "controls": ("Controls", _controls),
     "e1": ("E1: tournament without noise", _e1),
@@ -559,6 +680,8 @@ SECTIONS = {
     "e4": ("E4: networks", _e4),
     "llm": ("Generated strategies", _llm),
     "balanced": ("Generated strategies: equal groups and replication", _balanced),
+    "probes": ("Follow-up: more probes", _probes),
+    "long": ("Follow-up: longer network runs", _long),
 }
 
 

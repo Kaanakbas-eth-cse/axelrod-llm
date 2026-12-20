@@ -226,3 +226,18 @@ play like Cooperator in fact repeat their own last move, which only shows when e
 
 The title now says "resistance to invasion". Every reference was compared again with Crossref or
 arXiv, and the introduction separates models that play from models that write strategies.
+
+### 18. Third review
+
+A third review found the conclusion on the mutant too strong for a difference of one percentage
+point, and asked for results by model first, a clearer status for "distinct behaviours", the rate of
+usable programs as a result, and a separation of transient and lasting results on networks.
+
+Two checks were run. With 84 new matches per program, groups defined without noise hold without
+noise and partly break with it: 114 behaviours instead of 105. With 5000 generations instead of 500,
+about a third of the mixed populations turned out not to have settled before. The direction of the
+results is the same, but the article no longer presents those shares as final.
+
+The article was reorganised: what a model manages to write, then each model on its own with
+intervals, then the pooled tests as a complement. The pooled tests were the planned ones, and the
+text says so.

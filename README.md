@@ -40,15 +40,24 @@ robustness in general.
 Third sample, 509 new answers, after correcting two faults of our own checks and filling every
 group to 19 or 20 strategies.
 
-- The three differences with generous Tit for Tat are reproduced when each distinct behaviour is
-  counted once. The one for the mutant is small (median probability 0.060 against 0.05, corrected
-  p = 0.003), and only one model of six shows it on its own.
-- The 180 new programs contain 105 distinct behaviours. Exact Tit for Tat was written 22 times.
+![Each model on its own](figures/llm_models.png)
+
+- Writing a program that runs comes first: out of 100 answers, five models give 82 to 95 usable
+  programs and Mistral 47.
+- Taken one by one, all six models write strategies that earn less than generous Tit for Tat
+  against a copy, and five of six in the tournament. Only Qwen2.5-Coder 14B is clearly more exposed
+  than a neutral population to the generous mutant.
+- With the models pooled, the mutant takes over with a median probability of 0.060 instead of 0.050:
+  one percentage point, reproduced on new answers (corrected p = 0.003) but small.
+- The 180 new programs contain 105 distinct behaviours under our seven probes, and 114 when matches
+  with errors are added. Exact Tit for Tat was written 22 times.
 - Their payoffs are close to those of Tit for Tat, but their moves are not: it is the nearest
   reference for 89 programs of 599.
 - Qwen2.5-Coder 14B beats its 7B version in the tournament, but not against its own copy, and its
   strategies resist the mutant less well.
-- Programs that run remain rare for some models: 95 of 100 for Gemma 2, 49 of 100 for Mistral.
+- On networks, invasions are mostly final after 500 generations, but about a third of the noisy mixed
+  populations had not settled under moderate or strong selection. Runs of 5000 generations keep the
+  direction of the results; the coexistence seen earlier was transient.
 
 A pilot of 100 answers from two of these models came first. It showed that the measure planned at
 the start, the loss of payoff under noise, was a poor one. Nothing here says how larger models
@@ -80,7 +89,8 @@ generated strategies, from the stored programs, about an hour. The controls take
 minutes, most of it spent in axelrod's own Moran process. Single steps:
 
 ```
-python -m axllm run e2                                          # controls, e1, e2, e3, e4, llm or balanced
+python -m axllm run e2                                          # controls, e1, e2, e3, e4, llm, balanced,
+                                                                # probes or long
 python -m axllm run e4 --config configs/experiments/e4_networks.yaml
 python -m axllm figures
 ```

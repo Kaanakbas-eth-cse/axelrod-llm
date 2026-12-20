@@ -461,6 +461,46 @@ def llm_levels(run: Path, output: Path) -> list[Path]:
     return _save(figure, output, "llm_levels")
 
 
+def llm_models(run: Path, output: Path) -> list[Path]:
+    """Third sample: each model on its own, with a 95% interval for its median."""
+    from axllm.balanced import MEASURES, fresh_sample, model_level
+    from axllm.config import BalancedConfig
+
+    config = BalancedConfig(**yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8")))
+    table, tests = _read(run, "strategies.csv"), _read(run, "tests.csv")
+    bar = tests.drop_duplicates("measure").set_index("measure")["median_second"]
+    levels = model_level(table, bar, config)
+    once = fresh_sample(table, config).drop_duplicates(["model", "behaviour_id"])
+    titles = ("a. Against the references", "b. Against its own copy", "c. Taken over by GTFT")
+    figure, axes = plt.subplots(1, 3, figsize=(6.8, 0.5 * len(levels) + 1.1))
+    shift = np.random.default_rng(0)
+    for j, (axis, measure, title) in enumerate(zip(axes, MEASURES, titles, strict=True)):
+        for k, (model, level) in enumerate(levels.items()):
+            values = once.loc[once["model"] == model, measure]
+            y = k + 0.18 + shift.uniform(-0.14, 0.14, len(values))
+            axis.scatter(values, y, s=10, color=COLOURS[0], alpha=0.55, lw=0, zorder=2)
+            part = level[measure]
+            axis.plot([part["low"], part["high"]], [k - 0.22] * 2, color=INK, lw=1.8, zorder=3)
+            axis.scatter([part["median"]], [k - 0.22], s=24, color=INK, zorder=4)
+        axis.axvline(bar[measure], lw=1.5, color=STRATEGY_COLOURS["GTFT"], ls=(0, (4, 2)))
+        axis.set_title(title)
+        axis.set_yticks(range(len(levels)), list(levels) if j == 0 else [])
+        axis.set_ylim(len(levels) - 0.5, -0.5)
+        axis.tick_params(axis="y", length=0)
+        axis.grid(axis="x", color=GRID, lw=0.6)
+        axis.set_axisbelow(True)
+        plain_axis(axis, "x")
+    handles = [
+        plt.Line2D([], [], color=STRATEGY_COLOURS["GTFT"], lw=1.5, ls=(0, (4, 2))),
+        plt.Line2D([], [], color=INK, lw=1.8, marker="o", ms=4.5),
+        plt.Line2D([], [], color=COLOURS[0], lw=0, marker="o", ms=3.5, alpha=0.55),
+    ]
+    names = ["GTFT (neutral value 1/20 in c)", "median, 95% interval", "one behaviour"]
+    figure.legend(handles, names, ncols=3, loc="lower center", bbox_to_anchor=(0.5, -0.06))
+    figure.tight_layout()
+    return _save(figure, output, "llm_models")
+
+
 def _reference_lines(axis, references, column: str) -> None:
     if column in references:
         for ref in ("TitForTat", "GTFT"):
@@ -546,4 +586,7 @@ def draw_all(results: Path, output: Path) -> list[Path]:
         drawn += llm_levels(run, output)
         config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
         drawn += rejection_rates(Path(config["llm_root"]), output)
+    run = latest_run("balanced", results)
+    if run:
+        drawn += llm_models(run, output)
     return drawn

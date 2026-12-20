@@ -6,11 +6,15 @@ import yaml
 
 from axllm.balanced import (
     balanced_sample,
+    fixation_scale,
     fresh_sample,
+    model_level,
     primary_tests,
     repeated_behaviours,
     sensitivity,
+    single_strategies,
     stratified_test,
+    yields,
 )
 from axllm.config import BalancedConfig
 from axllm.summary import _balanced, read_metas
@@ -51,6 +55,31 @@ def test_primary_tests_count_each_behaviour_once():
     assert len(tests) == 7
     assert tests.loc[0, "n_first"] == 4
     assert tests.loc[2, "share_worse"] == 1
+
+
+def test_each_model_is_described_alone():
+    table = _table()
+    levels = model_level(table, BAR, CONFIG)
+    assert set(levels) == {"large", "small"}
+    part = levels["large"]["invaded"]
+    assert part["low"] <= part["median"] <= part["high"]
+    assert np.isclose(part["gap"], part["median"] - 0.05)
+    single = single_strategies(table, CONFIG)
+    assert (single["weaker"], single["stronger"]) == (single["behaviours"], 0)
+
+
+def test_yields_count_every_answer():
+    table = _table()
+    table = table[(table["model"] == "large") | (table["index"] % 2 == 0)]
+    out = yields(table, BAR)
+    assert (out["large"]["usable"], out["small"]["usable"]) == (60, 30)
+    assert out["small"]["answers"] == 60
+    assert out["small"]["low"] < 0.5 < out["small"]["high"]
+
+
+def test_fixation_scale_inverts_the_moran_formula():
+    r = 1 + fixation_scale(0.1)["advantage"]
+    assert np.isclose((1 - 1 / r) / (1 - r**-20), 0.1)
 
 
 def test_repeated_behaviours_are_grouped_and_compared():

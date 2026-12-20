@@ -181,6 +181,19 @@ Exploratory: the results of the three samples are known. Whatever these checks g
   programs of the second sample, for 5000 generations instead of 500. Reported: shares at 500, 2500
   and 5000 generations, and the share of runs that have settled.
 
+**Outcome.** Two programs of one behaviour differ in 0.02% of new matches without noise and 22% with
+noise, nearly all in four groups. Behaviours go from 105 to 114 and the pooled result stays (median
+0.060, p = 0.002). On networks, the shares of mixed populations at 500 generations were partly
+transient; invasions of Defector by generated programs were final.
+
+Also written after the results were known: `model_level` (interval of each model), `yields`
+(programs that run, out of the first 100 answers), `fixation_scale` and `single_strategies`. The
+article now interprets the models one by one first. The plan had made the pooled tests primary; the
+article says so, and the change is ours.
+
+The first run of `probes` stopped on a program that crashes; crashes are now counted. All of them
+were already excluded from the third sample.
+
 ## Positioning
 
 - The literature search was redone on 19 December 2026 with a written protocol

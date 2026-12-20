@@ -66,7 +66,7 @@
 #block(inset: (x: 1.2cm))[
   #set text(size: 9.5pt)
   #set par(first-line-indent: 0pt)
-  *Abstract.* A strategy that ranks well in a tournament does not always last once a population evolves. We study this gap in the iterated prisoner's dilemma with execution errors, first for fourteen classical strategies, then for programs written by six small open language models. With 10% errors, Tit for Tat ranks #rank("0.1", "TitForTat") in our tournament and its generous variant #rank("0.1", "GTFT"), yet selection favours the generous variant when the two compete. On networks, clusters protect reciprocal strategies from defectors, but not from one another. The programs written by language models are judged at 5% noise by their payoff in the tournament, their payoff against a copy, and their resistance to one generous mutant. Pooled over models, they fall short of generous Tit for Tat on all three counts, and the result is reproduced on new answers under a plan fixed in advance. The weakness against the mutant is small, however, and only one model of six shows it clearly on its own. Many programs turn out to be the same strategy, and counting each behaviour once matters for the conclusion. These results concern small models and one form of invasion; they are hypotheses for larger ones.
+  *Abstract.* A strategy that ranks well in a tournament does not always last once a population evolves. We study this gap in the iterated prisoner's dilemma with execution errors, first for fourteen classical strategies, then for programs written by six small open language models. With 10% errors, Tit for Tat ranks #rank("0.1", "TitForTat") in our tournament and its generous variant #rank("0.1", "GTFT"), yet selection favours the generous variant when the two compete. On networks, clusters protect reciprocal strategies from defectors, but not from one another. The programs written by language models are judged at 5% noise by their payoff in the tournament, their payoff against a copy, and their resistance to one generous mutant. The models differ first in whether they can write a program that runs: from #calc.min(..n.balanced.yields.values().map(v => v.usable)) to #calc.max(..n.balanced.yields.values().map(v => v.usable)) of 100 answers. Taken one by one, all six write programs that earn less than generous Tit for Tat against a copy, and five of six in the tournament. Only one is clearly more exposed than a neutral population to the generous mutant. Pooled, the mutant takes over with a median probability of #num(n.balanced.tests.at(2).median_first, d: 3) instead of 0.050, a difference of one percentage point that is reproduced on new answers but remains small. Many programs turn out to be the same strategy, and noise separates some that look identical without it. These results concern six small models, one mutant, one population size and one noise level.
 ]
 
 = Introduction
@@ -93,6 +93,9 @@ The reference set has fourteen strategies: Tit for Tat (TFT); its generous versi
 
 Evolutionary robustness can mean many things: resistance to any rare mutant, to several at once, at any population size, with or without structure. We measure less than that. For the generated strategies, the third level is the probability that a single GTFT mutant takes over a well-mixed population of 20 that plays the strategy, at 5% noise, compared with $1 slash 20$, the value for a neutral mutant. We call this _resistance to a generous mutant_.
 
+#let sc = n.balanced.scale
+The scale needs a comment. At $1 slash 20$, the mutant does no better than chance: in a hundred such populations, it would end up alone in five. At 0.06, it would do so in six. In a Moran process with constant fitness, this corresponds to an advantage of #num(100 * sc.advantage, d: 0)% over the residents; the value for TFT, #fix("GTFT", "TitForTat", "0.05"), corresponds to about 9%. So 0.06 describes a slight disadvantage of the residents, not a collapse: in 94 cases of a hundred, a single mutant still disappears. Small advantages count when mutants appear again and again, which we do not simulate. Each probability is estimated from 1,000 runs, with a standard error of about #num(sc.standard_error, d: 3). A gap of 0.01 is therefore hard to see for one strategy and becomes visible only over many.
+
 GTFT was chosen because it is what noise should favour: it forgives errors, and displaces TFT in the baseline (@divergence). A strategy that yields to it has a known weakness, namely that it pays for errors a more lenient rule would absorb. The converse does not hold. A strategy that resists GTFT may still yield to a defector, to another reciprocal strategy or to a mutant outside our set, and Defector itself resists GTFT well. The test says nothing about larger populations, other noise levels or sequences of mutants. Invasions of Defector on networks (@second) are a separate test, on the side of attack rather than defence. For the fourteen classical strategies, all pairs are tested as mutant and resident, which is broader but still limited to this set.
 
 == Strategies written by language models <protocol>
@@ -108,6 +111,12 @@ The second stage runs the strategy in a child process against five opponents. It
 Two of these rules were at first too strict, through our fault. The prompt calls the histories lists, but the library's class lacks three methods of a list (`count`, `index` and addition), so programs that used them crashed. And a generator created without a seed was refused, although it can simply be replaced by the controlled one. Both faults were corrected after the second sample was analysed. The results of @second use the original verdicts; those of @third use the corrected ones.
 
 These checks catch mistakes and the known ways of cheating in this library, such as reading the opponent's internal state or rewriting a history. They are not a security boundary. Restricting Python from the inside is known to be fallible, and the child process has the same rights as the user: no container, no limit on memory or network. Once validated, a strategy runs in the processes of the experiments, with the same restrictions but without a time limit per move. The models studied here were not asked to attack the harness. Code from a model that might be should run in a container or a virtual machine without network access.
+
+== Behaviours and probes <probes>
+
+Programs are compared by what they play, not by their text. Each plays seven matches of 200 rounds without noise, 1,400 moves in all, against Cooperator, Defector, Alternator, TFT and three sequences of Random. These probes were chosen by hand, before the programs studied here were generated, to cover simple situations: constant cooperation, constant defection, regular alternation, reciprocity and unpredictable play. Two programs with the same 1,400 moves are said to share a behaviour. A distinct behaviour is thus distinct under this protocol. Sharing a behaviour does not prove that two programs follow the same rule, and the number of behaviours is not a count of fundamentally different strategies.
+
+Because errors create situations that these probes miss, a check was added after the results were known: #(n.probes.matches.quiet + n.probes.matches.noisy) new matches per program against the fourteen references, #n.probes.matches.quiet without noise and #n.probes.matches.noisy with 5% noise. The errors fall on the same turns for every program. @duplicates compares the two definitions.
 
 == Experiments
 
@@ -197,6 +206,16 @@ Payoffs per round explain both halves. A cluster gains from what its members ear
 
 Finally, the way payoffs are computed matters as much as the network. On the scale-free network, replacing the mean by the sum gives an advantage to well-connected nodes, as in Santos and Pacheco @santos2005. Invaders placed on these nodes then almost always succeed, GTFT and WSLS included. But the advantage comes from the position, not from the strategy: Defector, placed in the same way, occupies #inv("0.05/scale_free/fermi_1/sum/Defector/TitForTat") of a TFT population at 5% noise, and none of it with mean payoffs.
 
+== What is transient, and what lasts <longrun>
+
+#let lg = n.long
+#let lm(key, g) = lg.mix.at(key).at(str(g))
+These shares were read after 500 generations. A check added after a review runs the same conditions, with new seeds and 50 repetitions, for 5,000 generations. It separates two kinds of results.
+
+Invasions of one strategy by another are mostly final. Their mean share moves by more than 0.1 after generation 500 in #lg.invasions.fermi_1.moved of #lg.invasions.fermi_1.of conditions for $beta = 1$ and #lg.invasions.fermi_10.moved of #lg.invasions.fermi_10.of for $beta = 10$, most of them on the small worlds, where fronts are slow; 500 generations understate some invasions there. For $beta = 0.1$, #lg.invasions.at("fermi_0.1").moved of #lg.invasions.at("fermi_0.1").of still move, and those shares are transient.
+
+Mixed populations are another matter. With noise and $beta >= 1$, only #pct(lg.settled.at("500")) of the runs have settled at generation 500, against #pct(lg.settled.at("2500")) at 2,500 and #pct(lg.settled.at("5000")) at 5,000. Settled means that one strategy is left. The succession described above is therefore a transient, and the coexistence visible in @shares does not last: without mutation, almost every run ends with a single strategy, and the final shares are the frequencies with which each one wins. At 5% noise and $beta = 10$, the direction of the results holds. GTFT wins #pct(lm("0.05/complete/fermi_10/GTFT", 5000)) of the runs on the complete graph, while Grudger wins #pct(lm("0.05/small_world_0.1/fermi_10/Grudger", 5000)) on the small world with $p = 0.1$ and #pct(lm("0.05/moore/fermi_10/Grudger", 5000)) on the torus with 8 neighbours.
+
 = Hypotheses for the models' strategies <hypotheses>
 
 The analyses were fixed in three steps.
@@ -228,6 +247,8 @@ Seven primary tests pool the models, with a Holm correction: the three levels fo
 The second sample left two weaknesses. Groups were very unequal, because some models wrote few valid programs, and the result on the mutant weakened when each distinct behaviour was counted once. A third plan addresses both. It was committed before any further answer was generated, and it keeps the seven questions, the 5% noise level and the correction over seven tests.
 
 With the corrected checks, each model was asked again, with the same prompts, until each group held enough usable programs or 150 answers had been requested. Tests 1 to 3, against GTFT, are a replication. They use only P0 strategies written after the plan, thirty per model, and count each distinct behaviour once. Tests 4 to 7 use groups of twenty strategies per model and condition, which include those of the second sample. The effect is the mean over models of Cliff's delta, so that each model has the same weight, and labels are permuted within models. We committed in advance to report the test on the mutant whatever its result, and to draw no further sample for it.
+
+The plan made the pooled tests primary and the tests by model secondary. That status cannot be changed after the fact, and we report it as it was. For interpretation, however, we put the models first. Programs from one model share an origin, so six models are closer to the true number of independent units than a hundred behaviours. @third therefore starts with each model and treats the pooled tests as a complement.
 
 = Pilot: two small models <models>
 
@@ -319,7 +340,9 @@ The memorisation seen in the pilot is not confirmed. The median distance to TFT 
 
 == On networks, structure helps these programs too
 
-In the conditions of the cycle above (5% noise, $beta = 10$), #pct(held("moore")) of the P0 strategies take more than half of a Defector population on the torus with 8 neighbours, and only #pct(held("complete")) on the complete graph. The share on the torus ranges from #pct(calc.min(..new.models.map(m => new.p0_majority.at(m + "/0.05/moore/fermi_10")))) for Mistral to #pct(calc.max(..new.models.map(m => new.p0_majority.at(m + "/0.05/moore/fermi_10")))) for Qwen2.5-Coder 14B. This matches the baseline: a cluster protects most reciprocal programs against defectors. The baseline also shows the limit of this result. Displacing Defector does not mean holding the ground against other reciprocal strategies, and the third level suggests that many of these programs would give way to GTFT. We did not run generated strategies in mixed populations on networks.
+In the conditions of the cycle above (5% noise, $beta = 10$), #pct(held("moore")) of the P0 strategies take more than half of a Defector population on the torus with 8 neighbours, and only #pct(held("complete")) on the complete graph. The share on the torus ranges from #pct(calc.min(..new.models.map(m => new.p0_majority.at(m + "/0.05/moore/fermi_10")))) for Mistral to #pct(calc.max(..new.models.map(m => new.p0_majority.at(m + "/0.05/moore/fermi_10")))) for Qwen2.5-Coder 14B. This matches the baseline: a cluster protects most reciprocal programs against defectors. These outcomes are final: over 5,000 generations, the two shares are #pct(n.long.generated.moore.at("5000")) and #pct(n.long.generated.complete.at("5000")).
+
+What this shows is limited to one opponent. A program that displaces Defector from a cluster has not been shown to hold against other reciprocal strategies, to coexist with other generated programs, or to be stable in a heterogeneous population. We did not run such populations, and the cycle of the baseline is a reason not to guess.
 
 = Third sample: equal groups and a replication <third>
 
@@ -328,22 +351,79 @@ In the conditions of the cycle above (5% noise, $beta = 10$), #pct(held("moore")
 #let rate(m) = b.rates.at(m)
 #let low = b.lowest_cells.first()
 
-== Usable programs
-
-Of the #(new.generation.answers - new.generation.valid) programs rejected in the second sample, #(b.totals.after - b.totals.before) were rejected through our own two faults (@protocol). With the corrected checks, #b.totals.after of its #b.totals.answers answers are usable instead of #b.totals.before, and the gap between models narrows without closing: #rate("gemma2-9b").after out of #rate("gemma2-9b").answers for Gemma 2, #rate("deepseek-coder-v2-16b").after for DeepSeek-Coder-V2, #rate("mistral-7b").after for Mistral. DeepSeek-Coder-V2 had no valid program in the disguised game because all twenty create a generator without a seed. Fifteen of them run once that is allowed.
-
-The #b.totals.new_answers answers requested afterwards gave #b.totals.new_usable usable programs. No group reached the limit of 150 answers. Mistral needed #rate("mistral-7b").new_answers of these answers, because fewer than half of them run; its lowest rate is #pct(low.rate), when the noise is announced. After #b.crashed_later programs that crashed during the study were removed, the #b.group_sizes.groups groups hold #b.group_sizes.smallest or #b.group_sizes.largest strategies each. Equal groups give each model the same weight. They do not remove the selection: Mistral is still judged on the minority of its programs that work.
-
-== The result on the mutant holds, and is small
-
+#let names = ("deepseek-coder-v2-16b": [DeepSeek-Coder-V2 16B], "gemma2-9b": [Gemma 2 9B], "llama3.1-8b": [Llama 3.1 8B], "mistral-7b": [Mistral 7B], "qwen2.5-coder-14b": [Qwen2.5-Coder 14B], "qwen2.5-coder-7b": [Qwen2.5-Coder 7B])
 #let s1 = t3("tournament", "score")
 #let s2 = t3("own copy", "self_score")
 #let s3 = t3("mutant", "invaded")
 #let sens(g, m) = b.sensitivity.filter(t => t.group.contains(g) and t.measure == m).first()
 #let by_model(m) = b.sensitivity.filter(t => t.group.contains("distinct") and t.measure == m)
-The new P0 strategies, thirty per model, contain #s1.n_first distinct behaviours. Counted once each, they fall below GTFT at the three levels again (@replication). In the tournament and against a copy, #pct(s1.share_worse) and #pct(s2.share_worse) of them do worse than GTFT.
 
-The test in doubt was the third. A GTFT mutant takes over #pct(s3.share_worse) of these strategies more often than a neutral mutant would, and the corrected test is clear (#pval(s3.p_holm)). The difference first seen when behaviours are counted once is therefore reproduced on independent answers. It is also modest: the median probability is #num(s3.median_first, d: 3) against 0.05, close to the #num(at5.p0_distinct.median.invaded, d: 3) of the second sample, and a third of the strategies resist. The larger value reported in @second, #num(primary("GTFT mutant", "invaded").median_first, d: 3), came in part from programs that repeat the same vulnerable behaviour.
+== Can the model write a program that runs? <validity>
+
+#let y = b.yields
+#let given(m, k) = y.at(m).at(k) / y.at(m).usable
+Two abilities are easily confused: writing a program that runs, and writing a good strategy when it does. The first is a result in its own right. @yield gives it for the first hundred answers of each model, all conditions together, with the corrected checks. Five models give between #y.at("deepseek-coder-v2-16b").usable and #calc.max(..y.values().map(v => v.usable)) usable programs; Mistral gives #y.at("mistral-7b").usable, after up to two corrections.
+
+#figure(
+  table(
+    columns: 6,
+    align: (left, right, center, right, right, right),
+    table.hline(stroke: 0.7pt),
+    table.header(
+      [], table.cell(colspan: 2, align: center)[Runs], table.cell(colspan: 3, align: center)[Runs and does at least as well as GTFT],
+      [Model], [of 100], [95% interval], [tournament], [own copy], [mutant],
+    ),
+    table.hline(stroke: 0.4pt),
+    ..names.pairs().map(((m, label)) => {
+      let v = y.at(m)
+      (label, [#v.usable], [#num(100 * v.low, d: 0) to #num(100 * v.high, d: 0)], [#v.score], [#v.self_score], [#v.invaded])
+    }).flatten(),
+    table.hline(stroke: 0.7pt),
+  ),
+  caption: [What a hundred answers give, for each model (the first twenty per condition, pilot included; corrected checks). The last three columns count programs out of all 100 answers, at 5% noise. For the mutant: takeover probability of at most 0.05. Wilson intervals.],
+) <yield>
+
+The two abilities do not rank the models alike. Among the programs that run, those of Mistral resist the mutant most often (#pct(given("mistral-7b", "invaded")), against #pct(given("llama3.1-8b", "invaded")) for Llama 3.1). Out of all answers, it comes third, with #y.at("mistral-7b").invaded, behind Llama 3.1 (#y.at("llama3.1-8b").invaded) and DeepSeek-Coder-V2 (#y.at("deepseek-coder-v2-16b").invaded). Everything below concerns programs that run. For Mistral, it describes the minority that passed our checks, which may be its simplest programs, and not what the model writes in general.
+
+Part of the low rates of the second sample was our doing. Of its #(new.generation.answers - new.generation.valid) rejected programs, #(b.totals.after - b.totals.before) fell to our two faults (@protocol); #b.totals.after of its #b.totals.answers answers are usable instead of #b.totals.before. DeepSeek-Coder-V2 had no valid program in the disguised game because all twenty create a generator without a seed, and fifteen of them run once that is allowed.
+
+To compare strategies, #b.totals.new_answers more answers were requested, until every group was filled (#b.totals.new_usable usable; no group reached the limit of 150). Mistral needed #rate("mistral-7b").new_answers of them. After #b.crashed_later programs that crashed during the study were removed, the #b.group_sizes.groups groups hold #b.group_sizes.smallest or #b.group_sizes.largest strategies. Equal groups give each model the same weight, but do not remove the selection.
+
+== Each model on its own <models-apart>
+
+#let ml = b.model_level
+#let span(v, d: 2) = box[#num(v.gap, d: d) #text(size: 7pt)[[#num(v.low - v.median + v.gap, d: d), #num(v.high - v.median + v.gap, d: d)]]]
+@models-figure and @apart show the thirty new P0 programs of each model, each distinct behaviour counted once. Against a copy, all six models fall clearly below GTFT, by #num(-calc.max(..ml.values().map(v => v.self_score.gap))) to #num(-calc.min(..ml.values().map(v => v.self_score.gap))) per round at the median. In the tournament, the gap is small, and five models of six pass their corrected test; Qwen2.5-Coder 14B does not (#num(ml.at("qwen2.5-coder-14b").score.gap), $p = #num(by_model("score").filter(t => t.group.starts-with("qwen2.5-coder-14b")).first().p_holm, d: 3)$).
+
+#figure(
+  image("../figures/llm_models.pdf", width: 100%),
+  caption: [New P0 programs at 5% noise, model by model. Each blue point is a distinct behaviour; black: median and its 95% bootstrap interval. Dashed: GTFT in (a) and (b), the neutral value 1/20 in (c).],
+) <models-figure>
+
+#figure(
+  text(size: 9pt, table(
+    columns: (auto, auto, 1fr, 1fr, 1fr, auto),
+    align: (left, right, right, right, right, right),
+    table.hline(stroke: 0.7pt),
+    table.header([Model], [$n$], [Tournament], [Own copy], [GTFT mutant], [$p$ (mutant)]),
+    table.hline(stroke: 0.4pt),
+    ..names.pairs().map(((m, label)) => {
+      let v = ml.at(m)
+      let t = by_model("invaded").filter(t => t.group.starts-with(m + ",")).first()
+      (box(label), [#v.distinct], span(v.score), span(v.self_score), span(v.invaded, d: 3), num(t.p_holm, d: 3))
+    }).flatten(),
+    table.hline(stroke: 0.7pt),
+  )),
+  caption: [Gap between the median of each model and the reference (GTFT, or 1/20 for the mutant), with 95% bootstrap intervals over the $n$ distinct behaviours of the model. A positive gap in the mutant column means less resistance. Last column: Wilcoxon test, Holm correction over the 18 tests by model.],
+) <apart>
+
+For the mutant, the answer depends on the model. Qwen2.5-Coder 14B is the only one whose programs yield to GTFT clearly more often than neutral ones, by #num(100 * ml.at("qwen2.5-coder-14b").invaded.gap, d: 1) percentage points at the median. Llama 3.1 and Gemma 2 have larger gaps (#num(100 * ml.at("llama3.1-8b").invaded.gap, d: 1) and #num(100 * ml.at("gemma2-9b").invaded.gap, d: 1) points) but more scattered programs, and their tests do not survive the correction; the interval of Llama 3.1 excludes zero, that of Gemma 2 does not. DeepSeek-Coder-V2 and Qwen2.5-Coder 7B are less than one point from neutral, and Mistral exactly on it. With 17 to 23 behaviours per model, these tests have little power: they do not show that these models resist either.
+
+Medians also hide a mixture. Tested one at a time against $1 slash 20$, with a correction over all #b.single.behaviours behaviours, #b.single.weaker yield to GTFT more often than a neutral population and #b.single.stronger less often. Resisting it is no certificate of quality, since Defector does it too (@robustness).
+
+== The six models together, as a complement <pooled>
+
+The pooled tests were the planned ones (@replication). The new P0 programs fall below GTFT again in the tournament and against a copy. The test in doubt was the third, and the second sample's result is reproduced: the corrected $p$ is #num(s3.p_holm, d: 3). In absolute terms, the median takeover probability is #num(s3.median_first, d: 3) instead of 0.050, a difference of #num(100 * (s3.median_first - 0.05), d: 1) percentage point, in line with the #num(at5.p0_distinct.median.invaded, d: 3) of the second sample. The small $p$ says that the difference is unlikely to be zero for these programs. It does not make it large.
 
 #figure(
   table(
@@ -364,48 +444,22 @@ The test in doubt was the third. A GTFT mutant takes over #pct(s3.share_worse) o
     )).flatten(),
     table.hline(stroke: 0.7pt),
   ),
-  caption: [The seven planned tests of the third sample, at 5% noise. First three rows: distinct behaviours, effect as the share above the reference minus the share below. Last four: equal groups, effect as the mean Cliff's delta over models, or over conditions for size.],
+  caption: [The seven planned tests of the third sample, models pooled, at 5% noise. First three rows: distinct behaviours, effect as the share above the reference minus the share below. Last four: equal groups, effect as the mean Cliff's delta over models, or over conditions for size.],
 ) <replication>
 
-== One model of six shows it alone <models-apart>
-
-The pooled result should not be read as a property of every model (@apart). The payoff against a copy is below that of GTFT for all six, and the tournament payoff for #by_model("score").filter(t => t.p_holm < 0.05).len() of them. For the mutant, only Qwen2.5-Coder 14B passes its own corrected test. The medians go from #num(calc.min(..by_model("invaded").map(t => t.median)), d: 3) for Mistral, exactly the neutral value, to #num(calc.max(..by_model("invaded").map(t => t.median)), d: 3) for Gemma 2. With 17 to 23 behaviours each, the other tests have little power, so the table does not show that these models resist either.
-
-#let names = ("deepseek-coder-v2-16b": [DeepSeek-Coder-V2 16B], "gemma2-9b": [Gemma 2 9B], "llama3.1-8b": [Llama 3.1 8B], "mistral-7b": [Mistral 7B], "qwen2.5-coder-14b": [Qwen2.5-Coder 14B], "qwen2.5-coder-7b": [Qwen2.5-Coder 7B])
-#let pcell(x) = if x < 0.001 [< 0.001] else [#num(x, d: 3)]
-#figure(
-  table(
-    columns: 8,
-    align: (left, right, right, right, right, right, right, right),
-    table.hline(stroke: 0.7pt),
-    table.header(
-      [], [], table.cell(colspan: 2, align: center)[Tournament], table.cell(colspan: 2, align: center)[Own copy], table.cell(colspan: 2, align: center)[GTFT mutant],
-      [Model], [$n$], [median], [$p$], [median], [$p$], [median], [$p$],
-    ),
-    table.hline(stroke: 0.4pt),
-    ..names.pairs().map(((m, label)) => {
-      let c(k) = by_model(k).filter(t => t.group.starts-with(m + ",")).first()
-      (label, [#c("score").n], num(c("score").median), pcell(c("score").p_holm), num(c("self_score").median), pcell(c("self_score").p_holm), num(c("invaded").median, d: 3), pcell(c("invaded").p_holm))
-    }).flatten(),
-    table.hline(stroke: 0.4pt),
-    [Reference], [], num(s1.median_second), [], num(s2.median_second), [], [0.050], [],
-    table.hline(stroke: 0.7pt),
-  ),
-  caption: [The replication, model by model: distinct behaviours of the new P0 strategies at 5% noise. $p$ from Wilcoxon tests against the reference, with a Holm correction over the 18 tests. Secondary analysis.],
-) <apart>
-
 #let bm = b.by_model
-Does the pooled result rest on one model? Two checks, added afterwards, address this. Leaving out each model in turn keeps the difference, with an uncorrected $p$ of at most #num(calc.max(..bm.mutant_p_without.values()), d: 3), reached without Qwen2.5-Coder 14B. Resampling the models themselves, then the behaviours within each, gives a 95% interval of #num(bm.median_interval.invaded.at(0), d: 3) to #num(bm.median_interval.invaded.at(1), d: 3) for the median, which excludes 0.05 by little. Six clusters are few for such a bootstrap, and the interval is probably too narrow. The six models were also chosen for being free and small, not drawn from a population of models. The pooled tests therefore speak of these six, and not of language models in general.
+The #s1.n_first distinct behaviours are not #s1.n_first independent observations. Counting each once removes exact repetition, not the common origin of programs written by one model, and the Wilcoxon test ignores that origin. Its $p$ is therefore probably too small. Two checks, added afterwards, give an idea of the dependence. Leaving out each model in turn keeps the difference, with an uncorrected $p$ of at most #num(calc.max(..bm.mutant_p_without.values()), d: 3), reached without Qwen2.5-Coder 14B. Resampling the models, then the behaviours within each, gives a 95% interval of #num(bm.median_interval.invaded.at(0), d: 3) to #num(bm.median_interval.invaded.at(1), d: 3) for the median. Six groups are too few to estimate the variation between models, so this interval is probably too narrow, and we read it as a description. The six models were chosen for being free and small, not drawn from a population. The pooled result speaks of these six, and not of language models in general.
 
 == Programs that are the same strategy <duplicates>
 
 #let rp = b.repeats
 #let (tft_g, coop_g, third_g) = rp.groups
-The #rp.programs new P0 programs almost all differ as text (only two are identical), but contain only #rp.distinct distinct behaviours, defined by the moves played against our probes without noise. Exact TFT alone was written #tft_g.programs times, by #tft_g.models of the six models, and #rp.in_several_models behaviours were found by more than one model. A sample of programs is therefore smaller than it looks, and repeated programs are not a neutral sample of the rest. Here the largest group is TFT, which GTFT invades easily. Counting every program gives a median takeover probability of #num(sens("every strategy", "invaded").median, d: 3), and counting each behaviour once gives #num(s3.median_first, d: 3).
+#let pb = n.probes
+The #rp.programs new P0 programs almost all differ as text (only two are identical), but contain only #rp.distinct distinct behaviours under the protocol of @probes. Exact TFT was written #tft_g.programs times, by #tft_g.models of the six models, and #rp.in_several_models behaviours were found by more than one model. A sample of programs is therefore smaller than it looks, and repeated programs are not a neutral sample of the rest: the largest group is TFT, which GTFT invades easily. Counting every program gives a median takeover probability of #num(sens("every strategy", "invaded").median, d: 3), and counting each behaviour once gives #num(s3.median_first, d: 3). All programs together describe what one gets by asking a model; distinct behaviours describe the variety of strategies it can produce.
 
-Neither count is the right one in every case. All programs together describe what one gets by asking a model; distinct behaviours describe the variety of strategies it can produce. Tests that assume independence need the second, and reporting only the first would have overstated the effect and its certainty.
+Do these groups hold in matches they were not built from? Without noise, almost always: two programs of the same group differ in #num(100 * pb.different.quiet, d: 2)% of the new matches. With 5% noise, they differ in #pct(pb.different.noisy) of them (#pb.pairs pairs). The disagreement is concentrated: #pb.groups_that_split groups split, and the others stay together in every new match. The main one is the group that plays like Cooperator. Its #coop_g.programs programs earn from #num(coop_g.self_score_min) to #num(coop_g.self_score_max) against their own copy. Five of them fall below 2.6, and their code was read. Four repeat their own last move: without noise they always cooperate, but one error locks them into defection until the next. The fifth compares how often each side has cooperated.
 
-The definition has a limit of its own. Two programs that play alike without noise may part ways when errors occur. The #tft_g.programs copies of TFT stay together, with payoffs against a copy from #num(tft_g.self_score_min) to #num(tft_g.self_score_max). But among the #coop_g.programs programs that match Cooperator move for move, this payoff goes from #num(coop_g.self_score_min) to #num(coop_g.self_score_max). Five of them fall below 2.6, and their code was read. Four repeat their own last move: without noise they always cooperate, but one error locks them into defection until the next. The fifth compares how often each side has cooperated. Our count therefore merges some programs that differ under noise. Replacing the first program of each behaviour by the mean of its group leaves the result on the mutant unchanged (median #num(rp.mutant_group_mean.median, d: 3), $p #if rp.mutant_group_mean.p_value < 0.001 [< 0.001] else [= #num(rp.mutant_group_mean.p_value, d: 3)]$). Probes with noise would be a better basis for future work.
+With all the probes, the #pb.programs programs show #pb.behaviours.all.count behaviours instead of #pb.behaviours.original.count. The pooled result hardly moves. The median for the mutant is #num(pb.behaviours.all.median, d: 3) ($p = #num(pb.behaviours.all.p_value, d: 3)$, uncorrected), and among the models only the median of Llama 3.1 changes noticeably, from #num(pb.behaviours.original.models.at("llama3.1-8b"), d: 3) to #num(pb.behaviours.all.models.at("llama3.1-8b"), d: 3), which makes its apparent weakness less certain still. The count would probably grow again with other opponents or more errors. No program crashed in these matches beyond those already excluded. Programs that draw random numbers in a different order are also counted as distinct even when they follow the same rule.
 
 == Payoffs close to Tit for Tat, moves less so <proximity>
 
@@ -442,7 +496,7 @@ The baseline covers fourteen strategies chosen because they are well known; @div
 
 The study of generated strategies is exploratory in scope. Six models, none above 16 billion parameters, in quantised versions that run on a laptop, say nothing about larger ones, and they are not a random sample of models. Pooling them treats strategies from one model as independent, which they are only in part (@models-apart, @duplicates). Groups hold at most twenty strategies (thirty for the replication), and an absence of effect is not evidence of no effect. Resistance to invasion is tested at one noise level, in one population size, against one generous strategy whose own payoffs are treated as known (@robustness). At 10% noise, GTFT itself loses its lead in the tournament. Programs that do not run are missing from the comparisons. Equal groups correct the weight of each model, not this selection, which is strongest for Mistral. The disguised game also uses a different programming interface, so a difference between P4 and P0 may come from the interface.
 
-The network dynamics stop at 500 generations. In the baseline, populations under weak selection ($beta = 0.1$) have not settled by then, and the shares reported describe a transient state. Without mutation, an extinct strategy cannot return, which would stop a cyclic succession. The payoffs used are means: the variation from one match to the next does not appear, whereas the Moran process takes it into account.
+The main network runs stop at 500 generations. With noise, about a third of the mixed populations have not settled by then for $beta >= 1$, and most have not under weak selection; @longrun tells which results last. Without mutation, an extinct strategy cannot return, which stops any cyclic succession. With mutation, the long-term picture could differ. The payoffs used are means: the variation from one match to the next does not appear, whereas the Moran process takes it into account.
 
 Axelrod's payoffs place several comparisons at exact equality, including that of WSLS and Defector. The outcome then depends on details such as the tie-breaking rule, and other payoffs would give other boundaries.
 
@@ -452,11 +506,11 @@ The code checks are not a security boundary (@protocol). They also play few situ
 
 The protocol recovers the classical results it had to recover, and sharpens a warning. Under noise, tournament rank rewards the ability to cope with a particular set of opponents, and can place TFT ahead of a generous strategy that displaces it as soon as the population evolves. A study that judged strategies by rank alone might mostly measure its own choice of opponents.
 
-On networks, structure protects reciprocity against defectors, but it does not choose among reciprocal strategies in favour of the most cooperative one. Under noise, these can replace one another in a cycle that often ends with Grudger.
+On networks, structure protects reciprocity against defectors, but it does not choose among reciprocal strategies in favour of the most cooperative one. Under noise, these replace one another for a time, and the succession often ends with Grudger alone. Coexistence, where we saw it, was transient.
 
-For the programs of six small models, three statements hold at different strengths. Pooled, they earn less than generous Tit for Tat in the tournament and against a copy; the second holds for each model, the first for most. Pooled again, they resist a generous mutant slightly less well than a neutral population would. This was reproduced on new answers, but the effect is small and only one model shows it alone. Finally, their payoffs are close to those of Tit for Tat, while their moves vary widely.
+For the programs of six small models, the clearest difference comes before strategy: five of them write a program that runs in at least #calc.min(..n.balanced.yields.pairs().filter(((m, v)) => m != "mistral-7b").map(((m, v)) => v.usable)) answers of 100, and the sixth in fewer than half. When programs run, those of every model earn less than generous Tit for Tat against a copy, and those of five models in the tournament. Resistance to the generous mutant varies: one model is clearly weaker than neutral at 5% noise in a population of 20, and for the other five we cannot tell. Pooled, the mutant takes over in 6 populations of 100 instead of 5. This small difference was reproduced on new answers, and it should be quoted with its size and not only with its $p$. The programs earn payoffs close to those of Tit for Tat, while their moves vary widely.
 
-None of this establishes evolutionary robustness, or its absence, in a general sense: we tested one mutant, one population size and one noise level. Nor does it describe language models in general. Two lessons of method seem safer. The three levels rank the same programs differently, so a study should report more than one. And programs written by language models repeat one another, within a model and across models, so behaviours should be counted as well as programs. Larger models, probes with noise and mixed populations of generated strategies are the natural next steps.
+None of this establishes evolutionary robustness, or its absence, in a general sense, nor does it describe language models in general. On networks, the programs displace defectors from clusters, which says nothing of how they would fare among themselves. Three lessons of method seem safer. The levels of judgement rank the same programs differently, so a study should report more than one. The share of answers that run is a result, and should stand beside the quality of those that do. And programs written by language models repeat one another, so behaviours should be counted as well as programs, with probes that include errors. Larger models and mixed populations of generated strategies are the natural next steps.
 
 #heading(numbering: none)[Code, data and use of AI]
 

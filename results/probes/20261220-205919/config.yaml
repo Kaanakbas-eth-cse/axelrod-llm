@@ -1,0 +1,14 @@
+name: probes
+llm_root: strategies/llm
+results_root: results
+classical: null
+turns: 200
+noise:
+- 0.0
+jobs: -2
+max_index: 150
+rechecked: true
+first: 20
+quiet: 2
+noisy: 4
+noise_level: 0.05
