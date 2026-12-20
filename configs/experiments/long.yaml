@@ -1,0 +1,25 @@
+# Exploratory, after a review: e4 and the invasions of Defector, ten times longer.
+name: long
+llm_root: strategies/llm
+max_index: 20
+rechecked: false # the P0 programs of the second sample, as in the article
+pilot: {qwen2.5-coder-7b: 10, llama3.1-8b: 10}
+checkpoints: [500, 2500, 5000]
+networks:
+  name: long
+  nodes: 900
+  graphs: [von_neumann, moore, small_world_0.01, small_world_0.1, scale_free, complete]
+  betas: [0.1, 1.0, 10.0]
+  imitation: true
+  noise: [0.0, 0.01, 0.05]
+  repetitions: 50
+  generations: 5000
+  invaders: 25
+generated:
+  name: long
+  graphs: [moore, complete]
+  betas: [10.0]
+  imitation: false
+  noise: [0.05]
+  repetitions: 30
+  generations: 5000

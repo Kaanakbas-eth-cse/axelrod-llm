@@ -20,6 +20,8 @@ EXPERIMENTS = {
     "e4": "e4_networks.yaml",
     "llm": "llm.yaml",
     "balanced": "balanced.yaml",
+    "probes": "probes.yaml",
+    "long": "long.yaml",
 }
 
 
@@ -193,6 +195,29 @@ def _run_balanced(path: Path) -> Path:
     return finish(folder)
 
 
+def _run_probes(path: Path) -> Path:
+    from axllm.config import ProbesConfig
+    from axllm.followup import run_probes
+
+    return _store(load(path, ProbesConfig), run_probes)
+
+
+def _run_long(path: Path) -> Path:
+    from axllm.config import LongConfig
+    from axllm.followup import run_long
+
+    return _store(load(path, LongConfig), run_long)
+
+
+def _store(config, function) -> Path:
+    from axllm.runinfo import finish, new_run
+
+    folder = new_run(config)
+    for name, table in function(config).items():
+        table.to_csv(folder / f"{name}.csv", index=False, float_format="%.6g")
+    return finish(folder)
+
+
 def _run_controls(path: Path) -> Path:
     from axllm.config import Experiment
     from axllm.controls import run_controls
@@ -213,6 +238,8 @@ RUNNERS = {
     "e4": _run_networks,
     "llm": _run_study,
     "balanced": _run_balanced,
+    "probes": _run_probes,
+    "long": _run_long,
 }
 
 

@@ -169,6 +169,18 @@ None of these was planned. They are in `axllm.balanced` and marked as later chec
 - "Evolutionary robustness" was replaced by "resistance to a generous mutant" for the generated
   strategies, since one mutant, one population size and one noise level were tested.
 
+## Follow-up checks after a third review (written before they were run)
+
+Exploratory: the results of the three samples are known. Whatever these checks give is reported.
+
+- `probes`: each program plays 84 new matches against the fourteen references, 28 without noise and
+  56 at 5%. Reported: how often two programs of the same behaviour differ in a new match, the
+  number of behaviours when the new matches are used too, and the tests on new P0 programs with
+  this stricter grouping.
+- `long`: the network conditions of E4 (mean payoffs) and the invasions of Defector by the P0
+  programs of the second sample, for 5000 generations instead of 500. Reported: shares at 500, 2500
+  and 5000 generations, and the share of runs that have settled.
+
 ## Positioning
 
 - The literature search was redone on 19 December 2026 with a written protocol

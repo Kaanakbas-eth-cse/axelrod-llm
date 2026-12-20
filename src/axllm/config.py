@@ -110,5 +110,23 @@ class BalancedConfig(LLMStudyConfig):
     sizes: list[str]  # larger, smaller
 
 
+class ProbesConfig(Experiment):
+    max_index: int
+    rechecked: bool
+    first: int  # the comparison of pairs uses P0 samples from this index on
+    quiet: int  # new matches without noise, per reference opponent
+    noisy: int  # new matches with noise, per reference opponent
+    noise_level: float
+
+
+class LongConfig(Experiment):
+    max_index: int
+    rechecked: bool
+    pilot: dict[str, int]
+    checkpoints: list[int]
+    networks: NetworkConfig
+    generated: NetworkConfig
+
+
 def load(path: str | Path, model: type[BaseModel]) -> BaseModel:
     return model.model_validate(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
