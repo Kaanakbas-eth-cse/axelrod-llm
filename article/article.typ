@@ -59,7 +59,7 @@
   #v(0.5em)
   Kaan Akbas \
   #text(size: 9.5pt)[Student in Computational Science and Engineering, ETH Zürich] \
-  #text(size: 9.5pt)[20 December 2026 · working paper]
+  #text(size: 9.5pt)[20 December 2026 · personal experiment, not peer reviewed]
 ]
 
 #v(0.6em)
@@ -513,6 +513,7 @@ For the programs of six small models, the clearest difference comes before strat
 None of this establishes evolutionary robustness, or its absence, in a general sense, nor does it describe language models in general. On networks, the programs displace defectors from clusters, which says nothing of how they would fare among themselves. Three lessons of method seem safer. The levels of judgement rank the same programs differently, so a study should report more than one. The share of answers that run is a result, and should stand beside the quality of those that do. And programs written by language models repeat one another, so behaviours should be counted as well as programs, with probes that include errors. Larger models and mixed populations of generated strategies are the natural next steps.
 
 #heading(numbering: none)[Code, data and use of AI]
+This is a personal experiment by a student at ETH Zürich. It is not coursework or an ETH project, and it has not been peer reviewed.
 
 The code, configurations, results and log of the work are in the repository that accompanies this paper. The command `python -m axllm all` reproduces the experiments and figures.
 
